@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-11-29 | **Timestamp:** 2026-11-29 07:55:29 UTC
+**Date:** 2026-11-29 | **Timestamp:** 2026-11-29 19:32:24 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: FlashAttention: Fast & Memory-Efficient Exact Attention: Part 1 - The Memory Wall: Why Modern GPUs Were Idling While Computing Attention
-- **Topic Queue Part:** `goat_flashattention_part_1` (arXiv: [2205.14135](https://arxiv.org/abs/2205.14135))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/Bx5ck2DTrzk](https://youtube.com/shorts/Bx5ck2DTrzk) (`Bx5ck2DTrzk`)
-- **High-CTR Poster:** [flashattention_memory_wall_poster.png](public/thumbnails/flashattention_memory_wall_poster.png)
+### Reel 1: Word2Vec: Semantic Vector Spaces: Part 1 - The Curse of Discrete Tokens: Why Early NLP Treated Dog and Cat as Orthogonal
+- **Topic Queue Part:** `goat_word2vec_part_1` (arXiv: [1301.3781](https://arxiv.org/abs/1301.3781))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/Xxx5txgdFV4](https://youtube.com/shorts/Xxx5txgdFV4) (`Xxx5txgdFV4`)
+- **High-CTR Poster:** [word2vec_semantic_embeddings_poster.png](public/thumbnails/word2vec_semantic_embeddings_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `architecture_breakdown`
-- **Editorial Hook:** *GOAT Papers: FlashAttention: Fast & Memory-Efficient Exact Attention Mini-Series 1/5: FlashAttention: Fast & Memory-Efficient Exact Attention: Part 1 - The Memory Wall: Why Modern GPUs Were Idling While Computing Attention*
-- **Everyday Analogy:** *Why standard attention was memory-bandwidth bound rather than compute bound, leaving high-performance tensor cores starved of data.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_flashattention_memory_wall_architecture_breakdown.mp4`
+- **Editorial Hook:** *GOAT Papers: Word2Vec: Semantic Vector Spaces Mini-Series 1/5: Word2Vec: Semantic Vector Spaces: Part 1 - The Curse of Discrete Tokens: Why Early NLP Treated Dog and Cat as Orthogonal*
+- **Everyday Analogy:** *Why 50,000-dimensional sparse one-hot encodings failed to capture synonymy or semantic similarity, and the need for dense continuous embeddings.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_word2vec_semantic_embeddings_architecture_breakdown.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
