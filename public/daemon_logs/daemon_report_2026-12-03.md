@@ -1,19 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-03 | **Timestamp:** 2026-12-03 15:19:23 UTC
+**Date:** 2026-12-03 | **Timestamp:** 2026-12-03 22:19:01 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: Voyager: Part 2 - Curiosity-Driven Curriculum & Iterative Prompting
-- **Topic Queue Part:** `voyager_part_2_automatic_curriculum` (arXiv: [2305.16291](https://arxiv.org/abs/2305.16291))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/XXLt_QxwOCc](https://youtube.com/shorts/XXLt_QxwOCc) (`XXLt_QxwOCc`)
-- **High-CTR Poster:** [voyager_part_2_-_curiosity-driven_curriculum_iterative_prompting_poster.png](public/thumbnails/voyager_part_2_-_curiosity-driven_curriculum_iterative_prompting_poster.png)
-- **⛔ Publish gate: HELD for review** (uploaded private, not cross-posted)
-  - Script came from the deterministic fallback (all LLM providers failed).
+### Reel 1: Attention Is All You Need: Part 2 - The Scaled Dot-Product Engine: Mathematical Derivation of QK^T / sqrt(d_k)
+- **Topic Queue Part:** `goat_transformer_part_2` (arXiv: [1706.03762](https://arxiv.org/abs/1706.03762))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/QNCwePaa2fk](https://youtube.com/shorts/QNCwePaa2fk) (`QNCwePaa2fk`)
+- **High-CTR Poster:** [attention_is_all_you_need_scaling_poster.png](public/thumbnails/attention_is_all_you_need_scaling_poster.png)
+- **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `mechanism_deepdive`
-- **Editorial Hook:** *AI Agents: Voyager Mini-Series 2/2: Voyager: Part 2 - Curiosity-Driven Curriculum & Iterative Prompting*
-- **Everyday Analogy:** *Open-ended exploration: how self-generated task curricula and compiler feedback loops debug motor skills in real-time embodied worlds.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_voyager_part_2_-_curiosity-driven_curriculum_iterative_prompting_mechanism_deepdive.mp4`
+- **Editorial Hook:** *GOAT Papers: Attention Is All You Need Mini-Series 2/5: Attention Is All You Need: Part 2 - The Scaled Dot-Product Engine: Mathematical Derivation of QK^T / sqrt(d_k)*
+- **Everyday Analogy:** *Why the square root scaling factor prevents softmax gradient collapse into barren regions in high dimensional embedding spaces.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_attention_is_all_you_need_scaling_mechanism_deepdive.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
