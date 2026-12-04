@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-04 | **Timestamp:** 2026-12-04 11:44:01 UTC
+**Date:** 2026-12-04 | **Timestamp:** 2026-12-04 19:53:31 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: AlexNet: Deep Learning Ignition: Part 2 - The 3 Pillars of Modern AI: GPUs, ReLU Activations, and Dropout Regularization
-- **Topic Queue Part:** `goat_alexnet_part_2` (arXiv: [alexnet_imagenet_2012](https://arxiv.org/abs/alexnet_imagenet_2012))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/5lvB-LlqlbA](https://youtube.com/shorts/5lvB-LlqlbA) (`5lvB-LlqlbA`)
-- **High-CTR Poster:** [alexnet_ignition_part2_poster.png](public/thumbnails/alexnet_ignition_part2_poster.png)
+### Reel 1: GPT-3: Few-Shot In-Context Learners: Part 2 - The Geometry of In-Context Learning: How Frozen Weights Simulate Gradient Descent
+- **Topic Queue Part:** `goat_gpt3_part_2` (arXiv: [2005.14165](https://arxiv.org/abs/2005.14165))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/yblj2itiI64](https://youtube.com/shorts/yblj2itiI64) (`yblj2itiI64`)
+- **High-CTR Poster:** [gpt3_in_context_geometry_poster.png](public/thumbnails/gpt3_in_context_geometry_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `mechanism_deepdive`
-- **Editorial Hook:** *GOAT Papers: AlexNet: Deep Learning Ignition Mini-Series 2/5: AlexNet: Deep Learning Ignition: Part 2 - The 3 Pillars of Modern AI: GPUs, ReLU Activations, and Dropout Regularization*
-- **Everyday Analogy:** *Replacing slow Sigmoid with piecewise linear ReLU to defeat vanishing gradients, paired with random node dropout to prevent co-adaptation.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_alexnet_ignition_part2_mechanism_deepdive.mp4`
+- **Editorial Hook:** *GOAT Papers: GPT-3: Few-Shot In-Context Learners Mini-Series 2/5: GPT-3: Few-Shot In-Context Learners: Part 2 - The Geometry of In-Context Learning: How Frozen Weights Simulate Gradient Descent*
+- **Everyday Analogy:** *The mathematical phenomenon where few-shot prompt tokens act as steering vectors that navigate latent manifolds without weight updates.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_gpt3_in_context_geometry_mechanism_deepdive.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
