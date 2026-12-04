@@ -1,0 +1,1738 @@
+{
+  "id": "resnet_identity_shortcut",
+  "title": "The Superconducting Gradient Wire",
+  "category": "mechanism_deepdive",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "RESIDUAL LEARNING ANATOMY",
+  "beats": [
+    {
+      "beat_id": 1,
+      "text": "Deep networks shouldn't be this hard to train, but stacking 152 layers usually results in complete training collapse.",
+      "visual_focus": "A vertical chain of 152 stacked layers showing cascading color decay representing vanishing gradients.",
+      "highlight_words": {
+        "152 layers": "#34D399",
+        "training collapse": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Gradient Vector",
+        "action_verb": "attenuates",
+        "direct_object": "Network Depth",
+        "anchor_word": "collapse",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "layer_stack",
+        "title": "THE VANISHING GRADIENT PROBLEM",
+        "sub": "Gradient magnitude decays exponentially as it backpropagates through excessive depth",
+        "accent_color": "#EF4444",
+        "params": {
+          "bottom_layer": "Input Layer",
+          "mid_layer": "Hidden Layers",
+          "top_layer": "Output/Loss Layer"
+        }
+      },
+      "thriller_role": "pattern_interrupt_hook",
+      "act": 1,
+      "hook_score": 41,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "layer_stack",
+        "title": "THE VANISHING GRADIENT PROBLEM",
+        "sub": "Gradient magnitude decays exponentially as it backpropagates through excessive depth",
+        "accent_color": "#EF4444",
+        "bottom_layer": "Input Layer",
+        "mid_layer": "Hidden Layers",
+        "top_layer": "Output/Loss Layer"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 6.55,
+      "duration": 6.55,
+      "word_timings": [
+        {
+          "word": "Deep",
+          "clean_word": "deep",
+          "phonemes": "d\u02c8i\u02d0p",
+          "start": 0.01,
+          "end": 0.165,
+          "duration": 0.155,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "networks",
+          "clean_word": "networks",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0ks",
+          "start": 0.165,
+          "end": 0.785,
+          "duration": 0.62,
+          "frame_ahead_trigger": 0.125
+        },
+        {
+          "word": "shouldn't",
+          "clean_word": "shouldnt",
+          "phonemes": "\u0283\u02c8\u028adnt",
+          "start": 0.785,
+          "end": 1.025,
+          "duration": 0.24,
+          "frame_ahead_trigger": 0.745
+        },
+        {
+          "word": "be",
+          "clean_word": "be",
+          "phonemes": "b\u02c8i\u02d0",
+          "start": 1.025,
+          "end": 1.23,
+          "duration": 0.205,
+          "frame_ahead_trigger": 0.985
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 1.23,
+          "end": 1.445,
+          "duration": 0.215,
+          "frame_ahead_trigger": 1.19
+        },
+        {
+          "word": "hard",
+          "clean_word": "hard",
+          "phonemes": "h\u02c8\u0251\u02d0\u0279d",
+          "start": 1.445,
+          "end": 1.625,
+          "duration": 0.18,
+          "frame_ahead_trigger": 1.405
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 1.625,
+          "end": 1.866,
+          "duration": 0.241,
+          "frame_ahead_trigger": 1.585
+        },
+        {
+          "word": "train,",
+          "clean_word": "train",
+          "phonemes": "t\u0279\u02c8e\u026an",
+          "start": 1.866,
+          "end": 2.167,
+          "duration": 0.301,
+          "frame_ahead_trigger": 1.826
+        },
+        {
+          "word": "but",
+          "clean_word": "but",
+          "phonemes": "b\u02cc\u028ct",
+          "start": 2.167,
+          "end": 2.34,
+          "duration": 0.173,
+          "frame_ahead_trigger": 2.127
+        },
+        {
+          "word": "stacking",
+          "clean_word": "stacking",
+          "phonemes": "st\u02c8\u00e6k\u026a\u014b",
+          "start": 2.34,
+          "end": 2.74,
+          "duration": 0.4,
+          "frame_ahead_trigger": 2.3
+        },
+        {
+          "word": "152",
+          "clean_word": "152",
+          "phonemes": "w\u02c8\u028cnh\u02c8\u028cnd\u0279\u026ad f\u02c8\u026afti t\u02c8u\u02d0",
+          "start": 2.74,
+          "end": 3.845,
+          "duration": 1.105,
+          "frame_ahead_trigger": 2.7
+        },
+        {
+          "word": "layers",
+          "clean_word": "layers",
+          "phonemes": "l\u02c8e\u026a\u025az",
+          "start": 3.845,
+          "end": 4.215,
+          "duration": 0.37,
+          "frame_ahead_trigger": 3.805
+        },
+        {
+          "word": "usually",
+          "clean_word": "usually",
+          "phonemes": "j\u02c8u\u02d0\u0292u\u02d0\u0259li",
+          "start": 4.215,
+          "end": 4.67,
+          "duration": 0.455,
+          "frame_ahead_trigger": 4.175
+        },
+        {
+          "word": "results",
+          "clean_word": "results",
+          "phonemes": "\u0279\u026az\u02c8\u028clts",
+          "start": 4.67,
+          "end": 5.03,
+          "duration": 0.36,
+          "frame_ahead_trigger": 4.63
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 5.03,
+          "end": 5.235,
+          "duration": 0.205,
+          "frame_ahead_trigger": 4.99
+        },
+        {
+          "word": "complete",
+          "clean_word": "complete",
+          "phonemes": "k\u0259mpl\u02c8i\u02d0t",
+          "start": 5.235,
+          "end": 5.705,
+          "duration": 0.47,
+          "frame_ahead_trigger": 5.195
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 5.705,
+          "end": 6.145,
+          "duration": 0.44,
+          "frame_ahead_trigger": 5.665
+        },
+        {
+          "word": "collapse.",
+          "clean_word": "collapse",
+          "phonemes": "k\u0259l\u02c8\u00e6ps",
+          "start": 6.145,
+          "end": 6.48,
+          "duration": 0.335,
+          "frame_ahead_trigger": 6.105
+        }
+      ],
+      "audio_duration": 6.55,
+      "slot_duration": 6.7
+    },
+    {
+      "beat_id": 2,
+      "text": "The villain is the degradation problem; standard stacks force the gradient to squeeze through every single layer, eventually losing all information.",
+      "visual_focus": "A narrowing pipe analogy showing data flow blocked by narrow weights.",
+      "highlight_words": {
+        "degradation problem": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Weight Matrices",
+        "action_verb": "constricts",
+        "direct_object": "Flow Geometry",
+        "anchor_word": "squeeze",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "barrier_separation",
+        "title": "THE DEGRADATION BOTTLENECK",
+        "sub": "Non-linear transformations acting as resistive bottlenecks for incoming signals",
+        "accent_color": "#EF4444",
+        "params": {
+          "stream_a_label": "Gradient Path",
+          "stream_b_label": "Weight Resistance",
+          "barrier_label": "Non-linear Transformation",
+          "barrier_sub": "Information loss per layer"
+        }
+      },
+      "thriller_role": "villain_bottleneck",
+      "act": 2,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "barrier_separation",
+        "title": "THE DEGRADATION BOTTLENECK",
+        "sub": "Non-linear transformations acting as resistive bottlenecks for incoming signals",
+        "accent_color": "#EF4444",
+        "stream_a_label": "Gradient Path",
+        "stream_b_label": "Weight Resistance",
+        "barrier_label": "Non-linear Transformation",
+        "barrier_sub": "Information loss per layer"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 6.7,
+      "end": 14.29,
+      "duration": 7.59,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 6.714,
+          "end": 6.784,
+          "duration": 0.07,
+          "frame_ahead_trigger": 6.824
+        },
+        {
+          "word": "villain",
+          "clean_word": "villain",
+          "phonemes": "v\u02c8\u026al\u0259n",
+          "start": 6.784,
+          "end": 7.109,
+          "duration": 0.325,
+          "frame_ahead_trigger": 6.894
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 7.109,
+          "end": 7.259,
+          "duration": 0.15,
+          "frame_ahead_trigger": 7.219
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 7.259,
+          "end": 7.369,
+          "duration": 0.11,
+          "frame_ahead_trigger": 7.369
+        },
+        {
+          "word": "degradation",
+          "clean_word": "degradation",
+          "phonemes": "d\u1d7b\u0261\u0279\u0250d\u02c8e\u026a\u0283\u0259n",
+          "start": 7.369,
+          "end": 8.024,
+          "duration": 0.655,
+          "frame_ahead_trigger": 7.479
+        },
+        {
+          "word": "problem;",
+          "clean_word": "problem",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0bl\u0259m",
+          "start": 8.024,
+          "end": 8.573,
+          "duration": 0.549,
+          "frame_ahead_trigger": 8.134
+        },
+        {
+          "word": "standard",
+          "clean_word": "standard",
+          "phonemes": "st\u02c8\u00e6nd\u025ad",
+          "start": 8.573,
+          "end": 9.074,
+          "duration": 0.501,
+          "frame_ahead_trigger": 8.683
+        },
+        {
+          "word": "stacks",
+          "clean_word": "stacks",
+          "phonemes": "st\u02c8\u00e6ks",
+          "start": 9.074,
+          "end": 9.309,
+          "duration": 0.235,
+          "frame_ahead_trigger": 9.184
+        },
+        {
+          "word": "force",
+          "clean_word": "force",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279s",
+          "start": 9.309,
+          "end": 9.664,
+          "duration": 0.355,
+          "frame_ahead_trigger": 9.419
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 9.664,
+          "end": 9.914,
+          "duration": 0.25,
+          "frame_ahead_trigger": 9.774
+        },
+        {
+          "word": "gradient",
+          "clean_word": "gradient",
+          "phonemes": "\u0261\u0279\u02c8e\u026adi\u0259nt",
+          "start": 9.914,
+          "end": 10.389,
+          "duration": 0.475,
+          "frame_ahead_trigger": 10.024
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 10.389,
+          "end": 10.594,
+          "duration": 0.205,
+          "frame_ahead_trigger": 10.499
+        },
+        {
+          "word": "squeeze",
+          "clean_word": "squeeze",
+          "phonemes": "skw\u02c8i\u02d0z",
+          "start": 10.594,
+          "end": 10.974,
+          "duration": 0.38,
+          "frame_ahead_trigger": 10.704
+        },
+        {
+          "word": "through",
+          "clean_word": "through",
+          "phonemes": "\u03b8\u0279\u02c8u\u02d0",
+          "start": 10.974,
+          "end": 11.204,
+          "duration": 0.23,
+          "frame_ahead_trigger": 11.084
+        },
+        {
+          "word": "every",
+          "clean_word": "every",
+          "phonemes": "\u02c8\u025bv\u0279i",
+          "start": 11.204,
+          "end": 11.489,
+          "duration": 0.285,
+          "frame_ahead_trigger": 11.314
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 11.489,
+          "end": 11.864,
+          "duration": 0.375,
+          "frame_ahead_trigger": 11.599
+        },
+        {
+          "word": "layer,",
+          "clean_word": "layer",
+          "phonemes": "l\u02c8e\u026a\u025a",
+          "start": 11.864,
+          "end": 12.178,
+          "duration": 0.314,
+          "frame_ahead_trigger": 11.974
+        },
+        {
+          "word": "eventually",
+          "clean_word": "eventually",
+          "phonemes": "\u1d7bv\u02c8\u025bnt\u0283u\u02d0\u0259li",
+          "start": 12.178,
+          "end": 12.859,
+          "duration": 0.681,
+          "frame_ahead_trigger": 12.288
+        },
+        {
+          "word": "losing",
+          "clean_word": "losing",
+          "phonemes": "l\u02c8u\u02d0z\u026a\u014b",
+          "start": 12.859,
+          "end": 13.209,
+          "duration": 0.35,
+          "frame_ahead_trigger": 12.969
+        },
+        {
+          "word": "all",
+          "clean_word": "all",
+          "phonemes": "\u02c8\u0254\u02d0l",
+          "start": 13.209,
+          "end": 13.554,
+          "duration": 0.345,
+          "frame_ahead_trigger": 13.319
+        },
+        {
+          "word": "information.",
+          "clean_word": "information",
+          "phonemes": "\u02cc\u026anf\u025am\u02c8e\u026a\u0283\u0259n",
+          "start": 13.554,
+          "end": 14.149,
+          "duration": 0.595,
+          "frame_ahead_trigger": 13.664
+        }
+      ],
+      "audio_duration": 7.59,
+      "slot_duration": 7.74
+    },
+    {
+      "beat_id": 3,
+      "text": "Residual networks pivot by injecting the identity shortcut, bypassing weight stacks entirely to maintain a clear path for backpropagating signal updates.",
+      "visual_focus": "A bypass wire connecting input to output, curving around a square block of weighted layers.",
+      "highlight_words": {
+        "identity shortcut": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Identity Shortcut",
+        "action_verb": "bypasses",
+        "direct_object": "Weighted Stacks",
+        "anchor_word": "bypassing",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "THE SUPERCONDUCTIN ARCHITECTURE",
+        "sub": "A bypass wire connecting input to output, curving around a square",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_1_arch.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_1_arch.png",
+          "arxiv_id": "1512.03385",
+          "title": "THE SUPERCONDUCTIN ARCHITECTURE",
+          "sub": "A bypass wire connecting input to output, curving around a square",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Arch",
+          "preferred_renderer": "vector"
+        }
+      },
+      "thriller_role": "eureka_mechanism",
+      "act": 3,
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_1_arch.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_1_arch.png",
+        "arxiv_id": "1512.03385",
+        "title": "THE SUPERCONDUCTIN ARCHITECTURE",
+        "sub": "A bypass wire connecting input to output, curving around a square",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Arch",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 14.44,
+      "end": 23.08,
+      "duration": 8.64,
+      "word_timings": [
+        {
+          "word": "Residual",
+          "clean_word": "residual",
+          "phonemes": "\u0279\u1d7bs\u02c8\u026ad\u0292u\u02d0\u0259l",
+          "start": 14.449,
+          "end": 15.029,
+          "duration": 0.58,
+          "frame_ahead_trigger": 14.709
+        },
+        {
+          "word": "networks",
+          "clean_word": "networks",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0ks",
+          "start": 15.029,
+          "end": 15.539,
+          "duration": 0.51,
+          "frame_ahead_trigger": 15.289
+        },
+        {
+          "word": "pivot",
+          "clean_word": "pivot",
+          "phonemes": "p\u02c8\u026av\u0259t",
+          "start": 15.539,
+          "end": 15.939,
+          "duration": 0.4,
+          "frame_ahead_trigger": 15.799
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 15.939,
+          "end": 16.259,
+          "duration": 0.32,
+          "frame_ahead_trigger": 16.199
+        },
+        {
+          "word": "injecting",
+          "clean_word": "injecting",
+          "phonemes": "\u026and\u0292\u02c8\u025bkt\u026a\u014b",
+          "start": 16.259,
+          "end": 16.644,
+          "duration": 0.385,
+          "frame_ahead_trigger": 16.519
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 16.644,
+          "end": 16.869,
+          "duration": 0.225,
+          "frame_ahead_trigger": 16.904
+        },
+        {
+          "word": "identity",
+          "clean_word": "identity",
+          "phonemes": "a\u026ad\u02c8\u025bnt\u1d7b\u027ei",
+          "start": 16.869,
+          "end": 17.433,
+          "duration": 0.564,
+          "frame_ahead_trigger": 17.129
+        },
+        {
+          "word": "shortcut,",
+          "clean_word": "shortcut",
+          "phonemes": "\u0283\u02c8\u0254\u02d0\u0279tk\u028ct",
+          "start": 17.433,
+          "end": 17.939,
+          "duration": 0.506,
+          "frame_ahead_trigger": 17.693
+        },
+        {
+          "word": "bypassing",
+          "clean_word": "bypassing",
+          "phonemes": "b\u02c8a\u026ap\u00e6s\u026a\u014b",
+          "start": 17.939,
+          "end": 18.454,
+          "duration": 0.515,
+          "frame_ahead_trigger": 18.199
+        },
+        {
+          "word": "weight",
+          "clean_word": "weight",
+          "phonemes": "w\u02c8e\u026at",
+          "start": 18.454,
+          "end": 18.749,
+          "duration": 0.295,
+          "frame_ahead_trigger": 18.714
+        },
+        {
+          "word": "stacks",
+          "clean_word": "stacks",
+          "phonemes": "st\u02c8\u00e6ks",
+          "start": 18.749,
+          "end": 19.099,
+          "duration": 0.35,
+          "frame_ahead_trigger": 19.009
+        },
+        {
+          "word": "entirely",
+          "clean_word": "entirely",
+          "phonemes": "\u025bnt\u02c8a\u026a\u025ali",
+          "start": 19.099,
+          "end": 19.664,
+          "duration": 0.565,
+          "frame_ahead_trigger": 19.359
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 19.664,
+          "end": 19.764,
+          "duration": 0.1,
+          "frame_ahead_trigger": 19.924
+        },
+        {
+          "word": "maintain",
+          "clean_word": "maintain",
+          "phonemes": "me\u026ant\u02c8e\u026an",
+          "start": 19.764,
+          "end": 20.339,
+          "duration": 0.575,
+          "frame_ahead_trigger": 20.024
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 20.339,
+          "end": 20.509,
+          "duration": 0.17,
+          "frame_ahead_trigger": 20.599
+        },
+        {
+          "word": "clear",
+          "clean_word": "clear",
+          "phonemes": "kl\u02c8\u026a\u0279",
+          "start": 20.509,
+          "end": 20.789,
+          "duration": 0.28,
+          "frame_ahead_trigger": 20.769
+        },
+        {
+          "word": "path",
+          "clean_word": "path",
+          "phonemes": "p\u02c8\u00e6\u03b8",
+          "start": 20.789,
+          "end": 20.991,
+          "duration": 0.202,
+          "frame_ahead_trigger": 21.049
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 20.991,
+          "end": 21.184,
+          "duration": 0.193,
+          "frame_ahead_trigger": 21.251
+        },
+        {
+          "word": "backpropagating",
+          "clean_word": "backpropagating",
+          "phonemes": "b\u02c8\u00e6kp\u0279\u0259p\u02cc\u00e6\u0261e\u026a\u027e\u026a\u014b",
+          "start": 21.184,
+          "end": 22.144,
+          "duration": 0.96,
+          "frame_ahead_trigger": 21.444
+        },
+        {
+          "word": "signal",
+          "clean_word": "signal",
+          "phonemes": "s\u02c8\u026a\u0261n\u0259l",
+          "start": 22.144,
+          "end": 22.524,
+          "duration": 0.38,
+          "frame_ahead_trigger": 22.404
+        },
+        {
+          "word": "updates.",
+          "clean_word": "updates",
+          "phonemes": "\u02c8\u028cpde\u026ats",
+          "start": 22.524,
+          "end": 22.999,
+          "duration": 0.475,
+          "frame_ahead_trigger": 22.784
+        }
+      ],
+      "audio_duration": 8.64,
+      "slot_duration": 8.79
+    },
+    {
+      "beat_id": 4,
+      "text": "Inside this block, we learn only the residual function F(x), then simply add it to the original input X, preserving the identity signal.",
+      "visual_focus": "Mathematical block diagram showing X flowing straight and F(x) branching then re-summing.",
+      "highlight_words": {
+        "residual function F(x)": "#F59E0B",
+        "identity signal": "#FFFFFF"
+      },
+      "svo_action": {
+        "subject": "Summation Node",
+        "action_verb": "fuses",
+        "direct_object": "Additive Output",
+        "anchor_word": "add",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "THE ADDITIVE MECHANISM",
+        "sub": "Preserving input X while learning only the delta F(x)",
+        "accent_color": "#F59E0B",
+        "params": {
+          "input_1_label": "Input Vector X",
+          "input_2_label": "Residual Function F(x)",
+          "input_3_label": null,
+          "fused_label": "Output: F(x) + X"
+        }
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "convergence_funnel",
+        "title": "THE ADDITIVE MECHANISM",
+        "sub": "Preserving input X while learning only the delta F(x)",
+        "accent_color": "#F59E0B",
+        "input_1_label": "Input Vector X",
+        "input_2_label": "Residual Function F(x)",
+        "input_3_label": null,
+        "fused_label": "Output: F(x) + X"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 23.23,
+      "end": 31.32,
+      "duration": 8.09,
+      "word_timings": [
+        {
+          "word": "Inside",
+          "clean_word": "inside",
+          "phonemes": "\u026ans\u02c8a\u026ad",
+          "start": 23.239,
+          "end": 23.609,
+          "duration": 0.37,
+          "frame_ahead_trigger": 23.649
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 23.609,
+          "end": 23.819,
+          "duration": 0.21,
+          "frame_ahead_trigger": 24.019
+        },
+        {
+          "word": "block,",
+          "clean_word": "block",
+          "phonemes": "bl\u02c8\u0251\u02d0k",
+          "start": 23.819,
+          "end": 24.229,
+          "duration": 0.41,
+          "frame_ahead_trigger": 24.229
+        },
+        {
+          "word": "we",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 24.229,
+          "end": 24.379,
+          "duration": 0.15,
+          "frame_ahead_trigger": 24.639
+        },
+        {
+          "word": "learn",
+          "clean_word": "learn",
+          "phonemes": "l\u02c8\u025c\u02d0n",
+          "start": 24.379,
+          "end": 24.784,
+          "duration": 0.405,
+          "frame_ahead_trigger": 24.789
+        },
+        {
+          "word": "only",
+          "clean_word": "only",
+          "phonemes": "\u02c8o\u028anli",
+          "start": 24.784,
+          "end": 25.119,
+          "duration": 0.335,
+          "frame_ahead_trigger": 25.194
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 25.119,
+          "end": 25.294,
+          "duration": 0.175,
+          "frame_ahead_trigger": 25.529
+        },
+        {
+          "word": "residual",
+          "clean_word": "residual",
+          "phonemes": "\u0279\u1d7bs\u02c8\u026ad\u0292u\u02d0\u0259l",
+          "start": 25.294,
+          "end": 25.904,
+          "duration": 0.61,
+          "frame_ahead_trigger": 25.704
+        },
+        {
+          "word": "function",
+          "clean_word": "function",
+          "phonemes": "f\u02c8\u028c\u014bk\u0283\u0259n",
+          "start": 25.904,
+          "end": 26.448,
+          "duration": 0.544,
+          "frame_ahead_trigger": 26.314
+        },
+        {
+          "word": "F(x),",
+          "clean_word": "fx",
+          "phonemes": "\u02cc\u025bf\u02c8\u025bks",
+          "start": 26.448,
+          "end": 26.824,
+          "duration": 0.376,
+          "frame_ahead_trigger": 26.858
+        },
+        {
+          "word": "then",
+          "clean_word": "then",
+          "phonemes": "\u00f0\u02c8\u025bn",
+          "start": 26.824,
+          "end": 27.126,
+          "duration": 0.302,
+          "frame_ahead_trigger": 27.234
+        },
+        {
+          "word": "simply",
+          "clean_word": "simply",
+          "phonemes": "s\u02c8\u026ampli",
+          "start": 27.126,
+          "end": 27.639,
+          "duration": 0.513,
+          "frame_ahead_trigger": 27.536
+        },
+        {
+          "word": "add",
+          "clean_word": "add",
+          "phonemes": "\u02c8\u00e6d",
+          "start": 27.639,
+          "end": 27.704,
+          "duration": 0.065,
+          "frame_ahead_trigger": 28.049
+        },
+        {
+          "word": "it",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 27.704,
+          "end": 27.839,
+          "duration": 0.135,
+          "frame_ahead_trigger": 28.114
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 27.839,
+          "end": 27.999,
+          "duration": 0.16,
+          "frame_ahead_trigger": 28.249
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 27.999,
+          "end": 28.184,
+          "duration": 0.185,
+          "frame_ahead_trigger": 28.409
+        },
+        {
+          "word": "original",
+          "clean_word": "original",
+          "phonemes": "\u025a\u0279\u02c8\u026ad\u0292\u026an\u0259l",
+          "start": 28.184,
+          "end": 28.734,
+          "duration": 0.55,
+          "frame_ahead_trigger": 28.594
+        },
+        {
+          "word": "input",
+          "clean_word": "input",
+          "phonemes": "\u02c8\u026anp\u028at",
+          "start": 28.734,
+          "end": 29.174,
+          "duration": 0.44,
+          "frame_ahead_trigger": 29.144
+        },
+        {
+          "word": "X,",
+          "clean_word": "x",
+          "phonemes": "\u02c8\u025bks",
+          "start": 29.174,
+          "end": 29.489,
+          "duration": 0.315,
+          "frame_ahead_trigger": 29.584
+        },
+        {
+          "word": "preserving",
+          "clean_word": "preserving",
+          "phonemes": "p\u0279\u026az\u02c8\u025c\u02d0v\u026a\u014b",
+          "start": 29.489,
+          "end": 30.029,
+          "duration": 0.54,
+          "frame_ahead_trigger": 29.899
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 30.029,
+          "end": 30.184,
+          "duration": 0.155,
+          "frame_ahead_trigger": 30.439
+        },
+        {
+          "word": "identity",
+          "clean_word": "identity",
+          "phonemes": "a\u026ad\u02c8\u025bnt\u1d7b\u027ei",
+          "start": 30.184,
+          "end": 30.809,
+          "duration": 0.625,
+          "frame_ahead_trigger": 30.594
+        },
+        {
+          "word": "signal.",
+          "clean_word": "signal",
+          "phonemes": "s\u02c8\u026a\u0261n\u0259l",
+          "start": 30.809,
+          "end": 31.199,
+          "duration": 0.39,
+          "frame_ahead_trigger": 31.219
+        }
+      ],
+      "audio_duration": 8.09,
+      "slot_duration": 8.24
+    },
+    {
+      "beat_id": 5,
+      "text": "Empirically, this design allows us to train 152 layers, winning first place with an error of 3.57% on ImageNet.",
+      "visual_focus": "Horizontal bar chart comparing ResNet-152 to competitive baselines.",
+      "highlight_words": {
+        "152 layers": "#34D399",
+        "3.57%": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "ResNet Architecture",
+        "action_verb": "achieves",
+        "direct_object": "Record Accuracy",
+        "anchor_word": "3.57%",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN2C|COCO TRAI",
+        "sub": "Horizontal bar chart comparing ResNet-152 to",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN2C|COCO TRAI",
+          "sub": "Horizontal bar chart comparing ResNet-152 to",
+          "metric_name": "\\multicolumn2c|COCO train",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "+multi-scale testing",
+              "value": 53.8,
+              "display_val": "53.8",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "+context",
+              "value": 51.1,
+              "display_val": "51.1",
+              "is_hero": false,
+              "color": "#10B981"
+            },
+            {
+              "name": "+box refinement",
+              "value": 49.9,
+              "display_val": "49.9",
+              "is_hero": false,
+              "color": "#EF4444"
+            },
+            {
+              "name": "baseline Faster R-CNN (R",
+              "value": 48.4,
+              "display_val": "48.4",
+              "is_hero": false,
+              "color": "#A855F7"
+            }
+          ],
+          "delta_badge": "\u26a1 +5.3% OVER +CONTEXT"
+        }
+      },
+      "thriller_role": "empirical_payoff",
+      "act": 4,
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN2C|COCO TRAI",
+        "sub": "Horizontal bar chart comparing ResNet-152 to",
+        "metric_name": "\\multicolumn2c|COCO train",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "+multi-scale testing",
+            "value": 53.8,
+            "display_val": "53.8",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "+context",
+            "value": 51.1,
+            "display_val": "51.1",
+            "is_hero": false,
+            "color": "#10B981"
+          },
+          {
+            "name": "+box refinement",
+            "value": 49.9,
+            "display_val": "49.9",
+            "is_hero": false,
+            "color": "#EF4444"
+          },
+          {
+            "name": "baseline Faster R-CNN (R",
+            "value": 48.4,
+            "display_val": "48.4",
+            "is_hero": false,
+            "color": "#A855F7"
+          }
+        ],
+        "delta_badge": "\u26a1 +5.3% OVER +CONTEXT"
+      },
+      "start": 31.47,
+      "end": 39.19,
+      "duration": 7.72,
+      "word_timings": [
+        {
+          "word": "Empirically,",
+          "clean_word": "empirically",
+          "phonemes": "\u025bmp\u02c8\u026a\u0279\u026akli",
+          "start": 31.474,
+          "end": 32.099,
+          "duration": 0.625,
+          "frame_ahead_trigger": 32.034
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 32.099,
+          "end": 32.239,
+          "duration": 0.14,
+          "frame_ahead_trigger": 32.659
+        },
+        {
+          "word": "design",
+          "clean_word": "design",
+          "phonemes": "d\u026az\u02c8a\u026an",
+          "start": 32.239,
+          "end": 32.669,
+          "duration": 0.43,
+          "frame_ahead_trigger": 32.799
+        },
+        {
+          "word": "allows",
+          "clean_word": "allows",
+          "phonemes": "\u0250l\u02c8a\u028az",
+          "start": 32.669,
+          "end": 33.024,
+          "duration": 0.355,
+          "frame_ahead_trigger": 33.229
+        },
+        {
+          "word": "us",
+          "clean_word": "us",
+          "phonemes": "\u02cc\u028cs",
+          "start": 33.024,
+          "end": 33.204,
+          "duration": 0.18,
+          "frame_ahead_trigger": 33.584
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 33.204,
+          "end": 33.324,
+          "duration": 0.12,
+          "frame_ahead_trigger": 33.764
+        },
+        {
+          "word": "train",
+          "clean_word": "train",
+          "phonemes": "t\u0279\u02c8e\u026an",
+          "start": 33.324,
+          "end": 33.594,
+          "duration": 0.27,
+          "frame_ahead_trigger": 33.884
+        },
+        {
+          "word": "152",
+          "clean_word": "152",
+          "phonemes": "w\u02c8\u028cnh\u02c8\u028cnd\u0279\u026ad f\u02c8\u026afti t\u02c8u\u02d0",
+          "start": 33.594,
+          "end": 34.989,
+          "duration": 1.395,
+          "frame_ahead_trigger": 34.154
+        },
+        {
+          "word": "layers,",
+          "clean_word": "layers",
+          "phonemes": "l\u02c8e\u026a\u025az",
+          "start": 34.989,
+          "end": 35.264,
+          "duration": 0.275,
+          "frame_ahead_trigger": 35.549
+        },
+        {
+          "word": "winning",
+          "clean_word": "winning",
+          "phonemes": "w\u02c8\u026an\u026a\u014b",
+          "start": 35.264,
+          "end": 35.559,
+          "duration": 0.295,
+          "frame_ahead_trigger": 35.824
+        },
+        {
+          "word": "first",
+          "clean_word": "first",
+          "phonemes": "f\u02c8\u025c\u02d0st",
+          "start": 35.559,
+          "end": 35.979,
+          "duration": 0.42,
+          "frame_ahead_trigger": 36.119
+        },
+        {
+          "word": "place",
+          "clean_word": "place",
+          "phonemes": "pl\u02c8e\u026as",
+          "start": 35.979,
+          "end": 36.254,
+          "duration": 0.275,
+          "frame_ahead_trigger": 36.539
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 36.254,
+          "end": 36.394,
+          "duration": 0.14,
+          "frame_ahead_trigger": 36.814
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 36.394,
+          "end": 36.519,
+          "duration": 0.125,
+          "frame_ahead_trigger": 36.954
+        },
+        {
+          "word": "error",
+          "clean_word": "error",
+          "phonemes": "\u02c8\u025b\u0279\u025a",
+          "start": 36.519,
+          "end": 36.744,
+          "duration": 0.225,
+          "frame_ahead_trigger": 37.079
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 36.744,
+          "end": 36.914,
+          "duration": 0.17,
+          "frame_ahead_trigger": 37.304
+        },
+        {
+          "word": "3.57%",
+          "clean_word": "357",
+          "phonemes": "\u03b8\u0279\u02c8i\u02d0h\u02c8\u028cnd\u0279\u026ad f\u02c8\u026afti s\u02c8\u025bv\u0259n",
+          "start": 36.914,
+          "end": 38.264,
+          "duration": 1.35,
+          "frame_ahead_trigger": 37.474
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 38.264,
+          "end": 38.449,
+          "duration": 0.185,
+          "frame_ahead_trigger": 38.824
+        },
+        {
+          "word": "ImageNet.",
+          "clean_word": "imagenet",
+          "phonemes": "\u02c8\u026am\u026ad\u0292 n\u02c8\u025bt",
+          "start": 38.449,
+          "end": 39.109,
+          "duration": 0.66,
+          "frame_ahead_trigger": 39.009
+        }
+      ],
+      "audio_duration": 7.72,
+      "slot_duration": 7.87
+    },
+    {
+      "beat_id": 6,
+      "text": "Follow machinoAI for deep-dives into how modern architectures actually maintain their signal integrity under the hood.",
+      "visual_focus": "A continuous, looping animation of the identity shortcut connection glowing.",
+      "highlight_words": {
+        "signal integrity": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Signal Flow",
+        "action_verb": "loops",
+        "direct_object": "Architecture Diagram",
+        "anchor_word": "loop",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "vector_flow_field",
+        "title": "RESIDUAL ARCHITECTURE LOOP",
+        "sub": "Continuous identity flow preservation",
+        "accent_color": "#38BDF8",
+        "params": {
+          "field_title": "Signal Integrity Flow",
+          "source_label": "Input X",
+          "target_label": "Preserved Output",
+          "stream_formula": "y = F(x) + x"
+        }
+      },
+      "thriller_role": "open_loop_outro",
+      "act": 4,
+      "start": 39.34,
+      "end": 46.04,
+      "duration": 6.7,
+      "word_timings": [
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 39.357,
+          "end": 39.762,
+          "duration": 0.405,
+          "frame_ahead_trigger": 40.067
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 39.762,
+          "end": 40.687,
+          "duration": 0.925,
+          "frame_ahead_trigger": 40.472
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 40.687,
+          "end": 40.852,
+          "duration": 0.165,
+          "frame_ahead_trigger": 41.397
+        },
+        {
+          "word": "deep-dives",
+          "clean_word": "deepdives",
+          "phonemes": "d\u02c8i\u02d0pd\u026avz",
+          "start": 40.852,
+          "end": 41.372,
+          "duration": 0.52,
+          "frame_ahead_trigger": 41.562
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 41.372,
+          "end": 41.737,
+          "duration": 0.365,
+          "frame_ahead_trigger": 42.082
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 41.737,
+          "end": 41.927,
+          "duration": 0.19,
+          "frame_ahead_trigger": 42.447
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 41.927,
+          "end": 42.252,
+          "duration": 0.325,
+          "frame_ahead_trigger": 42.637
+        },
+        {
+          "word": "architectures",
+          "clean_word": "architectures",
+          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025az",
+          "start": 42.252,
+          "end": 43.078,
+          "duration": 0.826,
+          "frame_ahead_trigger": 42.962
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 43.078,
+          "end": 43.662,
+          "duration": 0.584,
+          "frame_ahead_trigger": 43.788
+        },
+        {
+          "word": "maintain",
+          "clean_word": "maintain",
+          "phonemes": "me\u026ant\u02c8e\u026an",
+          "start": 43.662,
+          "end": 44.267,
+          "duration": 0.605,
+          "frame_ahead_trigger": 44.372
+        },
+        {
+          "word": "their",
+          "clean_word": "their",
+          "phonemes": "\u00f0\u025b\u0279",
+          "start": 44.267,
+          "end": 44.347,
+          "duration": 0.08,
+          "frame_ahead_trigger": 44.977
+        },
+        {
+          "word": "signal",
+          "clean_word": "signal",
+          "phonemes": "s\u02c8\u026a\u0261n\u0259l",
+          "start": 44.347,
+          "end": 44.697,
+          "duration": 0.35,
+          "frame_ahead_trigger": 45.057
+        },
+        {
+          "word": "integrity",
+          "clean_word": "integrity",
+          "phonemes": "\u026ant\u02c8\u025b\u0261\u0279\u1d7b\u027ei",
+          "start": 44.697,
+          "end": 45.282,
+          "duration": 0.585,
+          "frame_ahead_trigger": 45.407
+        },
+        {
+          "word": "under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 45.282,
+          "end": 45.517,
+          "duration": 0.235,
+          "frame_ahead_trigger": 45.992
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 45.517,
+          "end": 45.622,
+          "duration": 0.105,
+          "frame_ahead_trigger": 46.227
+        },
+        {
+          "word": "hood.",
+          "clean_word": "hood",
+          "phonemes": "h\u02c8\u028ad",
+          "start": 45.622,
+          "end": 45.897,
+          "duration": 0.275,
+          "frame_ahead_trigger": 46.332
+        }
+      ],
+      "audio_duration": 6.7,
+      "slot_duration": 6.7
+    }
+  ],
+  "math_formulas": [
+    {
+      "beat_id": 1,
+      "latex": "$L = 152$",
+      "filename": "resnet_identity_shortcut_beat1_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "L",
+          "label": "Network Depth"
+        }
+      ],
+      "svg_filename": "resnet_identity_shortcut_beat1_formula.svg"
+    },
+    {
+      "beat_id": 2,
+      "latex": "$\\mathcal{O}(L^2)$",
+      "filename": "resnet_identity_shortcut_beat2_formula.svg",
+      "fontsize": 24,
+      "color": "#EF4444",
+      "term_annotations": [
+        {
+          "term": "L^2",
+          "label": "Gradient Decay Complexity"
+        }
+      ],
+      "svg_filename": "resnet_identity_shortcut_beat2_formula.svg"
+    },
+    {
+      "beat_id": 3,
+      "latex": "$y = F(x) + x$",
+      "filename": "resnet_identity_shortcut_beat3_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Identity Shortcut"
+        },
+        {
+          "term": "F(x)",
+          "label": "Residual Function"
+        }
+      ],
+      "svg_filename": "resnet_identity_shortcut_beat3_formula.svg"
+    },
+    {
+      "beat_id": 4,
+      "latex": "$\\Delta = F(x)$",
+      "filename": "resnet_identity_shortcut_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "F(x)",
+          "label": "Residual Mapping"
+        }
+      ],
+      "svg_filename": "resnet_identity_shortcut_beat4_formula.svg"
+    },
+    {
+      "beat_id": 5,
+      "latex": "$\\mathrm{Error} = 3.57\\%$",
+      "filename": "resnet_identity_shortcut_beat5_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "3.57\\%",
+          "label": "ImageNet Test Set Error"
+        }
+      ],
+      "svg_filename": "resnet_identity_shortcut_beat5_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "neural_routing",
+    "visual_entities": {
+      "clusters": [
+        {
+          "name": "GRADIENT",
+          "color": "#EF4444",
+          "items": [
+            "backprop",
+            "decay",
+            "bottleneck"
+          ]
+        },
+        {
+          "name": "RESIDUAL",
+          "color": "#34D399",
+          "items": [
+            "shortcut",
+            "identity",
+            "bypass"
+          ]
+        },
+        {
+          "name": "METRIC",
+          "color": "#F59E0B",
+          "items": [
+            "3.57%",
+            "error",
+            "152-layers"
+          ]
+        }
+      ],
+      "incoming_token": {
+        "label": "Gradient X",
+        "target_cluster": "RESIDUAL",
+        "token": "X"
+      },
+      "bottleneck_tokens": [
+        {
+          "word": "Weight",
+          "color": "#EF4444"
+        }
+      ]
+    },
+    "model_a": "ResNet-152",
+    "model_a_specs": [
+      "152 layers deep",
+      "Residual learning framework",
+      "ILSVRC 2015 1st place"
+    ],
+    "model_b": "VGG",
+    "model_b_specs": [
+      "Previous depth limit",
+      "High complexity",
+      "Vanishing gradient baseline"
+    ],
+    "divide_title": "RESIDUAL VS STANDARD DEPTH",
+    "model_a_stat": "3.57",
+    "model_a_stat_label": "IMAGENET ERROR %",
+    "benchmarks": [
+      {
+        "name": "ImageNet Test Set",
+        "score_a": "3.57%",
+        "score_b": "N/A"
+      }
+    ],
+    "scale_metric": "152",
+    "scale_label": "NETWORK DEPTH",
+    "bottleneck_title": "DEGRADATION BOTTLENECK",
+    "bottleneck_desc": "Gradient dissipation through weighted layers",
+    "solution_title": "IDENTITY SHORTCUT",
+    "solution_components": "Additive skip connections",
+    "mechanism_title": "RESIDUAL FUNCTION F(x)",
+    "payoff_stat": "3.57",
+    "payoff_label": "TOP ERROR RATE",
+    "payoff_sub": "Achieving record-breaking depth on ImageNet",
+    "payoff_hero_stat": 3.57,
+    "payoff_hero_label": "ResNet-152",
+    "payoff_delta_badge": "\u26a1 1ST PLACE",
+    "challenger": "ResNet-152",
+    "incumbent": "VGG"
+  },
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "metadata.efficiency_badge"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 1684
+  },
+  "arxiv_id": "1512.03385",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "arch",
+      "caption": "Arch",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/source/eps/arch.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_1_arch.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_1_arch.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "imagenet",
+      "caption": "Imagenet",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/source/eps/imagenet.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_2_imagenet.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_2_imagenet.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "teaser",
+      "caption": "Teaser",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/source/eps/teaser.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_3_teaser.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_3_teaser.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "block",
+      "caption": "Block",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/source/eps/block.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_4_block.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_4_block.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "block_deeper",
+      "caption": "Block Deeper",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/source/eps/block_deeper.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_5_block_deeper.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_5_block_deeper.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Deep networks shouldn't be this hard to train, but stacking 152 layers usually results in complete training collapse.",
+    "verdict": 41,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 56,
+      "ADDRESS": 26,
+      "STAKES": 36,
+      "CURIOSITY": 41,
+      "BREVITY": 100
+    },
+    "weakest_property": "ADDRESS",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "ResNet-152",
+        "model_a_score": "3.57",
+        "model_b_name": "VGG",
+        "model_b_score": "45%",
+        "delta_label": "+50% Efficiency"
+      }
+    }
+  ],
+  "script_driven_visuals": true,
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 12.8 (target: Grade 9.0), overall score 7.1/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "b4CSu-2EjDg",
+    "shorts_url": "https://youtube.com/shorts/b4CSu-2EjDg",
+    "studio_url": "https://studio.youtube.com/video/b4CSu-2EjDg/edit",
+    "title": "The Superconducting Gradient Wire #Shorts",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/resnet_identity_shortcut_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
