@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-05 | **Timestamp:** 2026-12-05 04:42:47 UTC
+**Date:** 2026-12-05 | **Timestamp:** 2026-12-05 08:21:54 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: GANs: Generative Adversarial Networks: Part 2 - The Minimax Equation: Mathematical Proof of Jensen-Shannon Divergence Convergence
-- **Topic Queue Part:** `goat_gans_part_2` (arXiv: [1406.2661](https://arxiv.org/abs/1406.2661))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/c64FjEmbfL4](https://youtube.com/shorts/c64FjEmbfL4) (`c64FjEmbfL4`)
-- **High-CTR Poster:** [gans_minimax_divergence_poster.png](public/thumbnails/gans_minimax_divergence_poster.png)
+### Reel 1: DDPM: Denoising Diffusion Probabilistic Models: Part 2 - The Forward-Reverse Markov Chain: Reparameterization Trick and Closed-Form Noise Addition
+- **Topic Queue Part:** `goat_ddpm_part_2` (arXiv: [2006.11239](https://arxiv.org/abs/2006.11239))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/uxpmnQLJJ1w](https://youtube.com/shorts/uxpmnQLJJ1w) (`uxpmnQLJJ1w`)
+- **High-CTR Poster:** [ddpm_diffusion_mechanism_poster.png](public/thumbnails/ddpm_diffusion_mechanism_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `mechanism_deepdive`
-- **Editorial Hook:** *GOAT Papers: GANs: Generative Adversarial Networks Mini-Series 2/5: GANs: Generative Adversarial Networks: Part 2 - The Minimax Equation: Mathematical Proof of Jensen-Shannon Divergence Convergence*
-- **Everyday Analogy:** *The theoretical derivation proving that the optimal discriminator is D*(x) = p_data / (p_data + p_g), leading to global minimum p_g = p_data.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_gans_minimax_divergence_mechanism_deepdive.mp4`
+- **Editorial Hook:** *GOAT Papers: DDPM: Denoising Diffusion Probabilistic Models Mini-Series 2/5: DDPM: Denoising Diffusion Probabilistic Models: Part 2 - The Forward-Reverse Markov Chain: Reparameterization Trick and Closed-Form Noise Addition*
+- **Everyday Analogy:** *The mathematical magic of sampling noisy image x_t directly from x_0 at any arbitrary timestep using Gaussian schedules without step-by-step iteration.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_ddpm_diffusion_mechanism_mechanism_deepdive.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
