@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-06 | **Timestamp:** 2026-12-06 04:15:21 UTC
+**Date:** 2026-12-06 | **Timestamp:** 2026-12-06 08:05:38 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: FlashAttention: Fast & Memory-Efficient Exact Attention: Part 2 - IO-Aware Hardware Tiling: Bypassing Slow HBM by Exploiting 20 TB/s On-Chip SRAM
-- **Topic Queue Part:** `goat_flashattention_part_2` (arXiv: [2205.14135](https://arxiv.org/abs/2205.14135))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/8OiM9LIxp7A](https://youtube.com/shorts/8OiM9LIxp7A) (`8OiM9LIxp7A`)
-- **High-CTR Poster:** [flashattention_io_aware_poster.png](public/thumbnails/flashattention_io_aware_poster.png)
+### Reel 1: Word2Vec: Semantic Vector Spaces: Part 2 - Skip-Gram with Negative Sampling: Turning Text Co-Occurrence into Logistic Dot Products
+- **Topic Queue Part:** `goat_word2vec_part_2` (arXiv: [1301.3781](https://arxiv.org/abs/1301.3781))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/XiTS0c68j7o](https://youtube.com/shorts/XiTS0c68j7o) (`XiTS0c68j7o`)
+- **High-CTR Poster:** [word2vec_skipgram_efficiency_poster.png](public/thumbnails/word2vec_skipgram_efficiency_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `mechanism_deepdive`
-- **Editorial Hook:** *GOAT Papers: FlashAttention: Fast & Memory-Efficient Exact Attention Mini-Series 2/5: FlashAttention: Fast & Memory-Efficient Exact Attention: Part 2 - IO-Aware Hardware Tiling: Bypassing Slow HBM by Exploiting 20 TB/s On-Chip SRAM*
-- **Everyday Analogy:** *Re-engineering transformer attention to load matrix blocks into ultra-fast SRAM tiles, computing intermediate values without spilling to slow HBM memory.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_flashattention_io_aware_mechanism_deepdive.mp4`
+- **Editorial Hook:** *GOAT Papers: Word2Vec: Semantic Vector Spaces Mini-Series 2/5: Word2Vec: Semantic Vector Spaces: Part 2 - Skip-Gram with Negative Sampling: Turning Text Co-Occurrence into Logistic Dot Products*
+- **Everyday Analogy:** *The efficient neural objective maximizing dot products of observed word-context pairs while pushing away random negative noise words.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_word2vec_skipgram_efficiency_mechanism_deepdive.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
