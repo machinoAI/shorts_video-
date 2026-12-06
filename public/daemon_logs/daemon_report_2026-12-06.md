@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-06 | **Timestamp:** 2026-12-06 19:30:37 UTC
+**Date:** 2026-12-06 | **Timestamp:** 2026-12-06 20:55:21 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: Deep Q-Networks (DQN): Deep Reinforcement Learning: Part 2 - The Bellman Loss Equation: Approximating High-Dimensional Action-Value Functions
-- **Topic Queue Part:** `goat_dqn_part_2` (arXiv: [1312.5602](https://arxiv.org/abs/1312.5602))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/n_5IRu3b2Zs](https://youtube.com/shorts/n_5IRu3b2Zs) (`n_5IRu3b2Zs`)
-- **High-CTR Poster:** [dqn_atari_reinforcement_poster.png](public/thumbnails/dqn_atari_reinforcement_poster.png)
+### Reel 1: BERT: Deep Bidirectional Transformers: Part 2 - Masked Language Modeling: The 15% Cloze Task That Unlocked Deep Bidirectional Context
+- **Topic Queue Part:** `goat_bert_part_2` (arXiv: [1810.04805](https://arxiv.org/abs/1810.04805))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/w0WT7dV3kZ8](https://youtube.com/shorts/w0WT7dV3kZ8) (`w0WT7dV3kZ8`)
+- **High-CTR Poster:** [bert_bidirectional_transformers_poster.png](public/thumbnails/bert_bidirectional_transformers_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `mechanism_deepdive`
-- **Editorial Hook:** *GOAT Papers: Deep Q-Networks (DQN): Deep Reinforcement Learning Mini-Series 2/5: Deep Q-Networks (DQN): Deep Reinforcement Learning: Part 2 - The Bellman Loss Equation: Approximating High-Dimensional Action-Value Functions*
-- **Everyday Analogy:** *Formulating deep Q-learning where a convolutional neural network directly maps raw RGB frames to expected discounted future rewards Q(s, a).*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_dqn_atari_reinforcement_mechanism_deepdive.mp4`
+- **Editorial Hook:** *GOAT Papers: BERT: Deep Bidirectional Transformers Mini-Series 2/5: BERT: Deep Bidirectional Transformers: Part 2 - Masked Language Modeling: The 15% Cloze Task That Unlocked Deep Bidirectional Context*
+- **Everyday Analogy:** *The mathematical design behind replacing 15% of tokens with [MASK] or random words, forcing the Transformer encoder to attend to both left and right context simultaneously.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_bert_bidirectional_transformers_mechanism_deepdive.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
