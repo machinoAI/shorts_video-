@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-07 | **Timestamp:** 2026-12-07 04:31:09 UTC
+**Date:** 2026-12-07 | **Timestamp:** 2026-12-07 08:53:19 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: Vision Transformer (ViT): Attention for Visual Recognition: Part 2 - An Image is Worth 16x16 Words: Flattening Pixel Patches into Standard Transformer Tokens
-- **Topic Queue Part:** `goat_vit_part_2` (arXiv: [2010.11929](https://arxiv.org/abs/2010.11929))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/oQbDxXF_A8U](https://youtube.com/shorts/oQbDxXF_A8U) (`oQbDxXF_A8U`)
-- **High-CTR Poster:** [vit_attention_mechanism_poster.png](public/thumbnails/vit_attention_mechanism_poster.png)
+### Reel 1: CLIP: Contrastive Language-Image Pretraining: Part 2 - Contrastive Dual-Encoder Alignment: Maximizing Diagonal Dot-Products in Shared Latent Space
+- **Topic Queue Part:** `goat_clip_part_2` (arXiv: [2103.00020](https://arxiv.org/abs/2103.00020))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/0nYfAY2qtUE](https://youtube.com/shorts/0nYfAY2qtUE) (`0nYfAY2qtUE`)
+- **High-CTR Poster:** [clip_contrastive_alignment_poster.png](public/thumbnails/clip_contrastive_alignment_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `mechanism_deepdive`
-- **Editorial Hook:** *GOAT Papers: Vision Transformer (ViT): Attention for Visual Recognition Mini-Series 2/5: Vision Transformer (ViT): Attention for Visual Recognition: Part 2 - An Image is Worth 16x16 Words: Flattening Pixel Patches into Standard Transformer Tokens*
-- **Everyday Analogy:** *The elegant mathematical projection chopping 2D images into 16x16 pixel patches, flattening them into 1D vectors, and prepending a learnable [CLS] token.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_vit_attention_mechanism_mechanism_deepdive.mp4`
+- **Editorial Hook:** *GOAT Papers: CLIP: Contrastive Language-Image Pretraining Mini-Series 2/5: CLIP: Contrastive Language-Image Pretraining: Part 2 - Contrastive Dual-Encoder Alignment: Maximizing Diagonal Dot-Products in Shared Latent Space*
+- **Everyday Analogy:** *The symmetric cross-entropy loss aligning N image embeddings with N text embeddings across an N x N similarity matrix with learnable temperature tau.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_clip_contrastive_alignment_mechanism_deepdive.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
