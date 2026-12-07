@@ -1,0 +1,1609 @@
+{
+  "id": "vit_attention_mechanism",
+  "title": "VISION TRANSFORMER: PATCH-BASED INFERENCE",
+  "category": "mechanism_deepdive",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "MECHANISM DEEPDIVE",
+  "beats": [
+    {
+      "beat_id": 1,
+      "text": "Treating pixels like infinite continua is a trap; true image intelligence begins by chopping squares into discrete words.",
+      "visual_focus": "A high-res image being rapidly grid-sliced into uniform segments.",
+      "highlight_words": {
+        "infinite continua": "#EF4444",
+        "discrete words": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Transformer Grid",
+        "action_verb": "chops",
+        "direct_object": "input image pixels",
+        "anchor_word": "chopping",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "attention_prism_refraction",
+        "title": "IMAGE TO TOKEN PROJECTION",
+        "sub": "Decomposing 2D pixel space into 1D sequence tokens",
+        "accent_color": "#34D399",
+        "params": {
+          "token_label": "16x16 Pixel Patch",
+          "matrix_title": "Flattened Vector Space"
+        }
+      },
+      "thriller_role": "pattern_interrupt_hook",
+      "act": 1,
+      "hook_score": 49,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "attention_prism_refraction",
+        "title": "IMAGE TO TOKEN PROJECTION",
+        "sub": "Decomposing 2D pixel space into 1D sequence tokens",
+        "accent_color": "#34D399",
+        "token_label": "16x16 Pixel Patch",
+        "matrix_title": "Flattened Vector Space"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 6.89,
+      "duration": 6.89,
+      "word_timings": [
+        {
+          "word": "Treating",
+          "clean_word": "treating",
+          "phonemes": "t\u0279\u02c8i\u02d0\u027e\u026a\u014b",
+          "start": 0.0,
+          "end": 0.49,
+          "duration": 0.49,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "pixels",
+          "clean_word": "pixels",
+          "phonemes": "p\u02c8\u026aks\u0259lz",
+          "start": 0.49,
+          "end": 0.95,
+          "duration": 0.46,
+          "frame_ahead_trigger": 0.45
+        },
+        {
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "l\u02c8a\u026ak",
+          "start": 0.95,
+          "end": 1.175,
+          "duration": 0.225,
+          "frame_ahead_trigger": 0.91
+        },
+        {
+          "word": "infinite",
+          "clean_word": "infinite",
+          "phonemes": "\u02c8\u026anf\u026an\u0259t",
+          "start": 1.175,
+          "end": 1.71,
+          "duration": 0.535,
+          "frame_ahead_trigger": 1.135
+        },
+        {
+          "word": "continua",
+          "clean_word": "continua",
+          "phonemes": "k\u0259nt\u02c8\u026anju\u02d0\u0259",
+          "start": 1.71,
+          "end": 2.305,
+          "duration": 0.595,
+          "frame_ahead_trigger": 1.67
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 2.305,
+          "end": 2.41,
+          "duration": 0.105,
+          "frame_ahead_trigger": 2.265
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 2.41,
+          "end": 2.495,
+          "duration": 0.085,
+          "frame_ahead_trigger": 2.37
+        },
+        {
+          "word": "trap;",
+          "clean_word": "trap",
+          "phonemes": "t\u0279\u02c8\u00e6p",
+          "start": 2.495,
+          "end": 2.857,
+          "duration": 0.362,
+          "frame_ahead_trigger": 2.455
+        },
+        {
+          "word": "true",
+          "clean_word": "true",
+          "phonemes": "t\u0279\u02c8u\u02d0",
+          "start": 2.857,
+          "end": 3.15,
+          "duration": 0.293,
+          "frame_ahead_trigger": 2.817
+        },
+        {
+          "word": "image",
+          "clean_word": "image",
+          "phonemes": "\u02c8\u026am\u026ad\u0292",
+          "start": 3.15,
+          "end": 3.52,
+          "duration": 0.37,
+          "frame_ahead_trigger": 3.11
+        },
+        {
+          "word": "intelligence",
+          "clean_word": "intelligence",
+          "phonemes": "\u026ant\u02c8\u025bl\u026ad\u0292\u0259ns",
+          "start": 3.52,
+          "end": 4.245,
+          "duration": 0.725,
+          "frame_ahead_trigger": 3.48
+        },
+        {
+          "word": "begins",
+          "clean_word": "begins",
+          "phonemes": "b\u026a\u0261\u02c8\u026anz",
+          "start": 4.245,
+          "end": 4.571,
+          "duration": 0.326,
+          "frame_ahead_trigger": 4.205
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 4.571,
+          "end": 4.745,
+          "duration": 0.174,
+          "frame_ahead_trigger": 4.531
+        },
+        {
+          "word": "chopping",
+          "clean_word": "chopping",
+          "phonemes": "t\u0283\u02c8\u0251\u02d0p\u026a\u014b",
+          "start": 4.745,
+          "end": 5.295,
+          "duration": 0.55,
+          "frame_ahead_trigger": 4.705
+        },
+        {
+          "word": "squares",
+          "clean_word": "squares",
+          "phonemes": "skw\u02c8\u025b\u0279z",
+          "start": 5.295,
+          "end": 5.705,
+          "duration": 0.41,
+          "frame_ahead_trigger": 5.255
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 5.705,
+          "end": 5.925,
+          "duration": 0.22,
+          "frame_ahead_trigger": 5.665
+        },
+        {
+          "word": "discrete",
+          "clean_word": "discrete",
+          "phonemes": "d\u026ask\u0279\u02c8i\u02d0t",
+          "start": 5.925,
+          "end": 6.34,
+          "duration": 0.415,
+          "frame_ahead_trigger": 5.885
+        },
+        {
+          "word": "words.",
+          "clean_word": "words",
+          "phonemes": "w\u02c8\u025c\u02d0dz",
+          "start": 6.34,
+          "end": 6.8,
+          "duration": 0.46,
+          "frame_ahead_trigger": 6.3
+        }
+      ],
+      "audio_duration": 6.89,
+      "slot_duration": 7.04
+    },
+    {
+      "beat_id": 2,
+      "text": "Convolutional filters are local prisoners; they drag heavy kernels across the screen, failing to grasp the global scene structure.",
+      "visual_focus": "A 3x3 filter window trapped in a small, localized region of the image.",
+      "highlight_words": {
+        "local prisoners": "#EF4444",
+        "global scene": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Convolutional Filter",
+        "action_verb": "traps",
+        "direct_object": "local spatial context",
+        "anchor_word": "prisoners",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "barrier_separation",
+        "title": "CONVOLUTIONAL BOTTLENECK",
+        "sub": "Local kernels versus long-range global attention",
+        "accent_color": "#EF4444",
+        "params": {
+          "stream_a_label": "CNN Kernels",
+          "stream_b_label": "Global Attention",
+          "barrier_label": "Locality Wall",
+          "barrier_sub": "Rigid Spatial Coupling"
+        }
+      },
+      "thriller_role": "villain_bottleneck",
+      "act": 2,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "barrier_separation",
+        "title": "CONVOLUTIONAL BOTTLENECK",
+        "sub": "Local kernels versus long-range global attention",
+        "accent_color": "#EF4444",
+        "stream_a_label": "CNN Kernels",
+        "stream_b_label": "Global Attention",
+        "barrier_label": "Locality Wall",
+        "barrier_sub": "Rigid Spatial Coupling"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 7.04,
+      "end": 14.06,
+      "duration": 7.02,
+      "word_timings": [
+        {
+          "word": "Convolutional",
+          "clean_word": "convolutional",
+          "phonemes": "k\u0251\u02d0nv\u0259l\u02c8u\u02d0\u0283\u0259n\u0259l",
+          "start": 7.066,
+          "end": 7.966,
+          "duration": 0.9,
+          "frame_ahead_trigger": 7.176
+        },
+        {
+          "word": "filters",
+          "clean_word": "filters",
+          "phonemes": "f\u02c8\u026alt\u025az",
+          "start": 7.966,
+          "end": 8.376,
+          "duration": 0.41,
+          "frame_ahead_trigger": 8.076
+        },
+        {
+          "word": "are",
+          "clean_word": "are",
+          "phonemes": "\u0251\u02d0\u0279",
+          "start": 8.376,
+          "end": 8.556,
+          "duration": 0.18,
+          "frame_ahead_trigger": 8.486
+        },
+        {
+          "word": "local",
+          "clean_word": "local",
+          "phonemes": "l\u02c8o\u028ak\u0259l",
+          "start": 8.556,
+          "end": 8.931,
+          "duration": 0.375,
+          "frame_ahead_trigger": 8.666
+        },
+        {
+          "word": "prisoners;",
+          "clean_word": "prisoners",
+          "phonemes": "p\u0279\u02c8\u026az\u0259n\u025az",
+          "start": 8.931,
+          "end": 9.451,
+          "duration": 0.52,
+          "frame_ahead_trigger": 9.041
+        },
+        {
+          "word": "they",
+          "clean_word": "they",
+          "phonemes": "\u00f0e\u026a",
+          "start": 9.451,
+          "end": 9.641,
+          "duration": 0.19,
+          "frame_ahead_trigger": 9.561
+        },
+        {
+          "word": "drag",
+          "clean_word": "drag",
+          "phonemes": "d\u0279\u02c8\u00e6\u0261",
+          "start": 9.641,
+          "end": 9.916,
+          "duration": 0.276,
+          "frame_ahead_trigger": 9.751
+        },
+        {
+          "word": "heavy",
+          "clean_word": "heavy",
+          "phonemes": "h\u02c8\u025bvi",
+          "start": 9.916,
+          "end": 10.251,
+          "duration": 0.334,
+          "frame_ahead_trigger": 10.026
+        },
+        {
+          "word": "kernels",
+          "clean_word": "kernels",
+          "phonemes": "k\u02c8\u025c\u02d0n\u0259lz",
+          "start": 10.251,
+          "end": 10.706,
+          "duration": 0.455,
+          "frame_ahead_trigger": 10.361
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 10.706,
+          "end": 11.081,
+          "duration": 0.375,
+          "frame_ahead_trigger": 10.816
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 11.081,
+          "end": 11.171,
+          "duration": 0.09,
+          "frame_ahead_trigger": 11.191
+        },
+        {
+          "word": "screen,",
+          "clean_word": "screen",
+          "phonemes": "sk\u0279\u02c8i\u02d0n",
+          "start": 11.171,
+          "end": 11.604,
+          "duration": 0.433,
+          "frame_ahead_trigger": 11.281
+        },
+        {
+          "word": "failing",
+          "clean_word": "failing",
+          "phonemes": "f\u02c8e\u026al\u026a\u014b",
+          "start": 11.604,
+          "end": 12.036,
+          "duration": 0.432,
+          "frame_ahead_trigger": 11.714
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 12.036,
+          "end": 12.181,
+          "duration": 0.145,
+          "frame_ahead_trigger": 12.146
+        },
+        {
+          "word": "grasp",
+          "clean_word": "grasp",
+          "phonemes": "\u0261\u0279\u02c8\u00e6sp",
+          "start": 12.181,
+          "end": 12.534,
+          "duration": 0.354,
+          "frame_ahead_trigger": 12.291
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 12.534,
+          "end": 12.661,
+          "duration": 0.126,
+          "frame_ahead_trigger": 12.644
+        },
+        {
+          "word": "global",
+          "clean_word": "global",
+          "phonemes": "\u0261l\u02c8o\u028ab\u0259l",
+          "start": 12.661,
+          "end": 13.126,
+          "duration": 0.465,
+          "frame_ahead_trigger": 12.771
+        },
+        {
+          "word": "scene",
+          "clean_word": "scene",
+          "phonemes": "s\u02c8i\u02d0n",
+          "start": 13.126,
+          "end": 13.466,
+          "duration": 0.34,
+          "frame_ahead_trigger": 13.236
+        },
+        {
+          "word": "structure.",
+          "clean_word": "structure",
+          "phonemes": "st\u0279\u02c8\u028ckt\u0283\u025a",
+          "start": 13.466,
+          "end": 13.931,
+          "duration": 0.465,
+          "frame_ahead_trigger": 13.576
+        }
+      ],
+      "audio_duration": 7.02,
+      "slot_duration": 7.17
+    },
+    {
+      "beat_id": 3,
+      "text": "We force the image to speak our language by linearizing patches; projecting 16-by-16 windows directly into a sequence of embeddings.",
+      "visual_focus": "A 3D projection of a patch flattening into a single high-dimensional vector.",
+      "highlight_words": {
+        "linearizing": "#34D399",
+        "embeddings": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Linear Projector",
+        "action_verb": "flattens",
+        "direct_object": "2D patch vectors",
+        "anchor_word": "linearizing",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "VISION TRANSFORMER ARCHITECTURE",
+        "sub": "A 3D projection of a patch flattening into a single high-dimensio",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_1_model_scheme.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_1_model_scheme.png",
+          "arxiv_id": "2010.11929",
+          "title": "VISION TRANSFORMER ARCHITECTURE",
+          "sub": "A 3D projection of a patch flattening into a single high-dimensio",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Model Scheme",
+          "preferred_renderer": "vector"
+        }
+      },
+      "thriller_role": "eureka_mechanism",
+      "act": 3,
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_1_model_scheme.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_1_model_scheme.png",
+        "arxiv_id": "2010.11929",
+        "title": "VISION TRANSFORMER ARCHITECTURE",
+        "sub": "A 3D projection of a patch flattening into a single high-dimensio",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Model Scheme",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 14.21,
+      "end": 21.97,
+      "duration": 7.77,
+      "word_timings": [
+        {
+          "word": "We",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 14.214,
+          "end": 14.324,
+          "duration": 0.11,
+          "frame_ahead_trigger": 14.474
+        },
+        {
+          "word": "force",
+          "clean_word": "force",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279s",
+          "start": 14.324,
+          "end": 14.674,
+          "duration": 0.35,
+          "frame_ahead_trigger": 14.584
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 14.674,
+          "end": 14.799,
+          "duration": 0.125,
+          "frame_ahead_trigger": 14.934
+        },
+        {
+          "word": "image",
+          "clean_word": "image",
+          "phonemes": "\u02c8\u026am\u026ad\u0292",
+          "start": 14.799,
+          "end": 15.124,
+          "duration": 0.325,
+          "frame_ahead_trigger": 15.059
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 15.124,
+          "end": 15.374,
+          "duration": 0.25,
+          "frame_ahead_trigger": 15.384
+        },
+        {
+          "word": "speak",
+          "clean_word": "speak",
+          "phonemes": "sp\u02c8i\u02d0k",
+          "start": 15.374,
+          "end": 15.554,
+          "duration": 0.18,
+          "frame_ahead_trigger": 15.634
+        },
+        {
+          "word": "our",
+          "clean_word": "our",
+          "phonemes": "\u02cca\u028a\u025a",
+          "start": 15.554,
+          "end": 15.799,
+          "duration": 0.245,
+          "frame_ahead_trigger": 15.814
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 15.799,
+          "end": 16.374,
+          "duration": 0.575,
+          "frame_ahead_trigger": 16.059
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 16.374,
+          "end": 16.454,
+          "duration": 0.08,
+          "frame_ahead_trigger": 16.634
+        },
+        {
+          "word": "linearizing",
+          "clean_word": "linearizing",
+          "phonemes": "l\u02c8\u026an\u026a\u0279\u02cca\u026az\u026a\u014b",
+          "start": 16.454,
+          "end": 17.304,
+          "duration": 0.85,
+          "frame_ahead_trigger": 16.714
+        },
+        {
+          "word": "patches;",
+          "clean_word": "patches",
+          "phonemes": "p\u02c8\u00e6t\u0283\u1d7bz",
+          "start": 17.304,
+          "end": 17.589,
+          "duration": 0.285,
+          "frame_ahead_trigger": 17.564
+        },
+        {
+          "word": "projecting",
+          "clean_word": "projecting",
+          "phonemes": "p\u0279\u0259d\u0292\u02c8\u025bkt\u026a\u014b",
+          "start": 17.589,
+          "end": 18.214,
+          "duration": 0.625,
+          "frame_ahead_trigger": 17.849
+        },
+        {
+          "word": "16-by-16",
+          "clean_word": "16by16",
+          "phonemes": "s\u02c8\u026aksti\u02d0n ba\u026a s\u02c8\u026aksti\u02d0n",
+          "start": 18.214,
+          "end": 19.399,
+          "duration": 1.185,
+          "frame_ahead_trigger": 18.474
+        },
+        {
+          "word": "windows",
+          "clean_word": "windows",
+          "phonemes": "w\u02c8\u026ando\u028az",
+          "start": 19.399,
+          "end": 19.934,
+          "duration": 0.535,
+          "frame_ahead_trigger": 19.659
+        },
+        {
+          "word": "directly",
+          "clean_word": "directly",
+          "phonemes": "d\u1d7b\u0279\u02c8\u025bktli",
+          "start": 19.934,
+          "end": 20.409,
+          "duration": 0.475,
+          "frame_ahead_trigger": 20.194
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 20.409,
+          "end": 20.559,
+          "duration": 0.15,
+          "frame_ahead_trigger": 20.669
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 20.559,
+          "end": 20.744,
+          "duration": 0.185,
+          "frame_ahead_trigger": 20.819
+        },
+        {
+          "word": "sequence",
+          "clean_word": "sequence",
+          "phonemes": "s\u02c8i\u02d0kw\u0259ns",
+          "start": 20.744,
+          "end": 21.309,
+          "duration": 0.565,
+          "frame_ahead_trigger": 21.004
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 21.309,
+          "end": 21.479,
+          "duration": 0.17,
+          "frame_ahead_trigger": 21.569
+        },
+        {
+          "word": "embeddings.",
+          "clean_word": "embeddings",
+          "phonemes": "\u025bmb\u02c8\u025bd\u026a\u014bz",
+          "start": 21.479,
+          "end": 21.889,
+          "duration": 0.41,
+          "frame_ahead_trigger": 21.739
+        }
+      ],
+      "audio_duration": 7.77,
+      "slot_duration": 7.91
+    },
+    {
+      "beat_id": 4,
+      "text": "The magic rests in the learnable classification token, prepended to the sequence, absorbing global dependencies during self-attention layers.",
+      "visual_focus": "A special [CLS] token being concatenated to the front of the image patch sequence.",
+      "highlight_words": {
+        "learnable": "#F59E0B",
+        "classification token": "#FFFFFF"
+      },
+      "svo_action": {
+        "subject": "Attention Mechanism",
+        "action_verb": "aggregates",
+        "direct_object": "all patch representations",
+        "anchor_word": "absorbing",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "pipeline_stages",
+        "title": "CLS TOKEN INTEGRATION",
+        "sub": "Injecting the learnable summary marker into the attention stream",
+        "accent_color": "#F59E0B",
+        "params": {
+          "stage_1_label": "Patch Embeddings",
+          "stage_1_sub": "Sequence Start",
+          "stage_2_label": "Learnable CLS Token",
+          "stage_2_sub": "Prepend Operation",
+          "stage_3_label": "Attention Layers",
+          "stage_3_sub": "Global Information Fusion"
+        }
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "pipeline_stages",
+        "title": "CLS TOKEN INTEGRATION",
+        "sub": "Injecting the learnable summary marker into the attention stream",
+        "accent_color": "#F59E0B",
+        "stage_1_label": "Patch Embeddings",
+        "stage_1_sub": "Sequence Start",
+        "stage_2_label": "Learnable CLS Token",
+        "stage_2_sub": "Prepend Operation",
+        "stage_3_label": "Attention Layers",
+        "stage_3_sub": "Global Information Fusion"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 22.12,
+      "end": 29.87,
+      "duration": 7.74,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 22.14,
+          "end": 22.256,
+          "duration": 0.117,
+          "frame_ahead_trigger": 22.55
+        },
+        {
+          "word": "magic",
+          "clean_word": "magic",
+          "phonemes": "m\u02c8\u00e6d\u0292\u026ak",
+          "start": 22.256,
+          "end": 22.55,
+          "duration": 0.293,
+          "frame_ahead_trigger": 22.666
+        },
+        {
+          "word": "rests",
+          "clean_word": "rests",
+          "phonemes": "\u0279\u02c8\u025bsts",
+          "start": 22.55,
+          "end": 23.105,
+          "duration": 0.555,
+          "frame_ahead_trigger": 22.96
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 23.105,
+          "end": 23.225,
+          "duration": 0.12,
+          "frame_ahead_trigger": 23.515
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 23.225,
+          "end": 23.38,
+          "duration": 0.155,
+          "frame_ahead_trigger": 23.635
+        },
+        {
+          "word": "learnable",
+          "clean_word": "learnable",
+          "phonemes": "l\u02c8\u025c\u02d0n\u0259b\u0259l",
+          "start": 23.38,
+          "end": 23.805,
+          "duration": 0.425,
+          "frame_ahead_trigger": 23.79
+        },
+        {
+          "word": "classification",
+          "clean_word": "classification",
+          "phonemes": "kl\u02cc\u00e6s\u026af\u026ak\u02c8e\u026a\u0283\u0259n",
+          "start": 23.805,
+          "end": 24.67,
+          "duration": 0.865,
+          "frame_ahead_trigger": 24.215
+        },
+        {
+          "word": "token,",
+          "clean_word": "token",
+          "phonemes": "t\u02c8o\u028ak\u0259n",
+          "start": 24.67,
+          "end": 25.23,
+          "duration": 0.56,
+          "frame_ahead_trigger": 25.08
+        },
+        {
+          "word": "prepended",
+          "clean_word": "prepended",
+          "phonemes": "p\u0279\u026ap\u02c8\u025bnd\u1d7bd",
+          "start": 25.23,
+          "end": 25.68,
+          "duration": 0.45,
+          "frame_ahead_trigger": 25.64
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 25.68,
+          "end": 25.86,
+          "duration": 0.18,
+          "frame_ahead_trigger": 26.09
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 25.86,
+          "end": 26.06,
+          "duration": 0.2,
+          "frame_ahead_trigger": 26.27
+        },
+        {
+          "word": "sequence,",
+          "clean_word": "sequence",
+          "phonemes": "s\u02c8i\u02d0kw\u0259ns",
+          "start": 26.06,
+          "end": 26.519,
+          "duration": 0.46,
+          "frame_ahead_trigger": 26.47
+        },
+        {
+          "word": "absorbing",
+          "clean_word": "absorbing",
+          "phonemes": "\u0250bs\u02c8\u0254\u02d0\u0279b\u026a\u014b",
+          "start": 26.519,
+          "end": 27.06,
+          "duration": 0.54,
+          "frame_ahead_trigger": 26.929
+        },
+        {
+          "word": "global",
+          "clean_word": "global",
+          "phonemes": "\u0261l\u02c8o\u028ab\u0259l",
+          "start": 27.06,
+          "end": 27.635,
+          "duration": 0.575,
+          "frame_ahead_trigger": 27.47
+        },
+        {
+          "word": "dependencies",
+          "clean_word": "dependencies",
+          "phonemes": "d\u1d7bp\u02c8\u025bnd\u0259nsiz",
+          "start": 27.635,
+          "end": 28.37,
+          "duration": 0.735,
+          "frame_ahead_trigger": 28.045
+        },
+        {
+          "word": "during",
+          "clean_word": "during",
+          "phonemes": "d\u02c8\u028a\u0279\u0279\u026a\u014b",
+          "start": 28.37,
+          "end": 28.645,
+          "duration": 0.275,
+          "frame_ahead_trigger": 28.78
+        },
+        {
+          "word": "self-attention",
+          "clean_word": "selfattention",
+          "phonemes": "s\u02cc\u025blf\u0250t\u02c8\u025bn\u0283\u0259n",
+          "start": 28.645,
+          "end": 29.37,
+          "duration": 0.725,
+          "frame_ahead_trigger": 29.055
+        },
+        {
+          "word": "layers.",
+          "clean_word": "layers",
+          "phonemes": "l\u02c8e\u026a\u025az",
+          "start": 29.37,
+          "end": 29.79,
+          "duration": 0.42,
+          "frame_ahead_trigger": 29.78
+        }
+      ],
+      "audio_duration": 7.74,
+      "slot_duration": 7.9
+    },
+    {
+      "beat_id": 5,
+      "text": "Pure transformers beat the convolutional state-of-the-art; attaining excellence with drastically reduced computational resources across standard classification benchmarks.",
+      "visual_focus": "Performance bar chart showing ViT efficiency versus ResNet/CNN baselines.",
+      "highlight_words": {
+        "pure transformers": "#34D399",
+        "reduced computational resources": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "ViT Architecture",
+        "action_verb": "outperforms",
+        "direct_object": "standard convolutional networks",
+        "anchor_word": "beat",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: LAYERS",
+        "sub": "Performance bar chart showing ViT efficiency versus",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: LAYERS",
+          "sub": "Performance bar chart showing ViT efficiency versus",
+          "metric_name": "Layers",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "\\oursabbrv-Huge",
+              "value": 32.0,
+              "display_val": "32.0",
+              "is_hero": true,
+              "color": "#F59E0B"
+            },
+            {
+              "name": "\\oursabbrv-Large",
+              "value": 24.0,
+              "display_val": "24.0",
+              "is_hero": true,
+              "color": "#38BDF8"
+            },
+            {
+              "name": "\\oursabbrv-Base",
+              "value": 12.0,
+              "display_val": "12.0",
+              "is_hero": true,
+              "color": "#10B981"
+            }
+          ],
+          "delta_badge": "\u26a1 +33.3% OVER \\OURSABBRV-LARGE"
+        }
+      },
+      "thriller_role": "empirical_payoff",
+      "act": 4,
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: LAYERS",
+        "sub": "Performance bar chart showing ViT efficiency versus",
+        "metric_name": "Layers",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "\\oursabbrv-Huge",
+            "value": 32.0,
+            "display_val": "32.0",
+            "is_hero": true,
+            "color": "#F59E0B"
+          },
+          {
+            "name": "\\oursabbrv-Large",
+            "value": 24.0,
+            "display_val": "24.0",
+            "is_hero": true,
+            "color": "#38BDF8"
+          },
+          {
+            "name": "\\oursabbrv-Base",
+            "value": 12.0,
+            "display_val": "12.0",
+            "is_hero": true,
+            "color": "#10B981"
+          }
+        ],
+        "delta_badge": "\u26a1 +33.3% OVER \\OURSABBRV-LARGE"
+      },
+      "start": 30.02,
+      "end": 39.49,
+      "duration": 9.47,
+      "word_timings": [
+        {
+          "word": "Pure",
+          "clean_word": "pure",
+          "phonemes": "pj\u02c8\u028a\u0279",
+          "start": 30.019,
+          "end": 30.254,
+          "duration": 0.235,
+          "frame_ahead_trigger": 30.579
+        },
+        {
+          "word": "transformers",
+          "clean_word": "transformers",
+          "phonemes": "t\u0279\u00e6nsf\u02c8\u0254\u02d0\u0279m\u025az",
+          "start": 30.254,
+          "end": 31.024,
+          "duration": 0.77,
+          "frame_ahead_trigger": 30.814
+        },
+        {
+          "word": "beat",
+          "clean_word": "beat",
+          "phonemes": "b\u02c8i\u02d0t",
+          "start": 31.024,
+          "end": 31.379,
+          "duration": 0.355,
+          "frame_ahead_trigger": 31.584
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 31.379,
+          "end": 31.46,
+          "duration": 0.081,
+          "frame_ahead_trigger": 31.939
+        },
+        {
+          "word": "convolutional",
+          "clean_word": "convolutional",
+          "phonemes": "k\u0251\u02d0nv\u0259l\u02c8u\u02d0\u0283\u0259n\u0259l",
+          "start": 31.46,
+          "end": 32.339,
+          "duration": 0.879,
+          "frame_ahead_trigger": 32.02
+        },
+        {
+          "word": "state-of-the-art;",
+          "clean_word": "stateoftheart",
+          "phonemes": "st\u02c8e\u026a\u027e\u0254fth\u02cc\u0251\u02d0\u0279t",
+          "start": 32.339,
+          "end": 33.189,
+          "duration": 0.85,
+          "frame_ahead_trigger": 32.899
+        },
+        {
+          "word": "attaining",
+          "clean_word": "attaining",
+          "phonemes": "\u0250t\u02c8e\u026an\u026a\u014b",
+          "start": 33.189,
+          "end": 33.659,
+          "duration": 0.47,
+          "frame_ahead_trigger": 33.749
+        },
+        {
+          "word": "excellence",
+          "clean_word": "excellence",
+          "phonemes": "\u02c8\u025bks\u0259l\u0259ns",
+          "start": 33.659,
+          "end": 34.059,
+          "duration": 0.4,
+          "frame_ahead_trigger": 34.219
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 34.059,
+          "end": 34.354,
+          "duration": 0.295,
+          "frame_ahead_trigger": 34.619
+        },
+        {
+          "word": "drastically",
+          "clean_word": "drastically",
+          "phonemes": "d\u0279\u02c8\u00e6st\u026akli",
+          "start": 34.354,
+          "end": 34.969,
+          "duration": 0.615,
+          "frame_ahead_trigger": 34.914
+        },
+        {
+          "word": "reduced",
+          "clean_word": "reduced",
+          "phonemes": "\u0279\u1d7bd\u02c8u\u02d0st",
+          "start": 34.969,
+          "end": 35.289,
+          "duration": 0.32,
+          "frame_ahead_trigger": 35.529
+        },
+        {
+          "word": "computational",
+          "clean_word": "computational",
+          "phonemes": "k\u02cc\u0251\u02d0mpju\u02d0t\u02c8e\u026a\u0283\u0259n\u0259l",
+          "start": 35.289,
+          "end": 36.409,
+          "duration": 1.12,
+          "frame_ahead_trigger": 35.849
+        },
+        {
+          "word": "resources",
+          "clean_word": "resources",
+          "phonemes": "\u0279\u1d7bs\u02c8\u0254\u02d0\u0279s\u1d7bz",
+          "start": 36.409,
+          "end": 36.993,
+          "duration": 0.584,
+          "frame_ahead_trigger": 36.969
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 36.993,
+          "end": 37.394,
+          "duration": 0.401,
+          "frame_ahead_trigger": 37.553
+        },
+        {
+          "word": "standard",
+          "clean_word": "standard",
+          "phonemes": "st\u02c8\u00e6nd\u025ad",
+          "start": 37.394,
+          "end": 37.864,
+          "duration": 0.47,
+          "frame_ahead_trigger": 37.954
+        },
+        {
+          "word": "classification",
+          "clean_word": "classification",
+          "phonemes": "kl\u02cc\u00e6s\u026af\u026ak\u02c8e\u026a\u0283\u0259n",
+          "start": 37.864,
+          "end": 38.654,
+          "duration": 0.79,
+          "frame_ahead_trigger": 38.424
+        },
+        {
+          "word": "benchmarks.",
+          "clean_word": "benchmarks",
+          "phonemes": "b\u02c8\u025bnt\u0283m\u0251\u02d0\u0279ks",
+          "start": 38.654,
+          "end": 39.414,
+          "duration": 0.76,
+          "frame_ahead_trigger": 39.214
+        }
+      ],
+      "audio_duration": 9.47,
+      "slot_duration": 9.62
+    },
+    {
+      "beat_id": 6,
+      "text": "Follow machinoAI for daily deep-dives into how modern AI actually works under the hood.",
+      "visual_focus": "A clean loop transition back to the starting patch grid visualization.",
+      "highlight_words": {
+        "machinoAI": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Viewers",
+        "action_verb": "subscribe",
+        "direct_object": "architecture deep-dives",
+        "anchor_word": "machinoAI",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "LOOPING KNOWLEDGE",
+        "sub": "Restarting the architectural cycle",
+        "accent_color": "#FFFFFF",
+        "params": {
+          "input_1_label": "Vision",
+          "input_2_label": "Language",
+          "input_3_label": "Logic",
+          "fused_label": "Transformer Synthesis"
+        }
+      },
+      "thriller_role": "open_loop_outro",
+      "act": 4,
+      "start": 39.64,
+      "end": 44.97,
+      "duration": 5.33,
+      "word_timings": [
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 39.641,
+          "end": 40.076,
+          "duration": 0.435,
+          "frame_ahead_trigger": 40.351
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 40.076,
+          "end": 40.931,
+          "duration": 0.855,
+          "frame_ahead_trigger": 40.786
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 40.931,
+          "end": 41.096,
+          "duration": 0.165,
+          "frame_ahead_trigger": 41.641
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 41.096,
+          "end": 41.631,
+          "duration": 0.535,
+          "frame_ahead_trigger": 41.806
+        },
+        {
+          "word": "deep-dives",
+          "clean_word": "deepdives",
+          "phonemes": "d\u02c8i\u02d0pd\u026avz",
+          "start": 41.631,
+          "end": 41.941,
+          "duration": 0.31,
+          "frame_ahead_trigger": 42.341
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 41.941,
+          "end": 42.346,
+          "duration": 0.405,
+          "frame_ahead_trigger": 42.651
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 42.346,
+          "end": 42.551,
+          "duration": 0.205,
+          "frame_ahead_trigger": 43.056
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 42.551,
+          "end": 42.966,
+          "duration": 0.415,
+          "frame_ahead_trigger": 43.261
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 42.966,
+          "end": 43.306,
+          "duration": 0.34,
+          "frame_ahead_trigger": 43.676
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 43.306,
+          "end": 43.846,
+          "duration": 0.54,
+          "frame_ahead_trigger": 44.016
+        },
+        {
+          "word": "works",
+          "clean_word": "works",
+          "phonemes": "w\u02c8\u025c\u02d0ks",
+          "start": 43.846,
+          "end": 44.161,
+          "duration": 0.315,
+          "frame_ahead_trigger": 44.556
+        },
+        {
+          "word": "under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 44.161,
+          "end": 44.571,
+          "duration": 0.41,
+          "frame_ahead_trigger": 44.871
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 44.571,
+          "end": 44.612,
+          "duration": 0.041,
+          "frame_ahead_trigger": 45.281
+        },
+        {
+          "word": "hood.",
+          "clean_word": "hood",
+          "phonemes": "h\u02c8\u028ad",
+          "start": 44.612,
+          "end": 44.841,
+          "duration": 0.229,
+          "frame_ahead_trigger": 45.322
+        }
+      ],
+      "audio_duration": 5.33,
+      "slot_duration": 5.33
+    }
+  ],
+  "math_formulas": [
+    {
+      "beat_id": 1,
+      "latex": "$x \\in \\mathbb{R}^{H \\times W \\times C} \\to x_p \\in \\mathbb{R}^{N \\times (P^2 \\cdot C)}$",
+      "filename": "vit_attention_mechanism_beat1_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x_p",
+          "label": "Patch sequence"
+        },
+        {
+          "term": "P",
+          "label": "Patch size (16)"
+        }
+      ],
+      "svg_filename": "vit_attention_mechanism_beat1_formula.svg"
+    },
+    {
+      "beat_id": 2,
+      "latex": "$\\mathcal{O}(N \\cdot k^2)$",
+      "filename": "vit_attention_mechanism_beat2_formula.svg",
+      "fontsize": 24,
+      "color": "#EF4444",
+      "term_annotations": [
+        {
+          "term": "k",
+          "label": "Kernel size"
+        }
+      ],
+      "svg_filename": "vit_attention_mechanism_beat2_formula.svg"
+    },
+    {
+      "beat_id": 3,
+      "latex": "$z_0 = [x_{class}; x^1_p E; x^2_p E; \\dots; x^N_p E] + E_{pos}$",
+      "filename": "vit_attention_mechanism_beat3_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "E",
+          "label": "Projection matrix"
+        },
+        {
+          "term": "E_{pos}",
+          "label": "Positional embedding"
+        }
+      ],
+      "svg_filename": "vit_attention_mechanism_beat3_formula.svg"
+    },
+    {
+      "beat_id": 4,
+      "latex": "$y = \\mathrm{MLP}(\\mathrm{LN}(z_L^0))$",
+      "filename": "vit_attention_mechanism_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "z_L^0",
+          "label": "CLS token output"
+        }
+      ],
+      "svg_filename": "vit_attention_mechanism_beat4_formula.svg"
+    },
+    {
+      "beat_id": 5,
+      "latex": "$\\mathrm{Efficiency} = \\frac{\\mathrm{Compute}_{CNN}}{\\mathrm{Compute}_{ViT}}$",
+      "filename": "vit_attention_mechanism_beat5_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "Compute",
+          "label": "Training FLOPs"
+        }
+      ],
+      "svg_filename": "vit_attention_mechanism_beat5_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "attention_flow",
+    "visual_entities": {
+      "clusters": [
+        {
+          "name": "INPUT",
+          "color": "#38BDF8",
+          "items": [
+            "pixels",
+            "patches",
+            "grid"
+          ]
+        },
+        {
+          "name": "TRANSFORMER",
+          "color": "#10B981",
+          "items": [
+            "attention",
+            "embeddings",
+            "CLS"
+          ]
+        },
+        {
+          "name": "OUTPUT",
+          "color": "#F59E0B",
+          "items": [
+            "classification",
+            "features",
+            "logits"
+          ]
+        }
+      ],
+      "incoming_token": {
+        "label": "Token: Patch_1",
+        "target_cluster": "TRANSFORMER",
+        "token": "Patch_1"
+      },
+      "bottleneck_tokens": [
+        {
+          "word": "CNN_Kernel_Window",
+          "color": "#EF4444"
+        }
+      ]
+    },
+    "model_a": "Vision Transformer (ViT)",
+    "model_a_specs": [
+      "Pure Transformer",
+      "16x16 Patches",
+      "Learned Position Embeddings"
+    ],
+    "model_b": "Convolutional Neural Networks (CNNs)",
+    "model_b_specs": [
+      "Local Kernels",
+      "Hierarchical",
+      "Translational Invariance"
+    ],
+    "divide_title": "ViT VS CONVNETS",
+    "benchmarks": [
+      {
+        "name": "ImageNet",
+        "score_a": "High",
+        "score_b": "High"
+      }
+    ],
+    "bottleneck_title": "MONOLITHIC LOCALITY BOTTLENECK",
+    "bottleneck_desc": "Local spatial constraints limit scene comprehension",
+    "solution_title": "PATCH-BASED LINEAR PROJECTION",
+    "solution_components": "Monosemantic Patch Embeddings",
+    "mechanism_title": "GLOBAL CLS TOKEN ATTENTION",
+    "payoff_sub": "Superior transfer performance to mid-sized benchmarks",
+    "payoff_hero_label": "ViT",
+    "payoff_base_label": "CNN",
+    "challenger": "ViT",
+    "incumbent": "CNN"
+  },
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 1402
+  },
+  "arxiv_id": "2010.11929",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "model_scheme",
+      "caption": "Model Scheme",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/source/images/model_scheme.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_1_model_scheme.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_1_model_scheme.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "vit-vtab",
+      "caption": "Vit-Vtab",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/source/images/vit-vtab.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_2_vit-vtab.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_2_vit-vtab.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "img_sec_core",
+      "caption": "Img Sec Core",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/source/images/img_sec_core.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_3_img_sec_core.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_3_img_sec_core.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "finetune_vs_compute2",
+      "caption": "Finetune Vs Compute2",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/source/images/finetune_vs_compute2.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_4_finetune_vs_compute2.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_4_finetune_vs_compute2.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "head_tokens",
+      "caption": "Head Tokens",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/source/images/head_tokens.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_5_head_tokens.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2010.11929/chalkboard_figures/fig_5_head_tokens.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Treating pixels like infinite continua is a trap; true image intelligence begins by chopping squares into discrete words.",
+    "verdict": 49,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 29,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "script_driven_visuals": true,
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 15.8 (target: Grade 9.0), overall score 5.6/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "oQbDxXF_A8U",
+    "shorts_url": "https://youtube.com/shorts/oQbDxXF_A8U",
+    "studio_url": "https://studio.youtube.com/video/oQbDxXF_A8U/edit",
+    "title": "VISION TRANSFORMER Explained #Shorts",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/vit_attention_mechanism_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
