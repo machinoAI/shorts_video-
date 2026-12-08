@@ -1,0 +1,2339 @@
+{
+  "id": "dpo_direct_preference_optimization_part_2_-_the_closed-form_analytic_derivation_turning_the_optimal_policy_into_an_implicit_reward",
+  "title": "DPO: Direct Preference Optimization: Part 2 - The Closed-Form Analytic Derivation: Turning the Optimal Policy into an Implicit Reward",
+  "category": "mechanism_deepdive",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "MECHANISM DEEPDIVE",
+  "beats": [
+    {
+      "beat_id": 1,
+      "text": "Why do GPUs sit idling waiting on memory bandwidth, and how does Direct Preference Optimization fix it?",
+      "visual_focus": "System architecture schematic introducing DPO.",
+      "highlight_words": {
+        "DPO": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "DPO",
+        "action_verb": "disrupts",
+        "direct_object": "Baseline Systems",
+        "anchor_word": "DPO",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "grid_memory",
+        "title": "DPO",
+        "sub": "Core Architectural Premise",
+        "accent_color": "#38BDF8",
+        "params": {}
+      },
+      "thriller_role": "pattern_interrupt_hook",
+      "act": 1,
+      "hook_score": 63,
+      "hook_band": "WORKABLE",
+      "hook_formula": "The Question",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "grid_memory",
+        "title": "DPO",
+        "sub": "Core Architectural Premise",
+        "accent_color": "#38BDF8"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.99,
+      "duration": 5.99,
+      "word_timings": [
+        {
+          "word": "Why",
+          "clean_word": "why",
+          "phonemes": "w\u02c8a\u026a",
+          "start": 0.015,
+          "end": 0.205,
+          "duration": 0.19,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "do",
+          "clean_word": "do",
+          "phonemes": "d\u02c8u\u02d0",
+          "start": 0.205,
+          "end": 0.545,
+          "duration": 0.34,
+          "frame_ahead_trigger": 0.165
+        },
+        {
+          "word": "GPUs",
+          "clean_word": "gpus",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
+          "start": 0.545,
+          "end": 1.195,
+          "duration": 0.65,
+          "frame_ahead_trigger": 0.505
+        },
+        {
+          "word": "sit",
+          "clean_word": "sit",
+          "phonemes": "s\u02c8\u026at",
+          "start": 1.195,
+          "end": 1.35,
+          "duration": 0.155,
+          "frame_ahead_trigger": 1.155
+        },
+        {
+          "word": "idling",
+          "clean_word": "idling",
+          "phonemes": "\u02c8a\u026adl\u026a\u014b",
+          "start": 1.35,
+          "end": 1.87,
+          "duration": 0.52,
+          "frame_ahead_trigger": 1.31
+        },
+        {
+          "word": "waiting",
+          "clean_word": "waiting",
+          "phonemes": "w\u02c8e\u026a\u027e\u026a\u014b",
+          "start": 1.87,
+          "end": 2.115,
+          "duration": 0.245,
+          "frame_ahead_trigger": 1.83
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 2.115,
+          "end": 2.325,
+          "duration": 0.21,
+          "frame_ahead_trigger": 2.075
+        },
+        {
+          "word": "memory",
+          "clean_word": "memory",
+          "phonemes": "m\u02c8\u025bm\u025a\u0279i",
+          "start": 2.325,
+          "end": 2.82,
+          "duration": 0.495,
+          "frame_ahead_trigger": 2.285
+        },
+        {
+          "word": "bandwidth,",
+          "clean_word": "bandwidth",
+          "phonemes": "b\u02c8\u00e6ndw\u026ad\u03b8",
+          "start": 2.82,
+          "end": 3.205,
+          "duration": 0.385,
+          "frame_ahead_trigger": 2.78
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 3.205,
+          "end": 3.385,
+          "duration": 0.18,
+          "frame_ahead_trigger": 3.165
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 3.385,
+          "end": 3.635,
+          "duration": 0.25,
+          "frame_ahead_trigger": 3.345
+        },
+        {
+          "word": "does",
+          "clean_word": "does",
+          "phonemes": "d\u02c8\u028cz",
+          "start": 3.635,
+          "end": 3.89,
+          "duration": 0.255,
+          "frame_ahead_trigger": 3.595
+        },
+        {
+          "word": "Direct",
+          "clean_word": "direct",
+          "phonemes": "d\u1d7b\u0279\u02c8\u025bkt",
+          "start": 3.89,
+          "end": 4.195,
+          "duration": 0.305,
+          "frame_ahead_trigger": 3.85
+        },
+        {
+          "word": "Preference",
+          "clean_word": "preference",
+          "phonemes": "p\u0279\u02c8\u025bf\u0279\u0259ns",
+          "start": 4.195,
+          "end": 4.69,
+          "duration": 0.495,
+          "frame_ahead_trigger": 4.155
+        },
+        {
+          "word": "Optimization",
+          "clean_word": "optimization",
+          "phonemes": "\u02cc\u0251\u02d0pt\u026am\u1d7bz\u02c8e\u026a\u0283\u0259n",
+          "start": 4.69,
+          "end": 5.61,
+          "duration": 0.92,
+          "frame_ahead_trigger": 4.65
+        },
+        {
+          "word": "fix",
+          "clean_word": "fix",
+          "phonemes": "f\u02c8\u026aks",
+          "start": 5.61,
+          "end": 5.725,
+          "duration": 0.115,
+          "frame_ahead_trigger": 5.57
+        },
+        {
+          "word": "it?",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 5.725,
+          "end": 5.9,
+          "duration": 0.175,
+          "frame_ahead_trigger": 5.685
+        }
+      ],
+      "audio_duration": 5.99,
+      "slot_duration": 6.14
+    },
+    {
+      "beat_id": 2,
+      "text": "The core challenge? Existing methods for gaining such steerability collect human labels of the relative quality of model generations and fine-tune the unsupervised LM to align with these preferences, often with reinforcement learning from human feedback (RLHF).",
+      "visual_focus": "Bottleneck diagram illustrating resource contention and latency walls.",
+      "highlight_words": {
+        "challenge": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "System Bottleneck",
+        "action_verb": "throttles",
+        "direct_object": "Throughput",
+        "anchor_word": "challenge",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "vector_flow_field",
+        "title": "BOTTLENECK ANALYSIS",
+        "sub": "Resource & Latency Pressure",
+        "accent_color": "#EF4444",
+        "params": {}
+      },
+      "thriller_role": "villain_bottleneck",
+      "act": 2,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "vector_flow_field",
+        "title": "BOTTLENECK ANALYSIS",
+        "sub": "Resource & Latency Pressure",
+        "accent_color": "#EF4444"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 6.14,
+      "end": 21.4,
+      "duration": 15.25,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 6.155,
+          "end": 6.22,
+          "duration": 0.065,
+          "frame_ahead_trigger": 6.265
+        },
+        {
+          "word": "core",
+          "clean_word": "core",
+          "phonemes": "k\u02c8\u0254\u02d0\u0279",
+          "start": 6.22,
+          "end": 6.52,
+          "duration": 0.3,
+          "frame_ahead_trigger": 6.33
+        },
+        {
+          "word": "challenge?",
+          "clean_word": "challenge",
+          "phonemes": "t\u0283\u02c8\u00e6l\u026and\u0292",
+          "start": 6.52,
+          "end": 7.093,
+          "duration": 0.573,
+          "frame_ahead_trigger": 6.63
+        },
+        {
+          "word": "Existing",
+          "clean_word": "existing",
+          "phonemes": "\u025b\u0261z\u02c8\u026ast\u026a\u014b",
+          "start": 7.093,
+          "end": 7.715,
+          "duration": 0.622,
+          "frame_ahead_trigger": 7.203
+        },
+        {
+          "word": "methods",
+          "clean_word": "methods",
+          "phonemes": "m\u02c8\u025b\u03b8\u0259dz",
+          "start": 7.715,
+          "end": 8.04,
+          "duration": 0.325,
+          "frame_ahead_trigger": 7.825
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 8.04,
+          "end": 8.255,
+          "duration": 0.215,
+          "frame_ahead_trigger": 8.15
+        },
+        {
+          "word": "gaining",
+          "clean_word": "gaining",
+          "phonemes": "\u0261\u02c8e\u026an\u026a\u014b",
+          "start": 8.255,
+          "end": 8.73,
+          "duration": 0.475,
+          "frame_ahead_trigger": 8.365
+        },
+        {
+          "word": "such",
+          "clean_word": "such",
+          "phonemes": "s\u02c8\u028ct\u0283",
+          "start": 8.73,
+          "end": 8.91,
+          "duration": 0.18,
+          "frame_ahead_trigger": 8.84
+        },
+        {
+          "word": "steerability",
+          "clean_word": "steerability",
+          "phonemes": "st\u02c8\u026a\u0279\u0259b\u02c8\u026al\u1d7b\u027ei",
+          "start": 8.91,
+          "end": 9.695,
+          "duration": 0.785,
+          "frame_ahead_trigger": 9.02
+        },
+        {
+          "word": "collect",
+          "clean_word": "collect",
+          "phonemes": "k\u0259l\u02c8\u025bkt",
+          "start": 9.695,
+          "end": 10.155,
+          "duration": 0.46,
+          "frame_ahead_trigger": 9.805
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 10.155,
+          "end": 10.675,
+          "duration": 0.52,
+          "frame_ahead_trigger": 10.265
+        },
+        {
+          "word": "labels",
+          "clean_word": "labels",
+          "phonemes": "l\u02c8e\u026ab\u0259lz",
+          "start": 10.675,
+          "end": 11.055,
+          "duration": 0.38,
+          "frame_ahead_trigger": 10.785
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 11.055,
+          "end": 11.155,
+          "duration": 0.1,
+          "frame_ahead_trigger": 11.165
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 11.155,
+          "end": 11.38,
+          "duration": 0.225,
+          "frame_ahead_trigger": 11.265
+        },
+        {
+          "word": "relative",
+          "clean_word": "relative",
+          "phonemes": "\u0279\u02c8\u025bl\u0259t\u02cc\u026av",
+          "start": 11.38,
+          "end": 11.865,
+          "duration": 0.485,
+          "frame_ahead_trigger": 11.49
+        },
+        {
+          "word": "quality",
+          "clean_word": "quality",
+          "phonemes": "kw\u02c8\u0254l\u1d7b\u027ei",
+          "start": 11.865,
+          "end": 12.355,
+          "duration": 0.49,
+          "frame_ahead_trigger": 11.975
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 12.355,
+          "end": 12.425,
+          "duration": 0.07,
+          "frame_ahead_trigger": 12.465
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 12.425,
+          "end": 12.835,
+          "duration": 0.41,
+          "frame_ahead_trigger": 12.535
+        },
+        {
+          "word": "generations",
+          "clean_word": "generations",
+          "phonemes": "d\u0292\u02cc\u025bn\u025a\u0279\u02c8e\u026a\u0283\u0259nz",
+          "start": 12.835,
+          "end": 13.72,
+          "duration": 0.885,
+          "frame_ahead_trigger": 12.945
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 13.72,
+          "end": 13.834,
+          "duration": 0.114,
+          "frame_ahead_trigger": 13.83
+        },
+        {
+          "word": "fine-tune",
+          "clean_word": "finetune",
+          "phonemes": "f\u02c8a\u026antu\u02d0n",
+          "start": 13.834,
+          "end": 14.32,
+          "duration": 0.486,
+          "frame_ahead_trigger": 13.944
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 14.32,
+          "end": 14.46,
+          "duration": 0.14,
+          "frame_ahead_trigger": 14.43
+        },
+        {
+          "word": "unsupervised",
+          "clean_word": "unsupervised",
+          "phonemes": "\u028cns\u02c8u\u02d0p\u025av\u02cca\u026azd",
+          "start": 14.46,
+          "end": 15.22,
+          "duration": 0.76,
+          "frame_ahead_trigger": 14.57
+        },
+        {
+          "word": "LM",
+          "clean_word": "lm",
+          "phonemes": "\u02cc\u025bl\u02c8\u025bm",
+          "start": 15.22,
+          "end": 15.73,
+          "duration": 0.51,
+          "frame_ahead_trigger": 15.33
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 15.73,
+          "end": 15.827,
+          "duration": 0.097,
+          "frame_ahead_trigger": 15.84
+        },
+        {
+          "word": "align",
+          "clean_word": "align",
+          "phonemes": "\u0250l\u02c8a\u026an",
+          "start": 15.827,
+          "end": 16.195,
+          "duration": 0.368,
+          "frame_ahead_trigger": 15.937
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 16.195,
+          "end": 16.43,
+          "duration": 0.235,
+          "frame_ahead_trigger": 16.305
+        },
+        {
+          "word": "these",
+          "clean_word": "these",
+          "phonemes": "\u00f0\u02c8i\u02d0z",
+          "start": 16.43,
+          "end": 16.635,
+          "duration": 0.205,
+          "frame_ahead_trigger": 16.54
+        },
+        {
+          "word": "preferences,",
+          "clean_word": "preferences",
+          "phonemes": "p\u0279\u02c8\u025bf\u0279\u0259ns\u1d7bz",
+          "start": 16.635,
+          "end": 17.292,
+          "duration": 0.658,
+          "frame_ahead_trigger": 16.745
+        },
+        {
+          "word": "often",
+          "clean_word": "often",
+          "phonemes": "\u02c8\u0254f\u0259n",
+          "start": 17.292,
+          "end": 17.515,
+          "duration": 0.222,
+          "frame_ahead_trigger": 17.402
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 17.515,
+          "end": 17.735,
+          "duration": 0.22,
+          "frame_ahead_trigger": 17.625
+        },
+        {
+          "word": "reinforcement",
+          "clean_word": "reinforcement",
+          "phonemes": "\u0279\u02cci\u02d0\u026anf\u02c8\u0254\u02d0\u0279sm\u0259nt",
+          "start": 17.735,
+          "end": 18.64,
+          "duration": 0.905,
+          "frame_ahead_trigger": 17.845
+        },
+        {
+          "word": "learning",
+          "clean_word": "learning",
+          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
+          "start": 18.64,
+          "end": 19.19,
+          "duration": 0.55,
+          "frame_ahead_trigger": 18.75
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 19.19,
+          "end": 19.36,
+          "duration": 0.17,
+          "frame_ahead_trigger": 19.3
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 19.36,
+          "end": 19.92,
+          "duration": 0.56,
+          "frame_ahead_trigger": 19.47
+        },
+        {
+          "word": "feedback",
+          "clean_word": "feedback",
+          "phonemes": "f\u02c8i\u02d0db\u00e6k",
+          "start": 19.92,
+          "end": 20.282,
+          "duration": 0.362,
+          "frame_ahead_trigger": 20.03
+        },
+        {
+          "word": "(RLHF).",
+          "clean_word": "rlhf",
+          "phonemes": "\u02cc\u0251\u02d0\u0279\u0279\u02cc\u025bl\u02cce\u026at\u0283\u02c8\u025bf",
+          "start": 20.282,
+          "end": 21.22,
+          "duration": 0.938,
+          "frame_ahead_trigger": 20.392
+        }
+      ],
+      "audio_duration": 15.25,
+      "slot_duration": 15.41
+    },
+    {
+      "beat_id": 3,
+      "text": "Enter DPO: however, RLHF is a complex and often unstable procedure, first fitting a reward model that reflects the human preferences, and then fine-tuning the large unsupervised LM using reinforcement learning to maximize this estimated reward without drifting too far from the original model.",
+      "visual_focus": "Split-screen contrasting traditional approaches with DPO.",
+      "highlight_words": {
+        "DPO": "#34D399"
+      },
+      "svo_action": {
+        "subject": "DPO",
+        "action_verb": "restructures",
+        "direct_object": "Pipeline Flow",
+        "anchor_word": "DPO",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "DPO ARCHITECTURE",
+        "sub": "Split-screen contrasting traditional approaches with DPO.",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_1_tldr_winrate_vs_temp.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_1_tldr_winrate_vs_temp.png",
+          "arxiv_id": "2305.18290",
+          "title": "DPO ARCHITECTURE",
+          "sub": "Split-screen contrasting traditional approaches with DPO.",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Tldr Winrate Vs Temp",
+          "preferred_renderer": "vector"
+        }
+      },
+      "thriller_role": "eureka_mechanism",
+      "act": 3,
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_1_tldr_winrate_vs_temp.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_1_tldr_winrate_vs_temp.png",
+        "arxiv_id": "2305.18290",
+        "title": "DPO ARCHITECTURE",
+        "sub": "Split-screen contrasting traditional approaches with DPO.",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Tldr Winrate Vs Temp",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 21.55,
+      "end": 39.64,
+      "duration": 18.09,
+      "word_timings": [
+        {
+          "word": "Enter",
+          "clean_word": "enter",
+          "phonemes": "\u02c8\u025bnt\u025a",
+          "start": 21.553,
+          "end": 21.823,
+          "duration": 0.27,
+          "frame_ahead_trigger": 21.813
+        },
+        {
+          "word": "DPO:",
+          "clean_word": "dpo",
+          "phonemes": "d\u02cci\u02d0p\u02cci\u02d0\u02c8o\u028a",
+          "start": 21.823,
+          "end": 22.486,
+          "duration": 0.663,
+          "frame_ahead_trigger": 22.083
+        },
+        {
+          "word": "however,",
+          "clean_word": "however",
+          "phonemes": "ha\u028a\u02c8\u025bv\u025a",
+          "start": 22.486,
+          "end": 22.973,
+          "duration": 0.487,
+          "frame_ahead_trigger": 22.746
+        },
+        {
+          "word": "RLHF",
+          "clean_word": "rlhf",
+          "phonemes": "\u02cc\u0251\u02d0\u0279\u0279\u02cc\u025bl\u02cce\u026at\u0283\u02c8\u025bf",
+          "start": 22.973,
+          "end": 23.808,
+          "duration": 0.835,
+          "frame_ahead_trigger": 23.233
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 23.808,
+          "end": 23.968,
+          "duration": 0.16,
+          "frame_ahead_trigger": 24.068
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 23.968,
+          "end": 24.063,
+          "duration": 0.095,
+          "frame_ahead_trigger": 24.228
+        },
+        {
+          "word": "complex",
+          "clean_word": "complex",
+          "phonemes": "k\u02c8\u0251\u02d0mpl\u025bks",
+          "start": 24.063,
+          "end": 24.788,
+          "duration": 0.725,
+          "frame_ahead_trigger": 24.323
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 24.788,
+          "end": 24.878,
+          "duration": 0.09,
+          "frame_ahead_trigger": 25.048
+        },
+        {
+          "word": "often",
+          "clean_word": "often",
+          "phonemes": "\u02c8\u0254f\u0259n",
+          "start": 24.878,
+          "end": 25.198,
+          "duration": 0.32,
+          "frame_ahead_trigger": 25.138
+        },
+        {
+          "word": "unstable",
+          "clean_word": "unstable",
+          "phonemes": "\u028cnst\u02c8e\u026ab\u0259l",
+          "start": 25.198,
+          "end": 25.743,
+          "duration": 0.545,
+          "frame_ahead_trigger": 25.458
+        },
+        {
+          "word": "procedure,",
+          "clean_word": "procedure",
+          "phonemes": "p\u0279\u0259s\u02c8i\u02d0d\u0292\u025a",
+          "start": 25.743,
+          "end": 26.283,
+          "duration": 0.54,
+          "frame_ahead_trigger": 26.003
+        },
+        {
+          "word": "first",
+          "clean_word": "first",
+          "phonemes": "f\u02c8\u025c\u02d0st",
+          "start": 26.283,
+          "end": 26.686,
+          "duration": 0.403,
+          "frame_ahead_trigger": 26.543
+        },
+        {
+          "word": "fitting",
+          "clean_word": "fitting",
+          "phonemes": "f\u02c8\u026a\u027e\u026a\u014b",
+          "start": 26.686,
+          "end": 27.143,
+          "duration": 0.457,
+          "frame_ahead_trigger": 26.946
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 27.143,
+          "end": 27.211,
+          "duration": 0.068,
+          "frame_ahead_trigger": 27.403
+        },
+        {
+          "word": "reward",
+          "clean_word": "reward",
+          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279d",
+          "start": 27.211,
+          "end": 27.623,
+          "duration": 0.412,
+          "frame_ahead_trigger": 27.471
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 27.623,
+          "end": 28.113,
+          "duration": 0.49,
+          "frame_ahead_trigger": 27.883
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 28.113,
+          "end": 28.343,
+          "duration": 0.23,
+          "frame_ahead_trigger": 28.373
+        },
+        {
+          "word": "reflects",
+          "clean_word": "reflects",
+          "phonemes": "\u0279\u1d7bfl\u02c8\u025bkts",
+          "start": 28.343,
+          "end": 28.943,
+          "duration": 0.6,
+          "frame_ahead_trigger": 28.603
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 28.943,
+          "end": 28.961,
+          "duration": 0.018,
+          "frame_ahead_trigger": 29.203
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 28.961,
+          "end": 29.483,
+          "duration": 0.522,
+          "frame_ahead_trigger": 29.221
+        },
+        {
+          "word": "preferences,",
+          "clean_word": "preferences",
+          "phonemes": "p\u0279\u02c8\u025bf\u0279\u0259ns\u1d7bz",
+          "start": 29.483,
+          "end": 30.023,
+          "duration": 0.54,
+          "frame_ahead_trigger": 29.743
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 30.023,
+          "end": 30.244,
+          "duration": 0.221,
+          "frame_ahead_trigger": 30.283
+        },
+        {
+          "word": "then",
+          "clean_word": "then",
+          "phonemes": "\u00f0\u02c8\u025bn",
+          "start": 30.244,
+          "end": 30.493,
+          "duration": 0.249,
+          "frame_ahead_trigger": 30.504
+        },
+        {
+          "word": "fine-tuning",
+          "clean_word": "finetuning",
+          "phonemes": "f\u02c8a\u026antu\u02d0n\u026a\u014b",
+          "start": 30.493,
+          "end": 31.128,
+          "duration": 0.635,
+          "frame_ahead_trigger": 30.753
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 31.128,
+          "end": 31.235,
+          "duration": 0.107,
+          "frame_ahead_trigger": 31.388
+        },
+        {
+          "word": "large",
+          "clean_word": "large",
+          "phonemes": "l\u02c8\u0251\u02d0\u0279d\u0292",
+          "start": 31.235,
+          "end": 31.578,
+          "duration": 0.343,
+          "frame_ahead_trigger": 31.495
+        },
+        {
+          "word": "unsupervised",
+          "clean_word": "unsupervised",
+          "phonemes": "\u028cns\u02c8u\u02d0p\u025av\u02cca\u026azd",
+          "start": 31.578,
+          "end": 32.503,
+          "duration": 0.925,
+          "frame_ahead_trigger": 31.838
+        },
+        {
+          "word": "LM",
+          "clean_word": "lm",
+          "phonemes": "\u02cc\u025bl\u02c8\u025bm",
+          "start": 32.503,
+          "end": 32.803,
+          "duration": 0.3,
+          "frame_ahead_trigger": 32.763
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 32.803,
+          "end": 33.283,
+          "duration": 0.48,
+          "frame_ahead_trigger": 33.063
+        },
+        {
+          "word": "reinforcement",
+          "clean_word": "reinforcement",
+          "phonemes": "\u0279\u02cci\u02d0\u026anf\u02c8\u0254\u02d0\u0279sm\u0259nt",
+          "start": 33.283,
+          "end": 34.208,
+          "duration": 0.925,
+          "frame_ahead_trigger": 33.543
+        },
+        {
+          "word": "learning",
+          "clean_word": "learning",
+          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
+          "start": 34.208,
+          "end": 34.56,
+          "duration": 0.352,
+          "frame_ahead_trigger": 34.468
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 34.56,
+          "end": 34.803,
+          "duration": 0.243,
+          "frame_ahead_trigger": 34.82
+        },
+        {
+          "word": "maximize",
+          "clean_word": "maximize",
+          "phonemes": "m\u02c8\u00e6ks\u026am\u02cca\u026az",
+          "start": 34.803,
+          "end": 35.293,
+          "duration": 0.49,
+          "frame_ahead_trigger": 35.063
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 35.293,
+          "end": 35.623,
+          "duration": 0.33,
+          "frame_ahead_trigger": 35.553
+        },
+        {
+          "word": "estimated",
+          "clean_word": "estimated",
+          "phonemes": "\u02c8\u025bst\u1d7bm\u02cce\u026a\u027e\u1d7bd",
+          "start": 35.623,
+          "end": 36.338,
+          "duration": 0.715,
+          "frame_ahead_trigger": 35.883
+        },
+        {
+          "word": "reward",
+          "clean_word": "reward",
+          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279d",
+          "start": 36.338,
+          "end": 36.743,
+          "duration": 0.405,
+          "frame_ahead_trigger": 36.598
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 36.743,
+          "end": 37.158,
+          "duration": 0.415,
+          "frame_ahead_trigger": 37.003
+        },
+        {
+          "word": "drifting",
+          "clean_word": "drifting",
+          "phonemes": "d\u0279\u02c8\u026aft\u026a\u014b",
+          "start": 37.158,
+          "end": 37.698,
+          "duration": 0.54,
+          "frame_ahead_trigger": 37.418
+        },
+        {
+          "word": "too",
+          "clean_word": "too",
+          "phonemes": "t\u02c8u\u02d0",
+          "start": 37.698,
+          "end": 37.898,
+          "duration": 0.2,
+          "frame_ahead_trigger": 37.958
+        },
+        {
+          "word": "far",
+          "clean_word": "far",
+          "phonemes": "f\u02c8\u0251\u02d0\u0279",
+          "start": 37.898,
+          "end": 38.148,
+          "duration": 0.25,
+          "frame_ahead_trigger": 38.158
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 38.148,
+          "end": 38.473,
+          "duration": 0.325,
+          "frame_ahead_trigger": 38.408
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 38.473,
+          "end": 38.558,
+          "duration": 0.085,
+          "frame_ahead_trigger": 38.733
+        },
+        {
+          "word": "original",
+          "clean_word": "original",
+          "phonemes": "\u025a\u0279\u02c8\u026ad\u0292\u026an\u0259l",
+          "start": 38.558,
+          "end": 39.188,
+          "duration": 0.63,
+          "frame_ahead_trigger": 38.818
+        },
+        {
+          "word": "model.",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 39.188,
+          "end": 39.518,
+          "duration": 0.33,
+          "frame_ahead_trigger": 39.448
+        }
+      ],
+      "audio_duration": 18.09,
+      "slot_duration": 18.24
+    },
+    {
+      "beat_id": 4,
+      "text": "Under the hood, Under the hood,, we leverage a mapping between reward functions and optimal policies to show that this constrained reward maximization problem can be optimized exactly with a single stage of policy training, essentially solving a classification problem on the human preference data.",
+      "visual_focus": "Low-level execution diagram detailing algorithmic coordination.",
+      "highlight_words": {
+        "Under the hood": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Execution Engine",
+        "action_verb": "coordinates",
+        "direct_object": "Workload Stream",
+        "anchor_word": "hood",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "chalkboard_code_block",
+        "title": "EXECUTION MECHANICS",
+        "sub": "Algorithmic Coordination",
+        "accent_color": "#38BDF8",
+        "params": {}
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "chalkboard_code_block",
+        "title": "EXECUTION MECHANICS",
+        "sub": "Algorithmic Coordination",
+        "accent_color": "#38BDF8"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 39.79,
+      "end": 56.11,
+      "duration": 16.32,
+      "word_timings": [
+        {
+          "word": "Under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 39.799,
+          "end": 40.124,
+          "duration": 0.325,
+          "frame_ahead_trigger": 40.209
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 40.124,
+          "end": 40.195,
+          "duration": 0.071,
+          "frame_ahead_trigger": 40.534
+        },
+        {
+          "word": "hood,",
+          "clean_word": "hood",
+          "phonemes": "h\u02c8\u028ad",
+          "start": 40.195,
+          "end": 40.494,
+          "duration": 0.299,
+          "frame_ahead_trigger": 40.605
+        },
+        {
+          "word": "Under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 40.494,
+          "end": 40.739,
+          "duration": 0.245,
+          "frame_ahead_trigger": 40.904
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 40.739,
+          "end": 40.849,
+          "duration": 0.11,
+          "frame_ahead_trigger": 41.149
+        },
+        {
+          "word": "hood,,",
+          "clean_word": "hood",
+          "phonemes": "h\u02c8\u028ad",
+          "start": 40.849,
+          "end": 41.043,
+          "duration": 0.194,
+          "frame_ahead_trigger": 41.259
+        },
+        {
+          "word": "we",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 41.043,
+          "end": 41.213,
+          "duration": 0.17,
+          "frame_ahead_trigger": 41.453
+        },
+        {
+          "word": "leverage",
+          "clean_word": "leverage",
+          "phonemes": "l\u02c8\u025bv\u025a\u0279\u026ad\u0292",
+          "start": 41.213,
+          "end": 41.654,
+          "duration": 0.441,
+          "frame_ahead_trigger": 41.623
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 41.654,
+          "end": 41.824,
+          "duration": 0.17,
+          "frame_ahead_trigger": 42.064
+        },
+        {
+          "word": "mapping",
+          "clean_word": "mapping",
+          "phonemes": "m\u02c8\u00e6p\u026a\u014b",
+          "start": 41.824,
+          "end": 42.124,
+          "duration": 0.3,
+          "frame_ahead_trigger": 42.234
+        },
+        {
+          "word": "between",
+          "clean_word": "between",
+          "phonemes": "b\u1d7btw\u02c8i\u02d0n",
+          "start": 42.124,
+          "end": 42.649,
+          "duration": 0.525,
+          "frame_ahead_trigger": 42.534
+        },
+        {
+          "word": "reward",
+          "clean_word": "reward",
+          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279d",
+          "start": 42.649,
+          "end": 43.254,
+          "duration": 0.605,
+          "frame_ahead_trigger": 43.059
+        },
+        {
+          "word": "functions",
+          "clean_word": "functions",
+          "phonemes": "f\u02c8\u028c\u014bk\u0283\u0259nz",
+          "start": 43.254,
+          "end": 43.724,
+          "duration": 0.47,
+          "frame_ahead_trigger": 43.664
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 43.724,
+          "end": 43.814,
+          "duration": 0.09,
+          "frame_ahead_trigger": 44.134
+        },
+        {
+          "word": "optimal",
+          "clean_word": "optimal",
+          "phonemes": "\u02c8\u0251\u02d0pt\u026am\u0259l",
+          "start": 43.814,
+          "end": 44.384,
+          "duration": 0.57,
+          "frame_ahead_trigger": 44.224
+        },
+        {
+          "word": "policies",
+          "clean_word": "policies",
+          "phonemes": "p\u02c8\u0251\u02d0l\u026asiz",
+          "start": 44.384,
+          "end": 44.774,
+          "duration": 0.39,
+          "frame_ahead_trigger": 44.794
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 44.774,
+          "end": 44.914,
+          "duration": 0.14,
+          "frame_ahead_trigger": 45.184
+        },
+        {
+          "word": "show",
+          "clean_word": "show",
+          "phonemes": "\u0283\u02c8o\u028a",
+          "start": 44.914,
+          "end": 45.324,
+          "duration": 0.41,
+          "frame_ahead_trigger": 45.324
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 45.324,
+          "end": 45.519,
+          "duration": 0.195,
+          "frame_ahead_trigger": 45.734
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 45.519,
+          "end": 45.734,
+          "duration": 0.215,
+          "frame_ahead_trigger": 45.929
+        },
+        {
+          "word": "constrained",
+          "clean_word": "constrained",
+          "phonemes": "k\u0259nst\u0279\u02c8e\u026and",
+          "start": 45.734,
+          "end": 46.249,
+          "duration": 0.515,
+          "frame_ahead_trigger": 46.144
+        },
+        {
+          "word": "reward",
+          "clean_word": "reward",
+          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279d",
+          "start": 46.249,
+          "end": 46.679,
+          "duration": 0.43,
+          "frame_ahead_trigger": 46.659
+        },
+        {
+          "word": "maximization",
+          "clean_word": "maximization",
+          "phonemes": "m\u02cc\u00e6ks\u026am\u1d7bz\u02c8e\u026a\u0283\u0259n",
+          "start": 46.679,
+          "end": 47.594,
+          "duration": 0.915,
+          "frame_ahead_trigger": 47.089
+        },
+        {
+          "word": "problem",
+          "clean_word": "problem",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0bl\u0259m",
+          "start": 47.594,
+          "end": 48.219,
+          "duration": 0.625,
+          "frame_ahead_trigger": 48.004
+        },
+        {
+          "word": "can",
+          "clean_word": "can",
+          "phonemes": "k\u02c8\u00e6n",
+          "start": 48.219,
+          "end": 48.339,
+          "duration": 0.12,
+          "frame_ahead_trigger": 48.629
+        },
+        {
+          "word": "be",
+          "clean_word": "be",
+          "phonemes": "b\u02c8i\u02d0",
+          "start": 48.339,
+          "end": 48.534,
+          "duration": 0.195,
+          "frame_ahead_trigger": 48.749
+        },
+        {
+          "word": "optimized",
+          "clean_word": "optimized",
+          "phonemes": "\u02c8\u0251\u02d0pt\u026am\u02cca\u026azd",
+          "start": 48.534,
+          "end": 49.359,
+          "duration": 0.825,
+          "frame_ahead_trigger": 48.944
+        },
+        {
+          "word": "exactly",
+          "clean_word": "exactly",
+          "phonemes": "\u025b\u0261z\u02c8\u00e6ktli",
+          "start": 49.359,
+          "end": 49.754,
+          "duration": 0.395,
+          "frame_ahead_trigger": 49.769
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 49.754,
+          "end": 49.959,
+          "duration": 0.205,
+          "frame_ahead_trigger": 50.164
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 49.959,
+          "end": 50.059,
+          "duration": 0.1,
+          "frame_ahead_trigger": 50.369
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 50.059,
+          "end": 50.529,
+          "duration": 0.47,
+          "frame_ahead_trigger": 50.469
+        },
+        {
+          "word": "stage",
+          "clean_word": "stage",
+          "phonemes": "st\u02c8e\u026ad\u0292",
+          "start": 50.529,
+          "end": 50.919,
+          "duration": 0.39,
+          "frame_ahead_trigger": 50.939
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 50.919,
+          "end": 51.074,
+          "duration": 0.155,
+          "frame_ahead_trigger": 51.329
+        },
+        {
+          "word": "policy",
+          "clean_word": "policy",
+          "phonemes": "p\u02c8\u0251\u02d0l\u026asi",
+          "start": 51.074,
+          "end": 51.529,
+          "duration": 0.455,
+          "frame_ahead_trigger": 51.484
+        },
+        {
+          "word": "training,",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 51.529,
+          "end": 51.902,
+          "duration": 0.373,
+          "frame_ahead_trigger": 51.939
+        },
+        {
+          "word": "essentially",
+          "clean_word": "essentially",
+          "phonemes": "\u1d7bs\u02c8\u025bn\u0283\u0259li",
+          "start": 51.902,
+          "end": 52.389,
+          "duration": 0.487,
+          "frame_ahead_trigger": 52.312
+        },
+        {
+          "word": "solving",
+          "clean_word": "solving",
+          "phonemes": "s\u02c8\u0251\u02d0lv\u026a\u014b",
+          "start": 52.389,
+          "end": 52.919,
+          "duration": 0.53,
+          "frame_ahead_trigger": 52.799
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 52.919,
+          "end": 52.994,
+          "duration": 0.075,
+          "frame_ahead_trigger": 53.329
+        },
+        {
+          "word": "classification",
+          "clean_word": "classification",
+          "phonemes": "kl\u02cc\u00e6s\u026af\u026ak\u02c8e\u026a\u0283\u0259n",
+          "start": 52.994,
+          "end": 53.814,
+          "duration": 0.82,
+          "frame_ahead_trigger": 53.404
+        },
+        {
+          "word": "problem",
+          "clean_word": "problem",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0bl\u0259m",
+          "start": 53.814,
+          "end": 54.469,
+          "duration": 0.655,
+          "frame_ahead_trigger": 54.224
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 54.469,
+          "end": 54.56,
+          "duration": 0.091,
+          "frame_ahead_trigger": 54.879
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 54.56,
+          "end": 54.664,
+          "duration": 0.104,
+          "frame_ahead_trigger": 54.97
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 54.664,
+          "end": 55.239,
+          "duration": 0.575,
+          "frame_ahead_trigger": 55.074
+        },
+        {
+          "word": "preference",
+          "clean_word": "preference",
+          "phonemes": "p\u0279\u02c8\u025bf\u0279\u0259ns",
+          "start": 55.239,
+          "end": 55.614,
+          "duration": 0.375,
+          "frame_ahead_trigger": 55.649
+        },
+        {
+          "word": "data.",
+          "clean_word": "data",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259",
+          "start": 55.614,
+          "end": 55.974,
+          "duration": 0.36,
+          "frame_ahead_trigger": 56.024
+        }
+      ],
+      "audio_duration": 16.32,
+      "slot_duration": 16.47
+    },
+    {
+      "beat_id": 5,
+      "text": "The result? The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant and computationally lightweight, eliminating the need for fitting a reward model, sampling from the LM during fine-tuning, or performing significant hyperparameter tuning.",
+      "visual_focus": "Benchmark bar chart showing empirical speedups and efficiency gains.",
+      "highlight_words": {
+        "empirical gains": "#34D399"
+      },
+      "svo_action": {
+        "subject": "DPO",
+        "action_verb": "delivers",
+        "direct_object": "SOTA Performance",
+        "anchor_word": "gains",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: DPO",
+        "sub": "Benchmark bar chart showing empirical speedups and",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: DPO",
+          "sub": "Benchmark bar chart showing empirical speedups and",
+          "metric_name": "DPO",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "N respondents",
+              "value": 272.0,
+              "display_val": "272.0",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "GPT-4 (S)-H agree",
+              "value": 70.0,
+              "display_val": "70.0",
+              "is_hero": false,
+              "color": "#EF4444"
+            },
+            {
+              "name": "GPT-4 (C)-H agree",
+              "value": 67.0,
+              "display_val": "67.0",
+              "is_hero": false,
+              "color": "#10B981"
+            },
+            {
+              "name": "H-H agree",
+              "value": 65.0,
+              "display_val": "65.0",
+              "is_hero": false,
+              "color": "#38BDF8"
+            }
+          ],
+          "delta_badge": "\u26a1 +288.6% OVER GPT-4 (S)-H AGRE"
+        }
+      },
+      "thriller_role": "empirical_payoff",
+      "act": 4,
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: DPO",
+        "sub": "Benchmark bar chart showing empirical speedups and",
+        "metric_name": "DPO",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "N respondents",
+            "value": 272.0,
+            "display_val": "272.0",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "GPT-4 (S)-H agree",
+            "value": 70.0,
+            "display_val": "70.0",
+            "is_hero": false,
+            "color": "#EF4444"
+          },
+          {
+            "name": "GPT-4 (C)-H agree",
+            "value": 67.0,
+            "display_val": "67.0",
+            "is_hero": false,
+            "color": "#10B981"
+          },
+          {
+            "name": "H-H agree",
+            "value": 65.0,
+            "display_val": "65.0",
+            "is_hero": false,
+            "color": "#38BDF8"
+          }
+        ],
+        "delta_badge": "\u26a1 +288.6% OVER GPT-4 (S)-H AGRE"
+      },
+      "start": 56.26,
+      "end": 72.45,
+      "duration": 16.19,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 56.269,
+          "end": 56.339,
+          "duration": 0.07,
+          "frame_ahead_trigger": 56.829
+        },
+        {
+          "word": "result?",
+          "clean_word": "result",
+          "phonemes": "\u0279\u026az\u02c8\u028clt",
+          "start": 56.339,
+          "end": 56.734,
+          "duration": 0.395,
+          "frame_ahead_trigger": 56.899
+        },
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 56.734,
+          "end": 56.92,
+          "duration": 0.186,
+          "frame_ahead_trigger": 57.294
+        },
+        {
+          "word": "resulting",
+          "clean_word": "resulting",
+          "phonemes": "\u0279\u026az\u02c8\u028clt\u026a\u014b",
+          "start": 56.92,
+          "end": 57.359,
+          "duration": 0.439,
+          "frame_ahead_trigger": 57.48
+        },
+        {
+          "word": "algorithm,",
+          "clean_word": "algorithm",
+          "phonemes": "\u02c8\u00e6l\u0261\u025a\u0279\u02cc\u026a\u03b8\u0259m",
+          "start": 57.359,
+          "end": 58.139,
+          "duration": 0.78,
+          "frame_ahead_trigger": 57.919
+        },
+        {
+          "word": "which",
+          "clean_word": "which",
+          "phonemes": "w\u02c8\u026at\u0283",
+          "start": 58.139,
+          "end": 58.409,
+          "duration": 0.27,
+          "frame_ahead_trigger": 58.699
+        },
+        {
+          "word": "we",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 58.409,
+          "end": 58.569,
+          "duration": 0.16,
+          "frame_ahead_trigger": 58.969
+        },
+        {
+          "word": "call",
+          "clean_word": "call",
+          "phonemes": "k\u02c8\u0254\u02d0l",
+          "start": 58.569,
+          "end": 58.839,
+          "duration": 0.27,
+          "frame_ahead_trigger": 59.129
+        },
+        {
+          "word": "Direct",
+          "clean_word": "direct",
+          "phonemes": "d\u1d7b\u0279\u02c8\u025bkt",
+          "start": 58.839,
+          "end": 59.234,
+          "duration": 0.395,
+          "frame_ahead_trigger": 59.399
+        },
+        {
+          "word": "Preference",
+          "clean_word": "preference",
+          "phonemes": "p\u0279\u02c8\u025bf\u0279\u0259ns",
+          "start": 59.234,
+          "end": 59.834,
+          "duration": 0.6,
+          "frame_ahead_trigger": 59.794
+        },
+        {
+          "word": "Optimization",
+          "clean_word": "optimization",
+          "phonemes": "\u02cc\u0251\u02d0pt\u026am\u1d7bz\u02c8e\u026a\u0283\u0259n",
+          "start": 59.834,
+          "end": 60.706,
+          "duration": 0.873,
+          "frame_ahead_trigger": 60.394
+        },
+        {
+          "word": "(DPO),",
+          "clean_word": "dpo",
+          "phonemes": "d\u02cci\u02d0p\u02cci\u02d0\u02c8o\u028a",
+          "start": 60.706,
+          "end": 61.357,
+          "duration": 0.651,
+          "frame_ahead_trigger": 61.266
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 61.357,
+          "end": 61.476,
+          "duration": 0.118,
+          "frame_ahead_trigger": 61.917
+        },
+        {
+          "word": "stable,",
+          "clean_word": "stable",
+          "phonemes": "st\u02c8e\u026ab\u0259l",
+          "start": 61.476,
+          "end": 61.909,
+          "duration": 0.433,
+          "frame_ahead_trigger": 62.036
+        },
+        {
+          "word": "performant",
+          "clean_word": "performant",
+          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279m\u0259nt",
+          "start": 61.909,
+          "end": 62.6,
+          "duration": 0.691,
+          "frame_ahead_trigger": 62.469
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 62.6,
+          "end": 62.729,
+          "duration": 0.129,
+          "frame_ahead_trigger": 63.16
+        },
+        {
+          "word": "computationally",
+          "clean_word": "computationally",
+          "phonemes": "k\u02cc\u0251\u02d0mpju\u02d0t\u02c8e\u026a\u0283\u0259n\u0259li",
+          "start": 62.729,
+          "end": 63.944,
+          "duration": 1.215,
+          "frame_ahead_trigger": 63.289
+        },
+        {
+          "word": "lightweight,",
+          "clean_word": "lightweight",
+          "phonemes": "l\u02c8a\u026atwe\u026at",
+          "start": 63.944,
+          "end": 64.474,
+          "duration": 0.53,
+          "frame_ahead_trigger": 64.504
+        },
+        {
+          "word": "eliminating",
+          "clean_word": "eliminating",
+          "phonemes": "\u1d7bl\u02c8\u026am\u1d7bn\u02cce\u026a\u027e\u026a\u014b",
+          "start": 64.474,
+          "end": 65.169,
+          "duration": 0.695,
+          "frame_ahead_trigger": 65.034
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 65.169,
+          "end": 65.359,
+          "duration": 0.19,
+          "frame_ahead_trigger": 65.729
+        },
+        {
+          "word": "need",
+          "clean_word": "need",
+          "phonemes": "n\u02c8i\u02d0d",
+          "start": 65.359,
+          "end": 65.594,
+          "duration": 0.235,
+          "frame_ahead_trigger": 65.919
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 65.594,
+          "end": 65.944,
+          "duration": 0.35,
+          "frame_ahead_trigger": 66.154
+        },
+        {
+          "word": "fitting",
+          "clean_word": "fitting",
+          "phonemes": "f\u02c8\u026a\u027e\u026a\u014b",
+          "start": 65.944,
+          "end": 66.224,
+          "duration": 0.28,
+          "frame_ahead_trigger": 66.504
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 66.224,
+          "end": 66.429,
+          "duration": 0.205,
+          "frame_ahead_trigger": 66.784
+        },
+        {
+          "word": "reward",
+          "clean_word": "reward",
+          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279d",
+          "start": 66.429,
+          "end": 66.794,
+          "duration": 0.365,
+          "frame_ahead_trigger": 66.989
+        },
+        {
+          "word": "model,",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 66.794,
+          "end": 67.339,
+          "duration": 0.545,
+          "frame_ahead_trigger": 67.354
+        },
+        {
+          "word": "sampling",
+          "clean_word": "sampling",
+          "phonemes": "s\u02c8\u00e6mpl\u026a\u014b",
+          "start": 67.339,
+          "end": 67.794,
+          "duration": 0.455,
+          "frame_ahead_trigger": 67.899
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 67.794,
+          "end": 67.999,
+          "duration": 0.205,
+          "frame_ahead_trigger": 68.354
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 67.999,
+          "end": 68.103,
+          "duration": 0.104,
+          "frame_ahead_trigger": 68.559
+        },
+        {
+          "word": "LM",
+          "clean_word": "lm",
+          "phonemes": "\u02cc\u025bl\u02c8\u025bm",
+          "start": 68.103,
+          "end": 68.389,
+          "duration": 0.286,
+          "frame_ahead_trigger": 68.663
+        },
+        {
+          "word": "during",
+          "clean_word": "during",
+          "phonemes": "d\u02c8\u028a\u0279\u0279\u026a\u014b",
+          "start": 68.389,
+          "end": 68.872,
+          "duration": 0.483,
+          "frame_ahead_trigger": 68.949
+        },
+        {
+          "word": "fine-tuning,",
+          "clean_word": "finetuning",
+          "phonemes": "f\u02c8a\u026antu\u02d0n\u026a\u014b",
+          "start": 68.872,
+          "end": 69.523,
+          "duration": 0.651,
+          "frame_ahead_trigger": 69.432
+        },
+        {
+          "word": "or",
+          "clean_word": "or",
+          "phonemes": "\u0254\u02d0\u0279",
+          "start": 69.523,
+          "end": 69.7,
+          "duration": 0.178,
+          "frame_ahead_trigger": 70.083
+        },
+        {
+          "word": "performing",
+          "clean_word": "performing",
+          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279m\u026a\u014b",
+          "start": 69.7,
+          "end": 70.254,
+          "duration": 0.553,
+          "frame_ahead_trigger": 70.26
+        },
+        {
+          "word": "significant",
+          "clean_word": "significant",
+          "phonemes": "s\u026a\u0261n\u02c8\u026af\u026ak\u0259nt",
+          "start": 70.254,
+          "end": 71.034,
+          "duration": 0.78,
+          "frame_ahead_trigger": 70.814
+        },
+        {
+          "word": "hyperparameter",
+          "clean_word": "hyperparameter",
+          "phonemes": "h\u02cca\u026ap\u025ap\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025a",
+          "start": 71.034,
+          "end": 71.854,
+          "duration": 0.82,
+          "frame_ahead_trigger": 71.594
+        },
+        {
+          "word": "tuning.",
+          "clean_word": "tuning",
+          "phonemes": "t\u02c8u\u02d0n\u026a\u014b",
+          "start": 71.854,
+          "end": 72.304,
+          "duration": 0.45,
+          "frame_ahead_trigger": 72.414
+        }
+      ],
+      "audio_duration": 16.19,
+      "slot_duration": 16.34
+    },
+    {
+      "beat_id": 6,
+      "text": "Follow machinoAI for daily deep-dives into how modern AI actually works under the hood.",
+      "visual_focus": "Minimalist chalkboard outro with machinoAI branding.",
+      "highlight_words": {
+        "machinoAI": "#34D399"
+      },
+      "svo_action": {
+        "subject": "machinoAI",
+        "action_verb": "demystifies",
+        "direct_object": "Modern AI",
+        "anchor_word": "machinoAI",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "MACHINOAI",
+        "sub": "Autonomous Architectural Analysis",
+        "accent_color": "#34D399",
+        "params": {
+          "title": "Outro"
+        }
+      },
+      "thriller_role": "open_loop_outro",
+      "act": 4,
+      "start": 72.6,
+      "end": 78.0,
+      "duration": 5.4,
+      "word_timings": [
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 72.601,
+          "end": 73.036,
+          "duration": 0.435,
+          "frame_ahead_trigger": 73.311
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 73.036,
+          "end": 73.911,
+          "duration": 0.875,
+          "frame_ahead_trigger": 73.746
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 73.911,
+          "end": 74.081,
+          "duration": 0.17,
+          "frame_ahead_trigger": 74.621
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 74.081,
+          "end": 74.406,
+          "duration": 0.325,
+          "frame_ahead_trigger": 74.791
+        },
+        {
+          "word": "deep-dives",
+          "clean_word": "deepdives",
+          "phonemes": "d\u02c8i\u02d0pd\u026avz",
+          "start": 74.406,
+          "end": 74.926,
+          "duration": 0.52,
+          "frame_ahead_trigger": 75.116
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 74.926,
+          "end": 75.331,
+          "duration": 0.405,
+          "frame_ahead_trigger": 75.636
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 75.331,
+          "end": 75.536,
+          "duration": 0.205,
+          "frame_ahead_trigger": 76.041
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 75.536,
+          "end": 75.951,
+          "duration": 0.415,
+          "frame_ahead_trigger": 76.246
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 75.951,
+          "end": 76.291,
+          "duration": 0.34,
+          "frame_ahead_trigger": 76.661
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 76.291,
+          "end": 76.846,
+          "duration": 0.555,
+          "frame_ahead_trigger": 77.001
+        },
+        {
+          "word": "works",
+          "clean_word": "works",
+          "phonemes": "w\u02c8\u025c\u02d0ks",
+          "start": 76.846,
+          "end": 77.171,
+          "duration": 0.325,
+          "frame_ahead_trigger": 77.556
+        },
+        {
+          "word": "under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 77.171,
+          "end": 77.581,
+          "duration": 0.41,
+          "frame_ahead_trigger": 77.881
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 77.581,
+          "end": 77.629,
+          "duration": 0.049,
+          "frame_ahead_trigger": 78.291
+        },
+        {
+          "word": "hood.",
+          "clean_word": "hood",
+          "phonemes": "h\u02c8\u028ad",
+          "start": 77.629,
+          "end": 77.861,
+          "duration": 0.231,
+          "frame_ahead_trigger": 78.339
+        }
+      ],
+      "audio_duration": 5.4,
+      "slot_duration": 5.4
+    }
+  ],
+  "math_formulas": [
+    {
+      "beat_id": 1,
+      "latex": "$\\mathcal{O}(N) \\ll \\mathcal{O}(N^2)$",
+      "filename": "dpo_direct_preference_optimization_part_2_-_the_closed-form_analytic_derivation_turning_the_optimal_policy_into_an_implicit_reward_beat1_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "dpo_direct_preference_optimization_part_2_-_the_closed-form_analytic_derivation_turning_the_optimal_policy_into_an_implicit_reward_beat1_formula.svg"
+    },
+    {
+      "beat_id": 2,
+      "latex": "$\\mathbf{L}_{\\mathrm{bottleneck}} = \\sum_{i=1}^M \\alpha_i \\mathbf{v}_i$",
+      "filename": "dpo_direct_preference_optimization_part_2_-_the_closed-form_analytic_derivation_turning_the_optimal_policy_into_an_implicit_reward_beat2_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "dpo_direct_preference_optimization_part_2_-_the_closed-form_analytic_derivation_turning_the_optimal_policy_into_an_implicit_reward_beat2_formula.svg"
+    },
+    {
+      "beat_id": 3,
+      "latex": "$\\mathbf{y} = \\mathrm{LayerNorm}(\\mathbf{W}_p \\mathbf{x} + \\mathbf{b})$",
+      "filename": "dpo_direct_preference_optimization_part_2_-_the_closed-form_analytic_derivation_turning_the_optimal_policy_into_an_implicit_reward_beat3_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "dpo_direct_preference_optimization_part_2_-_the_closed-form_analytic_derivation_turning_the_optimal_policy_into_an_implicit_reward_beat3_formula.svg"
+    },
+    {
+      "beat_id": 4,
+      "latex": "$\\mathrm{TopK}(\\sigma(\\mathbf{W}_g \\mathbf{x})) = \\mathbf{e}^*$",
+      "filename": "dpo_direct_preference_optimization_part_2_-_the_closed-form_analytic_derivation_turning_the_optimal_policy_into_an_implicit_reward_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "dpo_direct_preference_optimization_part_2_-_the_closed-form_analytic_derivation_turning_the_optimal_policy_into_an_implicit_reward_beat4_formula.svg"
+    },
+    {
+      "beat_id": 5,
+      "latex": "$\\mathrm{Speedup} = T_{\\mathrm{base}} / T_{\\mathrm{new}}$",
+      "filename": "dpo_direct_preference_optimization_part_2_-_the_closed-form_analytic_derivation_turning_the_optimal_policy_into_an_implicit_reward_beat5_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "dpo_direct_preference_optimization_part_2_-_the_closed-form_analytic_derivation_turning_the_optimal_policy_into_an_implicit_reward_beat5_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 15.0,
+      "sound_type": "laser",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 25.0,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "hardware_memory_hierarchy"
+  },
+  "script_provider": "deterministic_fallback",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 2159
+  },
+  "arxiv_id": "2305.18290",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "tldr_winrate_vs_temp",
+      "caption": "Tldr Winrate Vs Temp",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/source/figures/results/tldr_winrate_vs_temp.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_1_tldr_winrate_vs_temp.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_1_tldr_winrate_vs_temp.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "dialogue_winrate_vs_steps",
+      "caption": "Dialogue Winrate Vs Steps",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/source/figures/results/dialogue_winrate_vs_steps.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_2_dialogue_winrate_vs_steps.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_2_dialogue_winrate_vs_steps.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "dialogue_winrate_vs_temp",
+      "caption": "Dialogue Winrate Vs Temp",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/source/figures/results/dialogue_winrate_vs_temp.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_3_dialogue_winrate_vs_temp.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_3_dialogue_winrate_vs_temp.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "frontier",
+      "caption": "Frontier",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/source/figures/results/frontier.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_4_frontier.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_4_frontier.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "dialogue_winrate_vs_temp_rerank",
+      "caption": "Dialogue Winrate Vs Temp Rerank",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/source/figures/results/dialogue_winrate_vs_temp_rerank.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_5_dialogue_winrate_vs_temp_rerank.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.18290/chalkboard_figures/fig_5_dialogue_winrate_vs_temp_rerank.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Why do GPUs sit idling waiting on memory bandwidth, and how does Direct Preference Optimization fix it?",
+    "verdict": 63,
+    "band": "WORKABLE",
+    "formula": "The Question",
+    "properties": {
+      "SPECIFICITY": 52,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 76,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": false,
+    "candidates_evaluated": 6,
+    "rejection_reasons": [
+      "length"
+    ],
+    "rankings": [
+      {
+        "hook": "Why do GPUs sit idling waiting on memory bandwidth, and how does Direct Preference Optimization fix it?",
+        "verdict": 63,
+        "band": "WORKABLE",
+        "formula": "The Question"
+      },
+      {
+        "hook": "What happens when your model's memory footprint explodes? Direct Preference Optimization reveals the solution.",
+        "verdict": 62,
+        "band": "WORKABLE",
+        "formula": "The Question"
+      },
+      {
+        "hook": "Standard transformer architectures hit a severe memory wall that Direct Preference Optimization completely redesigns.",
+        "verdict": 61,
+        "band": "WORKABLE",
+        "formula": "Unclassified"
+      },
+      {
+        "hook": "What happens when deep learning architectures scale up? Direct Preference Optimization exposes the hidden bottleneck.",
+        "verdict": 61,
+        "band": "WORKABLE",
+        "formula": "The Question"
+      },
+      {
+        "hook": "Everyone assumed standard scaling was the only answer, until Direct Preference Optimization proved otherwise.",
+        "verdict": 61,
+        "band": "WORKABLE",
+        "formula": "The Superlative"
+      },
+      {
+        "hook": "Why are frontier AI labs redesigning their core infrastructure around Direct Preference Optimization?",
+        "verdict": 61,
+        "band": "WORKABLE",
+        "formula": "The Question"
+      }
+    ]
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "Contender A",
+        "model_a_score": "95%",
+        "model_b_name": "Baseline",
+        "model_b_score": "45%",
+        "delta_label": "+50% Efficiency"
+      }
+    }
+  ],
+  "script_driven_visuals": true,
+  "publish_gate": {
+    "decision": "hold",
+    "reasons": [
+      "Script came from the deterministic fallback (all LLM providers failed)."
+    ],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 17.1 (target: Grade 9.0), overall score 4.9/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "private",
+      "cross_post": false,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "KEMQ21HZ1iY",
+    "shorts_url": "https://youtube.com/shorts/KEMQ21HZ1iY",
+    "studio_url": "https://studio.youtube.com/video/KEMQ21HZ1iY/edit",
+    "title": "DPO Explained #Shorts",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/dpo_direct_preference_optimization_part_2_-_the_closed-form_analytic_derivation_turning_the_optimal_policy_into_an_implicit_reward_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
