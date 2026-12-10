@@ -1,421 +1,465 @@
 {
   "id": "ddpm_denoising_unet",
-  "title": "DDPM: Denoising Diffusion Probabilistic Models",
+  "title": "DDPM: The Denoising U-Net",
   "category": "mechanism_deepdive",
-  "domain_taxonomy": "neural_attention",
-  "hook_tag": "DIFFUSION ARCHITECTURE DEEPDIVE",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "DIFFUSION ARCHITECTURE BREAKDOWN",
   "beats": [
     {
       "beat_id": 1,
-      "text": "Trying to denoise an entire image in one step is a recipe for absolute visual catastrophe.",
-      "visual_focus": "A pixelated, blurry image rapidly oscillating between static and a coherent object.",
+      "text": "Generating clean images by guessing pixels is doomed; the U-Net predicts the noise vector added instead.",
+      "visual_focus": "A Gaussian noise field being iteratively peeled away to reveal a sharp CIFAR10 image.",
       "highlight_words": {
-        "visual catastrophe": "#EF4444"
+        "noise vector": "#EF4444"
       },
       "svo_action": {
-        "subject": "Denoising Network",
-        "action_verb": "collapses",
-        "direct_object": "pixel_intensity_gradient",
-        "anchor_word": "catastrophe",
+        "subject": "U-Net",
+        "action_verb": "identifies",
+        "direct_object": "additive noise vector",
+        "anchor_word": "noise",
         "semantic_role": "causal_elimination"
       },
       "visual_blueprint": {
         "layout": "vector_flow_field",
-        "title": "NOISE TRAJECTORY COLLAPSE",
-        "sub": "Single-step denoising failure manifold",
-        "accent_color": "#EF4444",
+        "title": "NOISE PREDICTION PARADOX",
+        "sub": "Predicting residuals instead of full distributions",
+        "accent_color": "#38BDF8",
         "params": {
-          "field_title": "Denoising Error Field",
-          "source_label": "High-Noise Latents",
-          "target_label": "Clean Image Reality"
+          "field_title": "Score Matching Dynamics",
+          "source_label": "Noisy Latent",
+          "target_label": "Denoised Signal",
+          "stream_formula": "epsilon_theta"
         }
       },
       "thriller_role": "pattern_interrupt_hook",
       "act": 1,
-      "hook_score": 52,
+      "hook_score": 55,
       "hook_band": "WORKABLE",
-      "hook_formula": "The Impossible Claim",
+      "hook_formula": "Unclassified",
       "motif_type": "visual_composition",
       "motif_params": {
         "layout": "vector_flow_field",
-        "title": "NOISE TRAJECTORY COLLAPSE",
-        "sub": "Single-step denoising failure manifold",
-        "accent_color": "#EF4444",
-        "field_title": "Denoising Error Field",
-        "source_label": "High-Noise Latents",
-        "target_label": "Clean Image Reality"
+        "title": "NOISE PREDICTION PARADOX",
+        "sub": "Predicting residuals instead of full distributions",
+        "accent_color": "#38BDF8",
+        "field_title": "Score Matching Dynamics",
+        "source_label": "Noisy Latent",
+        "target_label": "Denoised Signal",
+        "stream_formula": "epsilon_theta"
       },
       "kinetic_action": "blueprint_transform",
       "start": 0.0,
-      "end": 5.27,
-      "duration": 5.27,
+      "end": 5.82,
+      "duration": 5.82,
       "word_timings": [
         {
-          "word": "Trying",
-          "clean_word": "trying",
-          "phonemes": "t\u0279\u02c8a\u026a\u026a\u014b",
-          "start": 0.0,
-          "end": 0.385,
-          "duration": 0.385,
+          "word": "Generating",
+          "clean_word": "generating",
+          "phonemes": "d\u0292\u02c8\u025bn\u025a\u0279\u02cce\u026a\u027e\u026a\u014b",
+          "start": 0.03,
+          "end": 0.745,
+          "duration": 0.715,
           "frame_ahead_trigger": 0.0
         },
         {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 0.385,
-          "end": 0.645,
-          "duration": 0.26,
-          "frame_ahead_trigger": 0.345
+          "word": "clean",
+          "clean_word": "clean",
+          "phonemes": "kl\u02c8i\u02d0n",
+          "start": 0.745,
+          "end": 1.11,
+          "duration": 0.365,
+          "frame_ahead_trigger": 0.705
         },
         {
-          "word": "denoise",
-          "clean_word": "denoise",
-          "phonemes": "d\u1d7bn\u02c8\u0254\u026as",
-          "start": 0.645,
-          "end": 0.985,
+          "word": "images",
+          "clean_word": "images",
+          "phonemes": "\u02c8\u026am\u026ad\u0292\u1d7bz",
+          "start": 1.11,
+          "end": 1.585,
+          "duration": 0.475,
+          "frame_ahead_trigger": 1.07
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 1.585,
+          "end": 1.855,
+          "duration": 0.27,
+          "frame_ahead_trigger": 1.545
+        },
+        {
+          "word": "guessing",
+          "clean_word": "guessing",
+          "phonemes": "\u0261\u02c8\u025bs\u026a\u014b",
+          "start": 1.855,
+          "end": 2.195,
           "duration": 0.34,
-          "frame_ahead_trigger": 0.605
+          "frame_ahead_trigger": 1.815
         },
         {
-          "word": "an",
-          "clean_word": "an",
-          "phonemes": "\u00e6n",
-          "start": 0.985,
-          "end": 1.115,
-          "duration": 0.13,
-          "frame_ahead_trigger": 0.945
-        },
-        {
-          "word": "entire",
-          "clean_word": "entire",
-          "phonemes": "\u025bnt\u02c8a\u026a\u025a",
-          "start": 1.115,
-          "end": 1.473,
-          "duration": 0.358,
-          "frame_ahead_trigger": 1.075
-        },
-        {
-          "word": "image",
-          "clean_word": "image",
-          "phonemes": "\u02c8\u026am\u026ad\u0292",
-          "start": 1.473,
-          "end": 1.785,
-          "duration": 0.312,
-          "frame_ahead_trigger": 1.433
-        },
-        {
-          "word": "in",
-          "clean_word": "in",
-          "phonemes": "\u02c8\u026an",
-          "start": 1.785,
-          "end": 2.07,
-          "duration": 0.285,
-          "frame_ahead_trigger": 1.745
-        },
-        {
-          "word": "one",
-          "clean_word": "one",
-          "phonemes": "w\u02cc\u028cn",
-          "start": 2.07,
-          "end": 2.175,
-          "duration": 0.105,
-          "frame_ahead_trigger": 2.03
-        },
-        {
-          "word": "step",
-          "clean_word": "step",
-          "phonemes": "st\u02c8\u025bp",
-          "start": 2.175,
-          "end": 2.493,
-          "duration": 0.318,
-          "frame_ahead_trigger": 2.135
+          "word": "pixels",
+          "clean_word": "pixels",
+          "phonemes": "p\u02c8\u026aks\u0259lz",
+          "start": 2.195,
+          "end": 2.57,
+          "duration": 0.375,
+          "frame_ahead_trigger": 2.155
         },
         {
           "word": "is",
           "clean_word": "is",
           "phonemes": "\u026az",
-          "start": 2.493,
-          "end": 2.606,
-          "duration": 0.113,
-          "frame_ahead_trigger": 2.453
+          "start": 2.57,
+          "end": 2.747,
+          "duration": 0.177,
+          "frame_ahead_trigger": 2.53
         },
         {
-          "word": "a",
-          "clean_word": "a",
-          "phonemes": "\u02c8e\u026a",
-          "start": 2.606,
-          "end": 2.73,
-          "duration": 0.124,
-          "frame_ahead_trigger": 2.566
+          "word": "doomed;",
+          "clean_word": "doomed",
+          "phonemes": "d\u02c8u\u02d0md",
+          "start": 2.747,
+          "end": 3.094,
+          "duration": 0.347,
+          "frame_ahead_trigger": 2.707
         },
         {
-          "word": "recipe",
-          "clean_word": "recipe",
-          "phonemes": "\u0279\u02c8\u025bs\u1d7bp\u02cci\u02d0",
-          "start": 2.73,
-          "end": 3.235,
-          "duration": 0.505,
-          "frame_ahead_trigger": 2.69
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 3.094,
+          "end": 3.209,
+          "duration": 0.116,
+          "frame_ahead_trigger": 3.054
         },
         {
-          "word": "for",
-          "clean_word": "for",
-          "phonemes": "f\u0254\u02d0\u0279",
-          "start": 3.235,
-          "end": 3.47,
+          "word": "U-Net",
+          "clean_word": "unet",
+          "phonemes": "j\u02c8u\u02d0 n\u02c8\u025bt",
+          "start": 3.209,
+          "end": 3.71,
+          "duration": 0.501,
+          "frame_ahead_trigger": 3.169
+        },
+        {
+          "word": "predicts",
+          "clean_word": "predicts",
+          "phonemes": "p\u0279\u026ad\u02c8\u026akts",
+          "start": 3.71,
+          "end": 4.195,
+          "duration": 0.485,
+          "frame_ahead_trigger": 3.67
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 4.195,
+          "end": 4.365,
+          "duration": 0.17,
+          "frame_ahead_trigger": 4.155
+        },
+        {
+          "word": "noise",
+          "clean_word": "noise",
+          "phonemes": "n\u02c8\u0254\u026az",
+          "start": 4.365,
+          "end": 4.6,
           "duration": 0.235,
-          "frame_ahead_trigger": 3.195
+          "frame_ahead_trigger": 4.325
         },
         {
-          "word": "absolute",
-          "clean_word": "absolute",
-          "phonemes": "\u02c8\u00e6bs\u0259l\u02ccu\u02d0t",
-          "start": 3.47,
-          "end": 4.14,
-          "duration": 0.67,
-          "frame_ahead_trigger": 3.43
+          "word": "vector",
+          "clean_word": "vector",
+          "phonemes": "v\u02c8\u025bkt\u025a",
+          "start": 4.6,
+          "end": 4.96,
+          "duration": 0.36,
+          "frame_ahead_trigger": 4.56
         },
         {
-          "word": "visual",
-          "clean_word": "visual",
-          "phonemes": "v\u02c8\u026a\u0292u\u02d0\u0259l",
-          "start": 4.14,
-          "end": 4.495,
-          "duration": 0.355,
-          "frame_ahead_trigger": 4.1
+          "word": "added",
+          "clean_word": "added",
+          "phonemes": "\u02c8\u00e6d\u1d7bd",
+          "start": 4.96,
+          "end": 5.245,
+          "duration": 0.285,
+          "frame_ahead_trigger": 4.92
         },
         {
-          "word": "catastrophe.",
-          "clean_word": "catastrophe",
-          "phonemes": "k\u0250t\u02c8\u00e6st\u0279\u0259fi",
-          "start": 4.495,
-          "end": 5.155,
-          "duration": 0.66,
-          "frame_ahead_trigger": 4.455
+          "word": "instead.",
+          "clean_word": "instead",
+          "phonemes": "\u026anst\u02c8\u025bd",
+          "start": 5.245,
+          "end": 5.695,
+          "duration": 0.45,
+          "frame_ahead_trigger": 5.205
         }
       ],
-      "audio_duration": 5.27,
-      "slot_duration": 5.42
+      "audio_duration": 5.82,
+      "slot_duration": 5.97
     },
     {
       "beat_id": 2,
-      "text": "The bottleneck is simple: predict the image directly and you're fighting an infinite, high-dimensional probability wall.",
-      "visual_focus": "A wall of dense Gaussian noise blocks a clear image behind it.",
+      "text": "The villain is signal entropy: trying to learn the identity map causes the model to collapse into blurry, meaningless pixel averages.",
+      "visual_focus": "A heat map showing a crumbling, low-fidelity reconstruction.",
       "highlight_words": {
-        "high-dimensional": "#EF4444"
+        "signal entropy": "#EF4444",
+        "blurry": "#EF4444"
       },
       "svo_action": {
-        "subject": "Direct Prediction Model",
-        "action_verb": "stalls",
-        "direct_object": "probability_density_manifold",
-        "anchor_word": "wall",
-        "semantic_role": "agent_action"
+        "subject": "Signal Entropy",
+        "action_verb": "degrades",
+        "direct_object": "latent manifold",
+        "anchor_word": "entropy",
+        "semantic_role": "state_transition"
       },
       "visual_blueprint": {
-        "layout": "barrier_separation",
-        "title": "THE HIGH-DIMENSIONAL WALL",
-        "sub": "Mapping noise to clean image space",
+        "layout": "optimization_landscape",
+        "title": "ENTROPY BOTTLENECK",
+        "sub": "Collapse of learning objective stability",
         "accent_color": "#EF4444",
         "params": {
-          "stream_a_label": "Gaussian Noise Input",
-          "stream_b_label": "Target Image Manifold",
-          "barrier_label": "Prediction Bottleneck",
-          "barrier_sub": "O(N^2) complexity mapping"
+          "landscape_title": "Variational Bound Surface",
+          "optima_label": "Collapsed State"
         }
       },
       "thriller_role": "villain_bottleneck",
       "act": 2,
       "motif_type": "visual_composition",
       "motif_params": {
-        "layout": "barrier_separation",
-        "title": "THE HIGH-DIMENSIONAL WALL",
-        "sub": "Mapping noise to clean image space",
+        "layout": "optimization_landscape",
+        "title": "ENTROPY BOTTLENECK",
+        "sub": "Collapse of learning objective stability",
         "accent_color": "#EF4444",
-        "stream_a_label": "Gaussian Noise Input",
-        "stream_b_label": "Target Image Manifold",
-        "barrier_label": "Prediction Bottleneck",
-        "barrier_sub": "O(N^2) complexity mapping"
+        "landscape_title": "Variational Bound Surface",
+        "optima_label": "Collapsed State"
       },
       "kinetic_action": "blueprint_transform",
-      "start": 5.42,
-      "end": 11.54,
-      "duration": 6.12,
+      "start": 5.97,
+      "end": 12.8,
+      "duration": 6.83,
       "word_timings": [
         {
           "word": "The",
           "clean_word": "the",
           "phonemes": "\u00f0\u0259",
-          "start": 5.429,
-          "end": 5.504,
+          "start": 5.984,
+          "end": 6.059,
           "duration": 0.075,
-          "frame_ahead_trigger": 5.539
+          "frame_ahead_trigger": 6.094
         },
         {
-          "word": "bottleneck",
-          "clean_word": "bottleneck",
-          "phonemes": "b\u02c8\u0251\u02d0t\u0259ln\u02cc\u025bk",
-          "start": 5.504,
-          "end": 6.124,
-          "duration": 0.62,
-          "frame_ahead_trigger": 5.614
+          "word": "villain",
+          "clean_word": "villain",
+          "phonemes": "v\u02c8\u026al\u0259n",
+          "start": 6.059,
+          "end": 6.469,
+          "duration": 0.41,
+          "frame_ahead_trigger": 6.169
         },
         {
           "word": "is",
           "clean_word": "is",
           "phonemes": "\u026az",
-          "start": 6.124,
-          "end": 6.234,
-          "duration": 0.11,
-          "frame_ahead_trigger": 6.234
+          "start": 6.469,
+          "end": 6.584,
+          "duration": 0.115,
+          "frame_ahead_trigger": 6.579
         },
         {
-          "word": "simple:",
-          "clean_word": "simple",
-          "phonemes": "s\u02c8\u026amp\u0259l",
-          "start": 6.234,
-          "end": 6.675,
-          "duration": 0.44,
-          "frame_ahead_trigger": 6.344
+          "word": "signal",
+          "clean_word": "signal",
+          "phonemes": "s\u02c8\u026a\u0261n\u0259l",
+          "start": 6.584,
+          "end": 6.899,
+          "duration": 0.315,
+          "frame_ahead_trigger": 6.694
         },
         {
-          "word": "predict",
-          "clean_word": "predict",
-          "phonemes": "p\u0279\u026ad\u02c8\u026akt",
-          "start": 6.675,
-          "end": 7.049,
-          "duration": 0.375,
-          "frame_ahead_trigger": 6.785
+          "word": "entropy:",
+          "clean_word": "entropy",
+          "phonemes": "\u02c8\u025bnt\u0279\u0259pi",
+          "start": 6.899,
+          "end": 7.388,
+          "duration": 0.489,
+          "frame_ahead_trigger": 7.009
+        },
+        {
+          "word": "trying",
+          "clean_word": "trying",
+          "phonemes": "t\u0279\u02c8a\u026a\u026a\u014b",
+          "start": 7.388,
+          "end": 7.744,
+          "duration": 0.356,
+          "frame_ahead_trigger": 7.498
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 7.744,
+          "end": 7.994,
+          "duration": 0.25,
+          "frame_ahead_trigger": 7.854
+        },
+        {
+          "word": "learn",
+          "clean_word": "learn",
+          "phonemes": "l\u02c8\u025c\u02d0n",
+          "start": 7.994,
+          "end": 8.334,
+          "duration": 0.34,
+          "frame_ahead_trigger": 8.104
         },
         {
           "word": "the",
           "clean_word": "the",
           "phonemes": "\u00f0\u0259",
-          "start": 7.049,
-          "end": 7.244,
-          "duration": 0.195,
-          "frame_ahead_trigger": 7.159
+          "start": 8.334,
+          "end": 8.343,
+          "duration": 0.009,
+          "frame_ahead_trigger": 8.444
         },
         {
-          "word": "image",
-          "clean_word": "image",
-          "phonemes": "\u02c8\u026am\u026ad\u0292",
-          "start": 7.244,
-          "end": 7.599,
-          "duration": 0.355,
-          "frame_ahead_trigger": 7.354
+          "word": "identity",
+          "clean_word": "identity",
+          "phonemes": "a\u026ad\u02c8\u025bnt\u1d7b\u027ei",
+          "start": 8.343,
+          "end": 8.889,
+          "duration": 0.546,
+          "frame_ahead_trigger": 8.453
         },
         {
-          "word": "directly",
-          "clean_word": "directly",
-          "phonemes": "d\u1d7b\u0279\u02c8\u025bktli",
-          "start": 7.599,
-          "end": 8.009,
-          "duration": 0.41,
-          "frame_ahead_trigger": 7.709
-        },
-        {
-          "word": "and",
-          "clean_word": "and",
-          "phonemes": "\u00e6nd",
-          "start": 8.009,
-          "end": 8.26,
-          "duration": 0.25,
-          "frame_ahead_trigger": 8.119
-        },
-        {
-          "word": "you're",
-          "clean_word": "youre",
-          "phonemes": "j\u02c8\u0254\u02d0\u0279",
-          "start": 8.26,
-          "end": 8.519,
+          "word": "map",
+          "clean_word": "map",
+          "phonemes": "m\u02c8\u00e6p",
+          "start": 8.889,
+          "end": 9.149,
           "duration": 0.26,
-          "frame_ahead_trigger": 8.37
+          "frame_ahead_trigger": 8.999
         },
         {
-          "word": "fighting",
-          "clean_word": "fighting",
-          "phonemes": "f\u02c8a\u026a\u027e\u026a\u014b",
-          "start": 8.519,
-          "end": 8.944,
-          "duration": 0.425,
-          "frame_ahead_trigger": 8.629
+          "word": "causes",
+          "clean_word": "causes",
+          "phonemes": "k\u02c8\u0254\u02d0z\u1d7bz",
+          "start": 9.149,
+          "end": 9.569,
+          "duration": 0.42,
+          "frame_ahead_trigger": 9.259
         },
         {
-          "word": "an",
-          "clean_word": "an",
-          "phonemes": "\u00e6n",
-          "start": 8.944,
-          "end": 9.014,
-          "duration": 0.07,
-          "frame_ahead_trigger": 9.054
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 9.569,
+          "end": 9.654,
+          "duration": 0.085,
+          "frame_ahead_trigger": 9.679
         },
         {
-          "word": "infinite,",
-          "clean_word": "infinite",
-          "phonemes": "\u02c8\u026anf\u026an\u0259t",
-          "start": 9.014,
-          "end": 9.509,
-          "duration": 0.495,
-          "frame_ahead_trigger": 9.124
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 9.654,
+          "end": 10.074,
+          "duration": 0.42,
+          "frame_ahead_trigger": 9.764
         },
         {
-          "word": "high-dimensional",
-          "clean_word": "highdimensional",
-          "phonemes": "h\u02c8a\u026ad\u1d7bm\u02cc\u025bn\u0283\u0259n\u0259l",
-          "start": 9.509,
-          "end": 10.339,
-          "duration": 0.83,
-          "frame_ahead_trigger": 9.619
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 10.074,
+          "end": 10.209,
+          "duration": 0.135,
+          "frame_ahead_trigger": 10.184
         },
         {
-          "word": "probability",
-          "clean_word": "probability",
-          "phonemes": "p\u0279\u02cc\u0251\u02d0b\u0259b\u02c8\u026al\u1d7b\u027ei",
-          "start": 10.339,
-          "end": 11.159,
-          "duration": 0.82,
-          "frame_ahead_trigger": 10.449
+          "word": "collapse",
+          "clean_word": "collapse",
+          "phonemes": "k\u0259l\u02c8\u00e6ps",
+          "start": 10.209,
+          "end": 10.584,
+          "duration": 0.375,
+          "frame_ahead_trigger": 10.319
         },
         {
-          "word": "wall.",
-          "clean_word": "wall",
-          "phonemes": "w\u02c8\u0254\u02d0l",
-          "start": 11.159,
-          "end": 11.429,
-          "duration": 0.27,
-          "frame_ahead_trigger": 11.269
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 10.584,
+          "end": 10.984,
+          "duration": 0.4,
+          "frame_ahead_trigger": 10.694
+        },
+        {
+          "word": "blurry,",
+          "clean_word": "blurry",
+          "phonemes": "bl\u02c8\u025c\u02d0\u0279i",
+          "start": 10.984,
+          "end": 11.199,
+          "duration": 0.215,
+          "frame_ahead_trigger": 11.094
+        },
+        {
+          "word": "meaningless",
+          "clean_word": "meaningless",
+          "phonemes": "m\u02c8i\u02d0n\u026a\u014bl\u0259s",
+          "start": 11.199,
+          "end": 11.759,
+          "duration": 0.56,
+          "frame_ahead_trigger": 11.309
+        },
+        {
+          "word": "pixel",
+          "clean_word": "pixel",
+          "phonemes": "p\u02c8\u026aks\u0259l",
+          "start": 11.759,
+          "end": 12.284,
+          "duration": 0.525,
+          "frame_ahead_trigger": 11.869
+        },
+        {
+          "word": "averages.",
+          "clean_word": "averages",
+          "phonemes": "\u02c8\u00e6v\u0279\u026ad\u0292\u1d7bz",
+          "start": 12.284,
+          "end": 12.724,
+          "duration": 0.44,
+          "frame_ahead_trigger": 12.394
         }
       ],
-      "audio_duration": 6.12,
-      "slot_duration": 6.27
+      "audio_duration": 6.83,
+      "slot_duration": 6.98
     },
     {
       "beat_id": 3,
-      "text": "Diffusion turns this chaotic task into a game of subtraction by predicting the noise vector epsilon instead.",
-      "visual_focus": "A filter subtracting blue noise patterns from a grey image to reveal structure.",
+      "text": "The pivot? A U-Net that ingests images and projects them into multi-scale feature maps, preserving spatial hierarchy via skip connections.",
+      "visual_focus": "U-Net architecture showing the downsampling path meeting the skip connections.",
       "highlight_words": {
-        "noise vector": "#34D399"
+        "skip connections": "#34D399"
       },
       "svo_action": {
-        "subject": "U-Net",
-        "action_verb": "isolates",
-        "direct_object": "epsilon_noise_vector",
-        "anchor_word": "subtracting",
-        "semantic_role": "state_transition"
+        "subject": "Skip Connections",
+        "action_verb": "bridge",
+        "direct_object": "hierarchical feature maps",
+        "anchor_word": "connections",
+        "semantic_role": "agent_action"
       },
       "visual_blueprint": {
         "layout": "paper_figure",
         "title": "DDPM ARCHITECTURE",
-        "sub": "A filter subtracting blue noise patterns from a grey image to rev",
+        "sub": "U-Net architecture showing the downsampling path meeting the skip",
         "params": {
-          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_1_interp_coarse_to_fine_jpg_small.svg",
-          "image_path": null,
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_1_pgm_diagram_xarrow_small.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_1_pgm_diagram_xarrow_small.png",
           "arxiv_id": "2006.11239",
           "title": "DDPM ARCHITECTURE",
-          "sub": "A filter subtracting blue noise patterns from a grey image to rev",
+          "sub": "U-Net architecture showing the downsampling path meeting the skip",
           "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
-          "caption": "Interp Coarse To Fine Jpg Small",
+          "caption": "Pgm Diagram Xarrow Small",
           "preferred_renderer": "vector"
         }
       },
@@ -423,437 +467,481 @@
       "act": 3,
       "motif_type": "paper_figure",
       "motif_params": {
-        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_1_interp_coarse_to_fine_jpg_small.svg",
-        "image_path": null,
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_1_pgm_diagram_xarrow_small.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_1_pgm_diagram_xarrow_small.png",
         "arxiv_id": "2006.11239",
         "title": "DDPM ARCHITECTURE",
-        "sub": "A filter subtracting blue noise patterns from a grey image to rev",
+        "sub": "U-Net architecture showing the downsampling path meeting the skip",
         "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
-        "caption": "Interp Coarse To Fine Jpg Small",
+        "caption": "Pgm Diagram Xarrow Small",
         "preferred_renderer": "vector"
       },
       "kinetic_action": "figure_scan",
-      "start": 11.69,
-      "end": 17.9,
-      "duration": 6.21,
-      "word_timings": [
-        {
-          "word": "Diffusion",
-          "clean_word": "diffusion",
-          "phonemes": "d\u1d7bfj\u02c8u\u02d0\u0292\u0259n",
-          "start": 11.702,
-          "end": 12.207,
-          "duration": 0.505,
-          "frame_ahead_trigger": 11.962
-        },
-        {
-          "word": "turns",
-          "clean_word": "turns",
-          "phonemes": "t\u02c8\u025c\u02d0nz",
-          "start": 12.207,
-          "end": 12.682,
-          "duration": 0.475,
-          "frame_ahead_trigger": 12.467
-        },
-        {
-          "word": "this",
-          "clean_word": "this",
-          "phonemes": "\u00f0\u02c8\u026as",
-          "start": 12.682,
-          "end": 12.927,
-          "duration": 0.245,
-          "frame_ahead_trigger": 12.942
-        },
-        {
-          "word": "chaotic",
-          "clean_word": "chaotic",
-          "phonemes": "ke\u026a\u02c8\u0251\u02d0\u027e\u026ak",
-          "start": 12.927,
-          "end": 13.302,
-          "duration": 0.375,
-          "frame_ahead_trigger": 13.187
-        },
-        {
-          "word": "task",
-          "clean_word": "task",
-          "phonemes": "t\u02c8\u00e6sk",
-          "start": 13.302,
-          "end": 13.682,
-          "duration": 0.38,
-          "frame_ahead_trigger": 13.562
-        },
-        {
-          "word": "into",
-          "clean_word": "into",
-          "phonemes": "\u02cc\u026ant\u028a",
-          "start": 13.682,
-          "end": 14.002,
-          "duration": 0.32,
-          "frame_ahead_trigger": 13.942
-        },
-        {
-          "word": "a",
-          "clean_word": "a",
-          "phonemes": "\u02c8e\u026a",
-          "start": 14.002,
-          "end": 14.167,
-          "duration": 0.165,
-          "frame_ahead_trigger": 14.262
-        },
-        {
-          "word": "game",
-          "clean_word": "game",
-          "phonemes": "\u0261\u02c8e\u026am",
-          "start": 14.167,
-          "end": 14.487,
-          "duration": 0.32,
-          "frame_ahead_trigger": 14.427
-        },
-        {
-          "word": "of",
-          "clean_word": "of",
-          "phonemes": "\u028cv",
-          "start": 14.487,
-          "end": 14.557,
-          "duration": 0.07,
-          "frame_ahead_trigger": 14.747
-        },
-        {
-          "word": "subtraction",
-          "clean_word": "subtraction",
-          "phonemes": "s\u028cbt\u0279\u02c8\u00e6k\u0283\u0259n",
-          "start": 14.557,
-          "end": 15.317,
-          "duration": 0.76,
-          "frame_ahead_trigger": 14.817
-        },
-        {
-          "word": "by",
-          "clean_word": "by",
-          "phonemes": "b\u02c8a\u026a",
-          "start": 15.317,
-          "end": 15.472,
-          "duration": 0.155,
-          "frame_ahead_trigger": 15.577
-        },
-        {
-          "word": "predicting",
-          "clean_word": "predicting",
-          "phonemes": "p\u0279\u026ad\u02c8\u026akt\u026a\u014b",
-          "start": 15.472,
-          "end": 15.957,
-          "duration": 0.485,
-          "frame_ahead_trigger": 15.732
-        },
-        {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 15.957,
-          "end": 16.13,
-          "duration": 0.173,
-          "frame_ahead_trigger": 16.217
-        },
-        {
-          "word": "noise",
-          "clean_word": "noise",
-          "phonemes": "n\u02c8\u0254\u026az",
-          "start": 16.13,
-          "end": 16.372,
-          "duration": 0.242,
-          "frame_ahead_trigger": 16.39
-        },
-        {
-          "word": "vector",
-          "clean_word": "vector",
-          "phonemes": "v\u02c8\u025bkt\u025a",
-          "start": 16.372,
-          "end": 16.707,
-          "duration": 0.335,
-          "frame_ahead_trigger": 16.632
-        },
-        {
-          "word": "epsilon",
-          "clean_word": "epsilon",
-          "phonemes": "\u02c8\u025bps\u026al\u02cc\u0251\u02d0n",
-          "start": 16.707,
-          "end": 17.427,
-          "duration": 0.72,
-          "frame_ahead_trigger": 16.967
-        },
-        {
-          "word": "instead.",
-          "clean_word": "instead",
-          "phonemes": "\u026anst\u02c8\u025bd",
-          "start": 17.427,
-          "end": 17.762,
-          "duration": 0.335,
-          "frame_ahead_trigger": 17.687
-        }
-      ],
-      "audio_duration": 6.21,
-      "slot_duration": 6.36
-    },
-    {
-      "beat_id": 4,
-      "text": "The U-Net architecture leverages time-step embeddings and skip connections to maintain structural consistency across every scale.",
-      "visual_focus": "Deep skip-connection arcs highlighting persistent features between encoder and decoder layers.",
-      "highlight_words": {
-        "skip connections": "#38BDF8"
-      },
-      "svo_action": {
-        "subject": "Skip Connection",
-        "action_verb": "propagates",
-        "direct_object": "high_frequency_spatial_features",
-        "anchor_word": "consistency",
-        "semantic_role": "agent_action"
-      },
-      "visual_blueprint": {
-        "layout": "chalkboard_code_block",
-        "title": "KERNEL CODE: DDPM: DENOISING DI",
-        "sub": "Deep skip-connection arcs highlighting persistent features betwee",
-        "params": {
-          "title": "KERNEL CODE: DDPM: DENOISING DI",
-          "sub": "Deep skip-connection arcs highlighting persistent features betwee",
-          "filename": "denoising_kernel.py",
-          "language": "python",
-          "lines": [
-            "def denoise_step(x_t, t):",
-            "# Predict noise epsilon",
-            "noise = unet(x_t, t)",
-            "# Iterative refinement",
-            "x_prev = calculate_step(x_t, noise)"
-          ],
-          "highlight_lines": [
-            2,
-            3
-          ],
-          "trace_register": "\u26a1 EPSILON NOISE PREDICTION PATH",
-          "delta_badge": "Iterative denoising via score matching"
-        }
-      },
-      "thriller_role": "technical_secret_sauce",
-      "act": 3,
-      "motif_type": "chalkboard_code_block",
-      "kinetic_action": "pulse",
-      "motif_params": {
-        "title": "KERNEL CODE: DDPM: DENOISING DI",
-        "sub": "Deep skip-connection arcs highlighting persistent features betwee",
-        "filename": "denoising_kernel.py",
-        "language": "python",
-        "lines": [
-          "def denoise_step(x_t, t):",
-          "# Predict noise epsilon",
-          "noise = unet(x_t, t)",
-          "# Iterative refinement",
-          "x_prev = calculate_step(x_t, noise)"
-        ],
-        "highlight_lines": [
-          2,
-          3
-        ],
-        "trace_register": "\u26a1 EPSILON NOISE PREDICTION PATH",
-        "delta_badge": "Iterative denoising via score matching"
-      },
-      "start": 18.05,
-      "end": 25.6,
-      "duration": 7.55,
+      "start": 12.95,
+      "end": 20.97,
+      "duration": 8.02,
       "word_timings": [
         {
           "word": "The",
           "clean_word": "the",
           "phonemes": "\u00f0\u0259",
-          "start": 18.06,
-          "end": 18.25,
-          "duration": 0.19,
-          "frame_ahead_trigger": 18.47
+          "start": 12.961,
+          "end": 13.041,
+          "duration": 0.08,
+          "frame_ahead_trigger": 13.221
+        },
+        {
+          "word": "pivot?",
+          "clean_word": "pivot",
+          "phonemes": "p\u02c8\u026av\u0259t",
+          "start": 13.041,
+          "end": 13.424,
+          "duration": 0.383,
+          "frame_ahead_trigger": 13.301
+        },
+        {
+          "word": "A",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 13.424,
+          "end": 13.676,
+          "duration": 0.252,
+          "frame_ahead_trigger": 13.684
         },
         {
           "word": "U-Net",
           "clean_word": "unet",
           "phonemes": "j\u02c8u\u02d0 n\u02c8\u025bt",
-          "start": 18.25,
-          "end": 18.7,
-          "duration": 0.45,
-          "frame_ahead_trigger": 18.66
+          "start": 13.676,
+          "end": 14.166,
+          "duration": 0.49,
+          "frame_ahead_trigger": 13.936
         },
         {
-          "word": "architecture",
-          "clean_word": "architecture",
-          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025a",
-          "start": 18.7,
-          "end": 19.455,
-          "duration": 0.755,
-          "frame_ahead_trigger": 19.11
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 14.166,
+          "end": 14.361,
+          "duration": 0.195,
+          "frame_ahead_trigger": 14.426
         },
         {
-          "word": "leverages",
-          "clean_word": "leverages",
-          "phonemes": "l\u02c8\u025bv\u025a\u0279\u026ad\u0292\u1d7bz",
-          "start": 19.455,
-          "end": 20.185,
-          "duration": 0.73,
-          "frame_ahead_trigger": 19.865
+          "word": "ingests",
+          "clean_word": "ingests",
+          "phonemes": "\u026and\u0292\u02c8\u025bsts",
+          "start": 14.361,
+          "end": 14.851,
+          "duration": 0.49,
+          "frame_ahead_trigger": 14.621
         },
         {
-          "word": "time-step",
-          "clean_word": "timestep",
-          "phonemes": "t\u02c8a\u026amst\u025bp",
-          "start": 20.185,
-          "end": 20.64,
-          "duration": 0.455,
-          "frame_ahead_trigger": 20.595
-        },
-        {
-          "word": "embeddings",
-          "clean_word": "embeddings",
-          "phonemes": "\u025bmb\u02c8\u025bd\u026a\u014bz",
-          "start": 20.64,
-          "end": 21.27,
-          "duration": 0.63,
-          "frame_ahead_trigger": 21.05
+          "word": "images",
+          "clean_word": "images",
+          "phonemes": "\u02c8\u026am\u026ad\u0292\u1d7bz",
+          "start": 14.851,
+          "end": 15.341,
+          "duration": 0.49,
+          "frame_ahead_trigger": 15.111
         },
         {
           "word": "and",
           "clean_word": "and",
           "phonemes": "\u00e6nd",
-          "start": 21.27,
-          "end": 21.39,
-          "duration": 0.12,
-          "frame_ahead_trigger": 21.68
+          "start": 15.341,
+          "end": 15.526,
+          "duration": 0.185,
+          "frame_ahead_trigger": 15.601
+        },
+        {
+          "word": "projects",
+          "clean_word": "projects",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0d\u0292\u025bkts",
+          "start": 15.526,
+          "end": 16.096,
+          "duration": 0.57,
+          "frame_ahead_trigger": 15.786
+        },
+        {
+          "word": "them",
+          "clean_word": "them",
+          "phonemes": "\u00f0\u02cc\u025bm",
+          "start": 16.096,
+          "end": 16.331,
+          "duration": 0.235,
+          "frame_ahead_trigger": 16.356
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 16.331,
+          "end": 16.571,
+          "duration": 0.24,
+          "frame_ahead_trigger": 16.591
+        },
+        {
+          "word": "multi-scale",
+          "clean_word": "multiscale",
+          "phonemes": "m\u02cc\u028clt\u026ask\u02c8e\u026al",
+          "start": 16.571,
+          "end": 17.336,
+          "duration": 0.765,
+          "frame_ahead_trigger": 16.831
+        },
+        {
+          "word": "feature",
+          "clean_word": "feature",
+          "phonemes": "f\u02c8i\u02d0t\u0283\u025a",
+          "start": 17.336,
+          "end": 17.746,
+          "duration": 0.41,
+          "frame_ahead_trigger": 17.596
+        },
+        {
+          "word": "maps,",
+          "clean_word": "maps",
+          "phonemes": "m\u02c8\u00e6ps",
+          "start": 17.746,
+          "end": 18.054,
+          "duration": 0.309,
+          "frame_ahead_trigger": 18.006
+        },
+        {
+          "word": "preserving",
+          "clean_word": "preserving",
+          "phonemes": "p\u0279\u026az\u02c8\u025c\u02d0v\u026a\u014b",
+          "start": 18.054,
+          "end": 18.666,
+          "duration": 0.611,
+          "frame_ahead_trigger": 18.314
+        },
+        {
+          "word": "spatial",
+          "clean_word": "spatial",
+          "phonemes": "sp\u02c8e\u026a\u0283\u0259l",
+          "start": 18.666,
+          "end": 19.126,
+          "duration": 0.46,
+          "frame_ahead_trigger": 18.926
+        },
+        {
+          "word": "hierarchy",
+          "clean_word": "hierarchy",
+          "phonemes": "h\u02c8a\u026a\u025a\u0279\u0251\u02d0\u0279ki",
+          "start": 19.126,
+          "end": 19.696,
+          "duration": 0.57,
+          "frame_ahead_trigger": 19.386
+        },
+        {
+          "word": "via",
+          "clean_word": "via",
+          "phonemes": "v\u02c8a\u026a\u0259",
+          "start": 19.696,
+          "end": 20.071,
+          "duration": 0.375,
+          "frame_ahead_trigger": 19.956
         },
         {
           "word": "skip",
           "clean_word": "skip",
           "phonemes": "sk\u02c8\u026ap",
-          "start": 21.39,
-          "end": 21.625,
-          "duration": 0.235,
-          "frame_ahead_trigger": 21.8
+          "start": 20.071,
+          "end": 20.381,
+          "duration": 0.31,
+          "frame_ahead_trigger": 20.331
         },
         {
-          "word": "connections",
+          "word": "connections.",
           "clean_word": "connections",
           "phonemes": "k\u0259n\u02c8\u025bk\u0283\u0259nz",
-          "start": 21.625,
-          "end": 22.275,
-          "duration": 0.65,
-          "frame_ahead_trigger": 22.035
+          "start": 20.381,
+          "end": 20.891,
+          "duration": 0.51,
+          "frame_ahead_trigger": 20.641
+        }
+      ],
+      "audio_duration": 8.02,
+      "slot_duration": 8.17
+    },
+    {
+      "beat_id": 4,
+      "text": "Secret sauce: time-step embeddings inject the noise schedule into every layer, gating the denoising intensity across different stochastic stages.",
+      "visual_focus": "Time-step labels being injected as bias vectors into hidden layers.",
+      "highlight_words": {
+        "time-step embeddings": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Time-step Embeddings",
+        "action_verb": "modulate",
+        "direct_object": "denoising intensity",
+        "anchor_word": "embeddings",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "pipeline_stages",
+        "title": "STOCHASTIC GATING",
+        "sub": "Temporal guidance injection",
+        "accent_color": "#F59E0B",
+        "params": {
+          "stage_1_label": "Noise Schedule",
+          "stage_1_sub": "T=0 to T=1000",
+          "stage_2_label": "Injection",
+          "stage_2_sub": "Layer-wise Bias",
+          "stage_3_label": "Output",
+          "stage_3_sub": "Epsilon Prediction"
+        }
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "pipeline_stages",
+        "title": "STOCHASTIC GATING",
+        "sub": "Temporal guidance injection",
+        "accent_color": "#F59E0B",
+        "stage_1_label": "Noise Schedule",
+        "stage_1_sub": "T=0 to T=1000",
+        "stage_2_label": "Injection",
+        "stage_2_sub": "Layer-wise Bias",
+        "stage_3_label": "Output",
+        "stage_3_sub": "Epsilon Prediction"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 21.12,
+      "end": 29.14,
+      "duration": 8.02,
+      "word_timings": [
+        {
+          "word": "Secret",
+          "clean_word": "secret",
+          "phonemes": "s\u02c8i\u02d0k\u0279\u1d7bt",
+          "start": 21.157,
+          "end": 21.542,
+          "duration": 0.385,
+          "frame_ahead_trigger": 21.567
         },
         {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 22.275,
-          "end": 22.51,
-          "duration": 0.235,
-          "frame_ahead_trigger": 22.685
+          "word": "sauce:",
+          "clean_word": "sauce",
+          "phonemes": "s\u02c8\u0254\u02d0s",
+          "start": 21.542,
+          "end": 21.929,
+          "duration": 0.387,
+          "frame_ahead_trigger": 21.952
         },
         {
-          "word": "maintain",
-          "clean_word": "maintain",
-          "phonemes": "me\u026ant\u02c8e\u026an",
-          "start": 22.51,
+          "word": "time-step",
+          "clean_word": "timestep",
+          "phonemes": "t\u02c8a\u026amst\u025bp",
+          "start": 21.929,
+          "end": 22.572,
+          "duration": 0.643,
+          "frame_ahead_trigger": 22.339
+        },
+        {
+          "word": "embeddings",
+          "clean_word": "embeddings",
+          "phonemes": "\u025bmb\u02c8\u025bd\u026a\u014bz",
+          "start": 22.572,
           "end": 22.987,
-          "duration": 0.477,
-          "frame_ahead_trigger": 22.92
+          "duration": 0.415,
+          "frame_ahead_trigger": 22.982
         },
         {
-          "word": "structural",
-          "clean_word": "structural",
-          "phonemes": "st\u0279\u02c8\u028ckt\u0283\u025a\u0279\u0259l",
+          "word": "inject",
+          "clean_word": "inject",
+          "phonemes": "\u026and\u0292\u02c8\u025bkt",
           "start": 22.987,
-          "end": 23.77,
-          "duration": 0.783,
+          "end": 23.437,
+          "duration": 0.45,
           "frame_ahead_trigger": 23.397
         },
         {
-          "word": "consistency",
-          "clean_word": "consistency",
-          "phonemes": "k\u0259ns\u02c8\u026ast\u0259nsi",
-          "start": 23.77,
-          "end": 24.505,
-          "duration": 0.735,
-          "frame_ahead_trigger": 24.18
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 23.437,
+          "end": 23.557,
+          "duration": 0.12,
+          "frame_ahead_trigger": 23.847
         },
         {
-          "word": "across",
-          "clean_word": "across",
-          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
-          "start": 24.505,
-          "end": 24.865,
-          "duration": 0.36,
-          "frame_ahead_trigger": 24.915
+          "word": "noise",
+          "clean_word": "noise",
+          "phonemes": "n\u02c8\u0254\u026az",
+          "start": 23.557,
+          "end": 23.907,
+          "duration": 0.35,
+          "frame_ahead_trigger": 23.967
+        },
+        {
+          "word": "schedule",
+          "clean_word": "schedule",
+          "phonemes": "sk\u02c8\u025bd\u0292u\u02d0l",
+          "start": 23.907,
+          "end": 24.477,
+          "duration": 0.57,
+          "frame_ahead_trigger": 24.317
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 24.477,
+          "end": 24.757,
+          "duration": 0.28,
+          "frame_ahead_trigger": 24.887
         },
         {
           "word": "every",
           "clean_word": "every",
           "phonemes": "\u02c8\u025bv\u0279i",
-          "start": 24.865,
-          "end": 25.145,
-          "duration": 0.28,
-          "frame_ahead_trigger": 25.275
+          "start": 24.757,
+          "end": 25.002,
+          "duration": 0.245,
+          "frame_ahead_trigger": 25.167
         },
         {
-          "word": "scale.",
-          "clean_word": "scale",
-          "phonemes": "sk\u02c8e\u026al",
-          "start": 25.145,
-          "end": 25.48,
-          "duration": 0.335,
-          "frame_ahead_trigger": 25.555
+          "word": "layer,",
+          "clean_word": "layer",
+          "phonemes": "l\u02c8e\u026a\u025a",
+          "start": 25.002,
+          "end": 25.315,
+          "duration": 0.313,
+          "frame_ahead_trigger": 25.412
+        },
+        {
+          "word": "gating",
+          "clean_word": "gating",
+          "phonemes": "\u0261\u02c8e\u026a\u027e\u026a\u014b",
+          "start": 25.315,
+          "end": 25.797,
+          "duration": 0.482,
+          "frame_ahead_trigger": 25.725
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 25.797,
+          "end": 25.849,
+          "duration": 0.052,
+          "frame_ahead_trigger": 26.207
+        },
+        {
+          "word": "denoising",
+          "clean_word": "denoising",
+          "phonemes": "d\u1d7bn\u02c8\u0254\u026as\u026a\u014b",
+          "start": 25.849,
+          "end": 26.277,
+          "duration": 0.428,
+          "frame_ahead_trigger": 26.259
+        },
+        {
+          "word": "intensity",
+          "clean_word": "intensity",
+          "phonemes": "\u026ant\u02c8\u025bns\u1d7b\u027ei",
+          "start": 26.277,
+          "end": 27.017,
+          "duration": 0.74,
+          "frame_ahead_trigger": 26.687
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 27.017,
+          "end": 27.347,
+          "duration": 0.33,
+          "frame_ahead_trigger": 27.427
+        },
+        {
+          "word": "different",
+          "clean_word": "different",
+          "phonemes": "d\u02c8\u026af\u0279\u0259nt",
+          "start": 27.347,
+          "end": 27.907,
+          "duration": 0.56,
+          "frame_ahead_trigger": 27.757
+        },
+        {
+          "word": "stochastic",
+          "clean_word": "stochastic",
+          "phonemes": "st\u0259t\u0283\u02c8\u00e6st\u026ak",
+          "start": 27.907,
+          "end": 28.477,
+          "duration": 0.57,
+          "frame_ahead_trigger": 28.317
+        },
+        {
+          "word": "stages.",
+          "clean_word": "stages",
+          "phonemes": "st\u02c8e\u026ad\u0292\u1d7bz",
+          "start": 28.477,
+          "end": 29.057,
+          "duration": 0.58,
+          "frame_ahead_trigger": 28.887
         }
       ],
-      "audio_duration": 7.55,
-      "slot_duration": 7.7
+      "audio_duration": 8.02,
+      "slot_duration": 8.17
     },
     {
       "beat_id": 5,
-      "text": "This math leads to state-of-the-art FID scores of 3.17, proving that noise prediction outperforms direct image reconstruction.",
-      "visual_focus": "Race bars showing FID improvement over GAN baselines.",
+      "text": "This design achieved a state-of-the-art FID of 3.17 on CIFAR10, outperforming complex generative models with pure score matching.",
+      "visual_focus": "Bar chart comparing FID scores.",
       "highlight_words": {
-        "3.17": "#F59E0B"
+        "3.17": "#34D399"
       },
       "svo_action": {
         "subject": "Diffusion Model",
-        "action_verb": "surpasses",
-        "direct_object": "Inception FID benchmark",
-        "anchor_word": "outperforms",
+        "action_verb": "attained",
+        "direct_object": "FID score of 3.17",
+        "anchor_word": "3.17",
         "semantic_role": "metric_evaluation"
       },
       "visual_blueprint": {
         "layout": "horizontal_race_bars",
-        "title": "BENCHMARK SHOWDOWN: FID SCORE",
-        "sub": "Race bars showing FID improvement over GAN baselines.",
+        "title": "BENCHMARK SHOWDOWN: IS",
+        "sub": "Bar chart comparing FID scores.",
         "params": {
-          "title": "BENCHMARK SHOWDOWN: FID SCORE",
-          "sub": "Race bars showing FID improvement over GAN baselines.",
-          "metric_name": "FID Score (Lower is better)",
-          "unit": "FID",
+          "title": "BENCHMARK SHOWDOWN: IS",
+          "sub": "Bar chart comparing FID scores.",
+          "metric_name": "IS",
+          "unit": "",
           "contestants": [
             {
-              "name": "DDPM",
-              "value": 3.17,
-              "display_val": "3.17 FID",
+              "name": "StyleGAN2 + ADA (v1)",
+              "value": 10.06,
+              "display_val": "10.1",
+              "is_hero": false,
+              "color": "#A855F7"
+            },
+            {
+              "name": "StyleGAN2 + ADA (v1) \\ci",
+              "value": 9.74,
+              "display_val": "9.7",
+              "is_hero": false,
+              "color": "#A855F7"
+            },
+            {
+              "name": "Ours (L_\\mathrmsimple)",
+              "value": 9.46,
+              "display_val": "9.5",
               "is_hero": true,
               "color": "#10B981"
             },
             {
-              "name": "ProgressiveGAN",
-              "value": 15.0,
-              "display_val": "15.0 FID",
+              "name": "BigGAN \\citepbrock2018la",
+              "value": 9.22,
+              "display_val": "9.2",
               "is_hero": false,
-              "color": "#38BDF8"
-            },
-            {
-              "name": "Standard VAE",
-              "value": 45.0,
-              "display_val": "45.0 FID",
-              "is_hero": false,
-              "color": "#EF4444"
+              "color": "#F59E0B"
             }
           ],
-          "delta_badge": "\u26a1 SOTA GENERATIVE QUALITY"
+          "delta_badge": "\u26a1 +3.3% OVER STYLEGAN2 + ADA "
         }
       },
       "thriller_role": "empirical_payoff",
@@ -861,191 +949,207 @@
       "motif_type": "horizontal_race_bars",
       "kinetic_action": "bar_fill",
       "motif_params": {
-        "title": "BENCHMARK SHOWDOWN: FID SCORE",
-        "sub": "Race bars showing FID improvement over GAN baselines.",
-        "metric_name": "FID Score (Lower is better)",
-        "unit": "FID",
+        "title": "BENCHMARK SHOWDOWN: IS",
+        "sub": "Bar chart comparing FID scores.",
+        "metric_name": "IS",
+        "unit": "",
         "contestants": [
           {
-            "name": "DDPM",
-            "value": 3.17,
-            "display_val": "3.17 FID",
+            "name": "StyleGAN2 + ADA (v1)",
+            "value": 10.06,
+            "display_val": "10.1",
+            "is_hero": false,
+            "color": "#A855F7"
+          },
+          {
+            "name": "StyleGAN2 + ADA (v1) \\ci",
+            "value": 9.74,
+            "display_val": "9.7",
+            "is_hero": false,
+            "color": "#A855F7"
+          },
+          {
+            "name": "Ours (L_\\mathrmsimple)",
+            "value": 9.46,
+            "display_val": "9.5",
             "is_hero": true,
             "color": "#10B981"
           },
           {
-            "name": "ProgressiveGAN",
-            "value": 15.0,
-            "display_val": "15.0 FID",
+            "name": "BigGAN \\citepbrock2018la",
+            "value": 9.22,
+            "display_val": "9.2",
             "is_hero": false,
-            "color": "#38BDF8"
-          },
-          {
-            "name": "Standard VAE",
-            "value": 45.0,
-            "display_val": "45.0 FID",
-            "is_hero": false,
-            "color": "#EF4444"
+            "color": "#F59E0B"
           }
         ],
-        "delta_badge": "\u26a1 SOTA GENERATIVE QUALITY"
+        "delta_badge": "\u26a1 +3.3% OVER STYLEGAN2 + ADA "
       },
-      "start": 25.75,
-      "end": 34.05,
+      "start": 29.29,
+      "end": 37.59,
       "duration": 8.3,
       "word_timings": [
         {
           "word": "This",
           "clean_word": "this",
           "phonemes": "\u00f0\u02c8\u026as",
-          "start": 25.767,
-          "end": 25.902,
-          "duration": 0.135,
-          "frame_ahead_trigger": 26.327
+          "start": 29.298,
+          "end": 29.543,
+          "duration": 0.245,
+          "frame_ahead_trigger": 29.858
         },
         {
-          "word": "math",
-          "clean_word": "math",
-          "phonemes": "m\u02c8\u00e6\u03b8",
-          "start": 25.902,
-          "end": 26.177,
-          "duration": 0.275,
-          "frame_ahead_trigger": 26.462
-        },
-        {
-          "word": "leads",
-          "clean_word": "leads",
-          "phonemes": "l\u02c8i\u02d0dz",
-          "start": 26.177,
-          "end": 26.562,
+          "word": "design",
+          "clean_word": "design",
+          "phonemes": "d\u026az\u02c8a\u026an",
+          "start": 29.543,
+          "end": 29.928,
           "duration": 0.385,
-          "frame_ahead_trigger": 26.737
+          "frame_ahead_trigger": 30.103
         },
         {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 26.562,
-          "end": 26.767,
-          "duration": 0.205,
-          "frame_ahead_trigger": 27.122
+          "word": "achieved",
+          "clean_word": "achieved",
+          "phonemes": "\u0250t\u0283\u02c8i\u02d0vd",
+          "start": 29.928,
+          "end": 30.313,
+          "duration": 0.385,
+          "frame_ahead_trigger": 30.488
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 30.313,
+          "end": 30.488,
+          "duration": 0.175,
+          "frame_ahead_trigger": 30.873
         },
         {
           "word": "state-of-the-art",
           "clean_word": "stateoftheart",
           "phonemes": "st\u02c8e\u026a\u027e\u0254fth\u02cc\u0251\u02d0\u0279t",
-          "start": 26.767,
-          "end": 27.687,
-          "duration": 0.92,
-          "frame_ahead_trigger": 27.327
+          "start": 30.488,
+          "end": 31.353,
+          "duration": 0.865,
+          "frame_ahead_trigger": 31.048
         },
         {
           "word": "FID",
           "clean_word": "fid",
           "phonemes": "f\u02c8\u026ad",
-          "start": 27.687,
-          "end": 27.912,
-          "duration": 0.225,
-          "frame_ahead_trigger": 28.247
-        },
-        {
-          "word": "scores",
-          "clean_word": "scores",
-          "phonemes": "sk\u02c8\u0254\u02d0\u0279z",
-          "start": 27.912,
-          "end": 28.305,
-          "duration": 0.393,
-          "frame_ahead_trigger": 28.472
+          "start": 31.353,
+          "end": 31.618,
+          "duration": 0.265,
+          "frame_ahead_trigger": 31.913
         },
         {
           "word": "of",
           "clean_word": "of",
           "phonemes": "\u028cv",
-          "start": 28.305,
-          "end": 28.482,
-          "duration": 0.177,
-          "frame_ahead_trigger": 28.865
+          "start": 31.618,
+          "end": 31.681,
+          "duration": 0.063,
+          "frame_ahead_trigger": 32.178
         },
         {
-          "word": "3.17,",
+          "word": "3.17",
           "clean_word": "317",
           "phonemes": "\u03b8\u0279\u02c8i\u02d0h\u02c8\u028cnd\u0279\u026ad s\u02c8\u025bv\u0259nt\u02cci\u02d0n",
-          "start": 28.482,
-          "end": 29.899,
-          "duration": 1.417,
-          "frame_ahead_trigger": 29.042
+          "start": 31.681,
+          "end": 33.018,
+          "duration": 1.337,
+          "frame_ahead_trigger": 32.241
         },
         {
-          "word": "proving",
-          "clean_word": "proving",
-          "phonemes": "p\u0279\u02c8u\u02d0v\u026a\u014b",
-          "start": 29.899,
-          "end": 30.342,
-          "duration": 0.443,
-          "frame_ahead_trigger": 30.459
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 33.018,
+          "end": 33.333,
+          "duration": 0.315,
+          "frame_ahead_trigger": 33.578
         },
         {
-          "word": "that",
-          "clean_word": "that",
-          "phonemes": "\u00f0\u02c8\u00e6t",
-          "start": 30.342,
-          "end": 30.647,
-          "duration": 0.305,
-          "frame_ahead_trigger": 30.902
+          "word": "CIFAR10,",
+          "clean_word": "cifar10",
+          "phonemes": "s\u02c8\u026af\u0251\u02d0\u0279 t\u02c8\u025bn",
+          "start": 33.333,
+          "end": 33.897,
+          "duration": 0.564,
+          "frame_ahead_trigger": 33.893
         },
         {
-          "word": "noise",
-          "clean_word": "noise",
-          "phonemes": "n\u02c8\u0254\u026az",
-          "start": 30.647,
-          "end": 30.902,
+          "word": "outperforming",
+          "clean_word": "outperforming",
+          "phonemes": "a\u028atp\u025af\u02c8\u0254\u02d0\u0279m\u026a\u014b",
+          "start": 33.897,
+          "end": 34.578,
+          "duration": 0.681,
+          "frame_ahead_trigger": 34.457
+        },
+        {
+          "word": "complex",
+          "clean_word": "complex",
+          "phonemes": "k\u02c8\u0251\u02d0mpl\u025bks",
+          "start": 34.578,
+          "end": 35.198,
+          "duration": 0.62,
+          "frame_ahead_trigger": 35.138
+        },
+        {
+          "word": "generative",
+          "clean_word": "generative",
+          "phonemes": "d\u0292\u02c8\u025bn\u025a\u0279\u0259t\u02cc\u026av",
+          "start": 35.198,
+          "end": 35.768,
+          "duration": 0.57,
+          "frame_ahead_trigger": 35.758
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 35.768,
+          "end": 36.258,
+          "duration": 0.49,
+          "frame_ahead_trigger": 36.328
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 36.258,
+          "end": 36.453,
+          "duration": 0.195,
+          "frame_ahead_trigger": 36.818
+        },
+        {
+          "word": "pure",
+          "clean_word": "pure",
+          "phonemes": "pj\u02c8\u028a\u0279",
+          "start": 36.453,
+          "end": 36.708,
           "duration": 0.255,
-          "frame_ahead_trigger": 31.207
+          "frame_ahead_trigger": 37.013
         },
         {
-          "word": "prediction",
-          "clean_word": "prediction",
-          "phonemes": "p\u0279\u026ad\u02c8\u026ak\u0283\u0259n",
-          "start": 30.902,
-          "end": 31.417,
-          "duration": 0.515,
-          "frame_ahead_trigger": 31.462
+          "word": "score",
+          "clean_word": "score",
+          "phonemes": "sk\u02c8\u0254\u02d0\u0279",
+          "start": 36.708,
+          "end": 37.053,
+          "duration": 0.345,
+          "frame_ahead_trigger": 37.268
         },
         {
-          "word": "outperforms",
-          "clean_word": "outperforms",
-          "phonemes": "a\u028atp\u025af\u02c8\u0254\u02d0\u0279mz",
-          "start": 31.417,
-          "end": 32.227,
-          "duration": 0.81,
-          "frame_ahead_trigger": 31.977
-        },
-        {
-          "word": "direct",
-          "clean_word": "direct",
-          "phonemes": "d\u1d7b\u0279\u02c8\u025bkt",
-          "start": 32.227,
-          "end": 32.512,
-          "duration": 0.285,
-          "frame_ahead_trigger": 32.787
-        },
-        {
-          "word": "image",
-          "clean_word": "image",
-          "phonemes": "\u02c8\u026am\u026ad\u0292",
-          "start": 32.512,
-          "end": 32.968,
-          "duration": 0.456,
-          "frame_ahead_trigger": 33.072
-        },
-        {
-          "word": "reconstruction.",
-          "clean_word": "reconstruction",
-          "phonemes": "\u0279\u02cci\u02d0k\u0259nst\u0279\u02c8\u028ck\u0283\u0259n",
-          "start": 32.968,
-          "end": 33.912,
-          "duration": 0.944,
-          "frame_ahead_trigger": 33.528
+          "word": "matching.",
+          "clean_word": "matching",
+          "phonemes": "m\u02c8\u00e6t\u0283\u026a\u014b",
+          "start": 37.053,
+          "end": 37.443,
+          "duration": 0.39,
+          "frame_ahead_trigger": 37.613
         }
       ],
       "audio_duration": 8.3,
@@ -1053,238 +1157,229 @@
     },
     {
       "beat_id": 6,
-      "text": "Follow machinoAI for daily deep-dives into the architecture behind modern generative frontiers.",
-      "visual_focus": "A sleek, looping logo animation against a dark, technical gradient.",
+      "text": "Follow machinoAI for more deep-dives into the mechanics behind today's high-fidelity generative breakthroughs.",
+      "visual_focus": "The loop closure graphic.",
       "highlight_words": {
         "machinoAI": "#34D399"
       },
       "svo_action": {
         "subject": "Viewer",
-        "action_verb": "subscribes",
-        "direct_object": "daily_architectural_loops",
+        "action_verb": "follows",
+        "direct_object": "architecture breakdown",
         "anchor_word": "machinoAI",
         "semantic_role": "agent_action"
       },
       "visual_blueprint": {
-        "layout": "pipeline_stages",
-        "title": "THE GENERATIVE LOOP",
-        "sub": "Architectural feedback cycles",
-        "accent_color": "#34D399",
+        "layout": "convergence_funnel",
+        "title": "LOOPING PARADIGM",
+        "sub": "Continuous technical synthesis",
+        "accent_color": "#38BDF8",
         "params": {
-          "stage_1_label": "Noise Addition",
-          "stage_1_sub": "Forward Diffusion",
-          "stage_2_label": "Epsilon Prediction",
-          "stage_2_sub": "U-Net Inference",
-          "stage_3_label": "Score Matching",
-          "stage_3_sub": "Iterative Refinement"
+          "input_1_label": "Paper",
+          "input_2_label": "Intuition",
+          "input_3_label": "Code",
+          "fused_label": "Insight"
         }
       },
       "thriller_role": "open_loop_outro",
       "act": 4,
-      "start": 34.2,
-      "end": 39.83,
-      "duration": 5.63,
+      "start": 37.74,
+      "end": 43.65,
+      "duration": 5.91,
       "word_timings": [
         {
           "word": "Follow",
           "clean_word": "follow",
           "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
-          "start": 34.216,
-          "end": 34.616,
+          "start": 37.757,
+          "end": 38.157,
           "duration": 0.4,
-          "frame_ahead_trigger": 34.926
+          "frame_ahead_trigger": 38.467
         },
         {
           "word": "machinoAI",
           "clean_word": "machinoai",
           "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
-          "start": 34.616,
-          "end": 35.518,
-          "duration": 0.903,
-          "frame_ahead_trigger": 35.326
+          "start": 38.157,
+          "end": 38.996,
+          "duration": 0.839,
+          "frame_ahead_trigger": 38.867
         },
         {
           "word": "for",
           "clean_word": "for",
           "phonemes": "f\u0254\u02d0\u0279",
-          "start": 35.518,
-          "end": 35.731,
-          "duration": 0.212,
-          "frame_ahead_trigger": 36.228
+          "start": 38.996,
+          "end": 39.327,
+          "duration": 0.331,
+          "frame_ahead_trigger": 39.706
         },
         {
-          "word": "daily",
-          "clean_word": "daily",
-          "phonemes": "d\u02c8e\u026ali",
-          "start": 35.731,
-          "end": 36.046,
-          "duration": 0.315,
-          "frame_ahead_trigger": 36.441
+          "word": "more",
+          "clean_word": "more",
+          "phonemes": "m\u02c8\u0254\u02d0\u0279",
+          "start": 39.327,
+          "end": 39.472,
+          "duration": 0.145,
+          "frame_ahead_trigger": 40.037
         },
         {
           "word": "deep-dives",
           "clean_word": "deepdives",
           "phonemes": "d\u02c8i\u02d0pd\u026avz",
-          "start": 36.046,
-          "end": 36.621,
-          "duration": 0.575,
-          "frame_ahead_trigger": 36.756
+          "start": 39.472,
+          "end": 39.897,
+          "duration": 0.425,
+          "frame_ahead_trigger": 40.182
         },
         {
           "word": "into",
           "clean_word": "into",
           "phonemes": "\u02cc\u026ant\u028a",
-          "start": 36.621,
-          "end": 36.891,
-          "duration": 0.27,
-          "frame_ahead_trigger": 37.331
+          "start": 39.897,
+          "end": 40.207,
+          "duration": 0.31,
+          "frame_ahead_trigger": 40.607
         },
         {
           "word": "the",
           "clean_word": "the",
           "phonemes": "\u00f0\u0259",
-          "start": 36.891,
-          "end": 36.956,
-          "duration": 0.065,
-          "frame_ahead_trigger": 37.601
+          "start": 40.207,
+          "end": 40.422,
+          "duration": 0.215,
+          "frame_ahead_trigger": 40.917
         },
         {
-          "word": "architecture",
-          "clean_word": "architecture",
-          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025a",
-          "start": 36.956,
-          "end": 37.727,
-          "duration": 0.771,
-          "frame_ahead_trigger": 37.666
+          "word": "mechanics",
+          "clean_word": "mechanics",
+          "phonemes": "m\u1d7bk\u02c8\u00e6n\u026aks",
+          "start": 40.422,
+          "end": 40.917,
+          "duration": 0.495,
+          "frame_ahead_trigger": 41.132
         },
         {
           "word": "behind",
           "clean_word": "behind",
           "phonemes": "b\u1d7bh\u02c8a\u026and",
-          "start": 37.727,
-          "end": 38.216,
-          "duration": 0.489,
-          "frame_ahead_trigger": 38.437
+          "start": 40.917,
+          "end": 41.157,
+          "duration": 0.24,
+          "frame_ahead_trigger": 41.627
         },
         {
-          "word": "modern",
-          "clean_word": "modern",
-          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
-          "start": 38.216,
-          "end": 38.571,
-          "duration": 0.355,
-          "frame_ahead_trigger": 38.926
+          "word": "today's",
+          "clean_word": "todays",
+          "phonemes": "t\u0259d\u02c8e\u026az",
+          "start": 41.157,
+          "end": 41.737,
+          "duration": 0.58,
+          "frame_ahead_trigger": 41.867
+        },
+        {
+          "word": "high-fidelity",
+          "clean_word": "highfidelity",
+          "phonemes": "h\u02cca\u026af\u1d7bd\u02c8\u025bl\u1d7b\u027ei",
+          "start": 41.737,
+          "end": 42.312,
+          "duration": 0.575,
+          "frame_ahead_trigger": 42.447
         },
         {
           "word": "generative",
           "clean_word": "generative",
           "phonemes": "d\u0292\u02c8\u025bn\u025a\u0279\u0259t\u02cc\u026av",
-          "start": 38.571,
-          "end": 39.186,
-          "duration": 0.615,
-          "frame_ahead_trigger": 39.281
+          "start": 42.312,
+          "end": 43.042,
+          "duration": 0.73,
+          "frame_ahead_trigger": 43.022
         },
         {
-          "word": "frontiers.",
-          "clean_word": "frontiers",
-          "phonemes": "f\u0279\u028cnt\u02c8\u026a\u0279z",
-          "start": 39.186,
-          "end": 39.766,
-          "duration": 0.58,
-          "frame_ahead_trigger": 39.896
+          "word": "breakthroughs.",
+          "clean_word": "breakthroughs",
+          "phonemes": "b\u0279\u02c8e\u026ak\u03b8\u0279u\u02d0z",
+          "start": 43.042,
+          "end": 43.577,
+          "duration": 0.535,
+          "frame_ahead_trigger": 43.752
         }
       ],
-      "audio_duration": 5.63,
-      "slot_duration": 5.63
+      "audio_duration": 5.91,
+      "slot_duration": 5.91
     }
   ],
   "math_formulas": [
     {
       "beat_id": 1,
-      "latex": "$L_{\\mathrm{simple}} = \\mathbb{E}_{t, x_0, \\epsilon} [||\\epsilon - \\epsilon_\\theta(x_t, t)||^2]$",
+      "latex": "$L = \\mathbb{E}_{t, x_0, \\epsilon} [\\| \\epsilon - \\epsilon_{\\theta}(x_t, t) \\|^2]$",
       "filename": "ddpm_denoising_unet_beat1_formula.svg",
       "fontsize": 24,
       "color": "#38BDF8",
       "term_annotations": [
         {
           "term": "\\epsilon",
-          "label": "Actual Noise"
+          "label": "Target noise"
         },
         {
-          "term": "\\epsilon_\\theta",
-          "label": "Predicted Noise"
+          "term": "\\epsilon_{\\theta}",
+          "label": "U-Net prediction"
         }
       ],
       "svg_filename": "ddpm_denoising_unet_beat1_formula.svg"
     },
     {
       "beat_id": 2,
-      "latex": "$x_t = \\sqrt{\\bar{\\alpha}_t} x_0 + \\sqrt{1 - \\bar{\\alpha}_t} \\epsilon$",
+      "latex": "$\\mathcal{O}(N^2) \\to \\text{Collapse}$",
       "filename": "ddpm_denoising_unet_beat2_formula.svg",
       "fontsize": 24,
       "color": "#EF4444",
       "term_annotations": [
         {
-          "term": "x_t",
-          "label": "Noisy Input"
-        },
-        {
-          "term": "\\bar{\\alpha}_t",
-          "label": "Noise Schedule"
+          "term": "N",
+          "label": "Signal dimension"
         }
       ],
       "svg_filename": "ddpm_denoising_unet_beat2_formula.svg"
     },
     {
       "beat_id": 3,
-      "latex": "$p_\\theta(x_{t-1}|x_t) = \\mathcal{N}(x_{t-1}; \\mu_\\theta(x_t, t), \\sigma^2_t I)$",
+      "latex": "$\\mathbf{h}_{up} = f(\\mathbf{h}_{down} \\oplus \\mathbf{h}_{skip})$",
       "filename": "ddpm_denoising_unet_beat3_formula.svg",
       "fontsize": 24,
       "color": "#34D399",
       "term_annotations": [
         {
-          "term": "\\mu_\\theta",
-          "label": "Mean Prediction"
-        },
-        {
-          "term": "\\sigma^2_t",
-          "label": "Variance"
+          "term": "\\oplus",
+          "label": "Concatenation"
         }
       ],
       "svg_filename": "ddpm_denoising_unet_beat3_formula.svg"
     },
     {
       "beat_id": 4,
-      "latex": "$h_{out} = \\text{Unet}(x_t, t) + \\text{Skip}(x_{in})$",
+      "latex": "$\\phi(t) = \\mathrm{SinusoidalEmbedding}(t)$",
       "filename": "ddpm_denoising_unet_beat4_formula.svg",
       "fontsize": 24,
       "color": "#F59E0B",
       "term_annotations": [
         {
-          "term": "Skip",
-          "label": "Connection"
-        },
-        {
           "term": "t",
-          "label": "Time Embedding"
+          "label": "Diffusion step"
         }
       ],
       "svg_filename": "ddpm_denoising_unet_beat4_formula.svg"
     },
     {
       "beat_id": 5,
-      "latex": "$\\nabla_x \\log p(x) \\approx \\frac{\\epsilon_\\theta(x_t, t)}{\\sqrt{1-\\bar{\\alpha}_t}}$",
+      "latex": "$\\mathrm{FID} = 3.17$",
       "filename": "ddpm_denoising_unet_beat5_formula.svg",
       "fontsize": 24,
       "color": "#34D399",
       "term_annotations": [
         {
-          "term": "\\nabla_x \\log p(x)",
-          "label": "Score Function"
-        },
-        {
-          "term": "\\epsilon_\\theta",
-          "label": "Noise Gradient"
+          "term": "FID",
+          "label": "Fr\u00e9chet Inception Distance"
         }
       ],
       "svg_filename": "ddpm_denoising_unet_beat5_formula.svg"
@@ -1328,246 +1423,207 @@
     }
   ],
   "metadata": {
-    "visual_metaphor": "attention_flow",
+    "visual_metaphor": "neural_routing",
     "visual_entities": {
       "clusters": [
         {
-          "name": "Noise",
+          "name": "ARCHITECTURE",
           "color": "#38BDF8",
           "items": [
-            "Gaussian",
-            "Static",
-            "Epsilon"
+            "U-Net",
+            "Skip Connections",
+            "Time-step"
           ]
         },
         {
-          "name": "Image",
+          "name": "LEARNING",
           "color": "#10B981",
           "items": [
-            "Pixels",
-            "Features",
-            "Latents"
+            "Score Matching",
+            "Langevin",
+            "Variational Bound"
           ]
         },
         {
-          "name": "Model",
+          "name": "METRICS",
           "color": "#F59E0B",
           "items": [
-            "U-Net",
-            "Time-Embedding",
-            "Skip-Connection"
+            "FID",
+            "Inception Score"
           ]
         }
       ],
       "incoming_token": {
-        "label": "Token: \"Denoising\"",
-        "target_cluster": "Model",
-        "token": "\"Denoising\""
+        "label": "Time-step t",
+        "target_cluster": "ARCHITECTURE",
+        "token": "t"
       },
       "bottleneck_tokens": [
         {
-          "word": "Token 'Direct'",
+          "word": "Identity Map",
           "color": "#EF4444"
-        },
-        {
-          "word": "Token 'Indirect'",
-          "color": "#F59E0B"
         }
       ]
     },
-    "model_a": "DDPM (Denoising)",
+    "model_a": "DDPM",
     "model_a_specs": [
-      "Time-step Embedding",
-      "U-Net",
-      "Score-Matching"
+      "U-Net Architecture",
+      "Noise Prediction",
+      "Variational Bound"
     ],
-    "model_b": "GAN (Direct Mapping)",
-    "model_b_specs": [
-      "Minimax Game",
-      "Discriminator Bottleneck",
-      "Instability"
-    ],
-    "divide_title": "DENOISING VS DIRECT MAPPING",
-    "model_a_stat": "3.17 FID",
-    "model_a_stat_label": "SOTA FID SCORE",
-    "model_b_stat": "15.0 FID",
-    "model_b_stat_label": "BASELINE FID SCORE",
-    "efficiency_badge": "\u26a1 SOTA PERFORMANCE GAIN",
+    "model_b_specs": [],
+    "divide_title": "DENOISING DIFFUSION",
+    "model_a_stat": "3.17",
+    "model_a_stat_label": "FID SCORE",
+    "efficiency_badge": "3.17 FID",
     "benchmarks": [
       {
-        "name": "CIFAR10",
+        "name": "FID",
         "score_a": "3.17",
-        "score_b": "15.0"
-      },
-      {
-        "name": "Training Stability",
-        "score_a": "High",
-        "score_b": "Low"
+        "score_b": null
       }
     ],
     "scale_metric": "3.17",
-    "scale_label": "FID Score",
-    "bottleneck_title": "HIGH-DIMENSIONAL WALL",
-    "bottleneck_desc": "Entangled probability mapping",
-    "solution_title": "EPSILON NOISE EXTRACTION",
-    "solution_components": "U-Net + Skip Connections",
-    "mechanism_title": "ITERATIVE LANGEVIN DYNAMICS",
+    "scale_label": "FID",
+    "bottleneck_title": "SIGNAL ENTROPY",
+    "bottleneck_desc": "Collapse of identity mapping",
+    "solution_title": "U-NET SKIP CONNECTIONS",
+    "solution_components": "Hierarchy preservation",
+    "mechanism_title": "TIME-STEP EMBEDDING GATING",
     "payoff_stat": "3.17",
     "payoff_label": "FID SCORE",
-    "payoff_sub": "Outperforming traditionalGAN benchmarks",
+    "payoff_sub": "State-of-the-art CIFAR10 synthesis",
     "payoff_hero_stat": 3.17,
-    "payoff_hero_label": "DDPM Denoising",
-    "payoff_base_stat": 15.0,
-    "payoff_base_label": "Direct GAN",
-    "payoff_delta_badge": "\u26a1 +78.8% GENERATIVE FID GAIN",
-    "challenger": "DDPM",
-    "incumbent": "ProgressiveGAN"
+    "payoff_hero_label": "DDPM",
+    "payoff_delta_badge": "3.17 FID"
   },
-  "benchmark_comparison": {
-    "title": "BENCHMARK SHOWDOWN: FID SCORE",
-    "metric_name": "FID Score (Lower is better)",
-    "unit": "FID",
-    "contestants": [
-      {
-        "name": "DDPM",
-        "value": 3.17,
-        "display_val": "3.17 FID",
-        "is_hero": true,
-        "color": "#10B981"
-      },
-      {
-        "name": "ProgressiveGAN",
-        "value": 15.0,
-        "display_val": "15.0 FID",
-        "is_hero": false,
-        "color": "#38BDF8"
-      },
-      {
-        "name": "Standard VAE",
-        "value": 45.0,
-        "display_val": "45.0 FID",
-        "is_hero": false,
-        "color": "#EF4444"
-      }
-    ],
-    "delta_badge": "\u26a1 SOTA GENERATIVE QUALITY",
-    "radar_axes": [
-      "Visual Fidelity",
-      "Diversity",
-      "Training Stability",
-      "Sampling Speed",
-      "Architecture Simplicity"
-    ]
-  },
-  "code_snippet": {
-    "filename": "denoising_kernel.py",
-    "language": "python",
-    "lines": [
-      "def denoise_step(x_t, t):",
-      "# Predict noise epsilon",
-      "noise = unet(x_t, t)",
-      "# Iterative refinement",
-      "x_prev = calculate_step(x_t, noise)"
-    ],
-    "highlight_lines": [
-      2,
-      3
-    ],
-    "trace_register": "\u26a1 EPSILON NOISE PREDICTION PATH",
-    "explanation": "Iterative denoising via score matching"
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 1246
   },
   "arxiv_id": "2006.11239",
   "paper_figures": [
     {
       "figure_id": "fig_1",
-      "stem": "interp_coarse_to_fine_jpg_small",
-      "caption": "Interp Coarse To Fine Jpg Small",
+      "stem": "pgm_diagram_xarrow_small",
+      "caption": "Pgm Diagram Xarrow Small",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/source/images/interp_coarse_to_fine_jpg_small.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_1_interp_coarse_to_fine_jpg_small.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_1_interp_coarse_to_fine_jpg_small.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/source/images/pgm_diagram_xarrow_small.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_1_pgm_diagram_xarrow_small.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_1_pgm_diagram_xarrow_small.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 105
     },
     {
       "figure_id": "fig_2",
-      "stem": "pgm_diagram_xarrow_small",
-      "caption": "Pgm Diagram Xarrow Small",
+      "stem": "interp_coarse_to_fine_jpg_small",
+      "caption": "Interp Coarse To Fine Jpg Small",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/source/images/pgm_diagram_xarrow_small.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_2_pgm_diagram_xarrow_small.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_2_pgm_diagram_xarrow_small.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/source/images/interp_coarse_to_fine_jpg_small.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_2_interp_coarse_to_fine_jpg_small.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_2_interp_coarse_to_fine_jpg_small.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 105
     },
     {
       "figure_id": "fig_3",
-      "stem": "cifar10_eps-fixedlarge-mse_20_progressive",
-      "caption": "Cifar10 Eps-Fixedlarge-Mse 20 Progressive",
+      "stem": "lsun_bedroom_layout_l192_step155600",
+      "caption": "Lsun Bedroom Layout L192 Step155600",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/source/images/cifar10_eps-fixedlarge-mse_20_progressive.jpg",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/source/images/lsun_bedroom_layout_l192_step155600.jpg",
       "svg_path": null,
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_3_cifar10_eps-fixedlarge-mse_20_progressive.png",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_3_lsun_bedroom_layout_l192_step155600.png",
       "original_type": "jpg",
       "type": "raster_image",
       "score": 95
     },
     {
       "figure_id": "fig_4",
-      "stem": "stochastic_decoding",
-      "caption": "Stochastic Decoding",
+      "stem": "celebahq256_more_nnpixelspace",
+      "caption": "Celebahq256 More Nnpixelspace",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/source/images/stochastic_decoding.jpg",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/source/images/celebahq256_more_nnpixelspace.jpg",
       "svg_path": null,
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_4_stochastic_decoding.png",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_4_celebahq256_more_nnpixelspace.png",
       "original_type": "jpg",
       "type": "raster_image",
       "score": 95
     },
     {
       "figure_id": "fig_5",
-      "stem": "lsun_cat_10x10_highlight_step1761000_fid19point75_smallest",
-      "caption": "Lsun Cat 10X10 Highlight Step1761000 Fid19Point75 Smallest",
+      "stem": "cifar10_eps-fixedlarge-mse_20_nn",
+      "caption": "Cifar10 Eps-Fixedlarge-Mse 20 Nn",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/source/images/lsun_cat_10x10_highlight_step1761000_fid19point75_smallest.jpg",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/source/images/cifar10_eps-fixedlarge-mse_20_nn.jpg",
       "svg_path": null,
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_5_lsun_cat_10x10_highlight_step1761000_fid19point75_smallest.png",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2006.11239/chalkboard_figures/fig_5_cifar10_eps-fixedlarge-mse_20_nn.png",
       "original_type": "jpg",
       "type": "raster_image",
       "score": 95
     }
   ],
   "hook_gating": {
-    "selected_hook": "Trying to denoise an entire image in one step is a recipe for absolute visual catastrophe.",
-    "verdict": 52,
+    "selected_hook": "Generating clean images by guessing pixels is doomed; the U-Net predicts the noise vector added instead.",
+    "verdict": 55,
     "band": "WORKABLE",
-    "formula": "The Impossible Claim",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 40,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
     "kept_bespoke": true,
     "candidates_evaluated": 1
   },
   "entity_registry": [
     {
-      "entity_id": "attention_grid",
-      "entity_type": "attention_grid",
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
       "z_index": 10,
       "initial_position": [
         0.0,
-        0.4,
+        0.0,
         0.0
       ],
       "initial_scale": 1.0,
       "initial_opacity": 1.0,
-      "parameters": {}
+      "parameters": {
+        "model_a_name": "DDPM",
+        "model_a_score": "3.17",
+        "model_b_name": "Baseline",
+        "model_b_score": "45%",
+        "delta_label": "3.17 FID"
+      }
     }
   ],
   "script_driven_visuals": true,
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script contains 2 heavy jargon term(s): stochastic, u-net, reading level is Grade 13.1 (target: Grade 9.0), overall score 5.6/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
   "youtube_upload": {
-    "video_id": "318h3STLFdM",
-    "shorts_url": "https://youtube.com/shorts/318h3STLFdM",
-    "studio_url": "https://studio.youtube.com/video/318h3STLFdM/edit",
-    "title": "How AI Creates Images From TV Static #Shorts",
+    "video_id": "bybqFssUmo4",
+    "shorts_url": "https://youtube.com/shorts/bybqFssUmo4",
+    "studio_url": "https://studio.youtube.com/video/bybqFssUmo4/edit",
+    "title": "DDPM Explained #Shorts",
     "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/ddpm_denoising_unet_poster.png",
     "custom_thumbnail_set": true
   }
