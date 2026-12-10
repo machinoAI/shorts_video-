@@ -1,0 +1,1752 @@
+{
+  "id": "gpt3_megatron_tensor_slicing",
+  "title": "GPT-3: Megatron Tensor Slicing & Pipeline Parallelism",
+  "category": "mechanism_deepdive",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "MEMORY WALL SHATTERED",
+  "beats": [
+    {
+      "beat_id": 1,
+      "text": "Loading a one-hundred-and-seventy-five-billion parameter neural network onto standard GPUs triggers an immediate out-of-memory crash.",
+      "visual_focus": "A glowing 175B parameter block colliding against an 80GB VRAM boundary and shattering with red memory error pulses.",
+      "highlight_words": {
+        "out-of-memory crash": "#EF4444",
+        "175-billion": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "175B Parameter Weight Matrix",
+        "action_verb": "overflows",
+        "direct_object": "GPU VRAM Limit",
+        "anchor_word": "crash",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "layer_stack",
+        "title": "OUT OF MEMORY EXCEPTION",
+        "sub": "Single Node VRAM Capacity Exceeded",
+        "accent_color": "#EF4444",
+        "params": {
+          "bottom_layer": "Single V100 GPU VRAM (32 GB)",
+          "mid_layer": "GPT-3 Layer Weights (~700 GB FP16)",
+          "top_layer": "Optimizer States & Gradients (>1.4 TB)"
+        }
+      },
+      "thriller_role": "pattern_interrupt_hook",
+      "act": 1,
+      "hook_score": 55,
+      "hook_band": "WORKABLE",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "layer_stack",
+        "title": "OUT OF MEMORY EXCEPTION",
+        "sub": "Single Node VRAM Capacity Exceeded",
+        "accent_color": "#EF4444",
+        "bottom_layer": "Single V100 GPU VRAM (32 GB)",
+        "mid_layer": "GPT-3 Layer Weights (~700 GB FP16)",
+        "top_layer": "Optimizer States & Gradients (>1.4 TB)"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 7.55,
+      "duration": 7.55,
+      "word_timings": [
+        {
+          "word": "Loading",
+          "clean_word": "loading",
+          "phonemes": "l\u02c8o\u028ad\u026a\u014b",
+          "start": 0.01,
+          "end": 0.43,
+          "duration": 0.42,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 0.43,
+          "end": 0.675,
+          "duration": 0.245,
+          "frame_ahead_trigger": 0.39
+        },
+        {
+          "word": "one-hundred-and-seventy-five-billion",
+          "clean_word": "onehundredandseventyfivebillion",
+          "phonemes": "w\u02cc\u028cnh\u0259nd\u0279\u02cc\u025bd\u0250nds\u02cc\u025bv\u0259nt\u02cc\u026af\u026av\u026ab\u02c8\u026ali\u0259n",
+          "start": 0.675,
+          "end": 2.565,
+          "duration": 1.89,
+          "frame_ahead_trigger": 0.635
+        },
+        {
+          "word": "parameter",
+          "clean_word": "parameter",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025a",
+          "start": 2.565,
+          "end": 3.135,
+          "duration": 0.57,
+          "frame_ahead_trigger": 2.525
+        },
+        {
+          "word": "neural",
+          "clean_word": "neural",
+          "phonemes": "n\u02c8\u028a\u0279\u0279\u0259l",
+          "start": 3.135,
+          "end": 3.46,
+          "duration": 0.325,
+          "frame_ahead_trigger": 3.095
+        },
+        {
+          "word": "network",
+          "clean_word": "network",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0k",
+          "start": 3.46,
+          "end": 3.96,
+          "duration": 0.5,
+          "frame_ahead_trigger": 3.42
+        },
+        {
+          "word": "onto",
+          "clean_word": "onto",
+          "phonemes": "\u02c8\u0251\u02d0nt\u028a",
+          "start": 3.96,
+          "end": 4.27,
+          "duration": 0.31,
+          "frame_ahead_trigger": 3.92
+        },
+        {
+          "word": "standard",
+          "clean_word": "standard",
+          "phonemes": "st\u02c8\u00e6nd\u025ad",
+          "start": 4.27,
+          "end": 4.77,
+          "duration": 0.5,
+          "frame_ahead_trigger": 4.23
+        },
+        {
+          "word": "GPUs",
+          "clean_word": "gpus",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
+          "start": 4.77,
+          "end": 5.375,
+          "duration": 0.605,
+          "frame_ahead_trigger": 4.73
+        },
+        {
+          "word": "triggers",
+          "clean_word": "triggers",
+          "phonemes": "t\u0279\u02c8\u026a\u0261\u025az",
+          "start": 5.375,
+          "end": 5.84,
+          "duration": 0.465,
+          "frame_ahead_trigger": 5.335
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 5.84,
+          "end": 6.055,
+          "duration": 0.215,
+          "frame_ahead_trigger": 5.8
+        },
+        {
+          "word": "immediate",
+          "clean_word": "immediate",
+          "phonemes": "\u026am\u02c8i\u02d0d\u026a\u0259t",
+          "start": 6.055,
+          "end": 6.475,
+          "duration": 0.42,
+          "frame_ahead_trigger": 6.015
+        },
+        {
+          "word": "out-of-memory",
+          "clean_word": "outofmemory",
+          "phonemes": "a\u028at\u02c8\u0251\u02d0fm\u026am\u025a\u0279i",
+          "start": 6.475,
+          "end": 7.09,
+          "duration": 0.615,
+          "frame_ahead_trigger": 6.435
+        },
+        {
+          "word": "crash.",
+          "clean_word": "crash",
+          "phonemes": "k\u0279\u02c8\u00e6\u0283",
+          "start": 7.09,
+          "end": 7.475,
+          "duration": 0.385,
+          "frame_ahead_trigger": 7.05
+        }
+      ],
+      "audio_duration": 7.55,
+      "slot_duration": 7.7
+    },
+    {
+      "beat_id": 2,
+      "text": "A single accelerator chokes because massive weight matrices exceed physical VRAM limits, like trying to cram an entire city library into one backpack.",
+      "visual_focus": "A tiny accelerator node engulfed by a colossal weight tensor, tensor cores idling in dull gray while memory buses flash red.",
+      "highlight_words": {
+        "exceed physical VRAM": "#EF4444",
+        "backpack": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Weight Matrix",
+        "action_verb": "starves",
+        "direct_object": "Tensor Cores",
+        "anchor_word": "chokes",
+        "semantic_role": "cause_effect"
+      },
+      "visual_blueprint": {
+        "layout": "barrier_separation",
+        "title": "VRAM SATURATION BOTTLENECK",
+        "sub": "Compute Cores Starved of Parameters",
+        "accent_color": "#EF4444",
+        "params": {
+          "stream_a_label": "High-Speed Compute Cores",
+          "stream_b_label": "Off-Chip Memory Transfer",
+          "barrier_label": "VRAM Bandwidth Wall",
+          "barrier_sub": "175B Parameter Memory Footprint"
+        }
+      },
+      "thriller_role": "villain_and_bottleneck",
+      "act": 2,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "barrier_separation",
+        "title": "VRAM SATURATION BOTTLENECK",
+        "sub": "Compute Cores Starved of Parameters",
+        "accent_color": "#EF4444",
+        "stream_a_label": "High-Speed Compute Cores",
+        "stream_b_label": "Off-Chip Memory Transfer",
+        "barrier_label": "VRAM Bandwidth Wall",
+        "barrier_sub": "175B Parameter Memory Footprint"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 7.7,
+      "end": 15.89,
+      "duration": 8.19,
+      "word_timings": [
+        {
+          "word": "A",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 7.717,
+          "end": 7.937,
+          "duration": 0.22,
+          "frame_ahead_trigger": 7.827
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 7.937,
+          "end": 8.242,
+          "duration": 0.305,
+          "frame_ahead_trigger": 8.047
+        },
+        {
+          "word": "accelerator",
+          "clean_word": "accelerator",
+          "phonemes": "\u0250ks\u02c8\u025bl\u025a\u0279\u02cce\u026a\u027e\u025a",
+          "start": 8.242,
+          "end": 8.952,
+          "duration": 0.71,
+          "frame_ahead_trigger": 8.352
+        },
+        {
+          "word": "chokes",
+          "clean_word": "chokes",
+          "phonemes": "t\u0283\u02c8o\u028aks",
+          "start": 8.952,
+          "end": 9.322,
+          "duration": 0.37,
+          "frame_ahead_trigger": 9.062
+        },
+        {
+          "word": "because",
+          "clean_word": "because",
+          "phonemes": "b\u026ak\u02c8\u028cz",
+          "start": 9.322,
+          "end": 9.732,
+          "duration": 0.41,
+          "frame_ahead_trigger": 9.432
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 9.732,
+          "end": 10.172,
+          "duration": 0.44,
+          "frame_ahead_trigger": 9.842
+        },
+        {
+          "word": "weight",
+          "clean_word": "weight",
+          "phonemes": "w\u02c8e\u026at",
+          "start": 10.172,
+          "end": 10.377,
+          "duration": 0.205,
+          "frame_ahead_trigger": 10.282
+        },
+        {
+          "word": "matrices",
+          "clean_word": "matrices",
+          "phonemes": "m\u02c8e\u026at\u0279\u026as\u02cci\u02d0z",
+          "start": 10.377,
+          "end": 10.982,
+          "duration": 0.605,
+          "frame_ahead_trigger": 10.487
+        },
+        {
+          "word": "exceed",
+          "clean_word": "exceed",
+          "phonemes": "\u025bks\u02c8i\u02d0d",
+          "start": 10.982,
+          "end": 11.377,
+          "duration": 0.395,
+          "frame_ahead_trigger": 11.092
+        },
+        {
+          "word": "physical",
+          "clean_word": "physical",
+          "phonemes": "f\u02c8\u026az\u026ak\u0259l",
+          "start": 11.377,
+          "end": 11.922,
+          "duration": 0.545,
+          "frame_ahead_trigger": 11.487
+        },
+        {
+          "word": "VRAM",
+          "clean_word": "vram",
+          "phonemes": "v\u0279\u02c8\u00e6m",
+          "start": 11.922,
+          "end": 12.111,
+          "duration": 0.189,
+          "frame_ahead_trigger": 12.032
+        },
+        {
+          "word": "limits,",
+          "clean_word": "limits",
+          "phonemes": "l\u02c8\u026am\u026ats",
+          "start": 12.111,
+          "end": 12.5,
+          "duration": 0.389,
+          "frame_ahead_trigger": 12.221
+        },
+        {
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "l\u02c8a\u026ak",
+          "start": 12.5,
+          "end": 12.752,
+          "duration": 0.252,
+          "frame_ahead_trigger": 12.61
+        },
+        {
+          "word": "trying",
+          "clean_word": "trying",
+          "phonemes": "t\u0279\u02c8a\u026a\u026a\u014b",
+          "start": 12.752,
+          "end": 13.177,
+          "duration": 0.425,
+          "frame_ahead_trigger": 12.862
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 13.177,
+          "end": 13.262,
+          "duration": 0.085,
+          "frame_ahead_trigger": 13.287
+        },
+        {
+          "word": "cram",
+          "clean_word": "cram",
+          "phonemes": "k\u0279\u02c8\u00e6m",
+          "start": 13.262,
+          "end": 13.632,
+          "duration": 0.37,
+          "frame_ahead_trigger": 13.372
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 13.632,
+          "end": 13.797,
+          "duration": 0.165,
+          "frame_ahead_trigger": 13.742
+        },
+        {
+          "word": "entire",
+          "clean_word": "entire",
+          "phonemes": "\u025bnt\u02c8a\u026a\u025a",
+          "start": 13.797,
+          "end": 14.157,
+          "duration": 0.36,
+          "frame_ahead_trigger": 13.907
+        },
+        {
+          "word": "city",
+          "clean_word": "city",
+          "phonemes": "s\u02c8\u026a\u027ei",
+          "start": 14.157,
+          "end": 14.417,
+          "duration": 0.26,
+          "frame_ahead_trigger": 14.267
+        },
+        {
+          "word": "library",
+          "clean_word": "library",
+          "phonemes": "l\u02c8a\u026ab\u0279\u025b\u0279i",
+          "start": 14.417,
+          "end": 14.852,
+          "duration": 0.435,
+          "frame_ahead_trigger": 14.527
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 14.852,
+          "end": 15.147,
+          "duration": 0.295,
+          "frame_ahead_trigger": 14.962
+        },
+        {
+          "word": "one",
+          "clean_word": "one",
+          "phonemes": "w\u02cc\u028cn",
+          "start": 15.147,
+          "end": 15.377,
+          "duration": 0.23,
+          "frame_ahead_trigger": 15.257
+        },
+        {
+          "word": "backpack.",
+          "clean_word": "backpack",
+          "phonemes": "b\u02c8\u00e6kp\u00e6k",
+          "start": 15.377,
+          "end": 15.782,
+          "duration": 0.405,
+          "frame_ahead_trigger": 15.487
+        }
+      ],
+      "audio_duration": 8.19,
+      "slot_duration": 8.34
+    },
+    {
+      "beat_id": 3,
+      "text": "Megatron shatters this memory bottleneck by slicing attention and feed-forward matrices horizontally and vertically across parallel processors, keeping tensor cores saturated.",
+      "visual_focus": "A massive matrix cleanly cleaving into horizontal and vertical shards distributed synchronously across an eight-GPU cluster.",
+      "highlight_words": {
+        "slicing attention": "#10B981",
+        "parallel processors": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Megatron Architecture",
+        "action_verb": "shards",
+        "direct_object": "Attention Matrices",
+        "anchor_word": "slicing",
+        "semantic_role": "resolution"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "GPT-3 ARCHITECTURE",
+        "sub": "A massive matrix cleanly cleaving into horizontal and vertical sh",
+        "params": {
+          "svg_path": null,
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2005.14165/chalkboard_figures/fig_1_LanguageModelingComputePareto.png",
+          "arxiv_id": "2005.14165",
+          "title": "GPT-3 ARCHITECTURE",
+          "sub": "A massive matrix cleanly cleaving into horizontal and vertical sh",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Languagemodelingcomputepareto",
+          "preferred_renderer": "raster"
+        }
+      },
+      "thriller_role": "eureka_pivot",
+      "act": 3,
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": null,
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2005.14165/chalkboard_figures/fig_1_LanguageModelingComputePareto.png",
+        "arxiv_id": "2005.14165",
+        "title": "GPT-3 ARCHITECTURE",
+        "sub": "A massive matrix cleanly cleaving into horizontal and vertical sh",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Languagemodelingcomputepareto",
+        "preferred_renderer": "raster"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 16.04,
+      "end": 25.96,
+      "duration": 9.92,
+      "word_timings": [
+        {
+          "word": "Megatron",
+          "clean_word": "megatron",
+          "phonemes": "m\u02c8\u025b\u0261\u0259t\u0279\u02cc\u0251\u02d0n",
+          "start": 16.054,
+          "end": 16.694,
+          "duration": 0.64,
+          "frame_ahead_trigger": 16.314
+        },
+        {
+          "word": "shatters",
+          "clean_word": "shatters",
+          "phonemes": "\u0283\u02c8\u00e6\u027e\u025az",
+          "start": 16.694,
+          "end": 17.084,
+          "duration": 0.39,
+          "frame_ahead_trigger": 16.954
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 17.084,
+          "end": 17.264,
+          "duration": 0.18,
+          "frame_ahead_trigger": 17.344
+        },
+        {
+          "word": "memory",
+          "clean_word": "memory",
+          "phonemes": "m\u02c8\u025bm\u025a\u0279i",
+          "start": 17.264,
+          "end": 17.679,
+          "duration": 0.415,
+          "frame_ahead_trigger": 17.524
+        },
+        {
+          "word": "bottleneck",
+          "clean_word": "bottleneck",
+          "phonemes": "b\u02c8\u0251\u02d0t\u0259ln\u02cc\u025bk",
+          "start": 17.679,
+          "end": 18.274,
+          "duration": 0.595,
+          "frame_ahead_trigger": 17.939
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 18.274,
+          "end": 18.534,
+          "duration": 0.26,
+          "frame_ahead_trigger": 18.534
+        },
+        {
+          "word": "slicing",
+          "clean_word": "slicing",
+          "phonemes": "sl\u02c8a\u026as\u026a\u014b",
+          "start": 18.534,
+          "end": 18.989,
+          "duration": 0.455,
+          "frame_ahead_trigger": 18.794
+        },
+        {
+          "word": "attention",
+          "clean_word": "attention",
+          "phonemes": "\u0250t\u02c8\u025bn\u0283\u0259n",
+          "start": 18.989,
+          "end": 19.453,
+          "duration": 0.464,
+          "frame_ahead_trigger": 19.249
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 19.453,
+          "end": 19.674,
+          "duration": 0.221,
+          "frame_ahead_trigger": 19.713
+        },
+        {
+          "word": "feed-forward",
+          "clean_word": "feedforward",
+          "phonemes": "fi\u02d0df\u02c8\u0254\u02d0\u0279w\u025ad",
+          "start": 19.674,
+          "end": 20.329,
+          "duration": 0.655,
+          "frame_ahead_trigger": 19.934
+        },
+        {
+          "word": "matrices",
+          "clean_word": "matrices",
+          "phonemes": "m\u02c8e\u026at\u0279\u026as\u02cci\u02d0z",
+          "start": 20.329,
+          "end": 21.094,
+          "duration": 0.765,
+          "frame_ahead_trigger": 20.589
+        },
+        {
+          "word": "horizontally",
+          "clean_word": "horizontally",
+          "phonemes": "h\u02cc\u0254\u02d0\u0279\u026az\u02c8\u0254nt\u0259li",
+          "start": 21.094,
+          "end": 21.759,
+          "duration": 0.665,
+          "frame_ahead_trigger": 21.354
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 21.759,
+          "end": 21.954,
+          "duration": 0.195,
+          "frame_ahead_trigger": 22.019
+        },
+        {
+          "word": "vertically",
+          "clean_word": "vertically",
+          "phonemes": "v\u02c8\u025c\u02d0\u027e\u026akli",
+          "start": 21.954,
+          "end": 22.449,
+          "duration": 0.495,
+          "frame_ahead_trigger": 22.214
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 22.449,
+          "end": 22.914,
+          "duration": 0.465,
+          "frame_ahead_trigger": 22.709
+        },
+        {
+          "word": "parallel",
+          "clean_word": "parallel",
+          "phonemes": "p\u02c8\u00e6\u0279\u0259l\u02cc\u025bl",
+          "start": 22.914,
+          "end": 23.439,
+          "duration": 0.525,
+          "frame_ahead_trigger": 23.174
+        },
+        {
+          "word": "processors,",
+          "clean_word": "processors",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0s\u025bs\u025az",
+          "start": 23.439,
+          "end": 24.005,
+          "duration": 0.566,
+          "frame_ahead_trigger": 23.699
+        },
+        {
+          "word": "keeping",
+          "clean_word": "keeping",
+          "phonemes": "k\u02c8i\u02d0p\u026a\u014b",
+          "start": 24.005,
+          "end": 24.384,
+          "duration": 0.379,
+          "frame_ahead_trigger": 24.265
+        },
+        {
+          "word": "tensor",
+          "clean_word": "tensor",
+          "phonemes": "t\u02c8\u025bns\u025a",
+          "start": 24.384,
+          "end": 24.769,
+          "duration": 0.385,
+          "frame_ahead_trigger": 24.644
+        },
+        {
+          "word": "cores",
+          "clean_word": "cores",
+          "phonemes": "k\u02c8\u0254\u02d0\u0279z",
+          "start": 24.769,
+          "end": 25.1,
+          "duration": 0.331,
+          "frame_ahead_trigger": 25.029
+        },
+        {
+          "word": "saturated.",
+          "clean_word": "saturated",
+          "phonemes": "s\u02c8\u00e6t\u0283\u025a\u0279\u02cce\u026a\u027e\u1d7bd",
+          "start": 25.1,
+          "end": 25.849,
+          "duration": 0.749,
+          "frame_ahead_trigger": 25.36
+        }
+      ],
+      "audio_duration": 9.92,
+      "slot_duration": 10.07
+    },
+    {
+      "beat_id": 4,
+      "text": "Pipeline parallelism then distributes consecutive transformer layers across distinct nodes, scheduling sequential micro-batches to eliminate idle GPU communication bubbles entirely.",
+      "visual_focus": "A multi-stage pipeline timeline diagram showing interleaved micro-batches flowing seamlessly between nodes with zero idle space.",
+      "highlight_words": {
+        "Pipeline parallelism": "#38BDF8",
+        "eliminate idle": "#10B981"
+      },
+      "svo_action": {
+        "subject": "Pipeline Parallelism",
+        "action_verb": "schedules",
+        "direct_object": "Micro-Batches",
+        "anchor_word": "interleaving",
+        "semantic_role": "optimization"
+      },
+      "visual_blueprint": {
+        "layout": "pipeline_stages",
+        "title": "INTER-LAYER PIPELINE SCHEDULE",
+        "sub": "Zero-Bubble Distributed Execution",
+        "accent_color": "#34D399",
+        "params": {
+          "stage_1_label": "Stage 1: Layers 1-24",
+          "stage_1_sub": "Tensor Parallel Group 1",
+          "stage_2_label": "Stage 2: Layers 25-48",
+          "stage_2_sub": "Tensor Parallel Group 2",
+          "stage_3_label": "Stage 3: Layers 49-96",
+          "stage_3_sub": "Tensor Parallel Group 3"
+        }
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "pipeline_stages",
+        "title": "INTER-LAYER PIPELINE SCHEDULE",
+        "sub": "Zero-Bubble Distributed Execution",
+        "accent_color": "#34D399",
+        "stage_1_label": "Stage 1: Layers 1-24",
+        "stage_1_sub": "Tensor Parallel Group 1",
+        "stage_2_label": "Stage 2: Layers 25-48",
+        "stage_2_sub": "Tensor Parallel Group 2",
+        "stage_3_label": "Stage 3: Layers 49-96",
+        "stage_3_sub": "Tensor Parallel Group 3"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 26.11,
+      "end": 37.29,
+      "duration": 11.18,
+      "word_timings": [
+        {
+          "word": "Pipeline",
+          "clean_word": "pipeline",
+          "phonemes": "p\u02c8a\u026apla\u026an",
+          "start": 26.149,
+          "end": 26.609,
+          "duration": 0.46,
+          "frame_ahead_trigger": 26.559
+        },
+        {
+          "word": "parallelism",
+          "clean_word": "parallelism",
+          "phonemes": "p\u02c8\u00e6\u0279\u0259l\u02cc\u025bl\u026az\u0259m",
+          "start": 26.609,
+          "end": 27.385,
+          "duration": 0.776,
+          "frame_ahead_trigger": 27.019
+        },
+        {
+          "word": "then",
+          "clean_word": "then",
+          "phonemes": "\u00f0\u02c8\u025bn",
+          "start": 27.385,
+          "end": 27.669,
+          "duration": 0.284,
+          "frame_ahead_trigger": 27.795
+        },
+        {
+          "word": "distributes",
+          "clean_word": "distributes",
+          "phonemes": "d\u02c8\u026ast\u0279\u026abj\u02ccu\u02d0ts",
+          "start": 27.669,
+          "end": 28.379,
+          "duration": 0.71,
+          "frame_ahead_trigger": 28.079
+        },
+        {
+          "word": "consecutive",
+          "clean_word": "consecutive",
+          "phonemes": "k\u0259ns\u02c8\u025bkju\u02d0t\u02cc\u026av",
+          "start": 28.379,
+          "end": 29.099,
+          "duration": 0.72,
+          "frame_ahead_trigger": 28.789
+        },
+        {
+          "word": "transformer",
+          "clean_word": "transformer",
+          "phonemes": "t\u0279\u00e6nsf\u02c8\u0254\u02d0\u0279m\u025a",
+          "start": 29.099,
+          "end": 29.856,
+          "duration": 0.757,
+          "frame_ahead_trigger": 29.509
+        },
+        {
+          "word": "layers",
+          "clean_word": "layers",
+          "phonemes": "l\u02c8e\u026a\u025az",
+          "start": 29.856,
+          "end": 30.219,
+          "duration": 0.363,
+          "frame_ahead_trigger": 30.266
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 30.219,
+          "end": 30.594,
+          "duration": 0.375,
+          "frame_ahead_trigger": 30.629
+        },
+        {
+          "word": "distinct",
+          "clean_word": "distinct",
+          "phonemes": "d\u026ast\u02c8\u026a\u014bkt",
+          "start": 30.594,
+          "end": 31.092,
+          "duration": 0.498,
+          "frame_ahead_trigger": 31.004
+        },
+        {
+          "word": "nodes,",
+          "clean_word": "nodes",
+          "phonemes": "n\u02c8o\u028adz",
+          "start": 31.092,
+          "end": 31.429,
+          "duration": 0.337,
+          "frame_ahead_trigger": 31.502
+        },
+        {
+          "word": "scheduling",
+          "clean_word": "scheduling",
+          "phonemes": "sk\u02c8\u025bd\u0292u\u02d0l\u026a\u014b",
+          "start": 31.429,
+          "end": 32.044,
+          "duration": 0.615,
+          "frame_ahead_trigger": 31.839
+        },
+        {
+          "word": "sequential",
+          "clean_word": "sequential",
+          "phonemes": "si\u02d0kw\u02c8\u025bn\u0283\u0259l",
+          "start": 32.044,
+          "end": 32.729,
+          "duration": 0.685,
+          "frame_ahead_trigger": 32.454
+        },
+        {
+          "word": "micro-batches",
+          "clean_word": "microbatches",
+          "phonemes": "m\u02c8a\u026ak\u0279o\u028ab\u02cc\u00e6t\u0283\u1d7bz",
+          "start": 32.729,
+          "end": 33.464,
+          "duration": 0.735,
+          "frame_ahead_trigger": 33.139
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 33.464,
+          "end": 33.654,
+          "duration": 0.19,
+          "frame_ahead_trigger": 33.874
+        },
+        {
+          "word": "eliminate",
+          "clean_word": "eliminate",
+          "phonemes": "\u1d7bl\u02c8\u026am\u1d7bn\u02cce\u026at",
+          "start": 33.654,
+          "end": 34.229,
+          "duration": 0.575,
+          "frame_ahead_trigger": 34.064
+        },
+        {
+          "word": "idle",
+          "clean_word": "idle",
+          "phonemes": "\u02c8a\u026ad\u0259l",
+          "start": 34.229,
+          "end": 34.649,
+          "duration": 0.42,
+          "frame_ahead_trigger": 34.639
+        },
+        {
+          "word": "GPU",
+          "clean_word": "gpu",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
+          "start": 34.649,
+          "end": 35.399,
+          "duration": 0.75,
+          "frame_ahead_trigger": 35.059
+        },
+        {
+          "word": "communication",
+          "clean_word": "communication",
+          "phonemes": "k\u0259mj\u02ccu\u02d0n\u026ak\u02c8e\u026a\u0283\u0259n",
+          "start": 35.399,
+          "end": 36.189,
+          "duration": 0.79,
+          "frame_ahead_trigger": 35.809
+        },
+        {
+          "word": "bubbles",
+          "clean_word": "bubbles",
+          "phonemes": "b\u02c8\u028cb\u0259lz",
+          "start": 36.189,
+          "end": 36.684,
+          "duration": 0.495,
+          "frame_ahead_trigger": 36.599
+        },
+        {
+          "word": "entirely.",
+          "clean_word": "entirely",
+          "phonemes": "\u025bnt\u02c8a\u026a\u025ali",
+          "start": 36.684,
+          "end": 37.159,
+          "duration": 0.475,
+          "frame_ahead_trigger": 37.094
+        }
+      ],
+      "audio_duration": 11.18,
+      "slot_duration": 11.33
+    },
+    {
+      "beat_id": 5,
+      "text": "Scaling parameter capacity ten times beyond prior language models unlocked zero-shot three-digit arithmetic and produced news articles indistinguishable from human writing.",
+      "visual_focus": "Bar charts rocketing 10x higher with callouts for three-digit arithmetic and 52% human fooling rate on generated articles.",
+      "highlight_words": {
+        "ten times": "#10B981",
+        "three-digit arithmetic": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Model Scale",
+        "action_verb": "unlocks",
+        "direct_object": "Zero-Shot Arithmetic",
+        "anchor_word": "scaling",
+        "semantic_role": "metric_achievement"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: \\SHORTSTACKTOTAL TRAIN",
+        "sub": "Bar charts rocketing 10x higher with callouts for",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: \\SHORTSTACKTOTAL TRAIN",
+          "sub": "Bar charts rocketing 10x higher with callouts for",
+          "metric_name": "\\shortstackTotal train",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "T5-Base",
+              "value": 7.64,
+              "display_val": "7.6",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "GPT-3 Medium",
+              "value": 7.42,
+              "display_val": "7.4",
+              "is_hero": false,
+              "color": "#10B981"
+            },
+            {
+              "name": "BERT-Large",
+              "value": 6.16,
+              "display_val": "6.2",
+              "is_hero": false,
+              "color": "#38BDF8"
+            },
+            {
+              "name": "GPT-3 2.7B",
+              "value": 5.52,
+              "display_val": "5.5",
+              "is_hero": false,
+              "color": "#A855F7"
+            }
+          ],
+          "delta_badge": "\u26a1 +3.0% OVER GPT-3 MEDIUM"
+        }
+      },
+      "thriller_role": "empirical_victory",
+      "act": 4,
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: \\SHORTSTACKTOTAL TRAIN",
+        "sub": "Bar charts rocketing 10x higher with callouts for",
+        "metric_name": "\\shortstackTotal train",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "T5-Base",
+            "value": 7.64,
+            "display_val": "7.6",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "GPT-3 Medium",
+            "value": 7.42,
+            "display_val": "7.4",
+            "is_hero": false,
+            "color": "#10B981"
+          },
+          {
+            "name": "BERT-Large",
+            "value": 6.16,
+            "display_val": "6.2",
+            "is_hero": false,
+            "color": "#38BDF8"
+          },
+          {
+            "name": "GPT-3 2.7B",
+            "value": 5.52,
+            "display_val": "5.5",
+            "is_hero": false,
+            "color": "#A855F7"
+          }
+        ],
+        "delta_badge": "\u26a1 +3.0% OVER GPT-3 MEDIUM"
+      },
+      "start": 37.44,
+      "end": 47.43,
+      "duration": 9.98,
+      "word_timings": [
+        {
+          "word": "Scaling",
+          "clean_word": "scaling",
+          "phonemes": "sk\u02c8e\u026al\u026a\u014b",
+          "start": 37.458,
+          "end": 37.953,
+          "duration": 0.495,
+          "frame_ahead_trigger": 38.018
+        },
+        {
+          "word": "parameter",
+          "clean_word": "parameter",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025a",
+          "start": 37.953,
+          "end": 38.448,
+          "duration": 0.495,
+          "frame_ahead_trigger": 38.513
+        },
+        {
+          "word": "capacity",
+          "clean_word": "capacity",
+          "phonemes": "k\u0259p\u02c8\u00e6s\u1d7b\u027ei",
+          "start": 38.448,
+          "end": 39.033,
+          "duration": 0.585,
+          "frame_ahead_trigger": 39.008
+        },
+        {
+          "word": "ten",
+          "clean_word": "ten",
+          "phonemes": "t\u02c8\u025bn",
+          "start": 39.033,
+          "end": 39.283,
+          "duration": 0.25,
+          "frame_ahead_trigger": 39.593
+        },
+        {
+          "word": "times",
+          "clean_word": "times",
+          "phonemes": "t\u02c8a\u026amz",
+          "start": 39.283,
+          "end": 39.513,
+          "duration": 0.23,
+          "frame_ahead_trigger": 39.843
+        },
+        {
+          "word": "beyond",
+          "clean_word": "beyond",
+          "phonemes": "b\u1d7bj\u02c8\u0254nd",
+          "start": 39.513,
+          "end": 39.913,
+          "duration": 0.4,
+          "frame_ahead_trigger": 40.073
+        },
+        {
+          "word": "prior",
+          "clean_word": "prior",
+          "phonemes": "p\u0279\u02c8a\u026a\u025a",
+          "start": 39.913,
+          "end": 40.283,
+          "duration": 0.37,
+          "frame_ahead_trigger": 40.473
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 40.283,
+          "end": 40.738,
+          "duration": 0.455,
+          "frame_ahead_trigger": 40.843
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 40.738,
+          "end": 41.226,
+          "duration": 0.488,
+          "frame_ahead_trigger": 41.298
+        },
+        {
+          "word": "unlocked",
+          "clean_word": "unlocked",
+          "phonemes": "\u028cnl\u02c8\u0251\u02d0kt",
+          "start": 41.226,
+          "end": 41.658,
+          "duration": 0.432,
+          "frame_ahead_trigger": 41.786
+        },
+        {
+          "word": "zero-shot",
+          "clean_word": "zeroshot",
+          "phonemes": "z\u02c8i\u0259\u0279\u0259\u0283\u02cc\u0251\u02d0t",
+          "start": 41.658,
+          "end": 42.263,
+          "duration": 0.605,
+          "frame_ahead_trigger": 42.218
+        },
+        {
+          "word": "three-digit",
+          "clean_word": "threedigit",
+          "phonemes": "\u03b8\u0279\u02c8i\u02d0d\u026ad\u0292\u02cc\u026at",
+          "start": 42.263,
+          "end": 43.063,
+          "duration": 0.8,
+          "frame_ahead_trigger": 42.823
+        },
+        {
+          "word": "arithmetic",
+          "clean_word": "arithmetic",
+          "phonemes": "\u025a\u0279\u02c8\u026a\u03b8m\u0259t\u02cc\u026ak",
+          "start": 43.063,
+          "end": 43.598,
+          "duration": 0.535,
+          "frame_ahead_trigger": 43.623
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 43.598,
+          "end": 43.723,
+          "duration": 0.125,
+          "frame_ahead_trigger": 44.158
+        },
+        {
+          "word": "produced",
+          "clean_word": "produced",
+          "phonemes": "p\u0279\u0259d\u02c8u\u02d0st",
+          "start": 43.723,
+          "end": 44.273,
+          "duration": 0.55,
+          "frame_ahead_trigger": 44.283
+        },
+        {
+          "word": "news",
+          "clean_word": "news",
+          "phonemes": "n\u02c8u\u02d0z",
+          "start": 44.273,
+          "end": 44.548,
+          "duration": 0.275,
+          "frame_ahead_trigger": 44.833
+        },
+        {
+          "word": "articles",
+          "clean_word": "articles",
+          "phonemes": "\u02c8\u0251\u02d0\u0279\u027e\u026ak\u0259lz",
+          "start": 44.548,
+          "end": 45.108,
+          "duration": 0.56,
+          "frame_ahead_trigger": 45.108
+        },
+        {
+          "word": "indistinguishable",
+          "clean_word": "indistinguishable",
+          "phonemes": "\u02cc\u026and\u026ast\u02c8\u026a\u014b\u0261w\u026a\u0283\u0259b\u0259l",
+          "start": 45.108,
+          "end": 46.143,
+          "duration": 1.035,
+          "frame_ahead_trigger": 45.668
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 46.143,
+          "end": 46.453,
+          "duration": 0.31,
+          "frame_ahead_trigger": 46.703
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 46.453,
+          "end": 46.878,
+          "duration": 0.425,
+          "frame_ahead_trigger": 47.013
+        },
+        {
+          "word": "writing.",
+          "clean_word": "writing",
+          "phonemes": "\u0279\u02c8a\u026a\u027e\u026a\u014b",
+          "start": 46.878,
+          "end": 47.278,
+          "duration": 0.4,
+          "frame_ahead_trigger": 47.438
+        }
+      ],
+      "audio_duration": 9.98,
+      "slot_duration": 10.14
+    },
+    {
+      "beat_id": 6,
+      "text": "Tensor slicing turned impossible hardware walls into emergent few-shot reasoning. Follow machinoAI for daily frontier deep-dives into real architectures.",
+      "visual_focus": "The 175B model pulses with green coherent energy, looping back into the initial crashing hardware frame with full green stability.",
+      "highlight_words": {
+        "few-shot reasoning": "#38BDF8",
+        "machinoAI": "#10B981"
+      },
+      "svo_action": {
+        "subject": "Tensor Slicing",
+        "action_verb": "establishes",
+        "direct_object": "Few-Shot Intelligence",
+        "anchor_word": "loop",
+        "semantic_role": "call_to_action"
+      },
+      "visual_blueprint": {
+        "layout": "barrier_separation",
+        "title": "THE IN-CONTEXT ERA",
+        "sub": "Massive Parallelism Unlocks Emergence",
+        "accent_color": "#34D399",
+        "params": {
+          "stream_a_label": "Tensor Parallel Axis",
+          "stream_b_label": "Pipeline Parallel Axis",
+          "barrier_label": "175B Parameter Core",
+          "barrier_sub": "Zero Gradient Update Fine-Tuning"
+        }
+      },
+      "thriller_role": "paradigm_shift_loop",
+      "act": 4,
+      "start": 47.58,
+      "end": 57.03,
+      "duration": 9.45,
+      "word_timings": [
+        {
+          "word": "Tensor",
+          "clean_word": "tensor",
+          "phonemes": "t\u02c8\u025bns\u025a",
+          "start": 47.607,
+          "end": 47.997,
+          "duration": 0.39,
+          "frame_ahead_trigger": 48.317
+        },
+        {
+          "word": "slicing",
+          "clean_word": "slicing",
+          "phonemes": "sl\u02c8a\u026as\u026a\u014b",
+          "start": 47.997,
+          "end": 48.442,
+          "duration": 0.445,
+          "frame_ahead_trigger": 48.707
+        },
+        {
+          "word": "turned",
+          "clean_word": "turned",
+          "phonemes": "t\u02c8\u025c\u02d0nd",
+          "start": 48.442,
+          "end": 48.817,
+          "duration": 0.375,
+          "frame_ahead_trigger": 49.152
+        },
+        {
+          "word": "impossible",
+          "clean_word": "impossible",
+          "phonemes": "\u026amp\u02c8\u0251\u02d0s\u1d7bb\u0259l",
+          "start": 48.817,
+          "end": 49.407,
+          "duration": 0.59,
+          "frame_ahead_trigger": 49.527
+        },
+        {
+          "word": "hardware",
+          "clean_word": "hardware",
+          "phonemes": "h\u02c8\u0251\u02d0\u0279dw\u025b\u0279",
+          "start": 49.407,
+          "end": 50.122,
+          "duration": 0.715,
+          "frame_ahead_trigger": 50.117
+        },
+        {
+          "word": "walls",
+          "clean_word": "walls",
+          "phonemes": "w\u02c8\u0254\u02d0lz",
+          "start": 50.122,
+          "end": 50.462,
+          "duration": 0.34,
+          "frame_ahead_trigger": 50.832
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 50.462,
+          "end": 50.742,
+          "duration": 0.28,
+          "frame_ahead_trigger": 51.172
+        },
+        {
+          "word": "emergent",
+          "clean_word": "emergent",
+          "phonemes": "\u026am\u02c8\u025c\u02d0d\u0292\u0259nt",
+          "start": 50.742,
+          "end": 51.217,
+          "duration": 0.475,
+          "frame_ahead_trigger": 51.452
+        },
+        {
+          "word": "few-shot",
+          "clean_word": "fewshot",
+          "phonemes": "fj\u02c8u\u02d0\u0283\u0251\u02d0t",
+          "start": 51.217,
+          "end": 51.854,
+          "duration": 0.638,
+          "frame_ahead_trigger": 51.927
+        },
+        {
+          "word": "reasoning.",
+          "clean_word": "reasoning",
+          "phonemes": "\u0279\u02c8i\u02d0z\u0259n\u026a\u014b",
+          "start": 51.854,
+          "end": 52.401,
+          "duration": 0.546,
+          "frame_ahead_trigger": 52.564
+        },
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 52.401,
+          "end": 52.817,
+          "duration": 0.416,
+          "frame_ahead_trigger": 53.111
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 52.817,
+          "end": 53.796,
+          "duration": 0.98,
+          "frame_ahead_trigger": 53.527
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 53.796,
+          "end": 54.052,
+          "duration": 0.255,
+          "frame_ahead_trigger": 54.506
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 54.052,
+          "end": 54.362,
+          "duration": 0.31,
+          "frame_ahead_trigger": 54.762
+        },
+        {
+          "word": "frontier",
+          "clean_word": "frontier",
+          "phonemes": "f\u0279\u028cnt\u02c8\u026a\u0279",
+          "start": 54.362,
+          "end": 54.982,
+          "duration": 0.62,
+          "frame_ahead_trigger": 55.072
+        },
+        {
+          "word": "deep-dives",
+          "clean_word": "deepdives",
+          "phonemes": "d\u02c8i\u02d0pd\u026avz",
+          "start": 54.982,
+          "end": 55.542,
+          "duration": 0.56,
+          "frame_ahead_trigger": 55.692
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 55.542,
+          "end": 55.737,
+          "duration": 0.195,
+          "frame_ahead_trigger": 56.252
+        },
+        {
+          "word": "real",
+          "clean_word": "real",
+          "phonemes": "\u0279\u02c8i\u02d0\u0259l",
+          "start": 55.737,
+          "end": 56.187,
+          "duration": 0.45,
+          "frame_ahead_trigger": 56.447
+        },
+        {
+          "word": "architectures.",
+          "clean_word": "architectures",
+          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025az",
+          "start": 56.187,
+          "end": 56.952,
+          "duration": 0.765,
+          "frame_ahead_trigger": 56.897
+        }
+      ],
+      "audio_duration": 9.45,
+      "slot_duration": 9.45
+    }
+  ],
+  "math_formulas": [
+    {
+      "beat_id": 1,
+      "latex": "$N = 175 \\times 10^9 \\quad (d_{\\mathrm{model}} = 12288)$",
+      "filename": "gpt3_megatron_tensor_slicing_beat1_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "N",
+          "label": "175 Billion Parameters"
+        },
+        {
+          "term": "d_{model}",
+          "label": "Hidden Dimension"
+        }
+      ],
+      "svg_filename": "gpt3_megatron_tensor_slicing_beat1_formula.svg"
+    },
+    {
+      "beat_id": 2,
+      "latex": "$M_{\\mathrm{VRAM}} < 2 \\cdot N \\cdot \\mathrm{bytes} = 350\\mathrm{GB}$",
+      "filename": "gpt3_megatron_tensor_slicing_beat2_formula.svg",
+      "fontsize": 24,
+      "color": "#EF4444",
+      "term_annotations": [
+        {
+          "term": "M_{VRAM}",
+          "label": "Single GPU Memory Deficit"
+        }
+      ],
+      "svg_filename": "gpt3_megatron_tensor_slicing_beat2_formula.svg"
+    },
+    {
+      "beat_id": 3,
+      "latex": "$Y_i = \\mathrm{GeLU}(X A_i), \\quad Y = [Y_1, \\dots, Y_k] B$",
+      "filename": "gpt3_megatron_tensor_slicing_beat3_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "A_i",
+          "label": "Column-Parallel Partition"
+        },
+        {
+          "term": "B",
+          "label": "Row-Parallel Matrix"
+        }
+      ],
+      "svg_filename": "gpt3_megatron_tensor_slicing_beat3_formula.svg"
+    },
+    {
+      "beat_id": 4,
+      "latex": "$T_{\\mathrm{pipe}} = (F + P - 1) \\cdot t_{\\mathrm{step}}$",
+      "filename": "gpt3_megatron_tensor_slicing_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "F",
+          "label": "Micro-batches"
+        },
+        {
+          "term": "P",
+          "label": "Pipeline Stages"
+        }
+      ],
+      "svg_filename": "gpt3_megatron_tensor_slicing_beat4_formula.svg"
+    },
+    {
+      "beat_id": 5,
+      "latex": "$\\mathrm{Scale}_{\\mathrm{ratio}} = \\frac{175\\mathrm{B}}{17.5\\mathrm{B}} = 10\\times$",
+      "filename": "gpt3_megatron_tensor_slicing_beat5_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "10\\times",
+          "label": "Capacity Multiplier"
+        }
+      ],
+      "svg_filename": "gpt3_megatron_tensor_slicing_beat5_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "hardware_memory_hierarchy",
+    "visual_entities": {
+      "clusters": [
+        {
+          "name": "[TENSOR_PARALLEL]",
+          "color": "#38BDF8",
+          "items": [
+            "Column-Split",
+            "Row-Split",
+            "Intra-Layer"
+          ]
+        },
+        {
+          "name": "[PIPELINE_PARALLEL]",
+          "color": "#34D399",
+          "items": [
+            "Micro-Batches",
+            "Inter-Layer",
+            "Stage-Buffers"
+          ]
+        }
+      ],
+      "incoming_token": {
+        "label": "175B Parameter Activation",
+        "target_cluster": "TENSOR_PARALLEL",
+        "token": "Matrix_Mult"
+      },
+      "bottleneck_tokens": [
+        {
+          "word": "VRAM OOM",
+          "color": "#EF4444"
+        },
+        {
+          "word": "Pipeline Bubble",
+          "color": "#F59E0B"
+        }
+      ]
+    },
+    "model_a": "GPT-3 (175B)",
+    "model_a_specs": [
+      "175B Parameters",
+      "Megatron Tensor Parallelism",
+      "Pipeline Parallelism"
+    ],
+    "model_b": "Prior Non-Sparse Model",
+    "model_b_specs": [
+      "17.5B Parameters",
+      "Single Device / Basic Data Parallel",
+      "Limited Scale"
+    ],
+    "divide_title": "NON-SPARSE CAPACITY SCALE",
+    "model_a_stat": "175B",
+    "model_a_stat_label": "PARAMETERS",
+    "efficiency_badge": "\u26a1 10x Scale Improvement",
+    "scale_metric": "175B",
+    "scale_label": "TOTAL PARAMETERS",
+    "bottleneck_title": "MONOLITHIC VRAM OVERFLOW BOTTLENECK",
+    "bottleneck_desc": "Single GPU memory starvation during massive GEMM execution",
+    "solution_title": "MEGATRON TENSOR & PIPELINE SLICING",
+    "solution_components": "Intra-Layer Column/Row Slicing + Inter-Layer Micro-Batch Pipelining",
+    "mechanism_title": "PARALLEL MATRIX MULTIPLICATION & SCHEDULING",
+    "payoff_stat": "10x",
+    "payoff_label": "SCALE INCREASE OVER PRIOR MODELS",
+    "payoff_sub": "Zero gradient updates needed for multi-task few-shot learning",
+    "payoff_hero_stat": 10.0,
+    "payoff_hero_label": "GPT-3 Scale Factor",
+    "payoff_base_stat": 1.0,
+    "payoff_base_label": "Baseline",
+    "payoff_delta_badge": "\u26a1 10x Larger Non-Sparse Model"
+  },
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.contestants",
+      "metadata.benchmarks",
+      "metadata.model_b_stat"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 2225
+  },
+  "arxiv_id": "2005.14165",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "LanguageModelingComputePareto",
+      "caption": "Languagemodelingcomputepareto",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2005.14165/source/graphs/img/LanguageModelingComputePareto.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2005.14165/chalkboard_figures/fig_1_LanguageModelingComputePareto.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 140
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "eval_strategies",
+      "caption": "Eval Strategies",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2005.14165/source/figures/eval_strategies.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2005.14165/chalkboard_figures/fig_2_eval_strategies.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 125
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "aggregate_performance",
+      "caption": "Aggregate Performance",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2005.14165/source/graphs/aggregate_performance.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2005.14165/chalkboard_figures/fig_3_aggregate_performance.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 125
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "superglue_--_record_acc",
+      "caption": "Superglue -- Record Acc",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2005.14165/source/graphs/scale_plots/superglue_--_record_acc.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2005.14165/chalkboard_figures/fig_4_superglue_--_record_acc.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 125
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "superglue_--_cb_acc",
+      "caption": "Superglue -- Cb Acc",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2005.14165/source/graphs/scale_plots/superglue_--_cb_acc.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2005.14165/chalkboard_figures/fig_5_superglue_--_cb_acc.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 125
+    }
+  ],
+  "thriller_metadata": {
+    "engine_version": "7.0",
+    "narrative_style": "intellectual_thriller",
+    "villain_entity": "Physical VRAM Memory Wall",
+    "physical_analogy": "Cramming an entire city library into a single backpack",
+    "eureka_mechanism": "Megatron Orthogonal Tensor Slicing",
+    "paradigm_shift": "Scaling parameter capacity 10x without gradient updates via coordinated tensor and pipeline parallelism"
+  },
+  "hook_gating": {
+    "selected_hook": "Loading a one-hundred-and-seventy-five-billion parameter neural network onto standard GPUs triggers an immediate out-of-memory crash.",
+    "verdict": 55,
+    "band": "WORKABLE",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 40,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "GPT-3 (175B)",
+        "model_a_score": "175B",
+        "model_b_name": "Prior Non-Sparse Model",
+        "model_b_score": "45%",
+        "delta_label": "\u26a1 10x Scale Improvement"
+      }
+    }
+  ],
+  "script_driven_visuals": true,
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 18.5 (target: Grade 9.0), overall score 4.5/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "7sKV6a4r9Yc",
+    "shorts_url": "https://youtube.com/shorts/7sKV6a4r9Yc",
+    "studio_url": "https://studio.youtube.com/video/7sKV6a4r9Yc/edit",
+    "title": "GPT-3 Explained #Shorts",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/gpt3_megatron_tensor_slicing_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
