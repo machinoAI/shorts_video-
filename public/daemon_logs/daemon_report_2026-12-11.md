@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-11 | **Timestamp:** 2026-12-11 04:39:49 UTC
+**Date:** 2026-12-11 | **Timestamp:** 2026-12-11 06:07:55 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: InstructGPT: RLHF Alignment: Part 3 - PPO Policy Optimization: Balancing Human Rewards with KL-Divergence Anchors
-- **Topic Queue Part:** `goat_instructgpt_part_3` (arXiv: [2203.02155](https://arxiv.org/abs/2203.02155))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/E3BB8tJcRnU](https://youtube.com/shorts/E3BB8tJcRnU) (`E3BB8tJcRnU`)
-- **High-CTR Poster:** [instructgpt_ppo_alignment_poster.png](public/thumbnails/instructgpt_ppo_alignment_poster.png)
+### Reel 1: Scaling Laws for Neural Language Models: Part 3 - The Overfitting Mirage: Why Larger Models Are Always More Sample-Efficient
+- **Topic Queue Part:** `goat_scaling_laws_part_3` (arXiv: [2001.08361](https://arxiv.org/abs/2001.08361))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/oVSvSUPtIQk](https://youtube.com/shorts/oVSvSUPtIQk) (`oVSvSUPtIQk`)
+- **High-CTR Poster:** [scaling_laws_overfitting_mirage_poster.png](public/thumbnails/scaling_laws_overfitting_mirage_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `mechanism_deepdive`
-- **Editorial Hook:** *GOAT Papers: InstructGPT: RLHF Alignment Mini-Series 3/5: InstructGPT: RLHF Alignment: Part 3 - PPO Policy Optimization: Balancing Human Rewards with KL-Divergence Anchors*
-- **Everyday Analogy:** *How Proximal Policy Optimization steers model weights toward high reward while a KL-divergence penalty prevents policy collapse into gibberish.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_instructgpt_ppo_alignment_mechanism_deepdive.mp4`
+- **Editorial Hook:** *GOAT Papers: Scaling Laws for Neural Language Models Mini-Series 3/5: Scaling Laws for Neural Language Models: Part 3 - The Overfitting Mirage: Why Larger Models Are Always More Sample-Efficient*
+- **Everyday Analogy:** *Proving mathematically that bigger models achieve lower cross-entropy loss with fewer training tokens and fewer optimization steps than smaller models.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_scaling_laws_overfitting_mirage_mechanism_deepdive.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs

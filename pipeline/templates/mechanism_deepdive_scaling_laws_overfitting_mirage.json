@@ -1,217 +1,235 @@
 {
   "id": "scaling_laws_overfitting_mirage",
-  "title": "The Overfitting Mirage: Scaling Laws",
+  "title": "The Overfitting Mirage: Scaling Laws for Language Models",
   "category": "mechanism_deepdive",
-  "domain_taxonomy": "general_cs",
-  "hook_tag": "SCALING LAWS DEEPDIVE",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "SCALING LAWS",
   "beats": [
     {
       "beat_id": 1,
-      "text": "Why do GPUs sit idle during LLM inference until The Overfitting Mirage unlocks 90% throughput?",
-      "visual_focus": "A plot showing loss descending as parameters increase, illustrating model scale bypassing the overfitting barrier.",
+      "text": "Training smaller language models to convergence is a trap because larger architectures possess superior inherent sample efficiency.",
+      "visual_focus": "A plot showing loss descending as model size increases.",
       "highlight_words": {
-        "overfitting": "#EF4444",
-        "outrunning": "#34D399"
+        "sample efficiency": "#34D399"
       },
       "svo_action": {
-        "subject": "Large Model",
-        "action_verb": "surpasses",
-        "direct_object": "overfitting barrier",
-        "anchor_word": "outrunning",
-        "semantic_role": "state_transition"
+        "subject": "Model Scaling",
+        "action_verb": "drives",
+        "direct_object": "power-law loss reduction",
+        "anchor_word": "efficiency",
+        "semantic_role": "metric_evaluation"
       },
       "visual_blueprint": {
         "layout": "optimization_landscape",
-        "title": "SCALING LOSS CURVE",
-        "sub": "Cross-entropy loss dropping across 7 orders of magnitude",
+        "title": "THE SCALING PARADOX",
+        "sub": "Loss scales as a power-law with model size and compute.",
         "accent_color": "#38BDF8",
         "params": {
-          "landscape_title": "Loss vs Model Scale",
-          "optima_label": "Global Compute Optimal"
+          "landscape_title": "Cross-Entropy Loss vs Compute",
+          "optima_label": "Optimal Training Point"
         }
       },
       "thriller_role": "pattern_interrupt_hook",
       "act": 1,
-      "hook_score": 67,
+      "hook_score": 52,
       "hook_band": "WORKABLE",
-      "hook_formula": "The Question",
+      "hook_formula": "Unclassified",
       "motif_type": "visual_composition",
       "motif_params": {
         "layout": "optimization_landscape",
-        "title": "SCALING LOSS CURVE",
-        "sub": "Cross-entropy loss dropping across 7 orders of magnitude",
+        "title": "THE SCALING PARADOX",
+        "sub": "Loss scales as a power-law with model size and compute.",
         "accent_color": "#38BDF8",
-        "landscape_title": "Loss vs Model Scale",
-        "optima_label": "Global Compute Optimal"
+        "landscape_title": "Cross-Entropy Loss vs Compute",
+        "optima_label": "Optimal Training Point"
       },
       "kinetic_action": "blueprint_transform",
       "start": 0.0,
-      "end": 6.21,
-      "duration": 6.21,
+      "end": 7.64,
+      "duration": 7.64,
       "word_timings": [
         {
-          "word": "Why",
-          "clean_word": "why",
-          "phonemes": "w\u02c8a\u026a",
-          "start": 0.015,
-          "end": 0.205,
-          "duration": 0.19,
+          "word": "Training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 0.0,
+          "end": 0.48,
+          "duration": 0.48,
           "frame_ahead_trigger": 0.0
         },
         {
-          "word": "do",
-          "clean_word": "do",
-          "phonemes": "d\u02c8u\u02d0",
-          "start": 0.205,
-          "end": 0.55,
-          "duration": 0.345,
-          "frame_ahead_trigger": 0.165
+          "word": "smaller",
+          "clean_word": "smaller",
+          "phonemes": "sm\u02c8\u0254\u02d0l\u025a",
+          "start": 0.48,
+          "end": 0.81,
+          "duration": 0.33,
+          "frame_ahead_trigger": 0.44
         },
         {
-          "word": "GPUs",
-          "clean_word": "gpus",
-          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
-          "start": 0.55,
-          "end": 1.33,
-          "duration": 0.78,
-          "frame_ahead_trigger": 0.51
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 0.81,
+          "end": 1.365,
+          "duration": 0.555,
+          "frame_ahead_trigger": 0.77
         },
         {
-          "word": "sit",
-          "clean_word": "sit",
-          "phonemes": "s\u02c8\u026at",
-          "start": 1.33,
-          "end": 1.5,
-          "duration": 0.17,
-          "frame_ahead_trigger": 1.29
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 1.365,
+          "end": 1.84,
+          "duration": 0.475,
+          "frame_ahead_trigger": 1.325
         },
         {
-          "word": "idle",
-          "clean_word": "idle",
-          "phonemes": "\u02c8a\u026ad\u0259l",
-          "start": 1.5,
-          "end": 1.8,
-          "duration": 0.3,
-          "frame_ahead_trigger": 1.46
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 1.84,
+          "end": 2.055,
+          "duration": 0.215,
+          "frame_ahead_trigger": 1.8
         },
         {
-          "word": "during",
-          "clean_word": "during",
-          "phonemes": "d\u02c8\u028a\u0279\u0279\u026a\u014b",
-          "start": 1.8,
-          "end": 2.16,
-          "duration": 0.36,
-          "frame_ahead_trigger": 1.76
+          "word": "convergence",
+          "clean_word": "convergence",
+          "phonemes": "k\u0259nv\u02c8\u025c\u02d0d\u0292\u0259ns",
+          "start": 2.055,
+          "end": 2.795,
+          "duration": 0.74,
+          "frame_ahead_trigger": 2.015
         },
         {
-          "word": "LLM",
-          "clean_word": "llm",
-          "phonemes": "\u02cc\u025bl\u02cc\u025bl\u02c8\u025bm",
-          "start": 2.16,
-          "end": 2.755,
-          "duration": 0.595,
-          "frame_ahead_trigger": 2.12
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 2.795,
+          "end": 2.895,
+          "duration": 0.1,
+          "frame_ahead_trigger": 2.755
         },
         {
-          "word": "inference",
-          "clean_word": "inference",
-          "phonemes": "\u02c8\u026anf\u025a\u0279\u0259ns",
-          "start": 2.755,
-          "end": 3.3,
-          "duration": 0.545,
-          "frame_ahead_trigger": 2.715
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 2.895,
+          "end": 3.083,
+          "duration": 0.188,
+          "frame_ahead_trigger": 2.855
         },
         {
-          "word": "until",
-          "clean_word": "until",
-          "phonemes": "\u028cnt\u02c8\u026al",
-          "start": 3.3,
-          "end": 3.545,
-          "duration": 0.245,
-          "frame_ahead_trigger": 3.26
+          "word": "trap",
+          "clean_word": "trap",
+          "phonemes": "t\u0279\u02c8\u00e6p",
+          "start": 3.083,
+          "end": 3.38,
+          "duration": 0.296,
+          "frame_ahead_trigger": 3.043
         },
         {
-          "word": "The",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 3.545,
-          "end": 3.715,
-          "duration": 0.17,
-          "frame_ahead_trigger": 3.505
+          "word": "because",
+          "clean_word": "because",
+          "phonemes": "b\u026ak\u02c8\u028cz",
+          "start": 3.38,
+          "end": 3.805,
+          "duration": 0.425,
+          "frame_ahead_trigger": 3.34
         },
         {
-          "word": "Overfitting",
-          "clean_word": "overfitting",
-          "phonemes": "\u02cco\u028av\u025af\u02c8\u026a\u027e\u026a\u014b",
-          "start": 3.715,
-          "end": 4.365,
-          "duration": 0.65,
-          "frame_ahead_trigger": 3.675
+          "word": "larger",
+          "clean_word": "larger",
+          "phonemes": "l\u02c8\u0251\u02d0\u0279d\u0292\u025a",
+          "start": 3.805,
+          "end": 4.25,
+          "duration": 0.445,
+          "frame_ahead_trigger": 3.765
         },
         {
-          "word": "Mirage",
-          "clean_word": "mirage",
-          "phonemes": "m\u025a\u0279\u02c8\u0251\u02d0\u0292",
-          "start": 4.365,
-          "end": 4.68,
-          "duration": 0.315,
-          "frame_ahead_trigger": 4.325
+          "word": "architectures",
+          "clean_word": "architectures",
+          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025az",
+          "start": 4.25,
+          "end": 5.06,
+          "duration": 0.81,
+          "frame_ahead_trigger": 4.21
         },
         {
-          "word": "unlocks",
-          "clean_word": "unlocks",
-          "phonemes": "\u028cnl\u02c8\u0251\u02d0ks",
-          "start": 4.68,
-          "end": 5.27,
-          "duration": 0.59,
-          "frame_ahead_trigger": 4.64
+          "word": "possess",
+          "clean_word": "possess",
+          "phonemes": "p\u0259z\u02c8\u025bs",
+          "start": 5.06,
+          "end": 5.32,
+          "duration": 0.26,
+          "frame_ahead_trigger": 5.02
         },
         {
-          "word": "90%",
-          "clean_word": "90",
-          "phonemes": "n\u02c8a\u026anti",
-          "start": 5.27,
-          "end": 5.575,
-          "duration": 0.305,
-          "frame_ahead_trigger": 5.23
+          "word": "superior",
+          "clean_word": "superior",
+          "phonemes": "su\u02d0p\u02c8i\u0259\u0279\u026a\u025a",
+          "start": 5.32,
+          "end": 5.995,
+          "duration": 0.675,
+          "frame_ahead_trigger": 5.28
         },
         {
-          "word": "throughput?",
-          "clean_word": "throughput",
-          "phonemes": "\u03b8\u0279\u02c8u\u02d0p\u028at",
-          "start": 5.575,
-          "end": 6.105,
+          "word": "inherent",
+          "clean_word": "inherent",
+          "phonemes": "\u026anh\u02c8i\u0259\u0279\u0259nt",
+          "start": 5.995,
+          "end": 6.525,
           "duration": 0.53,
-          "frame_ahead_trigger": 5.535
+          "frame_ahead_trigger": 5.955
+        },
+        {
+          "word": "sample",
+          "clean_word": "sample",
+          "phonemes": "s\u02c8\u00e6mp\u0259l",
+          "start": 6.525,
+          "end": 6.95,
+          "duration": 0.425,
+          "frame_ahead_trigger": 6.485
+        },
+        {
+          "word": "efficiency.",
+          "clean_word": "efficiency",
+          "phonemes": "\u026af\u02c8\u026a\u0283\u0259nsi",
+          "start": 6.95,
+          "end": 7.53,
+          "duration": 0.58,
+          "frame_ahead_trigger": 6.91
         }
       ],
-      "audio_duration": 6.21,
-      "slot_duration": 6.36
+      "audio_duration": 7.64,
+      "slot_duration": 7.79
     },
     {
       "beat_id": 2,
-      "text": "The bottleneck is our obsession with training to convergence, where we bleed compute on small, brittle models that memorize noise instead of syntax.",
-      "visual_focus": "A small model caught in a local minima, representing the noise-trapping effect of early-stage training.",
+      "text": "Engineers waste massive compute budgets by forcing smaller models to converge, blindly ignoring the dominant power-law of model size.",
+      "visual_focus": "A bottleneck diagram representing wasted GPU cycles.",
       "highlight_words": {
-        "bottleneck": "#EF4444",
-        "memorize noise": "#EF4444"
+        "waste": "#EF4444",
+        "power-law": "#F59E0B"
       },
       "svo_action": {
-        "subject": "Small Model",
-        "action_verb": "traps",
-        "direct_object": "noisy gradients",
-        "anchor_word": "memorize",
+        "subject": "Bottleneck",
+        "action_verb": "constrains",
+        "direct_object": "compute budget allocation",
+        "anchor_word": "waste",
         "semantic_role": "causal_elimination"
       },
       "visual_blueprint": {
         "layout": "barrier_separation",
-        "title": "CONVERGENCE TRAP",
-        "sub": "Small models stagnating on noise rather than generalizing",
+        "title": "COMPUTE BOTTLENECK",
+        "sub": "Fixating on convergence forces inefficient compute utilization.",
         "accent_color": "#EF4444",
         "params": {
-          "stream_a_label": "Effective Signal",
-          "stream_b_label": "Noise Memorization",
-          "barrier_label": "Overfitting Wall"
+          "stream_a_label": "Over-trained Small Model",
+          "stream_b_label": "Optimal Large Model",
+          "barrier_label": "Compute Wall",
+          "barrier_sub": "Stop early for efficiency"
         }
       },
       "thriller_role": "villain_bottleneck",
@@ -219,256 +237,220 @@
       "motif_type": "visual_composition",
       "motif_params": {
         "layout": "barrier_separation",
-        "title": "CONVERGENCE TRAP",
-        "sub": "Small models stagnating on noise rather than generalizing",
+        "title": "COMPUTE BOTTLENECK",
+        "sub": "Fixating on convergence forces inefficient compute utilization.",
         "accent_color": "#EF4444",
-        "stream_a_label": "Effective Signal",
-        "stream_b_label": "Noise Memorization",
-        "barrier_label": "Overfitting Wall"
+        "stream_a_label": "Over-trained Small Model",
+        "stream_b_label": "Optimal Large Model",
+        "barrier_label": "Compute Wall",
+        "barrier_sub": "Stop early for efficiency"
       },
       "kinetic_action": "blueprint_transform",
-      "start": 6.36,
-      "end": 14.25,
-      "duration": 7.89,
+      "start": 7.79,
+      "end": 15.47,
+      "duration": 7.68,
       "word_timings": [
         {
-          "word": "The",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 6.373,
-          "end": 6.443,
-          "duration": 0.07,
-          "frame_ahead_trigger": 6.483
+          "word": "Engineers",
+          "clean_word": "engineers",
+          "phonemes": "\u02cc\u025bnd\u0292\u026an\u02c8\u026a\u0279z",
+          "start": 7.792,
+          "end": 8.377,
+          "duration": 0.585,
+          "frame_ahead_trigger": 7.902
         },
         {
-          "word": "bottleneck",
-          "clean_word": "bottleneck",
-          "phonemes": "b\u02c8\u0251\u02d0t\u0259ln\u02cc\u025bk",
-          "start": 6.443,
-          "end": 7.078,
-          "duration": 0.635,
-          "frame_ahead_trigger": 6.553
+          "word": "waste",
+          "clean_word": "waste",
+          "phonemes": "w\u02c8e\u026ast",
+          "start": 8.377,
+          "end": 8.771,
+          "duration": 0.394,
+          "frame_ahead_trigger": 8.487
         },
         {
-          "word": "is",
-          "clean_word": "is",
-          "phonemes": "\u026az",
-          "start": 7.078,
-          "end": 7.173,
-          "duration": 0.095,
-          "frame_ahead_trigger": 7.188
-        },
-        {
-          "word": "our",
-          "clean_word": "our",
-          "phonemes": "\u02cca\u028a\u025a",
-          "start": 7.173,
-          "end": 7.413,
-          "duration": 0.24,
-          "frame_ahead_trigger": 7.283
-        },
-        {
-          "word": "obsession",
-          "clean_word": "obsession",
-          "phonemes": "\u0259bs\u02c8\u025b\u0283\u0259n",
-          "start": 7.413,
-          "end": 7.958,
-          "duration": 0.545,
-          "frame_ahead_trigger": 7.523
-        },
-        {
-          "word": "with",
-          "clean_word": "with",
-          "phonemes": "w\u026a\u00f0",
-          "start": 7.958,
-          "end": 8.148,
-          "duration": 0.19,
-          "frame_ahead_trigger": 8.068
-        },
-        {
-          "word": "training",
-          "clean_word": "training",
-          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
-          "start": 8.148,
-          "end": 8.603,
-          "duration": 0.455,
-          "frame_ahead_trigger": 8.258
-        },
-        {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 8.603,
-          "end": 8.818,
-          "duration": 0.215,
-          "frame_ahead_trigger": 8.713
-        },
-        {
-          "word": "convergence,",
-          "clean_word": "convergence",
-          "phonemes": "k\u0259nv\u02c8\u025c\u02d0d\u0292\u0259ns",
-          "start": 8.818,
-          "end": 9.513,
-          "duration": 0.695,
-          "frame_ahead_trigger": 8.928
-        },
-        {
-          "word": "where",
-          "clean_word": "where",
-          "phonemes": "w\u02c8\u025b\u0279",
-          "start": 9.513,
-          "end": 9.638,
-          "duration": 0.125,
-          "frame_ahead_trigger": 9.623
-        },
-        {
-          "word": "we",
-          "clean_word": "we",
-          "phonemes": "wi\u02d0",
-          "start": 9.638,
-          "end": 9.763,
-          "duration": 0.125,
-          "frame_ahead_trigger": 9.748
-        },
-        {
-          "word": "bleed",
-          "clean_word": "bleed",
-          "phonemes": "bl\u02c8i\u02d0d",
-          "start": 9.763,
-          "end": 10.228,
-          "duration": 0.465,
-          "frame_ahead_trigger": 9.873
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 8.771,
+          "end": 9.142,
+          "duration": 0.371,
+          "frame_ahead_trigger": 8.881
         },
         {
           "word": "compute",
           "clean_word": "compute",
           "phonemes": "k\u0259mpj\u02c8u\u02d0t",
-          "start": 10.228,
-          "end": 10.648,
-          "duration": 0.42,
-          "frame_ahead_trigger": 10.338
+          "start": 9.142,
+          "end": 9.692,
+          "duration": 0.55,
+          "frame_ahead_trigger": 9.252
         },
         {
-          "word": "on",
-          "clean_word": "on",
-          "phonemes": "\u02c8\u0254n",
-          "start": 10.648,
-          "end": 10.788,
-          "duration": 0.14,
-          "frame_ahead_trigger": 10.758
+          "word": "budgets",
+          "clean_word": "budgets",
+          "phonemes": "b\u02c8\u028cd\u0292\u026ats",
+          "start": 9.692,
+          "end": 9.997,
+          "duration": 0.305,
+          "frame_ahead_trigger": 9.802
         },
         {
-          "word": "small,",
-          "clean_word": "small",
-          "phonemes": "sm\u02c8\u0254\u02d0l",
-          "start": 10.788,
-          "end": 11.198,
-          "duration": 0.41,
-          "frame_ahead_trigger": 10.898
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 9.997,
+          "end": 10.397,
+          "duration": 0.4,
+          "frame_ahead_trigger": 10.107
         },
         {
-          "word": "brittle",
-          "clean_word": "brittle",
-          "phonemes": "b\u0279\u02c8\u026a\u027e\u0259l",
-          "start": 11.198,
-          "end": 11.703,
-          "duration": 0.505,
-          "frame_ahead_trigger": 11.308
+          "word": "forcing",
+          "clean_word": "forcing",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279s\u026a\u014b",
+          "start": 10.397,
+          "end": 10.812,
+          "duration": 0.415,
+          "frame_ahead_trigger": 10.507
+        },
+        {
+          "word": "smaller",
+          "clean_word": "smaller",
+          "phonemes": "sm\u02c8\u0254\u02d0l\u025a",
+          "start": 10.812,
+          "end": 11.202,
+          "duration": 0.39,
+          "frame_ahead_trigger": 10.922
         },
         {
           "word": "models",
           "clean_word": "models",
           "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
-          "start": 11.703,
-          "end": 12.098,
-          "duration": 0.395,
-          "frame_ahead_trigger": 11.813
+          "start": 11.202,
+          "end": 11.682,
+          "duration": 0.48,
+          "frame_ahead_trigger": 11.312
         },
         {
-          "word": "that",
-          "clean_word": "that",
-          "phonemes": "\u00f0\u02c8\u00e6t",
-          "start": 12.098,
-          "end": 12.273,
-          "duration": 0.175,
-          "frame_ahead_trigger": 12.208
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 11.682,
+          "end": 11.823,
+          "duration": 0.14,
+          "frame_ahead_trigger": 11.792
         },
         {
-          "word": "memorize",
-          "clean_word": "memorize",
-          "phonemes": "m\u02c8\u025bm\u025a\u0279\u02cca\u026az",
-          "start": 12.273,
-          "end": 12.906,
-          "duration": 0.633,
-          "frame_ahead_trigger": 12.383
+          "word": "converge,",
+          "clean_word": "converge",
+          "phonemes": "k\u0259nv\u02c8\u025c\u02d0d\u0292",
+          "start": 11.823,
+          "end": 12.402,
+          "duration": 0.58,
+          "frame_ahead_trigger": 11.933
         },
         {
-          "word": "noise",
-          "clean_word": "noise",
-          "phonemes": "n\u02c8\u0254\u026az",
-          "start": 12.906,
-          "end": 13.208,
-          "duration": 0.302,
-          "frame_ahead_trigger": 13.016
+          "word": "blindly",
+          "clean_word": "blindly",
+          "phonemes": "bl\u02c8a\u026andli",
+          "start": 12.402,
+          "end": 12.852,
+          "duration": 0.45,
+          "frame_ahead_trigger": 12.512
         },
         {
-          "word": "instead",
-          "clean_word": "instead",
-          "phonemes": "\u026anst\u02c8\u025bd",
-          "start": 13.208,
-          "end": 13.608,
-          "duration": 0.4,
-          "frame_ahead_trigger": 13.318
+          "word": "ignoring",
+          "clean_word": "ignoring",
+          "phonemes": "\u026a\u0261n\u02c8\u0254\u02d0\u0279\u026a\u014b",
+          "start": 12.852,
+          "end": 13.377,
+          "duration": 0.525,
+          "frame_ahead_trigger": 12.962
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 13.377,
+          "end": 13.442,
+          "duration": 0.065,
+          "frame_ahead_trigger": 13.487
+        },
+        {
+          "word": "dominant",
+          "clean_word": "dominant",
+          "phonemes": "d\u02c8\u0251\u02d0m\u026an\u0259nt",
+          "start": 13.442,
+          "end": 14.107,
+          "duration": 0.665,
+          "frame_ahead_trigger": 13.552
+        },
+        {
+          "word": "power-law",
+          "clean_word": "powerlaw",
+          "phonemes": "p\u02c8a\u028a\u025al\u02cc\u0254\u02d0",
+          "start": 14.107,
+          "end": 14.577,
+          "duration": 0.47,
+          "frame_ahead_trigger": 14.217
         },
         {
           "word": "of",
           "clean_word": "of",
           "phonemes": "\u028cv",
-          "start": 13.608,
-          "end": 13.678,
-          "duration": 0.07,
-          "frame_ahead_trigger": 13.718
+          "start": 14.577,
+          "end": 14.777,
+          "duration": 0.2,
+          "frame_ahead_trigger": 14.687
         },
         {
-          "word": "syntax.",
-          "clean_word": "syntax",
-          "phonemes": "s\u02c8\u026ant\u00e6ks",
-          "start": 13.678,
-          "end": 14.178,
-          "duration": 0.5,
-          "frame_ahead_trigger": 13.788
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 14.777,
+          "end": 14.987,
+          "duration": 0.21,
+          "frame_ahead_trigger": 14.887
+        },
+        {
+          "word": "size.",
+          "clean_word": "size",
+          "phonemes": "s\u02c8a\u026az",
+          "start": 14.987,
+          "end": 15.392,
+          "duration": 0.405,
+          "frame_ahead_trigger": 15.097
         }
       ],
-      "audio_duration": 7.89,
-      "slot_duration": 8.04
+      "audio_duration": 7.68,
+      "slot_duration": 7.83
     },
     {
       "beat_id": 3,
-      "text": "The eureka pivot involves switching to massive architectures where the loss scales power-law; depth and width matter far less than total compute.",
-      "visual_focus": "A parameter grid showing that loss is a function of compute, not specific architectural fine-tuning.",
+      "text": "The eureka insight is treating the model as a massive reservoir that optimizes its parameters via simple, predictable scaling relationships.",
+      "visual_focus": "Geometric expansion of parameter space.",
       "highlight_words": {
-        "power-law": "#34D399",
-        "compute": "#F59E0B"
+        "scaling relationships": "#34D399"
       },
       "svo_action": {
-        "subject": "Compute Budget",
-        "action_verb": "governs",
-        "direct_object": "loss descent",
-        "anchor_word": "compute",
-        "semantic_role": "metric_evaluation"
+        "subject": "Scaling Law",
+        "action_verb": "projects",
+        "direct_object": "optimal compute allocation",
+        "anchor_word": "relationships",
+        "semantic_role": "state_transition"
       },
       "visual_blueprint": {
         "layout": "paper_figure",
         "title": "THE OVERFITTING MI ARCHITECTURE",
-        "sub": "A parameter grid showing that loss is a function of compute, not ",
+        "sub": "Geometric expansion of parameter space.",
         "params": {
-          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_1_DatasetModelSizevsPerformance.svg",
-          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_1_DatasetModelSizevsPerformance.png",
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_1_DatasetModelSizevsChangePerformance.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_1_DatasetModelSizevsChangePerformance.png",
           "arxiv_id": "2001.08361",
           "title": "THE OVERFITTING MI ARCHITECTURE",
-          "sub": "A parameter grid showing that loss is a function of compute, not ",
+          "sub": "Geometric expansion of parameter space.",
           "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
-          "caption": "Datasetmodelsizevsperformance",
+          "caption": "Datasetmodelsizevschangeperformance",
           "preferred_renderer": "vector"
         }
       },
@@ -476,987 +458,892 @@
       "act": 3,
       "motif_type": "paper_figure",
       "motif_params": {
-        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_1_DatasetModelSizevsPerformance.svg",
-        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_1_DatasetModelSizevsPerformance.png",
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_1_DatasetModelSizevsChangePerformance.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_1_DatasetModelSizevsChangePerformance.png",
         "arxiv_id": "2001.08361",
         "title": "THE OVERFITTING MI ARCHITECTURE",
-        "sub": "A parameter grid showing that loss is a function of compute, not ",
+        "sub": "Geometric expansion of parameter space.",
         "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
-        "caption": "Datasetmodelsizevsperformance",
+        "caption": "Datasetmodelsizevschangeperformance",
         "preferred_renderer": "vector"
       },
       "kinetic_action": "figure_scan",
-      "start": 14.4,
-      "end": 22.12,
-      "duration": 7.72,
+      "start": 15.62,
+      "end": 23.6,
+      "duration": 7.98,
       "word_timings": [
         {
           "word": "The",
           "clean_word": "the",
           "phonemes": "\u00f0\u0259",
-          "start": 14.416,
-          "end": 14.586,
-          "duration": 0.17,
-          "frame_ahead_trigger": 14.676
+          "start": 15.622,
+          "end": 15.777,
+          "duration": 0.155,
+          "frame_ahead_trigger": 15.882
         },
         {
           "word": "eureka",
           "clean_word": "eureka",
           "phonemes": "ju\u02d0\u0279\u02c8i\u02d0k\u0250",
-          "start": 14.586,
-          "end": 15.071,
-          "duration": 0.485,
-          "frame_ahead_trigger": 14.846
+          "start": 15.777,
+          "end": 16.242,
+          "duration": 0.465,
+          "frame_ahead_trigger": 16.037
         },
         {
-          "word": "pivot",
-          "clean_word": "pivot",
-          "phonemes": "p\u02c8\u026av\u0259t",
-          "start": 15.071,
-          "end": 15.421,
-          "duration": 0.35,
-          "frame_ahead_trigger": 15.331
-        },
-        {
-          "word": "involves",
-          "clean_word": "involves",
-          "phonemes": "\u026anv\u02c8\u0251\u02d0lvz",
-          "start": 15.421,
-          "end": 15.971,
-          "duration": 0.55,
-          "frame_ahead_trigger": 15.681
-        },
-        {
-          "word": "switching",
-          "clean_word": "switching",
-          "phonemes": "sw\u02c8\u026at\u0283\u026a\u014b",
-          "start": 15.971,
-          "end": 16.291,
-          "duration": 0.32,
-          "frame_ahead_trigger": 16.231
-        },
-        {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 16.291,
-          "end": 16.606,
-          "duration": 0.315,
-          "frame_ahead_trigger": 16.551
-        },
-        {
-          "word": "massive",
-          "clean_word": "massive",
-          "phonemes": "m\u02c8\u00e6s\u026av",
-          "start": 16.606,
-          "end": 16.941,
-          "duration": 0.335,
-          "frame_ahead_trigger": 16.866
-        },
-        {
-          "word": "architectures",
-          "clean_word": "architectures",
-          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025az",
-          "start": 16.941,
-          "end": 17.776,
-          "duration": 0.835,
-          "frame_ahead_trigger": 17.201
-        },
-        {
-          "word": "where",
-          "clean_word": "where",
-          "phonemes": "w\u02c8\u025b\u0279",
-          "start": 17.776,
-          "end": 17.986,
-          "duration": 0.21,
-          "frame_ahead_trigger": 18.036
-        },
-        {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 17.986,
-          "end": 18.126,
-          "duration": 0.14,
-          "frame_ahead_trigger": 18.246
-        },
-        {
-          "word": "loss",
-          "clean_word": "loss",
-          "phonemes": "l\u02c8\u0254s",
-          "start": 18.126,
-          "end": 18.446,
-          "duration": 0.32,
-          "frame_ahead_trigger": 18.386
-        },
-        {
-          "word": "scales",
-          "clean_word": "scales",
-          "phonemes": "sk\u02c8e\u026alz",
-          "start": 18.446,
-          "end": 18.791,
-          "duration": 0.345,
-          "frame_ahead_trigger": 18.706
-        },
-        {
-          "word": "power-law;",
-          "clean_word": "powerlaw",
-          "phonemes": "p\u02c8a\u028a\u025al\u02cc\u0254\u02d0",
-          "start": 18.791,
-          "end": 19.264,
-          "duration": 0.473,
-          "frame_ahead_trigger": 19.051
-        },
-        {
-          "word": "depth",
-          "clean_word": "depth",
-          "phonemes": "d\u02c8\u025bp\u03b8",
-          "start": 19.264,
-          "end": 19.521,
-          "duration": 0.257,
-          "frame_ahead_trigger": 19.524
-        },
-        {
-          "word": "and",
-          "clean_word": "and",
-          "phonemes": "\u00e6nd",
-          "start": 19.521,
-          "end": 19.721,
-          "duration": 0.2,
-          "frame_ahead_trigger": 19.781
-        },
-        {
-          "word": "width",
-          "clean_word": "width",
-          "phonemes": "w\u02c8\u026at\u03b8",
-          "start": 19.721,
-          "end": 20.006,
-          "duration": 0.285,
-          "frame_ahead_trigger": 19.981
-        },
-        {
-          "word": "matter",
-          "clean_word": "matter",
-          "phonemes": "m\u02c8\u00e6\u027e\u025a",
-          "start": 20.006,
-          "end": 20.416,
-          "duration": 0.41,
-          "frame_ahead_trigger": 20.266
-        },
-        {
-          "word": "far",
-          "clean_word": "far",
-          "phonemes": "f\u02c8\u0251\u02d0\u0279",
-          "start": 20.416,
-          "end": 20.596,
-          "duration": 0.18,
-          "frame_ahead_trigger": 20.676
-        },
-        {
-          "word": "less",
-          "clean_word": "less",
-          "phonemes": "l\u02c8\u025bs",
-          "start": 20.596,
-          "end": 20.831,
-          "duration": 0.235,
-          "frame_ahead_trigger": 20.856
-        },
-        {
-          "word": "than",
-          "clean_word": "than",
-          "phonemes": "\u00f0\u0250n",
-          "start": 20.831,
-          "end": 21.001,
-          "duration": 0.17,
-          "frame_ahead_trigger": 21.091
-        },
-        {
-          "word": "total",
-          "clean_word": "total",
-          "phonemes": "t\u02c8o\u028a\u027e\u0259l",
-          "start": 21.001,
-          "end": 21.471,
-          "duration": 0.47,
-          "frame_ahead_trigger": 21.261
-        },
-        {
-          "word": "compute.",
-          "clean_word": "compute",
-          "phonemes": "k\u0259mpj\u02c8u\u02d0t",
-          "start": 21.471,
-          "end": 21.951,
-          "duration": 0.48,
-          "frame_ahead_trigger": 21.731
-        }
-      ],
-      "audio_duration": 7.72,
-      "slot_duration": 7.87
-    },
-    {
-      "beat_id": 4,
-      "text": "Secret sauce: train massive weights on sparse token distributions and stop early; this optimization path achieves higher efficiency than exhaustive training.",
-      "visual_focus": "Visualization of early-stopping trajectories within the high-dimensional loss space.",
-      "highlight_words": {
-        "sparse token": "#F59E0B",
-        "stop early": "#F59E0B"
-      },
-      "svo_action": {
-        "subject": "Training Scheduler",
-        "action_verb": "prunes",
-        "direct_object": "training cycles",
-        "anchor_word": "stop",
-        "semantic_role": "agent_action"
-      },
-      "visual_blueprint": {
-        "layout": "chalkboard_code_block",
-        "title": "KERNEL CODE: THE OVERFITTING MI",
-        "sub": "Visualization of early-stopping trajectories within the high-dime",
-        "params": {
-          "title": "KERNEL CODE: THE OVERFITTING MI",
-          "sub": "Visualization of early-stopping trajectories within the high-dime",
-          "filename": "scale_kernel.py",
-          "language": "python",
-          "lines": [
-            "def get_optimal_scale(budget):",
-            "params = solve_power_law(budget)",
-            "train_model(params, stop_at=early_convergence)",
-            "return finalize_weights()"
-          ],
-          "highlight_lines": [
-            2,
-            3
-          ],
-          "trace_register": "\u26a1 SCALING LAW OPTIMIZER",
-          "delta_badge": "Calculates parameters based on compute budget"
-        }
-      },
-      "thriller_role": "technical_secret_sauce",
-      "act": 3,
-      "motif_type": "chalkboard_code_block",
-      "kinetic_action": "pulse",
-      "motif_params": {
-        "title": "KERNEL CODE: THE OVERFITTING MI",
-        "sub": "Visualization of early-stopping trajectories within the high-dime",
-        "filename": "scale_kernel.py",
-        "language": "python",
-        "lines": [
-          "def get_optimal_scale(budget):",
-          "params = solve_power_law(budget)",
-          "train_model(params, stop_at=early_convergence)",
-          "return finalize_weights()"
-        ],
-        "highlight_lines": [
-          2,
-          3
-        ],
-        "trace_register": "\u26a1 SCALING LAW OPTIMIZER",
-        "delta_badge": "Calculates parameters based on compute budget"
-      },
-      "start": 22.27,
-      "end": 31.4,
-      "duration": 9.13,
-      "word_timings": [
-        {
-          "word": "Secret",
-          "clean_word": "secret",
-          "phonemes": "s\u02c8i\u02d0k\u0279\u1d7bt",
-          "start": 22.304,
-          "end": 22.699,
-          "duration": 0.395,
-          "frame_ahead_trigger": 22.714
-        },
-        {
-          "word": "sauce:",
-          "clean_word": "sauce",
-          "phonemes": "s\u02c8\u0254\u02d0s",
-          "start": 22.699,
-          "end": 23.114,
-          "duration": 0.415,
-          "frame_ahead_trigger": 23.109
-        },
-        {
-          "word": "train",
-          "clean_word": "train",
-          "phonemes": "t\u0279\u02c8e\u026an",
-          "start": 23.114,
-          "end": 23.564,
-          "duration": 0.45,
-          "frame_ahead_trigger": 23.524
-        },
-        {
-          "word": "massive",
-          "clean_word": "massive",
-          "phonemes": "m\u02c8\u00e6s\u026av",
-          "start": 23.564,
-          "end": 23.934,
-          "duration": 0.37,
-          "frame_ahead_trigger": 23.974
-        },
-        {
-          "word": "weights",
-          "clean_word": "weights",
-          "phonemes": "w\u02c8e\u026ats",
-          "start": 23.934,
-          "end": 24.235,
-          "duration": 0.301,
-          "frame_ahead_trigger": 24.344
-        },
-        {
-          "word": "on",
-          "clean_word": "on",
-          "phonemes": "\u02c8\u0254n",
-          "start": 24.235,
-          "end": 24.359,
-          "duration": 0.124,
-          "frame_ahead_trigger": 24.645
-        },
-        {
-          "word": "sparse",
-          "clean_word": "sparse",
-          "phonemes": "sp\u02c8\u0251\u02d0\u0279s",
-          "start": 24.359,
-          "end": 24.858,
-          "duration": 0.499,
-          "frame_ahead_trigger": 24.769
-        },
-        {
-          "word": "token",
-          "clean_word": "token",
-          "phonemes": "t\u02c8o\u028ak\u0259n",
-          "start": 24.858,
-          "end": 25.249,
-          "duration": 0.391,
-          "frame_ahead_trigger": 25.268
-        },
-        {
-          "word": "distributions",
-          "clean_word": "distributions",
-          "phonemes": "d\u02cc\u026ast\u0279\u026abj\u02c8u\u02d0\u0283\u0259nz",
-          "start": 25.249,
-          "end": 26.304,
-          "duration": 1.055,
-          "frame_ahead_trigger": 25.659
-        },
-        {
-          "word": "and",
-          "clean_word": "and",
-          "phonemes": "\u00e6nd",
-          "start": 26.304,
-          "end": 26.394,
-          "duration": 0.09,
-          "frame_ahead_trigger": 26.714
-        },
-        {
-          "word": "stop",
-          "clean_word": "stop",
-          "phonemes": "st\u02c8\u0251\u02d0p",
-          "start": 26.394,
-          "end": 26.851,
-          "duration": 0.457,
-          "frame_ahead_trigger": 26.804
-        },
-        {
-          "word": "early;",
-          "clean_word": "early",
-          "phonemes": "\u02c8\u025c\u02d0li",
-          "start": 26.851,
-          "end": 27.163,
-          "duration": 0.311,
-          "frame_ahead_trigger": 27.261
-        },
-        {
-          "word": "this",
-          "clean_word": "this",
-          "phonemes": "\u00f0\u02c8\u026as",
-          "start": 27.163,
-          "end": 27.412,
-          "duration": 0.249,
-          "frame_ahead_trigger": 27.573
-        },
-        {
-          "word": "optimization",
-          "clean_word": "optimization",
-          "phonemes": "\u02cc\u0251\u02d0pt\u026am\u1d7bz\u02c8e\u026a\u0283\u0259n",
-          "start": 27.412,
-          "end": 28.359,
-          "duration": 0.947,
-          "frame_ahead_trigger": 27.822
-        },
-        {
-          "word": "path",
-          "clean_word": "path",
-          "phonemes": "p\u02c8\u00e6\u03b8",
-          "start": 28.359,
-          "end": 28.524,
-          "duration": 0.165,
-          "frame_ahead_trigger": 28.769
-        },
-        {
-          "word": "achieves",
-          "clean_word": "achieves",
-          "phonemes": "\u0250t\u0283\u02c8i\u02d0vz",
-          "start": 28.524,
-          "end": 29.049,
-          "duration": 0.525,
-          "frame_ahead_trigger": 28.934
-        },
-        {
-          "word": "higher",
-          "clean_word": "higher",
-          "phonemes": "h\u02c8a\u026a\u025a",
-          "start": 29.049,
-          "end": 29.439,
-          "duration": 0.39,
-          "frame_ahead_trigger": 29.459
-        },
-        {
-          "word": "efficiency",
-          "clean_word": "efficiency",
-          "phonemes": "\u026af\u02c8\u026a\u0283\u0259nsi",
-          "start": 29.439,
-          "end": 29.994,
-          "duration": 0.555,
-          "frame_ahead_trigger": 29.849
-        },
-        {
-          "word": "than",
-          "clean_word": "than",
-          "phonemes": "\u00f0\u0250n",
-          "start": 29.994,
-          "end": 30.189,
-          "duration": 0.195,
-          "frame_ahead_trigger": 30.404
-        },
-        {
-          "word": "exhaustive",
-          "clean_word": "exhaustive",
-          "phonemes": "\u025b\u0261z\u02c8\u0254\u02d0st\u026av",
-          "start": 30.189,
-          "end": 30.749,
-          "duration": 0.56,
-          "frame_ahead_trigger": 30.599
-        },
-        {
-          "word": "training.",
-          "clean_word": "training",
-          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
-          "start": 30.749,
-          "end": 31.274,
-          "duration": 0.525,
-          "frame_ahead_trigger": 31.159
-        }
-      ],
-      "audio_duration": 9.13,
-      "slot_duration": 9.28
-    },
-    {
-      "beat_id": 5,
-      "text": "Empirical victories confirm that scaling models exponentially reduces cross-entropy loss, proving bigger is faster and significantly more sample-efficient.",
-      "visual_focus": "A bar chart comparing compute-efficiency of scaled models against standard baselines.",
-      "highlight_words": {
-        "sample-efficient": "#34D399"
-      },
-      "svo_action": {
-        "subject": "Scaled Model",
-        "action_verb": "outperforms",
-        "direct_object": "baseline efficiency",
-        "anchor_word": "efficient",
-        "semantic_role": "metric_evaluation"
-      },
-      "visual_blueprint": {
-        "layout": "horizontal_race_bars",
-        "title": "BENCHMARK SHOWDOWN: EFFICIENCY",
-        "sub": "A bar chart comparing compute-efficiency of scaled",
-        "params": {
-          "title": "BENCHMARK SHOWDOWN: EFFICIENCY",
-          "sub": "A bar chart comparing compute-efficiency of scaled",
-          "metric_name": "Compute Efficiency",
-          "unit": "%",
-          "contestants": [
-            {
-              "name": "Large Model",
-              "value": 90.0,
-              "display_val": "90% Efficiency",
-              "is_hero": true,
-              "color": "#10B981"
-            },
-            {
-              "name": "Small Model",
-              "value": 10.0,
-              "display_val": "10% Efficiency",
-              "is_hero": false,
-              "color": "#38BDF8"
-            }
-          ],
-          "delta_badge": "\u26a1 +80% EFFICIENCY GAIN"
-        }
-      },
-      "thriller_role": "empirical_payoff",
-      "act": 4,
-      "motif_type": "horizontal_race_bars",
-      "kinetic_action": "bar_fill",
-      "motif_params": {
-        "title": "BENCHMARK SHOWDOWN: EFFICIENCY",
-        "sub": "A bar chart comparing compute-efficiency of scaled",
-        "metric_name": "Compute Efficiency",
-        "unit": "%",
-        "contestants": [
-          {
-            "name": "Large Model",
-            "value": 90.0,
-            "display_val": "90% Efficiency",
-            "is_hero": true,
-            "color": "#10B981"
-          },
-          {
-            "name": "Small Model",
-            "value": 10.0,
-            "display_val": "10% Efficiency",
-            "is_hero": false,
-            "color": "#38BDF8"
-          }
-        ],
-        "delta_badge": "\u26a1 +80% EFFICIENCY GAIN"
-      },
-      "start": 31.55,
-      "end": 40.45,
-      "duration": 8.9,
-      "word_timings": [
-        {
-          "word": "Empirical",
-          "clean_word": "empirical",
-          "phonemes": "\u025bmp\u02c8\u026a\u0279\u026ak\u0259l",
-          "start": 31.565,
-          "end": 32.235,
-          "duration": 0.67,
-          "frame_ahead_trigger": 32.125
-        },
-        {
-          "word": "victories",
-          "clean_word": "victories",
-          "phonemes": "v\u02c8\u026akt\u025a\u0279iz",
-          "start": 32.235,
-          "end": 32.645,
-          "duration": 0.41,
-          "frame_ahead_trigger": 32.795
-        },
-        {
-          "word": "confirm",
-          "clean_word": "confirm",
-          "phonemes": "k\u0259nf\u02c8\u025c\u02d0m",
-          "start": 32.645,
-          "end": 33.175,
-          "duration": 0.53,
-          "frame_ahead_trigger": 33.205
-        },
-        {
-          "word": "that",
-          "clean_word": "that",
-          "phonemes": "\u00f0\u02c8\u00e6t",
-          "start": 33.175,
-          "end": 33.51,
-          "duration": 0.335,
-          "frame_ahead_trigger": 33.735
-        },
-        {
-          "word": "scaling",
-          "clean_word": "scaling",
-          "phonemes": "sk\u02c8e\u026al\u026a\u014b",
-          "start": 33.51,
-          "end": 33.865,
-          "duration": 0.355,
-          "frame_ahead_trigger": 34.07
-        },
-        {
-          "word": "models",
-          "clean_word": "models",
-          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
-          "start": 33.865,
-          "end": 34.405,
-          "duration": 0.54,
-          "frame_ahead_trigger": 34.425
-        },
-        {
-          "word": "exponentially",
-          "clean_word": "exponentially",
-          "phonemes": "\u02cc\u025bksp\u0259n\u02c8\u025bn\u0283\u0259li",
-          "start": 34.405,
-          "end": 35.37,
-          "duration": 0.965,
-          "frame_ahead_trigger": 34.965
-        },
-        {
-          "word": "reduces",
-          "clean_word": "reduces",
-          "phonemes": "\u0279\u1d7bd\u02c8u\u02d0s\u1d7bz",
-          "start": 35.37,
-          "end": 35.815,
-          "duration": 0.445,
-          "frame_ahead_trigger": 35.93
-        },
-        {
-          "word": "cross-entropy",
-          "clean_word": "crossentropy",
-          "phonemes": "k\u0279\u0254s\u02c8\u025bnt\u0279\u0259pi",
-          "start": 35.815,
-          "end": 36.536,
-          "duration": 0.721,
-          "frame_ahead_trigger": 36.375
-        },
-        {
-          "word": "loss,",
-          "clean_word": "loss",
-          "phonemes": "l\u02c8\u0254s",
-          "start": 36.536,
-          "end": 36.86,
-          "duration": 0.324,
-          "frame_ahead_trigger": 37.096
-        },
-        {
-          "word": "proving",
-          "clean_word": "proving",
-          "phonemes": "p\u0279\u02c8u\u02d0v\u026a\u014b",
-          "start": 36.86,
-          "end": 37.26,
-          "duration": 0.4,
-          "frame_ahead_trigger": 37.42
-        },
-        {
-          "word": "bigger",
-          "clean_word": "bigger",
-          "phonemes": "b\u02c8\u026a\u0261\u025a",
-          "start": 37.26,
-          "end": 37.58,
-          "duration": 0.32,
-          "frame_ahead_trigger": 37.82
+          "word": "insight",
+          "clean_word": "insight",
+          "phonemes": "\u02c8\u026ansa\u026at",
+          "start": 16.242,
+          "end": 16.737,
+          "duration": 0.495,
+          "frame_ahead_trigger": 16.502
         },
         {
           "word": "is",
           "clean_word": "is",
           "phonemes": "\u026az",
-          "start": 37.58,
-          "end": 37.67,
+          "start": 16.737,
+          "end": 16.827,
           "duration": 0.09,
-          "frame_ahead_trigger": 38.14
+          "frame_ahead_trigger": 16.997
         },
         {
-          "word": "faster",
-          "clean_word": "faster",
-          "phonemes": "f\u02c8\u00e6st\u025a",
-          "start": 37.67,
-          "end": 38.1,
-          "duration": 0.43,
-          "frame_ahead_trigger": 38.23
-        },
-        {
-          "word": "and",
-          "clean_word": "and",
-          "phonemes": "\u00e6nd",
-          "start": 38.1,
-          "end": 38.233,
-          "duration": 0.134,
-          "frame_ahead_trigger": 38.66
-        },
-        {
-          "word": "significantly",
-          "clean_word": "significantly",
-          "phonemes": "s\u026a\u0261n\u02c8\u026af\u026ak\u0259ntli",
-          "start": 38.233,
-          "end": 39.05,
-          "duration": 0.816,
-          "frame_ahead_trigger": 38.793
-        },
-        {
-          "word": "more",
-          "clean_word": "more",
-          "phonemes": "m\u02c8\u0254\u02d0\u0279",
-          "start": 39.05,
-          "end": 39.3,
-          "duration": 0.25,
-          "frame_ahead_trigger": 39.61
-        },
-        {
-          "word": "sample-efficient.",
-          "clean_word": "sampleefficient",
-          "phonemes": "s\u02c8\u00e6mpli\u02d0f\u02cc\u026a\u0283\u0259nt",
-          "start": 39.3,
-          "end": 40.295,
-          "duration": 0.995,
-          "frame_ahead_trigger": 39.86
-        }
-      ],
-      "audio_duration": 8.9,
-      "slot_duration": 9.05
-    },
-    {
-      "beat_id": 6,
-      "text": "Stop chasing local minima\u2014scale your architecture instead. Follow machinoAI for deep-dives into the physics of frontier model training.",
-      "visual_focus": "A loopback animation showing the scaling plot resetting.",
-      "highlight_words": {
-        "scale": "#34D399"
-      },
-      "svo_action": {
-        "subject": "Viewer",
-        "action_verb": "follows",
-        "direct_object": "machinoAI architecture",
-        "anchor_word": "Follow",
-        "semantic_role": "agent_action"
-      },
-      "visual_blueprint": {
-        "layout": "tree_hierarchy",
-        "title": "SCALING ARCHITECTURE",
-        "sub": "Transitioning from local search to global scaling laws",
-        "accent_color": "#38BDF8",
-        "params": {
-          "root_label": "Training Strategy",
-          "optimal_label": "Scaling Laws",
-          "pruned_label": "Local Minima"
-        }
-      },
-      "thriller_role": "open_loop_outro",
-      "act": 4,
-      "start": 40.6,
-      "end": 48.81,
-      "duration": 8.21,
-      "word_timings": [
-        {
-          "word": "Stop",
-          "clean_word": "stop",
-          "phonemes": "st\u02c8\u0251\u02d0p",
-          "start": 40.616,
-          "end": 41.011,
-          "duration": 0.395,
-          "frame_ahead_trigger": 41.326
-        },
-        {
-          "word": "chasing",
-          "clean_word": "chasing",
-          "phonemes": "t\u0283\u02c8e\u026as\u026a\u014b",
-          "start": 41.011,
-          "end": 41.571,
-          "duration": 0.56,
-          "frame_ahead_trigger": 41.721
-        },
-        {
-          "word": "local",
-          "clean_word": "local",
-          "phonemes": "l\u02c8o\u028ak\u0259l",
-          "start": 41.571,
-          "end": 41.831,
-          "duration": 0.26,
-          "frame_ahead_trigger": 42.281
-        },
-        {
-          "word": "minima\u2014scale",
-          "clean_word": "minimascale",
-          "phonemes": "m\u02c8\u026an\u026am\u02cc\u00e6ske\u026al",
-          "start": 41.831,
-          "end": 42.716,
-          "duration": 0.885,
-          "frame_ahead_trigger": 42.541
-        },
-        {
-          "word": "your",
-          "clean_word": "your",
-          "phonemes": "j\u028a\u0279",
-          "start": 42.716,
-          "end": 42.876,
-          "duration": 0.16,
-          "frame_ahead_trigger": 43.426
-        },
-        {
-          "word": "architecture",
-          "clean_word": "architecture",
-          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025a",
-          "start": 42.876,
-          "end": 43.706,
-          "duration": 0.83,
-          "frame_ahead_trigger": 43.586
-        },
-        {
-          "word": "instead.",
-          "clean_word": "instead",
-          "phonemes": "\u026anst\u02c8\u025bd",
-          "start": 43.706,
-          "end": 44.098,
-          "duration": 0.393,
-          "frame_ahead_trigger": 44.416
-        },
-        {
-          "word": "Follow",
-          "clean_word": "follow",
-          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
-          "start": 44.098,
-          "end": 44.646,
-          "duration": 0.547,
-          "frame_ahead_trigger": 44.808
-        },
-        {
-          "word": "machinoAI",
-          "clean_word": "machinoai",
-          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
-          "start": 44.646,
-          "end": 45.436,
-          "duration": 0.79,
-          "frame_ahead_trigger": 45.356
-        },
-        {
-          "word": "for",
-          "clean_word": "for",
-          "phonemes": "f\u0254\u02d0\u0279",
-          "start": 45.436,
-          "end": 45.748,
-          "duration": 0.312,
-          "frame_ahead_trigger": 46.146
-        },
-        {
-          "word": "deep-dives",
-          "clean_word": "deepdives",
-          "phonemes": "d\u02c8i\u02d0pd\u026avz",
-          "start": 45.748,
-          "end": 46.401,
-          "duration": 0.653,
-          "frame_ahead_trigger": 46.458
-        },
-        {
-          "word": "into",
-          "clean_word": "into",
-          "phonemes": "\u02cc\u026ant\u028a",
-          "start": 46.401,
-          "end": 46.656,
-          "duration": 0.255,
-          "frame_ahead_trigger": 47.111
+          "word": "treating",
+          "clean_word": "treating",
+          "phonemes": "t\u0279\u02c8i\u02d0\u027e\u026a\u014b",
+          "start": 16.827,
+          "end": 17.192,
+          "duration": 0.365,
+          "frame_ahead_trigger": 17.087
         },
         {
           "word": "the",
           "clean_word": "the",
           "phonemes": "\u00f0\u0259",
-          "start": 46.656,
-          "end": 46.741,
-          "duration": 0.085,
-          "frame_ahead_trigger": 47.366
-        },
-        {
-          "word": "physics",
-          "clean_word": "physics",
-          "phonemes": "f\u02c8\u026az\u026aks",
-          "start": 46.741,
-          "end": 47.116,
-          "duration": 0.375,
-          "frame_ahead_trigger": 47.451
-        },
-        {
-          "word": "of",
-          "clean_word": "of",
-          "phonemes": "\u028cv",
-          "start": 47.116,
-          "end": 47.246,
-          "duration": 0.13,
-          "frame_ahead_trigger": 47.826
-        },
-        {
-          "word": "frontier",
-          "clean_word": "frontier",
-          "phonemes": "f\u0279\u028cnt\u02c8\u026a\u0279",
-          "start": 47.246,
-          "end": 47.776,
-          "duration": 0.53,
-          "frame_ahead_trigger": 47.956
+          "start": 17.192,
+          "end": 17.467,
+          "duration": 0.275,
+          "frame_ahead_trigger": 17.452
         },
         {
           "word": "model",
           "clean_word": "model",
           "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
-          "start": 47.776,
-          "end": 48.191,
-          "duration": 0.415,
-          "frame_ahead_trigger": 48.486
+          "start": 17.467,
+          "end": 17.812,
+          "duration": 0.345,
+          "frame_ahead_trigger": 17.727
         },
         {
-          "word": "training.",
-          "clean_word": "training",
-          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
-          "start": 48.191,
-          "end": 48.681,
-          "duration": 0.49,
-          "frame_ahead_trigger": 48.901
+          "word": "as",
+          "clean_word": "as",
+          "phonemes": "\u00e6z",
+          "start": 17.812,
+          "end": 17.905,
+          "duration": 0.092,
+          "frame_ahead_trigger": 18.072
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 17.905,
+          "end": 18.087,
+          "duration": 0.183,
+          "frame_ahead_trigger": 18.165
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 18.087,
+          "end": 18.472,
+          "duration": 0.385,
+          "frame_ahead_trigger": 18.347
+        },
+        {
+          "word": "reservoir",
+          "clean_word": "reservoir",
+          "phonemes": "\u0279\u02c8\u025bz\u025avw\u02cc\u0251\u02d0\u0279",
+          "start": 18.472,
+          "end": 19.075,
+          "duration": 0.603,
+          "frame_ahead_trigger": 18.732
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 19.075,
+          "end": 19.307,
+          "duration": 0.232,
+          "frame_ahead_trigger": 19.335
+        },
+        {
+          "word": "optimizes",
+          "clean_word": "optimizes",
+          "phonemes": "\u02c8\u0251\u02d0pt\u026am\u02cca\u026az\u1d7bz",
+          "start": 19.307,
+          "end": 20.042,
+          "duration": 0.735,
+          "frame_ahead_trigger": 19.567
+        },
+        {
+          "word": "its",
+          "clean_word": "its",
+          "phonemes": "\u026ats",
+          "start": 20.042,
+          "end": 20.202,
+          "duration": 0.16,
+          "frame_ahead_trigger": 20.302
+        },
+        {
+          "word": "parameters",
+          "clean_word": "parameters",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025az",
+          "start": 20.202,
+          "end": 20.752,
+          "duration": 0.55,
+          "frame_ahead_trigger": 20.462
+        },
+        {
+          "word": "via",
+          "clean_word": "via",
+          "phonemes": "v\u02c8a\u026a\u0259",
+          "start": 20.752,
+          "end": 21.092,
+          "duration": 0.34,
+          "frame_ahead_trigger": 21.012
+        },
+        {
+          "word": "simple,",
+          "clean_word": "simple",
+          "phonemes": "s\u02c8\u026amp\u0259l",
+          "start": 21.092,
+          "end": 21.532,
+          "duration": 0.44,
+          "frame_ahead_trigger": 21.352
+        },
+        {
+          "word": "predictable",
+          "clean_word": "predictable",
+          "phonemes": "p\u0279\u026ad\u02c8\u026akt\u0259b\u0259l",
+          "start": 21.532,
+          "end": 22.197,
+          "duration": 0.665,
+          "frame_ahead_trigger": 21.792
+        },
+        {
+          "word": "scaling",
+          "clean_word": "scaling",
+          "phonemes": "sk\u02c8e\u026al\u026a\u014b",
+          "start": 22.197,
+          "end": 22.737,
+          "duration": 0.54,
+          "frame_ahead_trigger": 22.457
+        },
+        {
+          "word": "relationships.",
+          "clean_word": "relationships",
+          "phonemes": "\u0279\u1d7bl\u02c8e\u026a\u0283\u0259n\u0283\u02cc\u026aps",
+          "start": 22.737,
+          "end": 23.522,
+          "duration": 0.785,
+          "frame_ahead_trigger": 22.997
         }
       ],
-      "audio_duration": 8.21,
-      "slot_duration": 8.21
+      "audio_duration": 7.98,
+      "slot_duration": 8.13
+    },
+    {
+      "beat_id": 4,
+      "text": "By shifting compute toward larger parameter counts, we minimize cross-entropy loss far faster than through aggressive token-heavy training cycles.",
+      "visual_focus": "Vector flow showing loss trajectory improvements.",
+      "highlight_words": {
+        "cross-entropy loss": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Compute Budget",
+        "action_verb": "accelerates",
+        "direct_object": "learning trajectory",
+        "anchor_word": "faster",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "vector_flow_field",
+        "title": "LATENT TRAJECTORY",
+        "sub": "Large models navigate the loss surface with superior speed.",
+        "accent_color": "#F59E0B",
+        "params": {
+          "field_title": "Training Dynamics",
+          "source_label": "Initialization",
+          "target_label": "Convergence",
+          "stream_formula": "L(N, D, C)"
+        }
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "vector_flow_field",
+        "title": "LATENT TRAJECTORY",
+        "sub": "Large models navigate the loss surface with superior speed.",
+        "accent_color": "#F59E0B",
+        "field_title": "Training Dynamics",
+        "source_label": "Initialization",
+        "target_label": "Convergence",
+        "stream_formula": "L(N, D, C)"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 23.75,
+      "end": 31.6,
+      "duration": 7.85,
+      "word_timings": [
+        {
+          "word": "By",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 23.751,
+          "end": 23.941,
+          "duration": 0.19,
+          "frame_ahead_trigger": 24.161
+        },
+        {
+          "word": "shifting",
+          "clean_word": "shifting",
+          "phonemes": "\u0283\u02c8\u026aft\u026a\u014b",
+          "start": 23.941,
+          "end": 24.426,
+          "duration": 0.485,
+          "frame_ahead_trigger": 24.351
+        },
+        {
+          "word": "compute",
+          "clean_word": "compute",
+          "phonemes": "k\u0259mpj\u02c8u\u02d0t",
+          "start": 24.426,
+          "end": 24.916,
+          "duration": 0.49,
+          "frame_ahead_trigger": 24.836
+        },
+        {
+          "word": "toward",
+          "clean_word": "toward",
+          "phonemes": "t\u0259w\u02c8\u0254\u02d0\u0279d",
+          "start": 24.916,
+          "end": 25.361,
+          "duration": 0.445,
+          "frame_ahead_trigger": 25.326
+        },
+        {
+          "word": "larger",
+          "clean_word": "larger",
+          "phonemes": "l\u02c8\u0251\u02d0\u0279d\u0292\u025a",
+          "start": 25.361,
+          "end": 25.831,
+          "duration": 0.47,
+          "frame_ahead_trigger": 25.771
+        },
+        {
+          "word": "parameter",
+          "clean_word": "parameter",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025a",
+          "start": 25.831,
+          "end": 26.32,
+          "duration": 0.489,
+          "frame_ahead_trigger": 26.241
+        },
+        {
+          "word": "counts,",
+          "clean_word": "counts",
+          "phonemes": "k\u02c8a\u028ants",
+          "start": 26.32,
+          "end": 26.706,
+          "duration": 0.386,
+          "frame_ahead_trigger": 26.73
+        },
+        {
+          "word": "we",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 26.706,
+          "end": 26.901,
+          "duration": 0.195,
+          "frame_ahead_trigger": 27.116
+        },
+        {
+          "word": "minimize",
+          "clean_word": "minimize",
+          "phonemes": "m\u02c8\u026an\u026am\u02cca\u026az",
+          "start": 26.901,
+          "end": 27.446,
+          "duration": 0.545,
+          "frame_ahead_trigger": 27.311
+        },
+        {
+          "word": "cross-entropy",
+          "clean_word": "crossentropy",
+          "phonemes": "k\u0279\u0254s\u02c8\u025bnt\u0279\u0259pi",
+          "start": 27.446,
+          "end": 28.146,
+          "duration": 0.7,
+          "frame_ahead_trigger": 27.856
+        },
+        {
+          "word": "loss",
+          "clean_word": "loss",
+          "phonemes": "l\u02c8\u0254s",
+          "start": 28.146,
+          "end": 28.306,
+          "duration": 0.16,
+          "frame_ahead_trigger": 28.556
+        },
+        {
+          "word": "far",
+          "clean_word": "far",
+          "phonemes": "f\u02c8\u0251\u02d0\u0279",
+          "start": 28.306,
+          "end": 28.581,
+          "duration": 0.275,
+          "frame_ahead_trigger": 28.716
+        },
+        {
+          "word": "faster",
+          "clean_word": "faster",
+          "phonemes": "f\u02c8\u00e6st\u025a",
+          "start": 28.581,
+          "end": 29.004,
+          "duration": 0.423,
+          "frame_ahead_trigger": 28.991
+        },
+        {
+          "word": "than",
+          "clean_word": "than",
+          "phonemes": "\u00f0\u0250n",
+          "start": 29.004,
+          "end": 29.181,
+          "duration": 0.177,
+          "frame_ahead_trigger": 29.414
+        },
+        {
+          "word": "through",
+          "clean_word": "through",
+          "phonemes": "\u03b8\u0279\u02c8u\u02d0",
+          "start": 29.181,
+          "end": 29.516,
+          "duration": 0.335,
+          "frame_ahead_trigger": 29.591
+        },
+        {
+          "word": "aggressive",
+          "clean_word": "aggressive",
+          "phonemes": "\u0250\u0261\u0279\u02c8\u025bs\u026av",
+          "start": 29.516,
+          "end": 29.876,
+          "duration": 0.36,
+          "frame_ahead_trigger": 29.926
+        },
+        {
+          "word": "token-heavy",
+          "clean_word": "tokenheavy",
+          "phonemes": "t\u02c8o\u028ak\u0259nh\u02cc\u025bvi",
+          "start": 29.876,
+          "end": 30.661,
+          "duration": 0.785,
+          "frame_ahead_trigger": 30.286
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 30.661,
+          "end": 31.081,
+          "duration": 0.42,
+          "frame_ahead_trigger": 31.071
+        },
+        {
+          "word": "cycles.",
+          "clean_word": "cycles",
+          "phonemes": "s\u02c8a\u026ak\u0259lz",
+          "start": 31.081,
+          "end": 31.516,
+          "duration": 0.435,
+          "frame_ahead_trigger": 31.491
+        }
+      ],
+      "audio_duration": 7.85,
+      "slot_duration": 8.0
+    },
+    {
+      "beat_id": 5,
+      "text": "Spanning seven orders of magnitude, the data proves that bigger models dominate, even with relatively modest training data volumes.",
+      "visual_focus": "Benchmark plot showing scaling laws.",
+      "highlight_words": {
+        "seven orders": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Empirical Scaling",
+        "action_verb": "validates",
+        "direct_object": "compute-efficient training",
+        "anchor_word": "proves",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "pipeline_stages",
+        "title": "EMPIRICAL PAYOFF",
+        "sub": "Scaling trends span seven orders of magnitude.",
+        "accent_color": "#34D399",
+        "params": {
+          "stage_1_label": "Data",
+          "stage_1_sub": "Modest volume",
+          "stage_2_label": "Parameters",
+          "stage_2_sub": "Large model scale",
+          "stage_3_label": "Result",
+          "stage_3_sub": "Minimised loss"
+        }
+      },
+      "thriller_role": "empirical_payoff",
+      "act": 4,
+      "start": 31.75,
+      "end": 39.34,
+      "duration": 7.59,
+      "word_timings": [
+        {
+          "word": "Spanning",
+          "clean_word": "spanning",
+          "phonemes": "sp\u02c8\u00e6n\u026a\u014b",
+          "start": 31.782,
+          "end": 32.227,
+          "duration": 0.445,
+          "frame_ahead_trigger": 32.342
+        },
+        {
+          "word": "seven",
+          "clean_word": "seven",
+          "phonemes": "s\u02c8\u025bv\u0259n",
+          "start": 32.227,
+          "end": 32.537,
+          "duration": 0.31,
+          "frame_ahead_trigger": 32.787
+        },
+        {
+          "word": "orders",
+          "clean_word": "orders",
+          "phonemes": "\u02c8\u0254\u02d0\u0279d\u025az",
+          "start": 32.537,
+          "end": 32.887,
+          "duration": 0.35,
+          "frame_ahead_trigger": 33.097
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 32.887,
+          "end": 33.122,
+          "duration": 0.235,
+          "frame_ahead_trigger": 33.447
+        },
+        {
+          "word": "magnitude,",
+          "clean_word": "magnitude",
+          "phonemes": "m\u02c8\u00e6\u0261n\u026at\u02ccu\u02d0d",
+          "start": 33.122,
+          "end": 33.817,
+          "duration": 0.695,
+          "frame_ahead_trigger": 33.682
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 33.817,
+          "end": 33.824,
+          "duration": 0.008,
+          "frame_ahead_trigger": 34.377
+        },
+        {
+          "word": "data",
+          "clean_word": "data",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259",
+          "start": 33.824,
+          "end": 34.237,
+          "duration": 0.412,
+          "frame_ahead_trigger": 34.384
+        },
+        {
+          "word": "proves",
+          "clean_word": "proves",
+          "phonemes": "p\u0279\u02c8u\u02d0vz",
+          "start": 34.237,
+          "end": 34.632,
+          "duration": 0.395,
+          "frame_ahead_trigger": 34.797
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 34.632,
+          "end": 34.867,
+          "duration": 0.235,
+          "frame_ahead_trigger": 35.192
+        },
+        {
+          "word": "bigger",
+          "clean_word": "bigger",
+          "phonemes": "b\u02c8\u026a\u0261\u025a",
+          "start": 34.867,
+          "end": 35.112,
+          "duration": 0.245,
+          "frame_ahead_trigger": 35.427
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 35.112,
+          "end": 35.562,
+          "duration": 0.45,
+          "frame_ahead_trigger": 35.672
+        },
+        {
+          "word": "dominate,",
+          "clean_word": "dominate",
+          "phonemes": "d\u02c8\u0251\u02d0m\u1d7bn\u02cce\u026at",
+          "start": 35.562,
+          "end": 36.217,
+          "duration": 0.655,
+          "frame_ahead_trigger": 36.122
+        },
+        {
+          "word": "even",
+          "clean_word": "even",
+          "phonemes": "\u02c8i\u02d0v\u0259n",
+          "start": 36.217,
+          "end": 36.592,
+          "duration": 0.375,
+          "frame_ahead_trigger": 36.777
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 36.592,
+          "end": 36.687,
+          "duration": 0.095,
+          "frame_ahead_trigger": 37.152
+        },
+        {
+          "word": "relatively",
+          "clean_word": "relatively",
+          "phonemes": "\u0279\u02c8\u025bl\u0259t\u02cc\u026avli",
+          "start": 36.687,
+          "end": 37.312,
+          "duration": 0.625,
+          "frame_ahead_trigger": 37.247
+        },
+        {
+          "word": "modest",
+          "clean_word": "modest",
+          "phonemes": "m\u02c8\u0251\u02d0d\u026ast",
+          "start": 37.312,
+          "end": 37.817,
+          "duration": 0.505,
+          "frame_ahead_trigger": 37.872
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 37.817,
+          "end": 38.367,
+          "duration": 0.55,
+          "frame_ahead_trigger": 38.377
+        },
+        {
+          "word": "data",
+          "clean_word": "data",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259",
+          "start": 38.367,
+          "end": 38.682,
+          "duration": 0.315,
+          "frame_ahead_trigger": 38.927
+        },
+        {
+          "word": "volumes.",
+          "clean_word": "volumes",
+          "phonemes": "v\u02c8\u0251\u02d0lju\u02d0mz",
+          "start": 38.682,
+          "end": 39.252,
+          "duration": 0.57,
+          "frame_ahead_trigger": 39.242
+        }
+      ],
+      "audio_duration": 7.59,
+      "slot_duration": 7.74
+    },
+    {
+      "beat_id": 6,
+      "text": "Stop chasing convergence\u2014scale up instead. Follow machinoAI for deep-dives into the mechanics of frontier model training architectures.",
+      "visual_focus": "Looping schematic returning to the scaling plot.",
+      "highlight_words": {
+        "scale up": "#34D399"
+      },
+      "svo_action": {
+        "subject": "System Loop",
+        "action_verb": "restarts",
+        "direct_object": "training optimization",
+        "anchor_word": "mechanics",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "tree_hierarchy",
+        "title": "PARADIGM SHIFT",
+        "sub": "Scaling is the ultimate optimization strategy.",
+        "accent_color": "#38BDF8",
+        "params": {
+          "root_label": "Scaling Laws",
+          "optimal_label": "Large Parameters",
+          "pruned_label": "Small Overfitting"
+        }
+      },
+      "thriller_role": "open_loop_outro",
+      "act": 4,
+      "start": 39.49,
+      "end": 47.58,
+      "duration": 8.09,
+      "word_timings": [
+        {
+          "word": "Stop",
+          "clean_word": "stop",
+          "phonemes": "st\u02c8\u0251\u02d0p",
+          "start": 39.511,
+          "end": 39.896,
+          "duration": 0.385,
+          "frame_ahead_trigger": 40.221
+        },
+        {
+          "word": "chasing",
+          "clean_word": "chasing",
+          "phonemes": "t\u0283\u02c8e\u026as\u026a\u014b",
+          "start": 39.896,
+          "end": 40.326,
+          "duration": 0.43,
+          "frame_ahead_trigger": 40.606
+        },
+        {
+          "word": "convergence\u2014scale",
+          "clean_word": "convergencescale",
+          "phonemes": "k\u0259nv\u02c8\u025c\u02d0d\u0292\u0259nt\u0283\u02cc\u025bske\u026al",
+          "start": 40.326,
+          "end": 41.581,
+          "duration": 1.255,
+          "frame_ahead_trigger": 41.036
+        },
+        {
+          "word": "up",
+          "clean_word": "up",
+          "phonemes": "\u02c8\u028cp",
+          "start": 41.581,
+          "end": 41.686,
+          "duration": 0.105,
+          "frame_ahead_trigger": 42.291
+        },
+        {
+          "word": "instead.",
+          "clean_word": "instead",
+          "phonemes": "\u026anst\u02c8\u025bd",
+          "start": 41.686,
+          "end": 42.112,
+          "duration": 0.426,
+          "frame_ahead_trigger": 42.396
+        },
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 42.112,
+          "end": 42.526,
+          "duration": 0.414,
+          "frame_ahead_trigger": 42.822
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 42.526,
+          "end": 43.396,
+          "duration": 0.87,
+          "frame_ahead_trigger": 43.236
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 43.396,
+          "end": 43.708,
+          "duration": 0.312,
+          "frame_ahead_trigger": 44.106
+        },
+        {
+          "word": "deep-dives",
+          "clean_word": "deepdives",
+          "phonemes": "d\u02c8i\u02d0pd\u026avz",
+          "start": 43.708,
+          "end": 44.316,
+          "duration": 0.608,
+          "frame_ahead_trigger": 44.418
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 44.316,
+          "end": 44.526,
+          "duration": 0.21,
+          "frame_ahead_trigger": 45.026
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 44.526,
+          "end": 44.641,
+          "duration": 0.115,
+          "frame_ahead_trigger": 45.236
+        },
+        {
+          "word": "mechanics",
+          "clean_word": "mechanics",
+          "phonemes": "m\u1d7bk\u02c8\u00e6n\u026aks",
+          "start": 44.641,
+          "end": 45.186,
+          "duration": 0.545,
+          "frame_ahead_trigger": 45.351
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 45.186,
+          "end": 45.391,
+          "duration": 0.205,
+          "frame_ahead_trigger": 45.896
+        },
+        {
+          "word": "frontier",
+          "clean_word": "frontier",
+          "phonemes": "f\u0279\u028cnt\u02c8\u026a\u0279",
+          "start": 45.391,
+          "end": 45.816,
+          "duration": 0.425,
+          "frame_ahead_trigger": 46.101
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 45.816,
+          "end": 46.226,
+          "duration": 0.41,
+          "frame_ahead_trigger": 46.526
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 46.226,
+          "end": 46.591,
+          "duration": 0.365,
+          "frame_ahead_trigger": 46.936
+        },
+        {
+          "word": "architectures.",
+          "clean_word": "architectures",
+          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025az",
+          "start": 46.591,
+          "end": 47.491,
+          "duration": 0.9,
+          "frame_ahead_trigger": 47.301
+        }
+      ],
+      "audio_duration": 8.09,
+      "slot_duration": 8.09
     }
   ],
   "math_formulas": [
     {
       "beat_id": 1,
-      "latex": "$L(N) = (N_c/N)^\\alpha$",
+      "latex": "$L = (N_c / N)^{\\alpha_N} + (D_c / D)^{\\alpha_D}$",
       "filename": "scaling_laws_overfitting_mirage_beat1_formula.svg",
       "fontsize": 24,
       "color": "#38BDF8",
       "term_annotations": [
         {
           "term": "N",
-          "label": "Model Parameters"
+          "label": "Parameters"
         },
         {
-          "term": "L",
-          "label": "Cross Entropy Loss"
+          "term": "D",
+          "label": "Data Size"
         }
       ],
       "svg_filename": "scaling_laws_overfitting_mirage_beat1_formula.svg"
     },
     {
       "beat_id": 2,
-      "latex": "$\\mathcal{O}(\\text{compute}) \\gg \\mathcal{O}(\\text{convergence})$",
+      "latex": "$C \\approx 6ND$",
       "filename": "scaling_laws_overfitting_mirage_beat2_formula.svg",
       "fontsize": 24,
       "color": "#EF4444",
       "term_annotations": [
         {
-          "term": "compute",
-          "label": "Training Resources"
+          "term": "C",
+          "label": "Compute budget"
         }
       ],
       "svg_filename": "scaling_laws_overfitting_mirage_beat2_formula.svg"
     },
     {
       "beat_id": 3,
-      "latex": "$\\text{Loss} \\propto \\text{Params}^{-\\alpha} + \\text{Data}^{-\\beta}$",
+      "latex": "$f(N, D) = \\min_{N,D} L(N,D) \\text{ s.t. } C \\ge 6ND$",
       "filename": "scaling_laws_overfitting_mirage_beat3_formula.svg",
       "fontsize": 24,
       "color": "#34D399",
       "term_annotations": [
         {
-          "term": "\\alpha, \\beta",
-          "label": "Scaling Exponents"
+          "term": "C",
+          "label": "Fixed compute budget"
         }
       ],
       "svg_filename": "scaling_laws_overfitting_mirage_beat3_formula.svg"
     },
     {
       "beat_id": 4,
-      "latex": "$\\frac{d\\mathcal{L}}{d\\text{step}} < \\tau$",
+      "latex": "$\\frac{\\partial L}{\\partial N} \\gg \\frac{\\partial L}{\\partial D}$",
       "filename": "scaling_laws_overfitting_mirage_beat4_formula.svg",
       "fontsize": 24,
       "color": "#F59E0B",
       "term_annotations": [
         {
-          "term": "\\tau",
-          "label": "Efficiency Threshold"
+          "term": "L",
+          "label": "Cross-entropy loss"
         }
       ],
       "svg_filename": "scaling_laws_overfitting_mirage_beat4_formula.svg"
     },
     {
       "beat_id": 5,
-      "latex": "$\\text{Efficiency} = \\frac{\\text{Performance}}{\\text{Compute}}$",
+      "latex": "$L(C) \\propto C^{-\\alpha_C}$",
       "filename": "scaling_laws_overfitting_mirage_beat5_formula.svg",
       "fontsize": 24,
       "color": "#34D399",
       "term_annotations": [
         {
-          "term": "Compute",
-          "label": "Training Budget"
+          "term": "\\alpha_C",
+          "label": "Scaling exponent"
         }
       ],
       "svg_filename": "scaling_laws_overfitting_mirage_beat5_formula.svg"
@@ -1500,173 +1387,107 @@
     }
   ],
   "metadata": {
-    "visual_metaphor": "neural_routing",
+    "visual_metaphor": "attention_flow",
     "visual_entities": {
       "clusters": [
         {
-          "name": "Optimization",
+          "name": "MODEL_SCALING",
           "color": "#38BDF8",
           "items": [
-            "Loss",
-            "Scale",
-            "Compute"
+            "parameters",
+            "width",
+            "depth"
           ]
         },
         {
-          "name": "Scaling",
+          "name": "DATA_SCALING",
           "color": "#10B981",
           "items": [
-            "Power-Law",
-            "Efficiency",
-            "Tokens"
+            "tokens",
+            "dataset_size",
+            "throughput"
           ]
         },
         {
-          "name": "Noise",
+          "name": "LOSS_METRIC",
           "color": "#F59E0B",
           "items": [
-            "Overfitting",
-            "Memorization",
-            "Convergence"
+            "cross-entropy",
+            "power-law",
+            "convergence"
           ]
         }
       ],
       "incoming_token": {
-        "label": "Token: \"Training\"",
-        "target_cluster": "Optimization",
-        "token": "\"Training\""
+        "label": "Token: \"Scaling\"",
+        "target_cluster": "MODEL_SCALING",
+        "token": "\"Scaling\""
       },
       "bottleneck_tokens": [
         {
-          "word": "Token 'Overfit'",
+          "word": "Compute",
           "color": "#EF4444"
         },
         {
-          "word": "Token 'Noise'",
+          "word": "Convergence",
           "color": "#F59E0B"
         }
       ]
     },
-    "model_a": "Large Scale Model",
+    "model_a": "Large-scale Transformers",
     "model_a_specs": [
-      "Multi-billion Params",
-      "Early Stopping",
-      "High Efficiency"
+      "Parameter power-law",
+      "Compute-efficient",
+      "Under-trained"
     ],
-    "model_b": "Small Baseline",
+    "model_b": "Small-scale Transformers",
     "model_b_specs": [
-      "Limited Params",
-      "Full Convergence",
-      "High Noise"
+      "Convergence-bound",
+      "Compute-heavy",
+      "Sample-inefficient"
     ],
-    "divide_title": "SCALING VS CONVERGENCE DIVIDE",
-    "model_a_stat": "100x",
-    "model_a_stat_label": "EFFICIENCY",
-    "model_b_stat": "1x",
-    "model_b_stat_label": "BASELINE",
-    "efficiency_badge": "\u26a1 100x COMPUTE REDUCTION",
-    "benchmarks": [
-      {
-        "name": "Sample Efficiency",
-        "score_a": "100x",
-        "score_b": "1x"
-      },
-      {
-        "name": "Compute Cost",
-        "score_a": "Lower",
-        "score_b": "Higher"
-      },
-      {
-        "name": "Syntactic Recovery",
-        "score_a": "95%",
-        "score_b": "47%"
-      }
-    ],
-    "scale_metric": "7",
-    "scale_label": "Orders of Magnitude",
-    "bottleneck_title": "OVERFITTING MIRAGE",
-    "bottleneck_desc": "Training small models to convergence traps them in noise.",
-    "solution_title": "POWER-LAW SCALING",
-    "solution_components": "Compute Optimal Allocation",
-    "mechanism_title": "EARLY STOPPING TRAJECTORIES",
-    "payoff_stat": "90%",
-    "payoff_label": "COMPUTE SAVINGS",
-    "payoff_sub": "Achieved through optimal scale-data balancing.",
-    "payoff_hero_stat": 90.0,
-    "payoff_hero_label": "Compute Optimized",
-    "payoff_base_stat": 10.0,
-    "payoff_base_label": "Convergence Bound",
-    "payoff_delta_badge": "\u26a1 +80.0% RELATIVE GAIN",
-    "challenger": "Large-Scale Model",
-    "incumbent": "Small-Scale Baseline"
+    "divide_title": "SCALING VS CONVERGENCE",
+    "bottleneck_title": "MONOLITHIC COMPUTE BOTTLENECK",
+    "bottleneck_desc": "Entangled parameter and token constraints",
+    "solution_title": "POWER-LAW ARCHITECTURE",
+    "solution_components": "Compute-efficient allocation",
+    "mechanism_title": "STRUCTURED SCALING DYNAMICS",
+    "payoff_sub": "Optimal training stops significantly before convergence.",
+    "payoff_hero_label": "Large Scale",
+    "payoff_base_label": "Small Scale"
   },
-  "benchmark_comparison": {
-    "title": "BENCHMARK SHOWDOWN: EFFICIENCY",
-    "metric_name": "Compute Efficiency",
-    "unit": "%",
-    "contestants": [
-      {
-        "name": "Large Model",
-        "value": 90.0,
-        "display_val": "90% Efficiency",
-        "is_hero": true,
-        "color": "#10B981"
-      },
-      {
-        "name": "Small Model",
-        "value": 10.0,
-        "display_val": "10% Efficiency",
-        "is_hero": false,
-        "color": "#38BDF8"
-      }
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "metadata.benchmarks",
+      "metadata.scale_metric"
     ],
-    "delta_badge": "\u26a1 +80% EFFICIENCY GAIN",
-    "radar_axes": [
-      "Scale",
-      "Efficiency",
-      "Tokens",
-      "Compute",
-      "Accuracy"
-    ]
-  },
-  "code_snippet": {
-    "filename": "scale_kernel.py",
-    "language": "python",
-    "lines": [
-      "def get_optimal_scale(budget):",
-      "params = solve_power_law(budget)",
-      "train_model(params, stop_at=early_convergence)",
-      "return finalize_weights()"
-    ],
-    "highlight_lines": [
-      2,
-      3
-    ],
-    "trace_register": "\u26a1 SCALING LAW OPTIMIZER",
-    "explanation": "Calculates parameters based on compute budget"
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 1246
   },
   "arxiv_id": "2001.08361",
   "paper_figures": [
     {
       "figure_id": "fig_1",
-      "stem": "DatasetModelSizevsPerformance",
-      "caption": "Datasetmodelsizevsperformance",
+      "stem": "DatasetModelSizevsChangePerformance",
+      "caption": "Datasetmodelsizevschangeperformance",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/source/figures/DatasetModelSizevsPerformance.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_1_DatasetModelSizevsPerformance.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_1_DatasetModelSizevsPerformance.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/source/figures/DatasetModelSizevsChangePerformance.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_1_DatasetModelSizevsChangePerformance.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_1_DatasetModelSizevsChangePerformance.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 150
     },
     {
       "figure_id": "fig_2",
-      "stem": "PerfVsModelSizeAllParams",
-      "caption": "Perfvsmodelsizeallparams",
+      "stem": "GeneralizationVsModelSize",
+      "caption": "Generalizationvsmodelsize",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/source/figures/PerfVsModelSizeAllParams.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_2_PerfVsModelSizeAllParams.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_2_PerfVsModelSizeAllParams.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/source/figures/GeneralizationVsModelSize.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_2_GeneralizationVsModelSize.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_2_GeneralizationVsModelSize.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 150
@@ -1685,139 +1506,78 @@
     },
     {
       "figure_id": "fig_4",
-      "stem": "DatasetModelSizevsChangePerformance",
-      "caption": "Datasetmodelsizevschangeperformance",
+      "stem": "SuboptimalModels",
+      "caption": "Suboptimalmodels",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/source/figures/DatasetModelSizevsChangePerformance.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_4_DatasetModelSizevsChangePerformance.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_4_DatasetModelSizevsChangePerformance.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/source/figures/SuboptimalModels.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_4_SuboptimalModels.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_4_SuboptimalModels.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 150
     },
     {
       "figure_id": "fig_5",
-      "stem": "LossvsModelDatasetSize",
-      "caption": "Lossvsmodeldatasetsize",
+      "stem": "PerformancevsModelSizevsContext",
+      "caption": "Performancevsmodelsizevscontext",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/source/figures/LossvsModelDatasetSize.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_5_LossvsModelDatasetSize.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_5_LossvsModelDatasetSize.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/source/figures/PerformancevsModelSizevsContext.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_5_PerformancevsModelSizevsContext.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2001.08361/chalkboard_figures/fig_5_PerformancevsModelSizevsContext.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 150
     }
   ],
   "hook_gating": {
-    "selected_hook": "Why do GPUs sit idle during LLM inference until The Overfitting Mirage unlocks 90% throughput?",
-    "verdict": 67,
+    "selected_hook": "Training smaller language models to convergence is a trap because larger architectures possess superior inherent sample efficiency.",
+    "verdict": 52,
     "band": "WORKABLE",
-    "formula": "The Question",
+    "formula": "Unclassified",
     "properties": {
-      "SPECIFICITY": 74,
+      "SPECIFICITY": 34,
       "ADDRESS": 70,
       "STAKES": 55,
-      "CURIOSITY": 76,
+      "CURIOSITY": 60,
       "BREVITY": 100
     },
-    "weakest_property": "STAKES",
-    "candidates_evaluated": 11,
-    "kept_bespoke": false,
-    "rankings": [
-      {
-        "hook": "Why do GPUs sit idle during LLM inference until The Overfitting Mirage unlocks 90% throughput?",
-        "verdict": 67,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Everyone assumed standard attention was optimal, until The Overfitting Mirage proved a 90% leap.",
-        "verdict": 65,
-        "band": "WORKABLE",
-        "formula": "The Statistic"
-      },
-      {
-        "hook": "What happens when your model's memory footprint explodes? The Overfitting Mirage reveals the solution.",
-        "verdict": 62,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Why is The Overfitting Mirage a major breakthrough? Because we study empirical scaling laws for language model performance on the cross-entropy loss.",
-        "verdict": 61,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Standard transformer architectures hit an invisible memory wall that The Overfitting Mirage finally breaks.",
-        "verdict": 61,
-        "band": "WORKABLE",
-        "formula": "Unclassified"
-      },
-      {
-        "hook": "Standard systems hit an invisible wall right here: We study empirical scaling laws for language model performance on the cross-entropy loss.",
-        "verdict": 55,
-        "band": "WORKABLE",
-        "formula": "Unclassified"
-      },
-      {
-        "hook": "What happens when most engineers treat overfitting as an inevitability, but massive models actually solve it by simply outrunning the training data?",
-        "verdict": 45,
-        "band": "WEAK",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Did you know most engineers treat overfitting as an inevitability, but massive models actually solve it by simply outrunning the training data?",
-        "verdict": 44,
-        "band": "WEAK",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Most engineers treat overfitting as an inevitability, but massive models actually solve it by simply outrunning the training data.",
-        "verdict": 41,
-        "band": "WEAK",
-        "formula": "Unclassified"
-      },
-      {
-        "hook": "Researchers just demonstrated an impressive 90% speedup using The Overfitting Mirage.",
-        "verdict": 40,
-        "band": "WEAK",
-        "formula": "The Statistic"
-      },
-      {
-        "hook": "Everyone thought standard methods were enough, until The Overfitting Mirage proved: the loss scales as a power-law with model size, dataset size, and the amount of compute used for training, with some trends spanning more than seven orders of magnitude.",
-        "verdict": 34,
-        "band": "WEAK",
-        "formula": "Unclassified"
-      }
-    ]
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
   },
   "entity_registry": [
     {
-      "entity_id": "dual_metric_gauge",
-      "entity_type": "dual_metric",
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
       "z_index": 10,
       "initial_position": [
         0.0,
-        0.0,
+        0.4,
         0.0
       ],
       "initial_scale": 1.0,
       "initial_opacity": 1.0,
-      "parameters": {
-        "model_a_name": "Large Scale Model",
-        "model_a_score": "100x",
-        "model_b_name": "Small Baseline",
-        "model_b_score": "1x",
-        "delta_label": "\u26a1 100x COMPUTE REDUCTION"
-      }
+      "parameters": {}
     }
   ],
-  "script_driven_visuals": true,
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 15.4 (target: Grade 9.0), overall score 5.7/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
   "youtube_upload": {
-    "video_id": "Gvhb3JJwe1I",
-    "shorts_url": "https://youtube.com/shorts/Gvhb3JJwe1I",
-    "studio_url": "https://studio.youtube.com/video/Gvhb3JJwe1I/edit",
+    "video_id": "oVSvSUPtIQk",
+    "shorts_url": "https://youtube.com/shorts/oVSvSUPtIQk",
+    "studio_url": "https://studio.youtube.com/video/oVSvSUPtIQk/edit",
     "title": "The Overfitting Mirage Explained #Shorts",
     "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/scaling_laws_overfitting_mirage_poster.png",
     "custom_thumbnail_set": true
