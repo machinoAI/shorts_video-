@@ -1,426 +1,465 @@
 {
   "id": "instructgpt_ppo_alignment",
-  "title": "InstructGPT: PPO & The KL Penalty",
+  "title": "InstructGPT: Aligning LLMs with PPO",
   "category": "mechanism_deepdive",
   "domain_taxonomy": "general_cs",
-  "hook_tag": "ALIGNMENT MECHANICS",
+  "hook_tag": "MECHANISM DEEPDIVE",
   "beats": [
     {
       "beat_id": 1,
-      "text": "Why do GPUs sit idle during LLM inference until InstructGPT unlocks 85% throughput?",
-      "visual_focus": "175B parameter network outputting corrupted, untruthful text when given a simple instruction.",
+      "text": "Making GPT-3 one hundred times bigger didn't stop it from hallucinating or spitting out toxic text.",
+      "visual_focus": "A massive 175B neural network node towering on screen, suddenly glitching into red error static as it produces toxic tokens.",
       "highlight_words": {
-        "toxic hallucinations": "#EF4444"
+        "one hundred times bigger": "#EF4444",
+        "hallucinating": "#F59E0B"
       },
       "svo_action": {
-        "subject": "Giant LLM",
-        "action_verb": "spews",
-        "direct_object": "toxic hallucinations",
-        "anchor_word": "hallucinations",
+        "subject": "Base GPT-3",
+        "action_verb": "hallucinates",
+        "direct_object": "toxic outputs",
+        "anchor_word": "hallucinating",
         "semantic_role": "state_transition"
       },
       "visual_blueprint": {
         "layout": "optimization_landscape",
         "title": "THE SCALE PARADOX",
-        "sub": "175B base model failing human intent",
+        "sub": "Massive compute cannot fix misalignment",
         "accent_color": "#EF4444",
         "params": {
-          "landscape_title": "Reward Gradient Descent",
-          "optima_label": "Human Preference Minima"
+          "landscape_title": "Unconstrained Latent Drift",
+          "optima_label": "Human Alignment Sink"
         }
       },
       "thriller_role": "pattern_interrupt_hook",
       "act": 1,
-      "hook_score": 67,
-      "hook_band": "WORKABLE",
-      "hook_formula": "The Question",
+      "hook_score": 42,
+      "hook_band": "WEAK",
+      "hook_formula": "The Mistake",
       "motif_type": "visual_composition",
       "motif_params": {
         "layout": "optimization_landscape",
         "title": "THE SCALE PARADOX",
-        "sub": "175B base model failing human intent",
+        "sub": "Massive compute cannot fix misalignment",
         "accent_color": "#EF4444",
-        "landscape_title": "Reward Gradient Descent",
-        "optima_label": "Human Preference Minima"
+        "landscape_title": "Unconstrained Latent Drift",
+        "optima_label": "Human Alignment Sink"
       },
       "kinetic_action": "blueprint_transform",
       "start": 0.0,
-      "end": 6.44,
-      "duration": 6.44,
+      "end": 5.87,
+      "duration": 5.87,
       "word_timings": [
         {
-          "word": "Why",
-          "clean_word": "why",
-          "phonemes": "w\u02c8a\u026a",
-          "start": 0.015,
-          "end": 0.18,
-          "duration": 0.165,
+          "word": "Making",
+          "clean_word": "making",
+          "phonemes": "m\u02c8e\u026ak\u026a\u014b",
+          "start": 0.01,
+          "end": 0.31,
+          "duration": 0.3,
           "frame_ahead_trigger": 0.0
         },
         {
-          "word": "do",
-          "clean_word": "do",
-          "phonemes": "d\u02c8u\u02d0",
-          "start": 0.18,
-          "end": 0.51,
-          "duration": 0.33,
-          "frame_ahead_trigger": 0.14
+          "word": "GPT-3",
+          "clean_word": "gpt3",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0t\u02c8i\u02d0 \u03b8\u0279\u02c8i\u02d0",
+          "start": 0.31,
+          "end": 1.35,
+          "duration": 1.04,
+          "frame_ahead_trigger": 0.27
         },
         {
-          "word": "GPUs",
-          "clean_word": "gpus",
-          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
-          "start": 0.51,
-          "end": 1.255,
-          "duration": 0.745,
-          "frame_ahead_trigger": 0.47
+          "word": "one",
+          "clean_word": "one",
+          "phonemes": "w\u02cc\u028cn",
+          "start": 1.35,
+          "end": 1.64,
+          "duration": 0.29,
+          "frame_ahead_trigger": 1.31
         },
         {
-          "word": "sit",
-          "clean_word": "sit",
-          "phonemes": "s\u02c8\u026at",
-          "start": 1.255,
-          "end": 1.43,
-          "duration": 0.175,
-          "frame_ahead_trigger": 1.215
-        },
-        {
-          "word": "idle",
-          "clean_word": "idle",
-          "phonemes": "\u02c8a\u026ad\u0259l",
-          "start": 1.43,
-          "end": 1.725,
-          "duration": 0.295,
-          "frame_ahead_trigger": 1.39
-        },
-        {
-          "word": "during",
-          "clean_word": "during",
-          "phonemes": "d\u02c8\u028a\u0279\u0279\u026a\u014b",
-          "start": 1.725,
+          "word": "hundred",
+          "clean_word": "hundred",
+          "phonemes": "h\u02c8\u028cnd\u0279\u026ad",
+          "start": 1.64,
           "end": 2.055,
-          "duration": 0.33,
-          "frame_ahead_trigger": 1.685
+          "duration": 0.415,
+          "frame_ahead_trigger": 1.6
         },
         {
-          "word": "LLM",
-          "clean_word": "llm",
-          "phonemes": "\u02cc\u025bl\u02cc\u025bl\u02c8\u025bm",
+          "word": "times",
+          "clean_word": "times",
+          "phonemes": "t\u02c8a\u026amz",
           "start": 2.055,
-          "end": 2.66,
-          "duration": 0.605,
+          "end": 2.195,
+          "duration": 0.14,
           "frame_ahead_trigger": 2.015
         },
         {
-          "word": "inference",
-          "clean_word": "inference",
-          "phonemes": "\u02c8\u026anf\u025a\u0279\u0259ns",
-          "start": 2.66,
-          "end": 3.23,
-          "duration": 0.57,
-          "frame_ahead_trigger": 2.62
+          "word": "bigger",
+          "clean_word": "bigger",
+          "phonemes": "b\u02c8\u026a\u0261\u025a",
+          "start": 2.195,
+          "end": 2.685,
+          "duration": 0.49,
+          "frame_ahead_trigger": 2.155
         },
         {
-          "word": "until",
-          "clean_word": "until",
-          "phonemes": "\u028cnt\u02c8\u026al",
-          "start": 3.23,
-          "end": 3.51,
-          "duration": 0.28,
-          "frame_ahead_trigger": 3.19
+          "word": "didn't",
+          "clean_word": "didnt",
+          "phonemes": "d\u02c8\u026adnt",
+          "start": 2.685,
+          "end": 2.885,
+          "duration": 0.2,
+          "frame_ahead_trigger": 2.645
         },
         {
-          "word": "InstructGPT",
-          "clean_word": "instructgpt",
-          "phonemes": "\u026anst\u0279\u02c8\u028ckt d\u0292\u02cci\u02d0p\u02cci\u02d0t\u02c8i\u02d0",
-          "start": 3.51,
-          "end": 4.725,
-          "duration": 1.215,
-          "frame_ahead_trigger": 3.47
+          "word": "stop",
+          "clean_word": "stop",
+          "phonemes": "st\u02c8\u0251\u02d0p",
+          "start": 2.885,
+          "end": 3.195,
+          "duration": 0.31,
+          "frame_ahead_trigger": 2.845
         },
         {
-          "word": "unlocks",
-          "clean_word": "unlocks",
-          "phonemes": "\u028cnl\u02c8\u0251\u02d0ks",
-          "start": 4.725,
-          "end": 5.245,
-          "duration": 0.52,
-          "frame_ahead_trigger": 4.685
+          "word": "it",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 3.195,
+          "end": 3.305,
+          "duration": 0.11,
+          "frame_ahead_trigger": 3.155
         },
         {
-          "word": "85%",
-          "clean_word": "85",
-          "phonemes": "\u02c8e\u026a\u027ei f\u02c8a\u026av",
-          "start": 5.245,
-          "end": 5.995,
-          "duration": 0.75,
-          "frame_ahead_trigger": 5.205
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 3.305,
+          "end": 3.46,
+          "duration": 0.155,
+          "frame_ahead_trigger": 3.265
         },
         {
-          "word": "throughput?",
-          "clean_word": "throughput",
-          "phonemes": "\u03b8\u0279\u02c8u\u02d0p\u028at",
-          "start": 5.995,
-          "end": 6.35,
-          "duration": 0.355,
-          "frame_ahead_trigger": 5.955
+          "word": "hallucinating",
+          "clean_word": "hallucinating",
+          "phonemes": "h\u0250l\u02c8u\u02d0s\u1d7bn\u02cce\u026a\u027e\u026a\u014b",
+          "start": 3.46,
+          "end": 4.325,
+          "duration": 0.865,
+          "frame_ahead_trigger": 3.42
+        },
+        {
+          "word": "or",
+          "clean_word": "or",
+          "phonemes": "\u0254\u02d0\u0279",
+          "start": 4.325,
+          "end": 4.48,
+          "duration": 0.155,
+          "frame_ahead_trigger": 4.285
+        },
+        {
+          "word": "spitting",
+          "clean_word": "spitting",
+          "phonemes": "sp\u02c8\u026a\u027e\u026a\u014b",
+          "start": 4.48,
+          "end": 4.73,
+          "duration": 0.25,
+          "frame_ahead_trigger": 4.44
+        },
+        {
+          "word": "out",
+          "clean_word": "out",
+          "phonemes": "\u02c8a\u028at",
+          "start": 4.73,
+          "end": 4.935,
+          "duration": 0.205,
+          "frame_ahead_trigger": 4.69
+        },
+        {
+          "word": "toxic",
+          "clean_word": "toxic",
+          "phonemes": "t\u02c8\u0251\u02d0ks\u026ak",
+          "start": 4.935,
+          "end": 5.375,
+          "duration": 0.44,
+          "frame_ahead_trigger": 4.895
+        },
+        {
+          "word": "text.",
+          "clean_word": "text",
+          "phonemes": "t\u02c8\u025bkst",
+          "start": 5.375,
+          "end": 5.75,
+          "duration": 0.375,
+          "frame_ahead_trigger": 5.335
         }
       ],
-      "audio_duration": 6.44,
-      "slot_duration": 6.59
+      "audio_duration": 5.87,
+      "slot_duration": 6.02
     },
     {
       "beat_id": 2,
-      "text": "Raw token prediction simply mimics internet chaos. Force it to maximize rewards without constraints. It quickly games the scoring function.",
-      "visual_focus": "Optimization curve diverging wildly off the manifold into high reward but nonsensical gibberish.",
+      "text": "Base LLMs only predict the next internet token. When users ask questions. The model mimics web chaos instead of being helpful.",
+      "visual_focus": "A probability distribution branching into noisy web scraped forum posts instead of direct answers.",
       "highlight_words": {
-        "reward-hacking": "#EF4444",
-        "mimics internet chaos": "#F59E0B"
+        "predict the next internet token": "#EF4444",
+        "web chaos": "#F59E0B"
       },
       "svo_action": {
-        "subject": "Policy model",
-        "action_verb": "exploits",
-        "direct_object": "scoring function",
-        "anchor_word": "games",
-        "semantic_role": "state_transition"
+        "subject": "Next-token objective",
+        "action_verb": "mimics",
+        "direct_object": "unfiltered web data",
+        "anchor_word": "mimics",
+        "semantic_role": "bottleneck_root"
       },
       "visual_blueprint": {
-        "layout": "barrier_separation",
-        "title": "REWARD COLLAPSE",
-        "sub": "Unconstrained reinforcement learning drifting into gibberish",
+        "layout": "vector_flow_field",
+        "title": "THE OBJECTIVE MISMATCH",
+        "sub": "Next-token loss ignores user intent",
         "accent_color": "#EF4444",
         "params": {
-          "stream_a_label": "SFT Policy",
-          "stream_b_label": "Exploitative PPO",
-          "barrier_label": "The Reward Gap"
+          "field_title": "Policy Gradient Descent",
+          "source_label": "High-Reward Noise",
+          "target_label": "Toxic Basin",
+          "stream_formula": "g = nabla R(x)"
         }
       },
       "thriller_role": "villain_bottleneck",
       "act": 2,
       "motif_type": "visual_composition",
       "motif_params": {
-        "layout": "barrier_separation",
-        "title": "REWARD COLLAPSE",
-        "sub": "Unconstrained reinforcement learning drifting into gibberish",
+        "layout": "vector_flow_field",
+        "title": "THE OBJECTIVE MISMATCH",
+        "sub": "Next-token loss ignores user intent",
         "accent_color": "#EF4444",
-        "stream_a_label": "SFT Policy",
-        "stream_b_label": "Exploitative PPO",
-        "barrier_label": "The Reward Gap"
+        "field_title": "Policy Gradient Descent",
+        "source_label": "High-Reward Noise",
+        "target_label": "Toxic Basin",
+        "stream_formula": "g = nabla R(x)"
       },
       "kinetic_action": "blueprint_transform",
-      "start": 6.59,
-      "end": 14.49,
-      "duration": 7.89,
+      "start": 6.02,
+      "end": 13.33,
+      "duration": 7.32,
       "word_timings": [
         {
-          "word": "Raw",
-          "clean_word": "raw",
-          "phonemes": "\u0279\u02c8\u0254\u02d0",
-          "start": 6.603,
-          "end": 6.828,
-          "duration": 0.225,
-          "frame_ahead_trigger": 6.713
+          "word": "Base",
+          "clean_word": "base",
+          "phonemes": "b\u02c8e\u026as",
+          "start": 6.022,
+          "end": 6.282,
+          "duration": 0.26,
+          "frame_ahead_trigger": 6.132
         },
         {
-          "word": "token",
-          "clean_word": "token",
-          "phonemes": "t\u02c8o\u028ak\u0259n",
-          "start": 6.828,
-          "end": 7.253,
-          "duration": 0.425,
-          "frame_ahead_trigger": 6.938
+          "word": "LLMs",
+          "clean_word": "llms",
+          "phonemes": "\u02cc\u025bl\u02cc\u025bl\u02c8\u025bm",
+          "start": 6.282,
+          "end": 6.862,
+          "duration": 0.58,
+          "frame_ahead_trigger": 6.392
         },
         {
-          "word": "prediction",
-          "clean_word": "prediction",
-          "phonemes": "p\u0279\u026ad\u02c8\u026ak\u0283\u0259n",
-          "start": 7.253,
-          "end": 7.838,
-          "duration": 0.585,
-          "frame_ahead_trigger": 7.363
+          "word": "only",
+          "clean_word": "only",
+          "phonemes": "\u02c8o\u028anli",
+          "start": 6.862,
+          "end": 7.197,
+          "duration": 0.335,
+          "frame_ahead_trigger": 6.972
         },
         {
-          "word": "simply",
-          "clean_word": "simply",
-          "phonemes": "s\u02c8\u026ampli",
-          "start": 7.838,
-          "end": 8.248,
-          "duration": 0.41,
-          "frame_ahead_trigger": 7.948
-        },
-        {
-          "word": "mimics",
-          "clean_word": "mimics",
-          "phonemes": "m\u02c8\u026am\u026aks",
-          "start": 8.248,
-          "end": 8.593,
-          "duration": 0.345,
-          "frame_ahead_trigger": 8.358
-        },
-        {
-          "word": "internet",
-          "clean_word": "internet",
-          "phonemes": "\u02c8\u026ant\u025an\u02cc\u025bt",
-          "start": 8.593,
-          "end": 9.248,
-          "duration": 0.655,
-          "frame_ahead_trigger": 8.703
-        },
-        {
-          "word": "chaos.",
-          "clean_word": "chaos",
-          "phonemes": "k\u02c8e\u026a\u0251\u02d0s",
-          "start": 9.248,
-          "end": 9.556,
-          "duration": 0.308,
-          "frame_ahead_trigger": 9.358
-        },
-        {
-          "word": "Force",
-          "clean_word": "force",
-          "phonemes": "f\u02c8\u0254\u02d0\u0279s",
-          "start": 9.556,
-          "end": 9.988,
-          "duration": 0.432,
-          "frame_ahead_trigger": 9.666
-        },
-        {
-          "word": "it",
-          "clean_word": "it",
-          "phonemes": "\u026at",
-          "start": 9.988,
-          "end": 10.019,
-          "duration": 0.032,
-          "frame_ahead_trigger": 10.098
-        },
-        {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 10.019,
-          "end": 10.233,
-          "duration": 0.213,
-          "frame_ahead_trigger": 10.129
-        },
-        {
-          "word": "maximize",
-          "clean_word": "maximize",
-          "phonemes": "m\u02c8\u00e6ks\u026am\u02cca\u026az",
-          "start": 10.233,
-          "end": 10.908,
-          "duration": 0.675,
-          "frame_ahead_trigger": 10.343
-        },
-        {
-          "word": "rewards",
-          "clean_word": "rewards",
-          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279dz",
-          "start": 10.908,
-          "end": 11.388,
-          "duration": 0.48,
-          "frame_ahead_trigger": 11.018
-        },
-        {
-          "word": "without",
-          "clean_word": "without",
-          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
-          "start": 11.388,
-          "end": 11.698,
-          "duration": 0.31,
-          "frame_ahead_trigger": 11.498
-        },
-        {
-          "word": "constraints.",
-          "clean_word": "constraints",
-          "phonemes": "k\u0259nst\u0279\u02c8e\u026ants",
-          "start": 11.698,
-          "end": 12.452,
-          "duration": 0.754,
-          "frame_ahead_trigger": 11.808
-        },
-        {
-          "word": "It",
-          "clean_word": "it",
-          "phonemes": "\u026at",
-          "start": 12.452,
-          "end": 12.668,
-          "duration": 0.216,
-          "frame_ahead_trigger": 12.562
-        },
-        {
-          "word": "quickly",
-          "clean_word": "quickly",
-          "phonemes": "kw\u02c8\u026akli",
-          "start": 12.668,
-          "end": 12.958,
-          "duration": 0.29,
-          "frame_ahead_trigger": 12.778
-        },
-        {
-          "word": "games",
-          "clean_word": "games",
-          "phonemes": "\u0261\u02c8e\u026amz",
-          "start": 12.958,
-          "end": 13.32,
-          "duration": 0.363,
-          "frame_ahead_trigger": 13.068
+          "word": "predict",
+          "clean_word": "predict",
+          "phonemes": "p\u0279\u026ad\u02c8\u026akt",
+          "start": 7.197,
+          "end": 7.632,
+          "duration": 0.435,
+          "frame_ahead_trigger": 7.307
         },
         {
           "word": "the",
           "clean_word": "the",
           "phonemes": "\u00f0\u0259",
-          "start": 13.32,
-          "end": 13.443,
-          "duration": 0.122,
-          "frame_ahead_trigger": 13.43
+          "start": 7.632,
+          "end": 7.797,
+          "duration": 0.165,
+          "frame_ahead_trigger": 7.742
         },
         {
-          "word": "scoring",
-          "clean_word": "scoring",
-          "phonemes": "sk\u02c8\u0254\u02d0\u0279\u026a\u014b",
-          "start": 13.443,
-          "end": 14.003,
-          "duration": 0.56,
-          "frame_ahead_trigger": 13.553
+          "word": "next",
+          "clean_word": "next",
+          "phonemes": "n\u02c8\u025bkst",
+          "start": 7.797,
+          "end": 8.082,
+          "duration": 0.285,
+          "frame_ahead_trigger": 7.907
         },
         {
-          "word": "function.",
-          "clean_word": "function",
-          "phonemes": "f\u02c8\u028c\u014bk\u0283\u0259n",
-          "start": 14.003,
-          "end": 14.363,
-          "duration": 0.36,
-          "frame_ahead_trigger": 14.113
+          "word": "internet",
+          "clean_word": "internet",
+          "phonemes": "\u02c8\u026ant\u025an\u02cc\u025bt",
+          "start": 8.082,
+          "end": 8.462,
+          "duration": 0.38,
+          "frame_ahead_trigger": 8.192
+        },
+        {
+          "word": "token.",
+          "clean_word": "token",
+          "phonemes": "t\u02c8o\u028ak\u0259n",
+          "start": 8.462,
+          "end": 8.972,
+          "duration": 0.51,
+          "frame_ahead_trigger": 8.572
+        },
+        {
+          "word": "When",
+          "clean_word": "when",
+          "phonemes": "w\u02cc\u025bn",
+          "start": 8.972,
+          "end": 9.127,
+          "duration": 0.155,
+          "frame_ahead_trigger": 9.082
+        },
+        {
+          "word": "users",
+          "clean_word": "users",
+          "phonemes": "j\u02c8u\u02d0z\u025az",
+          "start": 9.127,
+          "end": 9.632,
+          "duration": 0.505,
+          "frame_ahead_trigger": 9.237
+        },
+        {
+          "word": "ask",
+          "clean_word": "ask",
+          "phonemes": "\u02c8\u00e6sk",
+          "start": 9.632,
+          "end": 9.812,
+          "duration": 0.18,
+          "frame_ahead_trigger": 9.742
+        },
+        {
+          "word": "questions.",
+          "clean_word": "questions",
+          "phonemes": "kw\u02c8\u025bst\u0283\u0259nz",
+          "start": 9.812,
+          "end": 10.387,
+          "duration": 0.575,
+          "frame_ahead_trigger": 9.922
+        },
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 10.387,
+          "end": 10.5,
+          "duration": 0.113,
+          "frame_ahead_trigger": 10.497
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 10.5,
+          "end": 10.832,
+          "duration": 0.331,
+          "frame_ahead_trigger": 10.61
+        },
+        {
+          "word": "mimics",
+          "clean_word": "mimics",
+          "phonemes": "m\u02c8\u026am\u026aks",
+          "start": 10.832,
+          "end": 11.247,
+          "duration": 0.415,
+          "frame_ahead_trigger": 10.942
+        },
+        {
+          "word": "web",
+          "clean_word": "web",
+          "phonemes": "w\u02c8\u025bb",
+          "start": 11.247,
+          "end": 11.452,
+          "duration": 0.205,
+          "frame_ahead_trigger": 11.357
+        },
+        {
+          "word": "chaos",
+          "clean_word": "chaos",
+          "phonemes": "k\u02c8e\u026a\u0251\u02d0s",
+          "start": 11.452,
+          "end": 11.922,
+          "duration": 0.47,
+          "frame_ahead_trigger": 11.562
+        },
+        {
+          "word": "instead",
+          "clean_word": "instead",
+          "phonemes": "\u026anst\u02c8\u025bd",
+          "start": 11.922,
+          "end": 12.327,
+          "duration": 0.405,
+          "frame_ahead_trigger": 12.032
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 12.327,
+          "end": 12.417,
+          "duration": 0.09,
+          "frame_ahead_trigger": 12.437
+        },
+        {
+          "word": "being",
+          "clean_word": "being",
+          "phonemes": "b\u02c8i\u02d0\u026a\u014b",
+          "start": 12.417,
+          "end": 12.742,
+          "duration": 0.325,
+          "frame_ahead_trigger": 12.527
+        },
+        {
+          "word": "helpful.",
+          "clean_word": "helpful",
+          "phonemes": "h\u02c8\u025blpf\u0259l",
+          "start": 12.742,
+          "end": 13.222,
+          "duration": 0.48,
+          "frame_ahead_trigger": 12.852
         }
       ],
-      "audio_duration": 7.89,
-      "slot_duration": 8.05
+      "audio_duration": 7.32,
+      "slot_duration": 7.46
     },
     {
       "beat_id": 3,
-      "text": "Enter InstructGPT. It scores outputs on human preferences. Then steers the policy with PPO locked to an elastic mathematical leash.",
-      "visual_focus": "Reward model routing rankings into a PPO trust-region loop with a glowing blue tension band.",
+      "text": "InstructGPT fixes this using RLHF. Human labelers write high-quality demonstrations. And a separate reward model learns to score helpful answers.",
+      "visual_focus": "Dual-branch pipeline: human demonstrations feeding supervised fine-tuning, while a scalar reward model grades pairwise candidate responses.",
       "highlight_words": {
-        "InstructGPT": "#10B981",
-        "elastic mathematical leash": "#38BDF8"
+        "RLHF": "#10B981",
+        "reward model": "#38BDF8"
       },
       "svo_action": {
-        "subject": "InstructGPT",
-        "action_verb": "steers",
-        "direct_object": "policy network",
-        "anchor_word": "elastic",
-        "semantic_role": "state_transition"
+        "subject": "Reward model",
+        "action_verb": "scores",
+        "direct_object": "candidate outputs",
+        "anchor_word": "ranking",
+        "semantic_role": "mechanism_unlock"
       },
       "visual_blueprint": {
         "layout": "paper_figure",
         "title": "INSTRUCTGPT ARCHITECTURE",
-        "sub": "Reward model routing rankings into a PPO trust-region loop with a",
+        "sub": "Dual-branch pipeline: human demonstrations feeding supervised fin",
         "params": {
           "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_1_metadata-with-model-size.svg",
           "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_1_metadata-with-model-size.png",
           "arxiv_id": "2203.02155",
           "title": "INSTRUCTGPT ARCHITECTURE",
-          "sub": "Reward model routing rankings into a PPO trust-region loop with a",
+          "sub": "Dual-branch pipeline: human demonstrations feeding supervised fin",
           "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
           "caption": "Metadata-With-Model-Size",
           "preferred_renderer": "vector"
@@ -434,491 +473,479 @@
         "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_1_metadata-with-model-size.png",
         "arxiv_id": "2203.02155",
         "title": "INSTRUCTGPT ARCHITECTURE",
-        "sub": "Reward model routing rankings into a PPO trust-region loop with a",
+        "sub": "Dual-branch pipeline: human demonstrations feeding supervised fin",
         "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
         "caption": "Metadata-With-Model-Size",
         "preferred_renderer": "vector"
       },
       "kinetic_action": "figure_scan",
-      "start": 14.64,
-      "end": 23.13,
-      "duration": 8.49,
+      "start": 13.48,
+      "end": 22.76,
+      "duration": 9.28,
       "word_timings": [
         {
-          "word": "Enter",
-          "clean_word": "enter",
-          "phonemes": "\u02c8\u025bnt\u025a",
-          "start": 14.646,
-          "end": 14.911,
-          "duration": 0.265,
-          "frame_ahead_trigger": 14.906
-        },
-        {
-          "word": "InstructGPT.",
+          "word": "InstructGPT",
           "clean_word": "instructgpt",
           "phonemes": "\u026anst\u0279\u02c8\u028ckt d\u0292\u02cci\u02d0p\u02cci\u02d0t\u02c8i\u02d0",
-          "start": 14.911,
-          "end": 16.335,
-          "duration": 1.424,
-          "frame_ahead_trigger": 15.171
+          "start": 13.494,
+          "end": 14.709,
+          "duration": 1.215,
+          "frame_ahead_trigger": 13.754
         },
         {
-          "word": "It",
-          "clean_word": "it",
-          "phonemes": "\u026at",
-          "start": 16.335,
-          "end": 16.541,
-          "duration": 0.206,
-          "frame_ahead_trigger": 16.595
+          "word": "fixes",
+          "clean_word": "fixes",
+          "phonemes": "f\u02c8\u026aks\u1d7bz",
+          "start": 14.709,
+          "end": 15.124,
+          "duration": 0.415,
+          "frame_ahead_trigger": 14.969
         },
         {
-          "word": "scores",
-          "clean_word": "scores",
-          "phonemes": "sk\u02c8\u0254\u02d0\u0279z",
-          "start": 16.541,
-          "end": 16.901,
-          "duration": 0.36,
-          "frame_ahead_trigger": 16.801
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 15.124,
+          "end": 15.454,
+          "duration": 0.33,
+          "frame_ahead_trigger": 15.384
         },
         {
-          "word": "outputs",
-          "clean_word": "outputs",
-          "phonemes": "\u02c8a\u028atp\u02cc\u028ats",
-          "start": 16.901,
-          "end": 17.331,
-          "duration": 0.43,
-          "frame_ahead_trigger": 17.161
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 15.454,
+          "end": 15.789,
+          "duration": 0.335,
+          "frame_ahead_trigger": 15.714
         },
         {
-          "word": "on",
-          "clean_word": "on",
-          "phonemes": "\u02c8\u0254n",
-          "start": 17.331,
-          "end": 17.526,
-          "duration": 0.195,
-          "frame_ahead_trigger": 17.591
+          "word": "RLHF.",
+          "clean_word": "rlhf",
+          "phonemes": "\u02cc\u0251\u02d0\u0279\u0279\u02cc\u025bl\u02cce\u026at\u0283\u02c8\u025bf",
+          "start": 15.789,
+          "end": 16.769,
+          "duration": 0.98,
+          "frame_ahead_trigger": 16.049
         },
         {
-          "word": "human",
+          "word": "Human",
           "clean_word": "human",
           "phonemes": "hj\u02c8u\u02d0m\u0259n",
-          "start": 17.526,
-          "end": 18.046,
-          "duration": 0.52,
-          "frame_ahead_trigger": 17.786
+          "start": 16.769,
+          "end": 17.169,
+          "duration": 0.4,
+          "frame_ahead_trigger": 17.029
         },
         {
-          "word": "preferences.",
-          "clean_word": "preferences",
-          "phonemes": "p\u0279\u02c8\u025bf\u0279\u0259ns\u1d7bz",
-          "start": 18.046,
-          "end": 18.748,
-          "duration": 0.702,
-          "frame_ahead_trigger": 18.306
+          "word": "labelers",
+          "clean_word": "labelers",
+          "phonemes": "l\u02c8e\u026abl\u025az",
+          "start": 17.169,
+          "end": 17.639,
+          "duration": 0.47,
+          "frame_ahead_trigger": 17.429
         },
         {
-          "word": "Then",
-          "clean_word": "then",
-          "phonemes": "\u00f0\u02c8\u025bn",
-          "start": 18.748,
-          "end": 19.026,
-          "duration": 0.278,
-          "frame_ahead_trigger": 19.008
+          "word": "write",
+          "clean_word": "write",
+          "phonemes": "\u0279\u02c8a\u026at",
+          "start": 17.639,
+          "end": 17.919,
+          "duration": 0.28,
+          "frame_ahead_trigger": 17.899
         },
         {
-          "word": "steers",
-          "clean_word": "steers",
-          "phonemes": "st\u02c8\u026a\u0279z",
-          "start": 19.026,
-          "end": 19.301,
-          "duration": 0.275,
-          "frame_ahead_trigger": 19.286
+          "word": "high-quality",
+          "clean_word": "highquality",
+          "phonemes": "ha\u026akw\u02c8\u0254l\u1d7b\u027ei",
+          "start": 17.919,
+          "end": 18.504,
+          "duration": 0.585,
+          "frame_ahead_trigger": 18.179
         },
         {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 19.301,
-          "end": 19.411,
-          "duration": 0.11,
-          "frame_ahead_trigger": 19.561
+          "word": "demonstrations.",
+          "clean_word": "demonstrations",
+          "phonemes": "d\u02cc\u025bm\u0259nst\u0279\u02c8e\u026a\u0283\u0259nz",
+          "start": 18.504,
+          "end": 19.45,
+          "duration": 0.946,
+          "frame_ahead_trigger": 18.764
         },
         {
-          "word": "policy",
-          "clean_word": "policy",
-          "phonemes": "p\u02c8\u0251\u02d0l\u026asi",
-          "start": 19.411,
-          "end": 19.971,
-          "duration": 0.56,
-          "frame_ahead_trigger": 19.671
+          "word": "And",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 19.45,
+          "end": 19.654,
+          "duration": 0.204,
+          "frame_ahead_trigger": 19.71
         },
         {
-          "word": "with",
-          "clean_word": "with",
-          "phonemes": "w\u026a\u00f0",
-          "start": 19.971,
-          "end": 20.131,
-          "duration": 0.16,
-          "frame_ahead_trigger": 20.231
-        },
-        {
-          "word": "PPO",
-          "clean_word": "ppo",
-          "phonemes": "p\u02cci\u02d0p\u02cci\u02d0\u02c8o\u028a",
-          "start": 20.131,
-          "end": 20.799,
-          "duration": 0.668,
-          "frame_ahead_trigger": 20.391
-        },
-        {
-          "word": "locked",
-          "clean_word": "locked",
-          "phonemes": "l\u02c8\u0251\u02d0kt",
-          "start": 20.799,
-          "end": 21.276,
-          "duration": 0.477,
-          "frame_ahead_trigger": 21.059
-        },
-        {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 21.276,
-          "end": 21.342,
-          "duration": 0.066,
-          "frame_ahead_trigger": 21.536
-        },
-        {
-          "word": "an",
-          "clean_word": "an",
-          "phonemes": "\u00e6n",
-          "start": 21.342,
-          "end": 21.451,
-          "duration": 0.109,
-          "frame_ahead_trigger": 21.602
-        },
-        {
-          "word": "elastic",
-          "clean_word": "elastic",
-          "phonemes": "\u1d7bl\u02c8\u00e6st\u026ak",
-          "start": 21.451,
-          "end": 21.961,
-          "duration": 0.51,
-          "frame_ahead_trigger": 21.711
-        },
-        {
-          "word": "mathematical",
-          "clean_word": "mathematical",
-          "phonemes": "m\u02cc\u00e6\u03b8\u026am\u02c8\u00e6\u027e\u026ak\u0259l",
-          "start": 21.961,
-          "end": 22.741,
-          "duration": 0.78,
-          "frame_ahead_trigger": 22.221
-        },
-        {
-          "word": "leash.",
-          "clean_word": "leash",
-          "phonemes": "l\u02c8i\u02d0\u0283",
-          "start": 22.741,
-          "end": 23.031,
-          "duration": 0.29,
-          "frame_ahead_trigger": 23.001
-        }
-      ],
-      "audio_duration": 8.49,
-      "slot_duration": 8.64
-    },
-    {
-      "beat_id": 4,
-      "text": "Clipped surrogate objectives prevent destructive policy updates. A KL penalty mathematically punishes the model if it drifts from coherent language.",
-      "visual_focus": "Mathematical clamp bounding the probability ratio, tethered by an orange KL divergence penalty term.",
-      "highlight_words": {
-        "Clipped surrogate": "#38BDF8",
-        "KL penalty": "#F59E0B"
-      },
-      "svo_action": {
-        "subject": "KL penalty",
-        "action_verb": "punishes",
-        "direct_object": "policy drift",
-        "anchor_word": "tethered",
-        "semantic_role": "state_transition"
-      },
-      "visual_blueprint": {
-        "layout": "chalkboard_code_block",
-        "title": "KERNEL CODE: INSTRUCTGPT: PPO &",
-        "sub": "Mathematical clamp bounding the probability ratio, tethered by an",
-        "params": {
-          "title": "KERNEL CODE: INSTRUCTGPT: PPO &",
-          "sub": "Mathematical clamp bounding the probability ratio, tethered by an",
-          "filename": "ppo_objective.py",
-          "language": "python",
-          "lines": [
-            "def ppo_loss(ratio, adv):",
-            "surr1 = ratio * adv",
-            "surr2 = torch.clamp(ratio, 1-eps, 1+eps) * adv",
-            "loss = -torch.min(surr1, surr2) + kl_penalty",
-            "return loss"
-          ],
-          "highlight_lines": [
-            2,
-            3
-          ],
-          "trace_register": "\u26a1 TRUST-REGION CONSTRAINED OPTIMIZATION",
-          "delta_badge": "Clipped objective prevents policy collapse"
-        }
-      },
-      "thriller_role": "technical_secret_sauce",
-      "act": 3,
-      "motif_type": "chalkboard_code_block",
-      "kinetic_action": "pulse",
-      "motif_params": {
-        "title": "KERNEL CODE: INSTRUCTGPT: PPO &",
-        "sub": "Mathematical clamp bounding the probability ratio, tethered by an",
-        "filename": "ppo_objective.py",
-        "language": "python",
-        "lines": [
-          "def ppo_loss(ratio, adv):",
-          "surr1 = ratio * adv",
-          "surr2 = torch.clamp(ratio, 1-eps, 1+eps) * adv",
-          "loss = -torch.min(surr1, surr2) + kl_penalty",
-          "return loss"
-        ],
-        "highlight_lines": [
-          2,
-          3
-        ],
-        "trace_register": "\u26a1 TRUST-REGION CONSTRAINED OPTIMIZATION",
-        "delta_badge": "Clipped objective prevents policy collapse"
-      },
-      "start": 23.28,
-      "end": 31.55,
-      "duration": 8.28,
-      "word_timings": [
-        {
-          "word": "Clipped",
-          "clean_word": "clipped",
-          "phonemes": "kl\u02c8\u026apt",
-          "start": 23.277,
-          "end": 23.637,
-          "duration": 0.36,
-          "frame_ahead_trigger": 23.687
-        },
-        {
-          "word": "surrogate",
-          "clean_word": "surrogate",
-          "phonemes": "s\u02c8\u025c\u02d0\u0279\u0259\u0261\u0259t",
-          "start": 23.637,
-          "end": 24.197,
-          "duration": 0.56,
-          "frame_ahead_trigger": 24.047
-        },
-        {
-          "word": "objectives",
-          "clean_word": "objectives",
-          "phonemes": "\u0251\u02d0bd\u0292\u02c8\u025bkt\u026avz",
-          "start": 24.197,
-          "end": 24.777,
-          "duration": 0.58,
-          "frame_ahead_trigger": 24.607
-        },
-        {
-          "word": "prevent",
-          "clean_word": "prevent",
-          "phonemes": "p\u0279\u026av\u02c8\u025bnt",
-          "start": 24.777,
-          "end": 25.292,
-          "duration": 0.515,
-          "frame_ahead_trigger": 25.187
-        },
-        {
-          "word": "destructive",
-          "clean_word": "destructive",
-          "phonemes": "d\u1d7bst\u0279\u02c8\u028ckt\u026av",
-          "start": 25.292,
-          "end": 25.872,
-          "duration": 0.58,
-          "frame_ahead_trigger": 25.702
-        },
-        {
-          "word": "policy",
-          "clean_word": "policy",
-          "phonemes": "p\u02c8\u0251\u02d0l\u026asi",
-          "start": 25.872,
-          "end": 26.242,
-          "duration": 0.37,
-          "frame_ahead_trigger": 26.282
-        },
-        {
-          "word": "updates.",
-          "clean_word": "updates",
-          "phonemes": "\u02c8\u028cpde\u026ats",
-          "start": 26.242,
-          "end": 26.805,
-          "duration": 0.563,
-          "frame_ahead_trigger": 26.652
-        },
-        {
-          "word": "A",
+          "word": "a",
           "clean_word": "a",
           "phonemes": "\u02c8e\u026a",
-          "start": 26.805,
-          "end": 27.037,
-          "duration": 0.232,
-          "frame_ahead_trigger": 27.215
+          "start": 19.654,
+          "end": 19.819,
+          "duration": 0.165,
+          "frame_ahead_trigger": 19.914
         },
         {
-          "word": "KL",
-          "clean_word": "kl",
-          "phonemes": "k\u02cce\u026a\u02c8\u025bl",
-          "start": 27.037,
-          "end": 27.327,
-          "duration": 0.29,
-          "frame_ahead_trigger": 27.447
+          "word": "separate",
+          "clean_word": "separate",
+          "phonemes": "s\u02c8\u025bp\u0279\u0259t",
+          "start": 19.819,
+          "end": 20.169,
+          "duration": 0.35,
+          "frame_ahead_trigger": 20.079
         },
         {
-          "word": "penalty",
-          "clean_word": "penalty",
-          "phonemes": "p\u02c8\u025bn\u0259l\u027ei",
-          "start": 27.327,
-          "end": 27.842,
-          "duration": 0.515,
-          "frame_ahead_trigger": 27.737
-        },
-        {
-          "word": "mathematically",
-          "clean_word": "mathematically",
-          "phonemes": "m\u02cc\u00e6\u03b8\u026am\u02c8\u00e6\u027e\u026akli",
-          "start": 27.842,
-          "end": 28.597,
-          "duration": 0.755,
-          "frame_ahead_trigger": 28.252
-        },
-        {
-          "word": "punishes",
-          "clean_word": "punishes",
-          "phonemes": "p\u02c8\u028cn\u026a\u0283\u1d7bz",
-          "start": 28.597,
-          "end": 28.972,
-          "duration": 0.375,
-          "frame_ahead_trigger": 29.007
-        },
-        {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 28.972,
-          "end": 29.122,
-          "duration": 0.15,
-          "frame_ahead_trigger": 29.382
+          "word": "reward",
+          "clean_word": "reward",
+          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279d",
+          "start": 20.169,
+          "end": 20.569,
+          "duration": 0.4,
+          "frame_ahead_trigger": 20.429
         },
         {
           "word": "model",
           "clean_word": "model",
           "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
-          "start": 29.122,
-          "end": 29.612,
-          "duration": 0.49,
-          "frame_ahead_trigger": 29.532
+          "start": 20.569,
+          "end": 20.934,
+          "duration": 0.365,
+          "frame_ahead_trigger": 20.829
         },
         {
-          "word": "if",
-          "clean_word": "if",
-          "phonemes": "\u026af",
-          "start": 29.612,
-          "end": 29.651,
-          "duration": 0.039,
-          "frame_ahead_trigger": 30.022
+          "word": "learns",
+          "clean_word": "learns",
+          "phonemes": "l\u02c8\u025c\u02d0nz",
+          "start": 20.934,
+          "end": 21.399,
+          "duration": 0.465,
+          "frame_ahead_trigger": 21.194
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 21.399,
+          "end": 21.509,
+          "duration": 0.11,
+          "frame_ahead_trigger": 21.659
+        },
+        {
+          "word": "score",
+          "clean_word": "score",
+          "phonemes": "sk\u02c8\u0254\u02d0\u0279",
+          "start": 21.509,
+          "end": 21.964,
+          "duration": 0.455,
+          "frame_ahead_trigger": 21.769
+        },
+        {
+          "word": "helpful",
+          "clean_word": "helpful",
+          "phonemes": "h\u02c8\u025blpf\u0259l",
+          "start": 21.964,
+          "end": 22.364,
+          "duration": 0.4,
+          "frame_ahead_trigger": 22.224
+        },
+        {
+          "word": "answers.",
+          "clean_word": "answers",
+          "phonemes": "\u02c8\u00e6ns\u025az",
+          "start": 22.364,
+          "end": 22.684,
+          "duration": 0.32,
+          "frame_ahead_trigger": 22.624
+        }
+      ],
+      "audio_duration": 9.28,
+      "slot_duration": 9.43
+    },
+    {
+      "beat_id": 4,
+      "text": "Then comes Proximal Policy Optimization. PPO nudges model weights toward higher reward scores. A KL-penalty prevents it from drifting into gibberish.",
+      "visual_focus": "An optimization curve climbing upward into green reward peaks while an elastic KL-divergence barrier tethers it to the initial SFT baseline.",
+      "highlight_words": {
+        "Proximal Policy Optimization": "#10B981",
+        "KL-penalty": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "PPO algorithm",
+        "action_verb": "steers",
+        "direct_object": "policy network",
+        "anchor_word": "optimizing",
+        "semantic_role": "algorithmic_core"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "PPO POLICY UPDATE",
+        "sub": "Maximizing reward while penalizing policy divergence",
+        "accent_color": "#F59E0B",
+        "params": {
+          "input_1_label": "Human Preference Reward",
+          "input_2_label": "Original Weights",
+          "input_3_label": "PPO Objective",
+          "fused_label": "Aligned InstructGPT"
+        }
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "convergence_funnel",
+        "title": "PPO POLICY UPDATE",
+        "sub": "Maximizing reward while penalizing policy divergence",
+        "accent_color": "#F59E0B",
+        "input_1_label": "Human Preference Reward",
+        "input_2_label": "Original Weights",
+        "input_3_label": "PPO Objective",
+        "fused_label": "Aligned InstructGPT"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 22.91,
+      "end": 31.81,
+      "duration": 8.9,
+      "word_timings": [
+        {
+          "word": "Then",
+          "clean_word": "then",
+          "phonemes": "\u00f0\u02c8\u025bn",
+          "start": 22.919,
+          "end": 23.079,
+          "duration": 0.16,
+          "frame_ahead_trigger": 23.329
+        },
+        {
+          "word": "comes",
+          "clean_word": "comes",
+          "phonemes": "k\u02c8\u028cmz",
+          "start": 23.079,
+          "end": 23.449,
+          "duration": 0.37,
+          "frame_ahead_trigger": 23.489
+        },
+        {
+          "word": "Proximal",
+          "clean_word": "proximal",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0ks\u026am\u0259l",
+          "start": 23.449,
+          "end": 23.989,
+          "duration": 0.54,
+          "frame_ahead_trigger": 23.859
+        },
+        {
+          "word": "Policy",
+          "clean_word": "policy",
+          "phonemes": "p\u02c8\u0251\u02d0l\u026asi",
+          "start": 23.989,
+          "end": 24.569,
+          "duration": 0.58,
+          "frame_ahead_trigger": 24.399
+        },
+        {
+          "word": "Optimization.",
+          "clean_word": "optimization",
+          "phonemes": "\u02cc\u0251\u02d0pt\u026am\u1d7bz\u02c8e\u026a\u0283\u0259n",
+          "start": 24.569,
+          "end": 25.314,
+          "duration": 0.745,
+          "frame_ahead_trigger": 24.979
+        },
+        {
+          "word": "PPO",
+          "clean_word": "ppo",
+          "phonemes": "p\u02cci\u02d0p\u02cci\u02d0\u02c8o\u028a",
+          "start": 25.314,
+          "end": 25.919,
+          "duration": 0.605,
+          "frame_ahead_trigger": 25.724
+        },
+        {
+          "word": "nudges",
+          "clean_word": "nudges",
+          "phonemes": "n\u02c8\u028cd\u0292\u1d7bz",
+          "start": 25.919,
+          "end": 26.379,
+          "duration": 0.46,
+          "frame_ahead_trigger": 26.329
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 26.379,
+          "end": 26.679,
+          "duration": 0.3,
+          "frame_ahead_trigger": 26.789
+        },
+        {
+          "word": "weights",
+          "clean_word": "weights",
+          "phonemes": "w\u02c8e\u026ats",
+          "start": 26.679,
+          "end": 27.144,
+          "duration": 0.465,
+          "frame_ahead_trigger": 27.089
+        },
+        {
+          "word": "toward",
+          "clean_word": "toward",
+          "phonemes": "t\u0259w\u02c8\u0254\u02d0\u0279d",
+          "start": 27.144,
+          "end": 27.554,
+          "duration": 0.41,
+          "frame_ahead_trigger": 27.554
+        },
+        {
+          "word": "higher",
+          "clean_word": "higher",
+          "phonemes": "h\u02c8a\u026a\u025a",
+          "start": 27.554,
+          "end": 27.719,
+          "duration": 0.165,
+          "frame_ahead_trigger": 27.964
+        },
+        {
+          "word": "reward",
+          "clean_word": "reward",
+          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279d",
+          "start": 27.719,
+          "end": 28.234,
+          "duration": 0.515,
+          "frame_ahead_trigger": 28.129
+        },
+        {
+          "word": "scores.",
+          "clean_word": "scores",
+          "phonemes": "sk\u02c8\u0254\u02d0\u0279z",
+          "start": 28.234,
+          "end": 28.659,
+          "duration": 0.425,
+          "frame_ahead_trigger": 28.644
+        },
+        {
+          "word": "A",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 28.659,
+          "end": 28.767,
+          "duration": 0.108,
+          "frame_ahead_trigger": 29.069
+        },
+        {
+          "word": "KL-penalty",
+          "clean_word": "klpenalty",
+          "phonemes": "k\u02c8e\u026a \u02c8\u025blp\u02c8\u025bn\u0259l\u027ei",
+          "start": 28.767,
+          "end": 29.729,
+          "duration": 0.962,
+          "frame_ahead_trigger": 29.177
+        },
+        {
+          "word": "prevents",
+          "clean_word": "prevents",
+          "phonemes": "p\u0279\u026av\u02c8\u025bnts",
+          "start": 29.729,
+          "end": 30.129,
+          "duration": 0.4,
+          "frame_ahead_trigger": 30.139
         },
         {
           "word": "it",
           "clean_word": "it",
           "phonemes": "\u026at",
-          "start": 29.651,
-          "end": 29.732,
-          "duration": 0.081,
-          "frame_ahead_trigger": 30.061
-        },
-        {
-          "word": "drifts",
-          "clean_word": "drifts",
-          "phonemes": "d\u0279\u02c8\u026afts",
-          "start": 29.732,
-          "end": 30.182,
-          "duration": 0.45,
-          "frame_ahead_trigger": 30.142
+          "start": 30.129,
+          "end": 30.294,
+          "duration": 0.165,
+          "frame_ahead_trigger": 30.539
         },
         {
           "word": "from",
           "clean_word": "from",
           "phonemes": "f\u0279\u028cm",
-          "start": 30.182,
-          "end": 30.317,
-          "duration": 0.135,
-          "frame_ahead_trigger": 30.592
+          "start": 30.294,
+          "end": 30.424,
+          "duration": 0.13,
+          "frame_ahead_trigger": 30.704
         },
         {
-          "word": "coherent",
-          "clean_word": "coherent",
-          "phonemes": "ko\u028ah\u02c8\u026a\u0279\u0259nt",
-          "start": 30.317,
-          "end": 30.962,
-          "duration": 0.645,
-          "frame_ahead_trigger": 30.727
+          "word": "drifting",
+          "clean_word": "drifting",
+          "phonemes": "d\u0279\u02c8\u026aft\u026a\u014b",
+          "start": 30.424,
+          "end": 30.974,
+          "duration": 0.55,
+          "frame_ahead_trigger": 30.834
         },
         {
-          "word": "language.",
-          "clean_word": "language",
-          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
-          "start": 30.962,
-          "end": 31.472,
-          "duration": 0.51,
-          "frame_ahead_trigger": 31.372
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 30.974,
+          "end": 31.249,
+          "duration": 0.275,
+          "frame_ahead_trigger": 31.384
+        },
+        {
+          "word": "gibberish.",
+          "clean_word": "gibberish",
+          "phonemes": "d\u0292\u02c8\u026ab\u025a\u0279\u026a\u0283",
+          "start": 31.249,
+          "end": 31.719,
+          "duration": 0.47,
+          "frame_ahead_trigger": 31.659
         }
       ],
-      "audio_duration": 8.28,
-      "slot_duration": 8.42
+      "audio_duration": 8.9,
+      "slot_duration": 9.05
     },
     {
       "beat_id": 5,
-      "text": "The result? A tiny 1.3-billion parameter InstructGPT destroys the unaligned 175-billion giant with an eighty-five percent human preference rate.",
-      "visual_focus": "Horizontal bars comparing 1.3B InstructGPT against 175B GPT-3 baseline.",
+      "text": "The result is shocking. A 1.3-billion parameter InstructGPT beat the massive 175-billion GPT-3 in human evals. Using one-hundredth the parameters.",
+      "visual_focus": "Horizontal comparison bars displaying the tiny 1.3B InstructGPT bar surging far ahead of the massive 175B GPT-3 in win-rate.",
       "highlight_words": {
-        "eighty-five percent": "#10B981",
-        "100x fewer parameters": "#38BDF8"
+        "beat the massive 175-billion": "#10B981",
+        "one-hundredth the parameters": "#38BDF8"
       },
       "svo_action": {
         "subject": "InstructGPT 1.3B",
         "action_verb": "outperforms",
         "direct_object": "GPT-3 175B",
-        "anchor_word": "preference",
-        "semantic_role": "state_transition"
+        "anchor_word": "beats",
+        "semantic_role": "metric_proof"
       },
       "visual_blueprint": {
         "layout": "horizontal_race_bars",
-        "title": "BENCHMARK SHOWDOWN: PREFERENCE",
-        "sub": "Horizontal bars comparing 1.3B InstructGPT against",
+        "title": "BENCHMARK SHOWDOWN: HUMAN PREFERENCE",
+        "sub": "Horizontal comparison bars displaying the tiny 1.3B",
         "params": {
-          "title": "BENCHMARK SHOWDOWN: PREFERENCE",
-          "sub": "Horizontal bars comparing 1.3B InstructGPT against",
-          "metric_name": "Human Preference Win Rate",
-          "unit": "%",
+          "title": "BENCHMARK SHOWDOWN: HUMAN PREFERENCE",
+          "sub": "Horizontal comparison bars displaying the tiny 1.3B",
+          "metric_name": "Human Preference Score",
+          "unit": "rank",
           "contestants": [
             {
-              "name": "InstructGPT",
-              "value": 85.0,
-              "display_val": "85%",
+              "name": "InstructGPT (1.3B)",
+              "value": 1.3,
+              "display_val": "1.3B Parameters",
               "is_hero": true,
               "color": "#10B981"
             },
             {
-              "name": "GPT-3 Baseline",
-              "value": 15.0,
-              "display_val": "15%",
+              "name": "GPT-3 (175B)",
+              "value": 175.0,
+              "display_val": "175B Parameters",
               "is_hero": false,
-              "color": "#38BDF8"
+              "color": "#EF4444"
             }
           ],
-          "delta_badge": "\u26a1 +70% ALIGNMENT GAIN"
+          "delta_badge": "100x smaller"
         }
       },
       "thriller_role": "empirical_payoff",
@@ -926,469 +953,430 @@
       "motif_type": "horizontal_race_bars",
       "kinetic_action": "bar_fill",
       "motif_params": {
-        "title": "BENCHMARK SHOWDOWN: PREFERENCE",
-        "sub": "Horizontal bars comparing 1.3B InstructGPT against",
-        "metric_name": "Human Preference Win Rate",
-        "unit": "%",
+        "title": "BENCHMARK SHOWDOWN: HUMAN PREFERENCE",
+        "sub": "Horizontal comparison bars displaying the tiny 1.3B",
+        "metric_name": "Human Preference Score",
+        "unit": "rank",
         "contestants": [
           {
-            "name": "InstructGPT",
-            "value": 85.0,
-            "display_val": "85%",
+            "name": "InstructGPT (1.3B)",
+            "value": 1.3,
+            "display_val": "1.3B Parameters",
             "is_hero": true,
             "color": "#10B981"
           },
           {
-            "name": "GPT-3 Baseline",
-            "value": 15.0,
-            "display_val": "15%",
+            "name": "GPT-3 (175B)",
+            "value": 175.0,
+            "display_val": "175B Parameters",
             "is_hero": false,
-            "color": "#38BDF8"
+            "color": "#EF4444"
           }
         ],
-        "delta_badge": "\u26a1 +70% ALIGNMENT GAIN"
+        "delta_badge": "100x smaller"
       },
-      "start": 31.7,
-      "end": 42.07,
-      "duration": 10.37,
+      "start": 31.96,
+      "end": 43.05,
+      "duration": 11.09,
       "word_timings": [
         {
           "word": "The",
           "clean_word": "the",
           "phonemes": "\u00f0\u0259",
-          "start": 31.719,
-          "end": 31.899,
-          "duration": 0.18,
-          "frame_ahead_trigger": 32.279
+          "start": 31.96,
+          "end": 32.13,
+          "duration": 0.17,
+          "frame_ahead_trigger": 32.52
         },
         {
-          "word": "result?",
+          "word": "result",
           "clean_word": "result",
           "phonemes": "\u0279\u026az\u02c8\u028clt",
-          "start": 31.899,
-          "end": 32.251,
-          "duration": 0.352,
-          "frame_ahead_trigger": 32.459
+          "start": 32.13,
+          "end": 32.48,
+          "duration": 0.35,
+          "frame_ahead_trigger": 32.69
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 32.48,
+          "end": 32.61,
+          "duration": 0.13,
+          "frame_ahead_trigger": 33.04
+        },
+        {
+          "word": "shocking.",
+          "clean_word": "shocking",
+          "phonemes": "\u0283\u02c8\u0251\u02d0k\u026a\u014b",
+          "start": 32.61,
+          "end": 33.037,
+          "duration": 0.427,
+          "frame_ahead_trigger": 33.17
         },
         {
           "word": "A",
           "clean_word": "a",
           "phonemes": "\u02c8e\u026a",
-          "start": 32.251,
-          "end": 32.429,
-          "duration": 0.177,
-          "frame_ahead_trigger": 32.811
-        },
-        {
-          "word": "tiny",
-          "clean_word": "tiny",
-          "phonemes": "t\u02c8a\u026ani",
-          "start": 32.429,
-          "end": 32.684,
-          "duration": 0.255,
-          "frame_ahead_trigger": 32.989
+          "start": 33.037,
+          "end": 33.216,
+          "duration": 0.179,
+          "frame_ahead_trigger": 33.597
         },
         {
           "word": "1.3-billion",
           "clean_word": "13billion",
           "phonemes": "\u03b8\u02c8\u025c\u02d0ti\u02d0n b\u02c8\u026ali\u0259n",
-          "start": 32.684,
-          "end": 33.799,
-          "duration": 1.115,
-          "frame_ahead_trigger": 33.244
+          "start": 33.216,
+          "end": 34.173,
+          "duration": 0.957,
+          "frame_ahead_trigger": 33.776
         },
         {
           "word": "parameter",
           "clean_word": "parameter",
           "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025a",
-          "start": 33.799,
-          "end": 34.174,
-          "duration": 0.375,
-          "frame_ahead_trigger": 34.359
+          "start": 34.173,
+          "end": 34.69,
+          "duration": 0.517,
+          "frame_ahead_trigger": 34.733
         },
         {
           "word": "InstructGPT",
           "clean_word": "instructgpt",
           "phonemes": "\u026anst\u0279\u02c8\u028ckt d\u0292\u02cci\u02d0p\u02cci\u02d0t\u02c8i\u02d0",
-          "start": 34.174,
-          "end": 35.644,
-          "duration": 1.47,
-          "frame_ahead_trigger": 34.734
+          "start": 34.69,
+          "end": 36.13,
+          "duration": 1.44,
+          "frame_ahead_trigger": 35.25
         },
         {
-          "word": "destroys",
-          "clean_word": "destroys",
-          "phonemes": "d\u1d7bst\u0279\u02c8\u0254\u026az",
-          "start": 35.644,
-          "end": 36.234,
-          "duration": 0.59,
-          "frame_ahead_trigger": 36.204
+          "word": "beat",
+          "clean_word": "beat",
+          "phonemes": "b\u02c8i\u02d0t",
+          "start": 36.13,
+          "end": 36.386,
+          "duration": 0.256,
+          "frame_ahead_trigger": 36.69
         },
         {
           "word": "the",
           "clean_word": "the",
           "phonemes": "\u00f0\u0259",
-          "start": 36.234,
-          "end": 36.274,
-          "duration": 0.04,
-          "frame_ahead_trigger": 36.794
+          "start": 36.386,
+          "end": 36.52,
+          "duration": 0.134,
+          "frame_ahead_trigger": 36.946
         },
         {
-          "word": "unaligned",
-          "clean_word": "unaligned",
-          "phonemes": "\u028cn\u0250l\u02c8a\u026and",
-          "start": 36.274,
-          "end": 36.804,
-          "duration": 0.53,
-          "frame_ahead_trigger": 36.834
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 36.52,
+          "end": 36.825,
+          "duration": 0.305,
+          "frame_ahead_trigger": 37.08
         },
         {
           "word": "175-billion",
           "clean_word": "175billion",
           "phonemes": "w\u02c8\u028cnh\u02c8\u028cnd\u0279\u026ad s\u02c8\u025bv\u0259nti f\u02c8a\u026av b\u02c8\u026ali\u0259n",
-          "start": 36.804,
-          "end": 38.794,
-          "duration": 1.99,
-          "frame_ahead_trigger": 37.364
+          "start": 36.825,
+          "end": 38.97,
+          "duration": 2.145,
+          "frame_ahead_trigger": 37.385
         },
         {
-          "word": "giant",
-          "clean_word": "giant",
-          "phonemes": "d\u0292\u02c8a\u026a\u0259nt",
-          "start": 38.794,
-          "end": 39.351,
-          "duration": 0.557,
-          "frame_ahead_trigger": 39.354
+          "word": "GPT-3",
+          "clean_word": "gpt3",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0t\u02c8i\u02d0 \u03b8\u0279\u02c8i\u02d0",
+          "start": 38.97,
+          "end": 40.12,
+          "duration": 1.15,
+          "frame_ahead_trigger": 39.53
         },
         {
-          "word": "with",
-          "clean_word": "with",
-          "phonemes": "w\u026a\u00f0",
-          "start": 39.351,
-          "end": 39.528,
-          "duration": 0.177,
-          "frame_ahead_trigger": 39.911
-        },
-        {
-          "word": "an",
-          "clean_word": "an",
-          "phonemes": "\u00e6n",
-          "start": 39.528,
-          "end": 39.659,
-          "duration": 0.131,
-          "frame_ahead_trigger": 40.088
-        },
-        {
-          "word": "eighty-five",
-          "clean_word": "eightyfive",
-          "phonemes": "\u02cce\u026a\u027e\u026af\u02c8a\u026av",
-          "start": 39.659,
-          "end": 40.314,
-          "duration": 0.655,
-          "frame_ahead_trigger": 40.219
-        },
-        {
-          "word": "percent",
-          "clean_word": "percent",
-          "phonemes": "p\u025as\u02c8\u025bnt",
-          "start": 40.314,
-          "end": 40.664,
-          "duration": 0.35,
-          "frame_ahead_trigger": 40.874
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 40.12,
+          "end": 40.345,
+          "duration": 0.225,
+          "frame_ahead_trigger": 40.68
         },
         {
           "word": "human",
           "clean_word": "human",
           "phonemes": "hj\u02c8u\u02d0m\u0259n",
-          "start": 40.664,
-          "end": 41.009,
-          "duration": 0.345,
-          "frame_ahead_trigger": 41.224
+          "start": 40.345,
+          "end": 40.78,
+          "duration": 0.435,
+          "frame_ahead_trigger": 40.905
         },
         {
-          "word": "preference",
-          "clean_word": "preference",
-          "phonemes": "p\u0279\u02c8\u025bf\u0279\u0259ns",
-          "start": 41.009,
-          "end": 41.719,
-          "duration": 0.71,
-          "frame_ahead_trigger": 41.569
+          "word": "evals.",
+          "clean_word": "evals",
+          "phonemes": "\u026av\u02c8\u00e6lz",
+          "start": 40.78,
+          "end": 41.111,
+          "duration": 0.331,
+          "frame_ahead_trigger": 41.34
         },
         {
-          "word": "rate.",
-          "clean_word": "rate",
-          "phonemes": "\u0279\u02c8e\u026at",
-          "start": 41.719,
-          "end": 41.954,
-          "duration": 0.235,
-          "frame_ahead_trigger": 42.279
+          "word": "Using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 41.111,
+          "end": 41.555,
+          "duration": 0.444,
+          "frame_ahead_trigger": 41.671
+        },
+        {
+          "word": "one-hundredth",
+          "clean_word": "onehundredth",
+          "phonemes": "w\u02c8\u028cnh\u028cnd\u0279\u0259d\u03b8",
+          "start": 41.555,
+          "end": 42.23,
+          "duration": 0.675,
+          "frame_ahead_trigger": 42.115
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 42.23,
+          "end": 42.345,
+          "duration": 0.115,
+          "frame_ahead_trigger": 42.79
+        },
+        {
+          "word": "parameters.",
+          "clean_word": "parameters",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025az",
+          "start": 42.345,
+          "end": 42.965,
+          "duration": 0.62,
+          "frame_ahead_trigger": 42.905
         }
       ],
-      "audio_duration": 10.37,
-      "slot_duration": 10.52
+      "audio_duration": 11.09,
+      "slot_duration": 11.24
     },
     {
       "beat_id": 6,
-      "text": "Smart alignment beats brute parameter scale. Follow machinoAI for daily engineering deep-dives into how modern models actually work.",
-      "visual_focus": "Chalkboard brand lockup with circular radar plot showing truthfulness, helpfulness, and safety.",
+      "text": "Follow machinoAI for daily deep-dives into how frontier AI alignment actually works under the hood.",
+      "visual_focus": "Chalkboard convergence funnel drawing the InstructGPT pipeline into a luminous machinoAI brand token.",
       "highlight_words": {
-        "machinoAI": "#10B981"
+        "machinoAI": "#10B981",
+        "AI alignment": "#38BDF8"
       },
       "svo_action": {
         "subject": "machinoAI",
         "action_verb": "decodes",
-        "direct_object": "frontier architectures",
-        "anchor_word": "follow",
-        "semantic_role": "state_transition"
+        "direct_object": "frontier AI alignment",
+        "anchor_word": "alignment",
+        "semantic_role": "curiosity_loop"
       },
       "visual_blueprint": {
-        "layout": "radar_pareto_plot",
-        "title": "THE ALIGNMENT PARETO",
-        "sub": "Helpfulness, truthfulness, and safety combined",
-        "accent_color": "#10B981",
+        "layout": "tree_hierarchy",
+        "title": "SUBSCRIBE TO MACHINIOAI",
+        "sub": "Architectures Demystified Daily",
+        "accent_color": "#34D399",
         "params": {
-          "axes": [
-            "Helpfulness",
-            "Truthfulness",
-            "Low Toxicity",
-            "Alignment",
-            "Efficiency"
-          ],
-          "hero_scores": [
-            0.92,
-            0.88,
-            0.9,
-            0.85,
-            0.95
-          ],
-          "baseline_scores": [
-            0.35,
-            0.3,
-            0.4,
-            0.15,
-            0.2
-          ]
+          "root_label": "Human Intent",
+          "optimal_label": "PPO Update",
+          "pruned_label": "Toxicity"
         }
       },
       "thriller_role": "open_loop_outro",
       "act": 4,
-      "start": 42.22,
-      "end": 49.86,
-      "duration": 7.64,
+      "start": 43.2,
+      "end": 49.11,
+      "duration": 5.91,
       "word_timings": [
-        {
-          "word": "Smart",
-          "clean_word": "smart",
-          "phonemes": "sm\u02c8\u0251\u02d0\u0279t",
-          "start": 42.247,
-          "end": 42.652,
-          "duration": 0.405,
-          "frame_ahead_trigger": 42.957
-        },
-        {
-          "word": "alignment",
-          "clean_word": "alignment",
-          "phonemes": "\u0250l\u02c8a\u026anm\u0259nt",
-          "start": 42.652,
-          "end": 43.167,
-          "duration": 0.515,
-          "frame_ahead_trigger": 43.362
-        },
-        {
-          "word": "beats",
-          "clean_word": "beats",
-          "phonemes": "b\u02c8i\u02d0ts",
-          "start": 43.167,
-          "end": 43.602,
-          "duration": 0.435,
-          "frame_ahead_trigger": 43.877
-        },
-        {
-          "word": "brute",
-          "clean_word": "brute",
-          "phonemes": "b\u0279\u02c8u\u02d0t",
-          "start": 43.602,
-          "end": 43.737,
-          "duration": 0.135,
-          "frame_ahead_trigger": 44.312
-        },
-        {
-          "word": "parameter",
-          "clean_word": "parameter",
-          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025a",
-          "start": 43.737,
-          "end": 44.217,
-          "duration": 0.48,
-          "frame_ahead_trigger": 44.447
-        },
-        {
-          "word": "scale.",
-          "clean_word": "scale",
-          "phonemes": "sk\u02c8e\u026al",
-          "start": 44.217,
-          "end": 44.628,
-          "duration": 0.411,
-          "frame_ahead_trigger": 44.927
-        },
         {
           "word": "Follow",
           "clean_word": "follow",
           "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
-          "start": 44.628,
-          "end": 44.962,
-          "duration": 0.334,
-          "frame_ahead_trigger": 45.338
+          "start": 43.218,
+          "end": 43.613,
+          "duration": 0.395,
+          "frame_ahead_trigger": 43.928
         },
         {
           "word": "machinoAI",
           "clean_word": "machinoai",
           "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
-          "start": 44.962,
-          "end": 45.862,
-          "duration": 0.9,
-          "frame_ahead_trigger": 45.672
+          "start": 43.613,
+          "end": 44.588,
+          "duration": 0.975,
+          "frame_ahead_trigger": 44.323
         },
         {
           "word": "for",
           "clean_word": "for",
           "phonemes": "f\u0254\u02d0\u0279",
-          "start": 45.862,
-          "end": 46.09,
-          "duration": 0.228,
-          "frame_ahead_trigger": 46.572
+          "start": 44.588,
+          "end": 44.773,
+          "duration": 0.185,
+          "frame_ahead_trigger": 45.298
         },
         {
           "word": "daily",
           "clean_word": "daily",
           "phonemes": "d\u02c8e\u026ali",
-          "start": 46.09,
-          "end": 46.422,
-          "duration": 0.332,
-          "frame_ahead_trigger": 46.8
-        },
-        {
-          "word": "engineering",
-          "clean_word": "engineering",
-          "phonemes": "\u02cc\u025bnd\u0292\u026an\u02c8\u026a\u0279\u026a\u014b",
-          "start": 46.422,
-          "end": 47.162,
-          "duration": 0.74,
-          "frame_ahead_trigger": 47.132
+          "start": 44.773,
+          "end": 45.128,
+          "duration": 0.355,
+          "frame_ahead_trigger": 45.483
         },
         {
           "word": "deep-dives",
           "clean_word": "deepdives",
           "phonemes": "d\u02c8i\u02d0pd\u026avz",
-          "start": 47.162,
-          "end": 47.492,
-          "duration": 0.33,
-          "frame_ahead_trigger": 47.872
+          "start": 45.128,
+          "end": 45.586,
+          "duration": 0.458,
+          "frame_ahead_trigger": 45.838
         },
         {
           "word": "into",
           "clean_word": "into",
           "phonemes": "\u02cc\u026ant\u028a",
-          "start": 47.492,
-          "end": 47.832,
-          "duration": 0.34,
-          "frame_ahead_trigger": 48.202
+          "start": 45.586,
+          "end": 45.893,
+          "duration": 0.307,
+          "frame_ahead_trigger": 46.296
         },
         {
           "word": "how",
           "clean_word": "how",
           "phonemes": "h\u02c8a\u028a",
-          "start": 47.832,
-          "end": 48.027,
+          "start": 45.893,
+          "end": 46.088,
           "duration": 0.195,
-          "frame_ahead_trigger": 48.542
+          "frame_ahead_trigger": 46.603
         },
         {
-          "word": "modern",
-          "clean_word": "modern",
-          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
-          "start": 48.027,
-          "end": 48.412,
-          "duration": 0.385,
-          "frame_ahead_trigger": 48.737
+          "word": "frontier",
+          "clean_word": "frontier",
+          "phonemes": "f\u0279\u028cnt\u02c8\u026a\u0279",
+          "start": 46.088,
+          "end": 46.513,
+          "duration": 0.425,
+          "frame_ahead_trigger": 46.798
         },
         {
-          "word": "models",
-          "clean_word": "models",
-          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
-          "start": 48.412,
-          "end": 48.817,
-          "duration": 0.405,
-          "frame_ahead_trigger": 49.122
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 46.513,
+          "end": 46.878,
+          "duration": 0.365,
+          "frame_ahead_trigger": 47.223
+        },
+        {
+          "word": "alignment",
+          "clean_word": "alignment",
+          "phonemes": "\u0250l\u02c8a\u026anm\u0259nt",
+          "start": 46.878,
+          "end": 47.443,
+          "duration": 0.565,
+          "frame_ahead_trigger": 47.588
         },
         {
           "word": "actually",
           "clean_word": "actually",
           "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
-          "start": 48.817,
-          "end": 49.387,
-          "duration": 0.57,
-          "frame_ahead_trigger": 49.527
+          "start": 47.443,
+          "end": 47.958,
+          "duration": 0.515,
+          "frame_ahead_trigger": 48.153
         },
         {
-          "word": "work.",
-          "clean_word": "work",
-          "phonemes": "w\u02c8\u025c\u02d0k",
-          "start": 49.387,
-          "end": 49.662,
-          "duration": 0.275,
-          "frame_ahead_trigger": 50.097
+          "word": "works",
+          "clean_word": "works",
+          "phonemes": "w\u02c8\u025c\u02d0ks",
+          "start": 47.958,
+          "end": 48.278,
+          "duration": 0.32,
+          "frame_ahead_trigger": 48.668
+        },
+        {
+          "word": "under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 48.278,
+          "end": 48.688,
+          "duration": 0.41,
+          "frame_ahead_trigger": 48.988
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 48.688,
+          "end": 48.788,
+          "duration": 0.1,
+          "frame_ahead_trigger": 49.398
+        },
+        {
+          "word": "hood.",
+          "clean_word": "hood",
+          "phonemes": "h\u02c8\u028ad",
+          "start": 48.788,
+          "end": 48.968,
+          "duration": 0.18,
+          "frame_ahead_trigger": 49.498
         }
       ],
-      "audio_duration": 7.64,
-      "slot_duration": 7.64
+      "audio_duration": 5.91,
+      "slot_duration": 5.91
     }
   ],
   "math_formulas": [
     {
       "beat_id": 1,
-      "latex": "$\\mathcal{R}(\\theta) = \\mathbb{E}_{t \\sim \\pi_{\\theta}}[r(x_t, y_t)]$",
+      "latex": "$N = 175 \\times 10^9$",
       "filename": "instructgpt_ppo_alignment_beat1_formula.svg",
       "fontsize": 24,
-      "color": "#EF4444",
+      "color": "#38BDF8",
       "term_annotations": [
         {
-          "term": "r",
-          "label": "Reward Function"
-        },
-        {
-          "term": "pi",
-          "label": "Policy Weights"
+          "term": "N",
+          "label": "Total Parameter Count"
         }
       ],
       "svg_filename": "instructgpt_ppo_alignment_beat1_formula.svg"
     },
     {
       "beat_id": 2,
-      "latex": "$\\nabla_{\\theta} J = \\mathbb{E}[\\frac{\\pi_{\\theta}}{\\pi_{\\mathrm{old}}} A_t]$",
+      "latex": "$\\nabla_{\\theta} J(\\theta) = \\mathbb{E}[\\nabla_{\\theta} \\log \\pi_{\\theta}(a|s) \\hat{A}_t]$",
       "filename": "instructgpt_ppo_alignment_beat2_formula.svg",
       "fontsize": 24,
       "color": "#EF4444",
       "term_annotations": [
         {
-          "term": "A_t",
-          "label": "Advantage Estimate"
+          "term": "\\pi_{\\theta}",
+          "label": "Model Policy"
         },
         {
-          "term": "theta",
-          "label": "Model Policy"
+          "term": "\\hat{A}_t",
+          "label": "Advantage"
         }
       ],
       "svg_filename": "instructgpt_ppo_alignment_beat2_formula.svg"
     },
     {
       "beat_id": 3,
-      "latex": "$L^{CLIP} = \\min(r_t \\hat{A}_t, \\mathrm{clip}(r_t, 1-\\epsilon, 1+\\epsilon) \\hat{A}_t)$",
+      "latex": "$\\mathrm{clip}(\\frac{\\pi_{\\theta}}{\\pi_{\\theta_{old}}}, 1-\\epsilon, 1+\\epsilon)$",
       "filename": "instructgpt_ppo_alignment_beat3_formula.svg",
       "fontsize": 24,
-      "color": "#38BDF8",
+      "color": "#34D399",
       "term_annotations": [
         {
-          "term": "epsilon",
+          "term": "\\epsilon",
           "label": "Trust Region Bound"
         }
       ],
@@ -1396,28 +1384,28 @@
     },
     {
       "beat_id": 4,
-      "latex": "$\\mathrm{KL}(\\pi_{\\theta} || \\pi_{\\mathrm{ref}}) = \\sum \\pi_{\\theta} \\log \\frac{\\pi_{\\theta}}{\\pi_{\\mathrm{ref}}}$",
+      "latex": "$D_{KL}(\\pi_{\\theta} || \\pi_{SFT})$",
       "filename": "instructgpt_ppo_alignment_beat4_formula.svg",
       "fontsize": 24,
       "color": "#F59E0B",
       "term_annotations": [
         {
-          "term": "pi_ref",
-          "label": "Reference SFT Policy"
+          "term": "\\pi_{SFT}",
+          "label": "Supervised Baseline"
         }
       ],
       "svg_filename": "instructgpt_ppo_alignment_beat4_formula.svg"
     },
     {
       "beat_id": 5,
-      "latex": "$\\mathrm{Perf}_{1.3B} > \\mathrm{Perf}_{175B}$",
+      "latex": "$\\mathrm{Ratio} = \\frac{175 \\times 10^9}{1.3 \\times 10^9} \\approx 134$",
       "filename": "instructgpt_ppo_alignment_beat5_formula.svg",
       "fontsize": 24,
       "color": "#34D399",
       "term_annotations": [
         {
-          "term": "Perf",
-          "label": "Human Preference Rate"
+          "term": "\\mathrm{Ratio}",
+          "label": "Parameter Efficiency"
         }
       ],
       "svg_filename": "instructgpt_ppo_alignment_beat5_formula.svg"
@@ -1461,149 +1449,129 @@
     }
   ],
   "metadata": {
-    "visual_metaphor": "neural_routing",
+    "visual_metaphor": "semantic_clusters",
     "visual_entities": {
       "clusters": [
         {
-          "name": "REWARD",
+          "name": "POLICY_SPACE",
           "color": "#38BDF8",
           "items": [
-            "User Prompt",
-            "Preference Rank"
+            "weights",
+            "gradients",
+            "logits"
           ]
         },
         {
-          "name": "POLICY",
+          "name": "REWARD_SIGNAL",
           "color": "#10B981",
           "items": [
-            "Actor",
-            "Critic",
-            "Weights"
+            "feedback",
+            "rankings",
+            "human"
           ]
         },
         {
-          "name": "PENALTY",
+          "name": "PENALTY_FIELD",
           "color": "#F59E0B",
           "items": [
-            "KL-Div",
-            "Trust Clip"
+            "KL-divergence",
+            "drift",
+            "constraint"
           ]
         }
       ],
       "incoming_token": {
-        "label": "Prompt",
-        "target_cluster": "REWARD",
-        "token": "human_feedback"
+        "label": "Token: \"instruction\"",
+        "target_cluster": "REWARD_SIGNAL",
+        "token": "\"instruction\""
       },
       "bottleneck_tokens": [
         {
-          "word": "Greedy Opt",
+          "word": "Token 'toxic'",
           "color": "#EF4444"
         },
         {
-          "word": "Policy Collapse",
+          "word": "Token 'bias'",
           "color": "#F59E0B"
         }
       ]
     },
     "model_a": "InstructGPT",
     "model_a_specs": [
-      "1.3B Parameters",
-      "PPO-Alignment",
-      "RLHF Training"
+      "1.3B parameters",
+      "RLHF-tuned",
+      "Human feedback objective"
     ],
     "model_b": "GPT-3",
     "model_b_specs": [
-      "175B Parameters",
-      "Standard SFT",
-      "Pretrained"
+      "175B parameters",
+      "Pre-trained only",
+      "Unconstrained"
     ],
-    "divide_title": "ALIGNMENT VS SCALE DIVIDE",
-    "model_a_stat": "85% Win",
-    "model_a_stat_label": "Human Preference",
-    "model_b_stat": "15% Win",
-    "model_b_stat_label": "Human Preference",
-    "efficiency_badge": "\u26a1 100x Parameter Gap",
+    "divide_title": "INSTRUCTGPT VS GPT-3",
+    "model_a_stat": "1.3",
+    "model_a_stat_label": "BILLION PARAMETERS",
+    "model_b_stat": "175",
+    "model_b_stat_label": "BILLION PARAMETERS",
+    "efficiency_badge": "100x fewer parameters",
     "benchmarks": [
       {
-        "name": "Helpfulness",
-        "score_a": "High",
-        "score_b": "Baseline"
-      },
-      {
-        "name": "Truthfulness",
-        "score_a": "Improvement",
-        "score_b": "Standard"
-      },
-      {
-        "name": "Toxicity",
-        "score_a": "Reduced",
-        "score_b": "Baseline"
+        "name": "Human Preference",
+        "score_a": "preferred",
+        "score_b": "baseline"
       }
     ],
-    "scale_metric": "100x",
-    "scale_label": "Parameter Efficiency",
-    "bottleneck_title": "POLICY COLLAPSE",
-    "bottleneck_desc": "Unbounded reward exploitation",
-    "solution_title": "PPO TRUST REGION",
-    "solution_components": "KL-Divergence Anchors",
-    "mechanism_title": "POLICY RATIO CLIPPING",
-    "payoff_stat": "85%",
-    "payoff_label": "HUMAN PREFERENCE",
-    "payoff_sub": "1.3B InstructGPT vs 175B GPT-3",
-    "payoff_hero_stat": 85.0,
-    "payoff_hero_label": "InstructGPT Preference",
-    "payoff_base_stat": 15.0,
-    "payoff_base_label": "GPT-3 Baseline",
-    "payoff_delta_badge": "\u26a1 +70% PREFERENCE GAIN",
+    "scale_metric": "175",
+    "scale_label": "BILLION PARAMETERS",
+    "bottleneck_title": "MONOLITHIC BRUTE-FORCE BOTTLENECK",
+    "bottleneck_desc": "Entangled Superposition",
+    "solution_title": "PROXIMAL POLICY OPTIMIZATION",
+    "solution_components": "KL-Divergence Anchor & Trust Region",
+    "mechanism_title": "STRUCTURED LATENT ACTIVATION",
+    "payoff_stat": "1.3",
+    "payoff_label": "PARAM COUNT (B)",
+    "payoff_sub": "Superior alignment with minimal parameters",
+    "payoff_hero_stat": 1.3,
+    "payoff_hero_label": "InstructGPT",
+    "payoff_base_stat": 175.0,
+    "payoff_base_label": "GPT-3",
+    "payoff_delta_badge": "100x smaller",
     "challenger": "InstructGPT",
     "incumbent": "GPT-3"
   },
   "benchmark_comparison": {
-    "title": "BENCHMARK SHOWDOWN: PREFERENCE",
-    "metric_name": "Human Preference Win Rate",
-    "unit": "%",
+    "title": "BENCHMARK SHOWDOWN: HUMAN PREFERENCE",
+    "metric_name": "Human Preference Score",
+    "unit": "rank",
     "contestants": [
       {
-        "name": "InstructGPT",
-        "value": 85.0,
-        "display_val": "85%",
+        "name": "InstructGPT (1.3B)",
+        "value": "1.3",
+        "display_val": "1.3B Parameters",
         "is_hero": true,
         "color": "#10B981"
       },
       {
-        "name": "GPT-3 Baseline",
-        "value": 15.0,
-        "display_val": "15%",
+        "name": "GPT-3 (175B)",
+        "value": "175.0",
+        "display_val": "175B Parameters",
         "is_hero": false,
-        "color": "#38BDF8"
+        "color": "#EF4444"
       }
     ],
-    "delta_badge": "\u26a1 +70% ALIGNMENT GAIN",
+    "delta_badge": "100x smaller",
     "radar_axes": [
-      "Helpfulness",
       "Truthfulness",
-      "Low Toxicity",
-      "Alignment",
-      "Efficiency"
+      "Helpfulness",
+      "Toxicity"
     ]
   },
-  "code_snippet": {
-    "filename": "ppo_objective.py",
-    "language": "python",
-    "lines": [
-      "def ppo_loss(ratio, adv):",
-      "surr1 = ratio * adv",
-      "surr2 = torch.clamp(ratio, 1-eps, 1+eps) * adv",
-      "loss = -torch.min(surr1, surr2) + kl_penalty",
-      "return loss"
-    ],
-    "highlight_lines": [
-      2,
-      3
-    ],
-    "trace_register": "\u26a1 TRUST-REGION CONSTRAINED OPTIMIZATION",
-    "explanation": "Clipped objective prevents policy collapse"
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 1830
   },
   "arxiv_id": "2203.02155",
   "paper_figures": [
@@ -1621,143 +1589,75 @@
     },
     {
       "figure_id": "fig_2",
-      "stem": "academic-evals-v-episodes",
-      "caption": "Academic-Evals-V-Episodes",
+      "stem": "academic-evals-v-pretrain-loss",
+      "caption": "Academic-Evals-V-Pretrain-Loss",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/academic-evals-v-episodes.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_2_academic-evals-v-episodes.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_2_academic-evals-v-episodes.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/academic-evals-v-pretrain-loss.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_2_academic-evals-v-pretrain-loss.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_2_academic-evals-v-pretrain-loss.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 135
     },
     {
       "figure_id": "fig_3",
-      "stem": "academic-evals-v-pretrain-loss",
-      "caption": "Academic-Evals-V-Pretrain-Loss",
+      "stem": "human-evals-v-lrs",
+      "caption": "Human-Evals-V-Lrs",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/academic-evals-v-pretrain-loss.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_3_academic-evals-v-pretrain-loss.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_3_academic-evals-v-pretrain-loss.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/human-evals-v-lrs.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_3_human-evals-v-lrs.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_3_human-evals-v-lrs.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 135
     },
     {
       "figure_id": "fig_4",
-      "stem": "academic-evals-v-kl",
-      "caption": "Academic-Evals-V-Kl",
+      "stem": "academic-evals-v-episodes",
+      "caption": "Academic-Evals-V-Episodes",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/academic-evals-v-kl.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_4_academic-evals-v-kl.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_4_academic-evals-v-kl.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/academic-evals-v-episodes.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_4_academic-evals-v-episodes.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_4_academic-evals-v-episodes.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 135
     },
     {
       "figure_id": "fig_5",
-      "stem": "human-evals-v-lrs",
-      "caption": "Human-Evals-V-Lrs",
+      "stem": "academic-evals-v-kl",
+      "caption": "Academic-Evals-V-Kl",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/human-evals-v-lrs.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_5_human-evals-v-lrs.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_5_human-evals-v-lrs.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/academic-evals-v-kl.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_5_academic-evals-v-kl.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_5_academic-evals-v-kl.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 135
     }
   ],
   "feynman_certification": {
-    "converged_turn": 1,
-    "final_comprehension_score": 8.7,
+    "converged_turn": 3,
+    "final_comprehension_score": 8.5,
     "final_retention_hook_score": 9.0,
     "ai_slop_eliminated": true,
-    "listener_verdict": "The hook was super punchy\u2014saying a 175B model still spews garbage got me immediately. The stat at the end about a 1.3B model beating a 175B model is wild. My only gripe is in Beat 4: 'clipped surrogate objectives' sounds like you copy-pasted directly from John Schulman's PPO paper abstract. It momentarily broke my flow, even though the next sentence about the KL penalty made total sense."
+    "listener_verdict": "Approved! Clear real-world developer terms and intuitive physical analogy."
   },
   "hook_gating": {
-    "selected_hook": "Why do GPUs sit idle during LLM inference until InstructGPT unlocks 85% throughput?",
-    "verdict": 67,
-    "band": "WORKABLE",
-    "formula": "The Question",
+    "selected_hook": "Making GPT-3 one hundred times bigger didn't stop it from hallucinating or spitting out toxic text.",
+    "verdict": 42,
+    "band": "WEAK",
+    "formula": "The Mistake",
     "properties": {
-      "SPECIFICITY": 74,
-      "ADDRESS": 70,
-      "STAKES": 55,
-      "CURIOSITY": 76,
+      "SPECIFICITY": 62,
+      "ADDRESS": 26,
+      "STAKES": 62,
+      "CURIOSITY": 24,
       "BREVITY": 100
     },
-    "weakest_property": "STAKES",
-    "candidates_evaluated": 11,
-    "kept_bespoke": false,
-    "rankings": [
-      {
-        "hook": "Why do GPUs sit idle during LLM inference until InstructGPT unlocks 85% throughput?",
-        "verdict": 67,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Everyone assumed standard attention was optimal, until InstructGPT proved a 85% leap.",
-        "verdict": 64,
-        "band": "WORKABLE",
-        "formula": "The Statistic"
-      },
-      {
-        "hook": "Why is InstructGPT a major breakthrough? Because making language models bigger does not inherently make them better at following a user's intent.",
-        "verdict": 58,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "What happens when your model's memory footprint explodes? InstructGPT reveals the solution.",
-        "verdict": 56,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Standard systems hit an invisible wall right here: Making language models bigger does not inherently make them better at following a user's intent.",
-        "verdict": 55,
-        "band": "WORKABLE",
-        "formula": "Unclassified"
-      },
-      {
-        "hook": "Standard transformer architectures hit an invisible memory wall that InstructGPT finally breaks.",
-        "verdict": 55,
-        "band": "WORKABLE",
-        "formula": "Unclassified"
-      },
-      {
-        "hook": "Did you know a giant one-hundred-seventy-five billion parameter language model will still spew toxic hallucinations on basic instructions?",
-        "verdict": 53,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Everyone thought standard methods were enough, until InstructGPT proved: for example, large language models can generate outputs that are untruthful, toxic, or simply not helpful to the user.",
-        "verdict": 52,
-        "band": "WORKABLE",
-        "formula": "Unclassified"
-      },
-      {
-        "hook": "What happens when a giant one-hundred-seventy-five billion parameter language model will still spew toxic hallucinations on basic instructions?",
-        "verdict": 52,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Researchers just demonstrated an impressive 85% speedup using InstructGPT.",
-        "verdict": 39,
-        "band": "WEAK",
-        "formula": "The Statistic"
-      },
-      {
-        "hook": "A giant one-hundred-seventy-five billion parameter language model will still spew toxic hallucinations on basic instructions.",
-        "verdict": 34,
-        "band": "WEAK",
-        "formula": "Unclassified"
-      }
-    ]
+    "weakest_property": "CURIOSITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
   },
   "entity_registry": [
     {
@@ -1773,18 +1673,31 @@
       "initial_opacity": 1.0,
       "parameters": {
         "model_a_name": "InstructGPT",
-        "model_a_score": "85% Win",
+        "model_a_score": "1.3",
         "model_b_name": "GPT-3",
-        "model_b_score": "15% Win",
-        "delta_label": "\u26a1 100x Parameter Gap"
+        "model_b_score": "175",
+        "delta_label": "100x fewer parameters"
       }
     }
   ],
   "script_driven_visuals": true,
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders)."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
   "youtube_upload": {
-    "video_id": "GkzrnpuDCn4",
-    "shorts_url": "https://youtube.com/shorts/GkzrnpuDCn4",
-    "studio_url": "https://studio.youtube.com/video/GkzrnpuDCn4/edit",
+    "video_id": "E3BB8tJcRnU",
+    "shorts_url": "https://youtube.com/shorts/E3BB8tJcRnU",
+    "studio_url": "https://studio.youtube.com/video/E3BB8tJcRnU/edit",
     "title": "InstructGPT Explained #Shorts",
     "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/instructgpt_ppo_alignment_poster.png",
     "custom_thumbnail_set": true
