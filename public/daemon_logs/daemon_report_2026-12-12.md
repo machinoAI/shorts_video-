@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-12 | **Timestamp:** 2026-12-12 06:06:04 UTC
+**Date:** 2026-12-12 | **Timestamp:** 2026-12-12 12:28:57 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: BERT: Deep Bidirectional Transformers: Part 3 - Next Sentence Prediction & Cross-Attention: Teaching Transformers Inter-Sentence Cohesion
-- **Topic Queue Part:** `goat_bert_part_3` (arXiv: [1810.04805](https://arxiv.org/abs/1810.04805))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/zK_EXP4ttuQ](https://youtube.com/shorts/zK_EXP4ttuQ) (`zK_EXP4ttuQ`)
-- **High-CTR Poster:** [bert_next_sentence_prediction_poster.png](public/thumbnails/bert_next_sentence_prediction_poster.png)
+### Reel 1: Vision Transformer (ViT): Attention for Visual Recognition: Part 3 - Global Self-Attention Across Pixels: Why Patch Mixing Beats Local Receptive Fields
+- **Topic Queue Part:** `goat_vit_part_3` (arXiv: [2010.11929](https://arxiv.org/abs/2010.11929))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/KF3CqsBexVk](https://youtube.com/shorts/KF3CqsBexVk) (`KF3CqsBexVk`)
+- **High-CTR Poster:** [vit_patch_mixing_mechanics_poster.png](public/thumbnails/vit_patch_mixing_mechanics_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `mechanism_deepdive`
-- **Editorial Hook:** *GOAT Papers: BERT: Deep Bidirectional Transformers Mini-Series 3/5: BERT: Deep Bidirectional Transformers: Part 3 - Next Sentence Prediction & Cross-Attention: Teaching Transformers Inter-Sentence Cohesion*
-- **Everyday Analogy:** *Training multi-task objectives on sentence pair relationships [CLS] A [SEP] B [SEP] to power complex reading comprehension and semantic entailment.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_bert_next_sentence_prediction_mechanism_deepdive.mp4`
+- **Editorial Hook:** *GOAT Papers: Vision Transformer (ViT): Attention for Visual Recognition Mini-Series 3/5: Vision Transformer (ViT): Attention for Visual Recognition: Part 3 - Global Self-Attention Across Pixels: Why Patch Mixing Beats Local Receptive Fields*
+- **Everyday Analogy:** *How self-attention allows early visual layers to integrate context from opposite corners of the image instantly, unlike CNNs that expand slowly across layers.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_vit_patch_mixing_mechanics_mechanism_deepdive.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
