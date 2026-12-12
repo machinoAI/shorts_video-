@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-12 | **Timestamp:** 2026-12-12 04:29:37 UTC
+**Date:** 2026-12-12 | **Timestamp:** 2026-12-12 06:06:04 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: Deep Q-Networks (DQN): Deep Reinforcement Learning: Part 3 - Experience Replay and Target Networks: Taming Deadly Feedback Instabilities
-- **Topic Queue Part:** `goat_dqn_part_3` (arXiv: [1312.5602](https://arxiv.org/abs/1312.5602))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/IE-VavVG98k](https://youtube.com/shorts/IE-VavVG98k) (`IE-VavVG98k`)
-- **High-CTR Poster:** [dqn_experience_replay_target_networks_poster.png](public/thumbnails/dqn_experience_replay_target_networks_poster.png)
+### Reel 1: BERT: Deep Bidirectional Transformers: Part 3 - Next Sentence Prediction & Cross-Attention: Teaching Transformers Inter-Sentence Cohesion
+- **Topic Queue Part:** `goat_bert_part_3` (arXiv: [1810.04805](https://arxiv.org/abs/1810.04805))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/zK_EXP4ttuQ](https://youtube.com/shorts/zK_EXP4ttuQ) (`zK_EXP4ttuQ`)
+- **High-CTR Poster:** [bert_next_sentence_prediction_poster.png](public/thumbnails/bert_next_sentence_prediction_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `mechanism_deepdive`
-- **Editorial Hook:** *GOAT Papers: Deep Q-Networks (DQN): Deep Reinforcement Learning Mini-Series 3/5: Deep Q-Networks (DQN): Deep Reinforcement Learning: Part 3 - Experience Replay and Target Networks: Taming Deadly Feedback Instabilities*
-- **Everyday Analogy:** *How randomizing historical transitions from an experience replay buffer breaks temporal correlation, and fixed target weights prevent runaway divergence.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_dqn_experience_replay_target_networks_mechanism_deepdive.mp4`
+- **Editorial Hook:** *GOAT Papers: BERT: Deep Bidirectional Transformers Mini-Series 3/5: BERT: Deep Bidirectional Transformers: Part 3 - Next Sentence Prediction & Cross-Attention: Teaching Transformers Inter-Sentence Cohesion*
+- **Everyday Analogy:** *Training multi-task objectives on sentence pair relationships [CLS] A [SEP] B [SEP] to power complex reading comprehension and semantic entailment.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_bert_next_sentence_prediction_mechanism_deepdive.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
