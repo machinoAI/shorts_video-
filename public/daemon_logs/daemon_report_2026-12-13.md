@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-13 | **Timestamp:** 2026-12-13 03:11:47 UTC
+**Date:** 2026-12-13 | **Timestamp:** 2026-12-13 04:52:57 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: AlphaFold 2: The Protein Folding Revolution: Part 3 - SE(3)-Equivariant Structure Module: Predicting 3D Rigid Rotations and Backbone Torsions
-- **Topic Queue Part:** `goat_alphafold2_part_3` (arXiv: [alphafold2_nature_2021](https://arxiv.org/abs/alphafold2_nature_2021))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/p5fA-V86q98](https://youtube.com/shorts/p5fA-V86q98) (`p5fA-V86q98`)
-- **High-CTR Poster:** [alphafold2_structure_module_poster.png](public/thumbnails/alphafold2_structure_module_poster.png)
+### Reel 1: LoRA: Low-Rank Adaptation of Large Language Models: Part 3 - Zero Inference Latency Overhead: The Mathematical Elegance of Merging W = W_0 + BA
+- **Topic Queue Part:** `goat_lora_part_3` (arXiv: [2106.09685](https://arxiv.org/abs/2106.09685))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/i1B03NKJhwM](https://youtube.com/shorts/i1B03NKJhwM) (`i1B03NKJhwM`)
+- **High-CTR Poster:** [lora_low_rank_adaptation_poster.png](public/thumbnails/lora_low_rank_adaptation_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `mechanism_deepdive`
-- **Editorial Hook:** *GOAT Papers: AlphaFold 2: The Protein Folding Revolution Mini-Series 3/5: AlphaFold 2: The Protein Folding Revolution: Part 3 - SE(3)-Equivariant Structure Module: Predicting 3D Rigid Rotations and Backbone Torsions*
-- **Everyday Analogy:** *Operating directly on 3D Euclidean coordinates using rotation matrices and invariant point attention to fold proteins with atomic precision.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_alphafold2_structure_module_mechanism_deepdive.mp4`
+- **Editorial Hook:** *GOAT Papers: LoRA: Low-Rank Adaptation of Large Language Models Mini-Series 3/5: LoRA: Low-Rank Adaptation of Large Language Models: Part 3 - Zero Inference Latency Overhead: The Mathematical Elegance of Merging W = W_0 + BA*
+- **Everyday Analogy:** *How adapter weights can be linearly added directly into frozen base matrices for deployment, adding zero compute latency or memory overhead at inference.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_lora_low_rank_adaptation_mechanism_deepdive.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
