@@ -1,39 +1,38 @@
 # 📈 The Model Verse — YouTube Performance & Retention Intelligence
 
-**Generated:** 2026-12-14T02:39:41.188658+00:00  
-**Videos Analyzed:** 50 | **Autopsies Performed:** 24  
+**Generated:** 2026-12-14T03:59:44.691856+00:00  
+**Videos Analyzed:** 50 | **Autopsies Performed:** 23  
 **Top Domain:** `robotics_tamp`  
 **Recommended Pacing:** `1.15x` TTS Speed | Hook $\le$ `6.8s`
 
 ---
 
-## 🧬 Closed-Loop Retention Genome Evolution (Engine 7.0 - Gen 721)
+## 🧬 Closed-Loop Retention Genome Evolution (Engine 7.0 - Gen 726)
 The autonomous pipeline continuously evolves these visual and narrative recipes based on real viewer drop-offs:
 
 | Visual Blueprint | Evolutionary Multiplier | Avg Retention | Win/Loss Track | Action Directive |
 | :--- | :--- | :--- | :--- | :--- |
-| `chalkboard_code_block` | **1.5x** | 64.01% | 1606W / 0L | Auto-discovered layout. |
-| `barrier_separation` | **1.5x** | 69.45% | 1507W / 46L | Auto-discovered layout. |
-| `tree_hierarchy` | **1.5x** | 59.38% | 1045W / 18L | Auto-discovered layout. |
+| `chalkboard_code_block` | **1.5x** | 64.23% | 1609W / 0L | Auto-discovered layout. |
+| `barrier_separation` | **1.5x** | 69.45% | 1518W / 46L | Auto-discovered layout. |
+| `tree_hierarchy` | **1.5x** | 59.38% | 1057W / 18L | Auto-discovered layout. |
 | `ast_tree` | **1.5x** | 66.11% | 102W / 0L | Auto-discovered layout. |
 | `chalkboard_code` | **1.5x** | 54.77% | 253W / 0L | Auto-discovered layout. |
-| `horizontal_race_bars` | **1.5x** | 55.7% | 2190W / 0L | Auto-discovered layout. |
-| `grid_memory` | **1.5x** | 69.67% | 402W / 236L | Auto-discovered layout. |
-| `paper_figure` | **1.5x** | 67.23% | 2414W / 0L | Auto-discovered layout. |
-| `convergence_funnel` | **1.5x** | 55.97% | 957W / 1L | Auto-discovered layout. |
-| `side_by_side` | **1.5x** | 77.05% | 118W / 0L | Auto-discovered layout. |
+| `horizontal_race_bars` | **1.5x** | 54.95% | 2202W / 0L | Auto-discovered layout. |
+| `grid_memory` | **1.5x** | 69.67% | 404W / 236L | Auto-discovered layout. |
+| `paper_figure` | **1.5x** | 65.66% | 2434W / 0L | Auto-discovered layout. |
+| `convergence_funnel` | **1.5x** | 55.97% | 965W / 1L | Auto-discovered layout. |
+| `side_by_side` | **1.5x** | 77.05% | 119W / 0L | Auto-discovered layout. |
 | `catalog_routing` | **1.5x** | 75.27% | 221W / 0L | Auto-discovered layout. |
-| `layer_stack` | **1.5x** | 63.6% | 413W / 4L | Auto-discovered layout. |
-| `vector_flow_field` | **1.5x** | 55.47% | 770W / 10L | Auto-discovered layout. |
-| `projection_rays` | **1.5x** | 57.96% | 176W / 0L | Auto-discovered layout. |
-| `neural_activation_wave` | **1.5x** | 49.74% | 425W / 89L | Auto-discovered layout. |
-| `attention_prism_refraction` | **1.5x** | 60.37% | 320W / 1L | Auto-discovered layout. |
-| `radar_pareto_plot` | **1.5x** | 55.31% | 113W / 1L | Auto-discovered layout. |
-| `bespoke_code` | **1.42x** | 58.2% | 2140W / 222L | Auto-discovered layout. |
-| `pipeline_stages` | **1.42x** | 62.68% | 669W / 94L | Auto-discovered layout. |
+| `layer_stack` | **1.5x** | 63.66% | 418W / 4L | Auto-discovered layout. |
+| `vector_flow_field` | **1.5x** | 55.47% | 778W / 10L | Auto-discovered layout. |
+| `projection_rays` | **1.5x** | 57.96% | 178W / 0L | Auto-discovered layout. |
+| `neural_activation_wave` | **1.5x** | 49.74% | 426W / 89L | Auto-discovered layout. |
+| `attention_prism_refraction` | **1.5x** | 60.41% | 326W / 1L | Auto-discovered layout. |
+| `radar_pareto_plot` | **1.5x** | 55.31% | 115W / 1L | Auto-discovered layout. |
+| `bespoke_code` | **1.42x** | 58.2% | 2145W / 223L | Auto-discovered layout. |
+| `pipeline_stages` | **1.42x** | 62.68% | 676W / 95L | Auto-discovered layout. |
 | `BlueprintHorizontalRaceBars` | **1.3x** | 78.5% | 6W / 0L | PRIORITIZE for Act 4 benchmark showdown. |
 | `BlueprintSplitFlow` | **1.25x** | 76.0% | 5W / 1L | EXCELLENT for bifurcated flows, dual-pass verification, or router dispatch. |
-| `optimization_landscape` | **1.25x** | 74.74% | 267W / 127L | Auto-discovered layout. |
 | `BlueprintChalkboardCodeBlock` | **1.22x** | 75.0% | 4W / 0L | HIGH RETENTION with developer audiences when active line sweep is synced to audio. |
 | `BlueprintGridMemory` | **1.2x** | 74.5% | 5W / 1L | STRONG for VRAM, SRAM, KV cache tiling, and matrix memory walls. |
 | `split_comparison_latency` | **1.2x** | 63.99% | 4W / 0L | Auto-discovered layout. |
@@ -47,13 +46,14 @@ The autonomous pipeline continuously evolves these visual and narrative recipes 
 | `metric_comparison_grid` | **1.1x** | 68.15% | 2W / 0L | Auto-discovered layout. |
 | `benchmark_delta_cards` | **1.1x** | 63.01% | 2W / 0L | Auto-discovered layout. |
 | `channel_outro_loop` | **1.1x** | 58.37% | 2W / 0L | Auto-discovered layout. |
+| `optimization_landscape` | **1.09x** | 74.74% | 267W / 129L | Auto-discovered layout. |
 | `split_screen_comparison` | **1.05x** | 67.86% | 1W / 0L | Auto-discovered layout. |
 | `data_visualization_chart` | **1.05x** | 65.26% | 1W / 0L | Auto-discovered layout. |
 | `outro_social_call` | **1.05x** | 62.71% | 1W / 0L | Auto-discovered layout. |
 | `perks_hero_value` | **0.92x** | 50.0% | 0W / 1L | Auto-discovered layout. |
 | `news_hero_announcement` | **0.68x** | 50.0% | 0W / 4L | Auto-discovered layout. |
 | `generic_sine_wave` | **0.5x** | 46.0% | 0W / 4L | BANNED: Flat generic animation trigger. Causes immediate cognitive drop-off. |
-| `split_flow` | **0.45x** | 73.21% | 294W / 170L | Auto-discovered layout. |
+| `split_flow` | **0.45x** | 72.63% | 297W / 172L | Auto-discovered layout. |
 | `comparison_side_by_side` | **0.4x** | 49.69% | 111W / 30L | Auto-discovered layout. |
 
 **Top Performing Hook Archetype:** `ARCHITECTURE_BREAKDOWN` — *Auto-discovered hook archetype: architecture_breakdown*
@@ -65,8 +65,8 @@ The paper selector (`daily_shorts_daemon.py`) automatically scales candidate sel
 
 | Research Domain | Selection Multiplier | Avg Views | Sample Size |
 | :--- | :--- | :--- | :--- |
-| `general_breakthroughs` | **0.99x** | 22.2 | 43 videos |
-| `hardware_efficiency` | **0.71x** | 16.0 | 6 videos |
+| `general_breakthroughs` | **0.98x** | 20.6 | 43 videos |
+| `hardware_efficiency` | **0.76x** | 16.0 | 6 videos |
 | `robotics_tamp` | **2.0x** | 72.0 | 1 videos |
 
 ---
@@ -75,56 +75,56 @@ The paper selector (`daily_shorts_daemon.py`) automatically scales candidate sel
 
 | Video Title | Domain | Views | Likes | Comments | Views/Hr | Hours Live |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [AlphaFold 2 Explained #Shorts...](https://youtube.com/shorts/FD7OBnYPZyQ) | `general_breakthroughs` | **146** | 4 | 1 | 0.47 | 311.5h |
-| [Reflexion Explained #Shorts...](https://youtube.com/shorts/l15KlGYnIOk) | `robotics_tamp` | **72** | 1 | 1 | 0.26 | 272.0h |
-| [The Closed-World Trap Explained #Shorts...](https://youtube.com/shorts/c0nSdOaSez4) | `general_breakthroughs` | **69** | 2 | 1 | 0.22 | 314.1h |
-| [ViT Explained #Shorts...](https://youtube.com/shorts/KF3CqsBexVk) | `general_breakthroughs` | **67** | 3 | 1 | 1.77 | 37.8h |
-| [The 175B Storage Crisis Explained #Short...](https://youtube.com/shorts/yqd-yF48BQY) | `general_breakthroughs` | **55** | 3 | 1 | 0.18 | 302.2h |
-| [Generative Agents Explained #Shorts...](https://youtube.com/shorts/_liz2BQcfvU) | `general_breakthroughs` | **53** | 0 | 1 | 0.2 | 268.6h |
-| [THE CHINCHILLA PARADOX Explained #Shorts...](https://youtube.com/shorts/RZm5u05EpVU) | `general_breakthroughs` | **52** | 1 | 1 | 0.17 | 297.9h |
-| [AlexNet Explained #Shorts...](https://youtube.com/shorts/ps2g0S2vgrs) | `general_breakthroughs` | **40** | 0 | 0 | 0.67 | 59.9h |
-| [LORA Explained #Shorts...](https://youtube.com/shorts/i1B03NKJhwM) | `general_breakthroughs` | **37** | 2 | 1 | 1.71 | 21.7h |
-| [BERT Explained #Shorts...](https://youtube.com/shorts/zK_EXP4ttuQ) | `general_breakthroughs` | **37** | 2 | 1 | 0.83 | 44.4h |
-| [BERT Explained #Shorts...](https://youtube.com/shorts/w0WT7dV3kZ8) | `hardware_efficiency` | **36** | 2 | 1 | 0.21 | 173.6h |
-| [Playing Atari with Deep Reinforcement #S...](https://youtube.com/shorts/n_5IRu3b2Zs) | `general_breakthroughs` | **32** | 2 | 1 | 0.18 | 174.9h |
-| [DDPM Explained #Shorts...](https://youtube.com/shorts/uxpmnQLJJ1w) | `general_breakthroughs` | **29** | 0 | 1 | 0.14 | 209.9h |
-| [AlphaGo Explained #Shorts...](https://youtube.com/shorts/GG08Qx_ANb8) | `general_breakthroughs` | **22** | 0 | 1 | 0.23 | 94.9h |
-| [FlashAttention-3: How GPUs Hit 1.2 PFLOP...](https://youtube.com/shorts/8OiM9LIxp7A) | `hardware_efficiency` | **22** | 1 | 1 | 0.12 | 190.3h |
-| [DPO Explained #Shorts...](https://youtube.com/shorts/k3GUdIedYZ8) | `general_breakthroughs` | **22** | 2 | 1 | 0.08 | 281.1h |
-| [DDPM Explained #Shorts...](https://youtube.com/shorts/bybqFssUmo4) | `general_breakthroughs` | **19** | 2 | 1 | 0.23 | 83.5h |
-| [VISION TRANSFORMER Explained #Shorts...](https://youtube.com/shorts/oQbDxXF_A8U) | `hardware_efficiency` | **19** | 0 | 1 | 0.11 | 166.0h |
-| [Chinchilla Explained #Shorts...](https://youtube.com/shorts/khSjVT_NigM) | `general_breakthroughs` | **17** | 1 | 1 | 0.12 | 137.4h |
-| [WORD2VEC Explained #Shorts...](https://youtube.com/shorts/XiTS0c68j7o) | `general_breakthroughs` | **17** | 1 | 1 | 0.09 | 186.2h |
-| [The GAN Minimax Proof Explained #Shorts...](https://youtube.com/shorts/c64FjEmbfL4) | `general_breakthroughs` | **17** | 3 | 1 | 0.08 | 213.8h |
-| [AlexNet Explained #Shorts...](https://youtube.com/shorts/5lvB-LlqlbA) | `general_breakthroughs` | **17** | 1 | 1 | 0.07 | 230.6h |
-| [Voyager Explained #Shorts...](https://youtube.com/shorts/XXLt_QxwOCc) | `general_breakthroughs` | **14** | 0 | 0 | 0.23 | 59.9h |
-| [The Overfitting Mirage Explained #Shorts...](https://youtube.com/shorts/oVSvSUPtIQk) | `general_breakthroughs` | **14** | 1 | 1 | 0.2 | 68.4h |
-| [CLIP Explained #Shorts...](https://youtube.com/shorts/0nYfAY2qtUE) | `general_breakthroughs` | **14** | 1 | 1 | 0.09 | 161.5h |
-| [NeRF Explained #Shorts...](https://youtube.com/shorts/MYbqPmZvPSM) | `general_breakthroughs` | **12** | 0 | 0 | 0.2 | 59.9h |
-| [Deep Q-Networks Explained #Shorts...](https://youtube.com/shorts/IE-VavVG98k) | `general_breakthroughs` | **11** | 1 | 1 | 0.24 | 46.0h |
-| [Vector Geometry of Language Explained #S...](https://youtube.com/shorts/x2KGjowzAXk) | `general_breakthroughs` | **11** | 1 | 1 | 0.19 | 58.8h |
-| [AlphaGo Explained #Shorts...](https://youtube.com/shorts/M3Cs18qu3nA) | `general_breakthroughs` | **11** | 2 | 1 | 0.05 | 221.3h |
-| [Why Early GANs Treaded a Tightrope #Shor...](https://youtube.com/shorts/C7SEw8UK3Eo) | `general_breakthroughs` | **10** | 1 | 1 | 0.12 | 86.8h |
-| [Direct Preference Optimization Explained...](https://youtube.com/shorts/hm87MsZdJAQ) | `general_breakthroughs` | **9** | 1 | 1 | 0.71 | 12.6h |
-| [ResNet Explained #Shorts...](https://youtube.com/shorts/qQETevOpzAM) | `general_breakthroughs` | **9** | 0 | 0 | 0.15 | 59.9h |
-| [NeRF Explained #Shorts...](https://youtube.com/shorts/eZKNpVlg7bA) | `general_breakthroughs` | **9** | 1 | 1 | 0.07 | 123.9h |
-| [GPT-3 Explained #Shorts...](https://youtube.com/shorts/yblj2itiI64) | `general_breakthroughs` | **9** | 1 | 1 | 0.04 | 222.6h |
-| [The Superconducting Gradient Wire #Short...](https://youtube.com/shorts/b4CSu-2EjDg) | `general_breakthroughs` | **9** | 2 | 1 | 0.04 | 241.1h |
-| [THE SCALING FACTOR CRUNCH Explained #Sho...](https://youtube.com/shorts/QNCwePaa2fk) | `hardware_efficiency` | **9** | 1 | 1 | 0.04 | 244.1h |
-| [GPT-3 Explained #Shorts...](https://youtube.com/shorts/7sKV6a4r9Yc) | `general_breakthroughs` | **8** | 1 | 1 | 0.08 | 96.6h |
-| [The Triad Exponents Explained #Shorts...](https://youtube.com/shorts/Oj9Nx56k4eM) | `general_breakthroughs` | **8** | 1 | 1 | 0.04 | 197.7h |
-| [ResNet Explained #Shorts...](https://youtube.com/shorts/LQ6e-28xVMI) | `general_breakthroughs` | **7** | 0 | 0 | 0.12 | 59.9h |
-| [CLIP Explained #Shorts...](https://youtube.com/shorts/jy8MpjRB9gA) | `general_breakthroughs` | **6** | 1 | 1 | 0.17 | 35.4h |
-| [The Online Softmax Breakthrough Explaine...](https://youtube.com/shorts/yxlwbyJsRQM) | `hardware_efficiency` | **6** | 1 | 1 | 0.1 | 62.1h |
-| [InstructGPT Explained #Shorts...](https://youtube.com/shorts/E3BB8tJcRnU) | `general_breakthroughs` | **6** | 1 | 1 | 0.09 | 69.8h |
-| [LoRA Explained #Shorts...](https://youtube.com/shorts/1sfxYsZxZLE) | `general_breakthroughs` | **6** | 1 | 1 | 0.04 | 143.8h |
-| [AlphaFold 2 Explained #Shorts...](https://youtube.com/shorts/KZFq7jE-1Bk) | `general_breakthroughs` | **6** | 0 | 1 | 0.04 | 145.8h |
-| [Tree of Thoughts Explained #Shorts...](https://youtube.com/shorts/5Dw892IXzvk) | `general_breakthroughs` | **5** | 0 | 0 | 0.08 | 59.9h |
-| [AlphaFold 2 Explained #Shorts...](https://youtube.com/shorts/p5fA-V86q98) | `general_breakthroughs` | **4** | 1 | 1 | 0.17 | 23.4h |
-| [DPO Explained #Shorts...](https://youtube.com/shorts/KEMQ21HZ1iY) | `general_breakthroughs` | **4** | 0 | 0 | 0.07 | 59.9h |
-| [Attention Is All You Need Explained #Sho...](https://youtube.com/shorts/DqZ12ibA_9c) | `hardware_efficiency` | **4** | 0 | 0 | 0.07 | 59.9h |
-| [InstructGPT Explained #Shorts...](https://youtube.com/shorts/gx_lp_I9YfQ) | `general_breakthroughs` | **3** | 1 | 1 | 0.02 | 198.9h |
-| [The Dense Model Revolution Explained #Sh...](https://youtube.com/shorts/YlNgqMl7MzY) | `general_breakthroughs` | **0** | 0 | 1 | 0.0 | 16.0h |
+| [AlphaFold 2 Explained #Shorts...](https://youtube.com/shorts/FD7OBnYPZyQ) | `general_breakthroughs` | **146** | 4 | 1 | 0.47 | 312.8h |
+| [Reflexion Explained #Shorts...](https://youtube.com/shorts/l15KlGYnIOk) | `robotics_tamp` | **72** | 1 | 1 | 0.26 | 273.4h |
+| [ViT Explained #Shorts...](https://youtube.com/shorts/KF3CqsBexVk) | `general_breakthroughs` | **67** | 3 | 1 | 1.71 | 39.2h |
+| [The 175B Storage Crisis Explained #Short...](https://youtube.com/shorts/yqd-yF48BQY) | `general_breakthroughs` | **55** | 3 | 1 | 0.18 | 303.6h |
+| [Generative Agents Explained #Shorts...](https://youtube.com/shorts/_liz2BQcfvU) | `general_breakthroughs` | **53** | 0 | 1 | 0.2 | 269.9h |
+| [THE CHINCHILLA PARADOX Explained #Shorts...](https://youtube.com/shorts/RZm5u05EpVU) | `general_breakthroughs` | **52** | 1 | 1 | 0.17 | 299.2h |
+| [AlexNet Explained #Shorts...](https://youtube.com/shorts/ps2g0S2vgrs) | `general_breakthroughs` | **40** | 0 | 0 | 0.65 | 61.3h |
+| [LORA Explained #Shorts...](https://youtube.com/shorts/i1B03NKJhwM) | `general_breakthroughs` | **38** | 2 | 1 | 1.65 | 23.0h |
+| [BERT Explained #Shorts...](https://youtube.com/shorts/zK_EXP4ttuQ) | `general_breakthroughs` | **37** | 2 | 1 | 0.81 | 45.8h |
+| [BERT Explained #Shorts...](https://youtube.com/shorts/w0WT7dV3kZ8) | `hardware_efficiency` | **36** | 2 | 1 | 0.21 | 174.9h |
+| [Playing Atari with Deep Reinforcement #S...](https://youtube.com/shorts/n_5IRu3b2Zs) | `general_breakthroughs` | **32** | 2 | 1 | 0.18 | 176.3h |
+| [DDPM Explained #Shorts...](https://youtube.com/shorts/uxpmnQLJJ1w) | `general_breakthroughs` | **29** | 0 | 1 | 0.14 | 211.2h |
+| [AlphaGo Explained #Shorts...](https://youtube.com/shorts/GG08Qx_ANb8) | `general_breakthroughs` | **22** | 0 | 1 | 0.23 | 96.3h |
+| [FlashAttention-3: How GPUs Hit 1.2 PFLOP...](https://youtube.com/shorts/8OiM9LIxp7A) | `hardware_efficiency` | **22** | 1 | 1 | 0.11 | 191.6h |
+| [DPO Explained #Shorts...](https://youtube.com/shorts/k3GUdIedYZ8) | `general_breakthroughs` | **22** | 2 | 1 | 0.08 | 282.4h |
+| [DDPM Explained #Shorts...](https://youtube.com/shorts/bybqFssUmo4) | `general_breakthroughs` | **19** | 2 | 1 | 0.22 | 84.9h |
+| [VISION TRANSFORMER Explained #Shorts...](https://youtube.com/shorts/oQbDxXF_A8U) | `hardware_efficiency` | **19** | 0 | 1 | 0.11 | 167.3h |
+| [Chinchilla Explained #Shorts...](https://youtube.com/shorts/khSjVT_NigM) | `general_breakthroughs` | **17** | 1 | 1 | 0.12 | 138.7h |
+| [WORD2VEC Explained #Shorts...](https://youtube.com/shorts/XiTS0c68j7o) | `general_breakthroughs` | **17** | 1 | 1 | 0.09 | 187.5h |
+| [The GAN Minimax Proof Explained #Shorts...](https://youtube.com/shorts/c64FjEmbfL4) | `general_breakthroughs` | **17** | 3 | 1 | 0.08 | 215.1h |
+| [AlexNet Explained #Shorts...](https://youtube.com/shorts/5lvB-LlqlbA) | `general_breakthroughs` | **17** | 1 | 1 | 0.07 | 231.9h |
+| [Voyager Explained #Shorts...](https://youtube.com/shorts/XXLt_QxwOCc) | `general_breakthroughs` | **14** | 0 | 0 | 0.23 | 61.2h |
+| [The Overfitting Mirage Explained #Shorts...](https://youtube.com/shorts/oVSvSUPtIQk) | `general_breakthroughs` | **14** | 1 | 1 | 0.2 | 69.7h |
+| [CLIP Explained #Shorts...](https://youtube.com/shorts/0nYfAY2qtUE) | `general_breakthroughs` | **14** | 1 | 1 | 0.09 | 162.8h |
+| [NeRF Explained #Shorts...](https://youtube.com/shorts/MYbqPmZvPSM) | `general_breakthroughs` | **12** | 0 | 0 | 0.2 | 61.2h |
+| [Deep Q-Networks Explained #Shorts...](https://youtube.com/shorts/IE-VavVG98k) | `general_breakthroughs` | **11** | 1 | 1 | 0.23 | 47.3h |
+| [Vector Geometry of Language Explained #S...](https://youtube.com/shorts/x2KGjowzAXk) | `general_breakthroughs` | **11** | 1 | 1 | 0.18 | 60.2h |
+| [AlphaGo Explained #Shorts...](https://youtube.com/shorts/M3Cs18qu3nA) | `general_breakthroughs` | **11** | 2 | 1 | 0.05 | 222.7h |
+| [Why Early GANs Treaded a Tightrope #Shor...](https://youtube.com/shorts/C7SEw8UK3Eo) | `general_breakthroughs` | **10** | 1 | 1 | 0.11 | 88.1h |
+| [Direct Preference Optimization Explained...](https://youtube.com/shorts/hm87MsZdJAQ) | `general_breakthroughs` | **9** | 1 | 1 | 0.65 | 13.9h |
+| [ResNet Explained #Shorts...](https://youtube.com/shorts/qQETevOpzAM) | `general_breakthroughs` | **9** | 0 | 0 | 0.15 | 61.2h |
+| [NeRF Explained #Shorts...](https://youtube.com/shorts/eZKNpVlg7bA) | `general_breakthroughs` | **9** | 1 | 1 | 0.07 | 125.2h |
+| [GPT-3 Explained #Shorts...](https://youtube.com/shorts/yblj2itiI64) | `general_breakthroughs` | **9** | 1 | 1 | 0.04 | 223.9h |
+| [The Superconducting Gradient Wire #Short...](https://youtube.com/shorts/b4CSu-2EjDg) | `general_breakthroughs` | **9** | 2 | 1 | 0.04 | 242.4h |
+| [THE SCALING FACTOR CRUNCH Explained #Sho...](https://youtube.com/shorts/QNCwePaa2fk) | `hardware_efficiency` | **9** | 1 | 1 | 0.04 | 245.5h |
+| [GPT-3 Explained #Shorts...](https://youtube.com/shorts/7sKV6a4r9Yc) | `general_breakthroughs` | **8** | 1 | 1 | 0.08 | 98.0h |
+| [The Triad Exponents Explained #Shorts...](https://youtube.com/shorts/Oj9Nx56k4eM) | `general_breakthroughs` | **8** | 1 | 1 | 0.04 | 199.0h |
+| [ResNet Explained #Shorts...](https://youtube.com/shorts/LQ6e-28xVMI) | `general_breakthroughs` | **7** | 0 | 0 | 0.11 | 61.2h |
+| [CLIP Explained #Shorts...](https://youtube.com/shorts/jy8MpjRB9gA) | `general_breakthroughs` | **6** | 1 | 1 | 0.16 | 36.7h |
+| [The Online Softmax Breakthrough Explaine...](https://youtube.com/shorts/yxlwbyJsRQM) | `hardware_efficiency` | **6** | 1 | 1 | 0.09 | 63.5h |
+| [InstructGPT Explained #Shorts...](https://youtube.com/shorts/E3BB8tJcRnU) | `general_breakthroughs` | **6** | 1 | 1 | 0.08 | 71.1h |
+| [LoRA Explained #Shorts...](https://youtube.com/shorts/1sfxYsZxZLE) | `general_breakthroughs` | **6** | 1 | 1 | 0.04 | 145.1h |
+| [AlphaFold 2 Explained #Shorts...](https://youtube.com/shorts/KZFq7jE-1Bk) | `general_breakthroughs` | **6** | 0 | 1 | 0.04 | 147.2h |
+| [Tree of Thoughts Explained #Shorts...](https://youtube.com/shorts/5Dw892IXzvk) | `general_breakthroughs` | **5** | 0 | 0 | 0.08 | 61.2h |
+| [AlphaFold 2 Explained #Shorts...](https://youtube.com/shorts/p5fA-V86q98) | `general_breakthroughs` | **4** | 1 | 1 | 0.16 | 24.7h |
+| [DPO Explained #Shorts...](https://youtube.com/shorts/KEMQ21HZ1iY) | `general_breakthroughs` | **4** | 0 | 0 | 0.07 | 61.2h |
+| [Attention Is All You Need Explained #Sho...](https://youtube.com/shorts/DqZ12ibA_9c) | `hardware_efficiency` | **4** | 0 | 0 | 0.07 | 61.3h |
+| [InstructGPT Explained #Shorts...](https://youtube.com/shorts/gx_lp_I9YfQ) | `general_breakthroughs` | **3** | 1 | 1 | 0.01 | 200.3h |
+| [NeRF Explained #Shorts...](https://youtube.com/shorts/xYCi5XrEMJo) | `general_breakthroughs` | **0** | 0 | 1 | 0.0 | 1.2h |
+| [The Dense Model Revolution Explained #Sh...](https://youtube.com/shorts/YlNgqMl7MzY) | `general_breakthroughs` | **0** | 0 | 1 | 0.0 | 17.4h |
 
 ---
 
