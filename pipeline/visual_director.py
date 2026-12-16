@@ -959,6 +959,9 @@ class VisualDirector:
             b["kinetic_action"] = "blueprint_transform"
             print(f"   ✨ Beat {b_id}: Assigned Composable Visual Blueprint '{layout}' ({composition_params.get('title')})")
 
+        if not self._is_tech_news(spec):
+            self._apply_gallery_variety(beats, roles, history, topic)
+
         layouts = {}
         for i, b in enumerate(beats):
             bid = b.get("beat_id", i + 1)
@@ -973,6 +976,99 @@ class VisualDirector:
         }
         spec["script_driven_visuals"] = True
         return spec
+
+    # Layouts that carry this paper's own material (its figure, its code, its numbers) are
+    # never swapped for a gallery design.
+    PROTECTED_LAYOUTS = {"paper_figure", "paper_architecture_figure", "arxiv_figure", "official_figure",
+                         "chalkboard_code_block", "chalkboard_code", "code_block", "code_execution_trace",
+                         "syntax_code_block"} | NUMERIC_LAYOUTS
+    GALLERY_RECENT_VIDEOS = int(os.getenv("GALLERY_RECENT_VIDEOS", "4"))   # 4 uploads = one day
+    GALLERY_ACCENTS = ["#38BDF8", "#34D399", "#F59E0B", "#A78BFA", "#FB7185"]
+
+    def _apply_gallery_variety(self, beats, roles, history, topic) -> None:
+        """
+        Swap a beat's diagram for a design from the 100+ diagram gallery when the diagram
+        appeared in any of the last few videos, repeats within this video, or is the generic
+        pipeline fallback. GALLERY_MODE=off disables this; GALLERY_MODE=always swaps every
+        eligible beat.
+        """
+        mode = os.getenv("GALLERY_MODE", "auto").strip().lower()
+        if mode == "off":
+            return
+        try:
+            from manim_engine.primitives.diagram_gallery import GALLERY
+            from pipeline.gallery_picker import (_beat_text, gallery_blueprint, history_ages, keyword_score,
+                                                 pick_gallery_design)
+        except Exception as e:
+            print(f"⚠️ Diagram gallery unavailable ({e}); keeping built-in diagrams.")
+            return
+        recent = set()
+        for h in history[-self.GALLERY_RECENT_VIDEOS:]:
+            recent |= set((h.get("layouts") or {}).values())
+        design_age, family_age = history_ages(history)
+        layout_age = {}   # any layout -> videos since it was last used (1 = previous video)
+        for ago, h in enumerate(reversed(history), start=1):
+            for l in (h.get("layouts") or {}).values():
+                layout_age.setdefault(l, ago)
+        used_families = set()
+        seen_here = []
+        for b in beats:
+            bp = b.get("visual_blueprint") or {}
+            if isinstance(bp, dict) and bp.get("layout") in GALLERY:
+                used_families.add(GALLERY[bp["layout"]].family)
+
+        # Pass 1 (in beat order): which beats keep their diagram, which need a fresh one.
+        to_swap = []
+        for i, b in enumerate(beats):
+            bid = b.get("beat_id", i + 1)
+            if bid > 5:
+                continue
+            bp = b.get("visual_blueprint") if isinstance(b.get("visual_blueprint"), dict) else {}
+            layout = bp.get("layout") or b.get("motif_type")
+            if layout in self.PROTECTED_LAYOUTS or (layout in GALLERY and layout not in seen_here):
+                seen_here.append(layout)
+                continue
+            if layout in recent:
+                why = "recent videos used it"
+            elif layout in seen_here:
+                why = "repeat in this video"
+            elif not layout or layout not in BLUEPRINT_COMPOSITION_REGISTRY or layout == "pipeline_stages":
+                why = "generic fallback"
+            elif mode == "always":
+                why = "GALLERY_MODE=always"
+            else:
+                seen_here.append(layout)
+                continue
+            to_swap.append((b, bid, bp, layout, why))
+
+        # Pass 2: the beats with the clearest topic pick first, so a beat that is plainly about
+        # a feedback loop gets the loop picture even if an earlier beat also mentions feedback.
+        def clarity(item):
+            b = item[0]
+            return -max((keyword_score(d.keywords, _beat_text(b), focus=str(b.get("visual_focus") or "").lower())
+                         for d in GALLERY.values()), default=0.0)
+        for b, bid, bp, layout, why in sorted(to_swap, key=clarity):
+            role = roles.get(bid, "how_it_works")
+            key = pick_gallery_design(b, role, design_age, family_age, used_families, self._seed, bid)
+            # When every fitting gallery design was also seen lately, keep whichever picture
+            # was seen longer ago (unless the current one repeats inside this video).
+            current_ok = layout in BLUEPRINT_COMPOSITION_REGISTRY and layout != "pipeline_stages" and layout not in seen_here
+            if not key or (mode != "always" and current_ok and key in design_age
+                           and layout_age.get(layout, 10 ** 6) > design_age[key]):
+                seen_here.append(layout)
+                continue
+            title = trim_words(str(bp.get("title") or b.get("headline") or GALLERY[key].defaults[0]).upper(), 40)
+            sub = trim_words(str(b.get("visual_focus") or bp.get("sub") or GALLERY[key].describes), 70)
+            accent = self.GALLERY_ACCENTS[(self._seed + bid) % len(self.GALLERY_ACCENTS)]
+            new_bp = gallery_blueprint(key, b, title, sub, accent, topic)
+            b["visual_blueprint"] = new_bp
+            b["motif_type"] = "visual_composition"
+            b["motif_params"] = {"layout": key, "title": title, "sub": sub, "accent_color": accent,
+                                 **new_bp["params"]}
+            b["kinetic_action"] = "blueprint_transform"
+            used_families.add(GALLERY[key].family)
+            seen_here.append(key)
+            print(f"   🖼️ Beat {bid}: '{layout}' -> gallery design '{key}' ({why}; labels {new_bp['params']['labels']})")
 
     def _choose_figure_beat(self, beats, roles, paper_figures, history, proof_beat_id):
         """Pick the beat (and figure) where the paper's own figure fits best, by caption overlap."""

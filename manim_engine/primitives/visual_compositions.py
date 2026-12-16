@@ -1351,6 +1351,15 @@ def _register_extended_blueprints():
     except Exception:
         pass
 
+    # 4. Diagram gallery (100+ designs; picked by the visual director to avoid repeats)
+    try:
+        from manim_engine.primitives.diagram_gallery import gallery_registry
+        BLUEPRINT_COMPOSITION_REGISTRY.update(gallery_registry())
+    except ImportError:
+        pass  # diagram_gallery is mid-import; it registers itself when it finishes loading
+    except Exception as e:
+        print(f"⚠️ Diagram gallery not registered: {e}")
+
 
 def create_blueprint_composition(layout: str, params: Optional[Dict[str, Any]] = None) -> BaseBlueprintComposition:
     """
