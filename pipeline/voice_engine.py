@@ -218,7 +218,9 @@ class ElevenLabsVoiceProvider(BaseVoiceProvider):
         text: str,
         voice: Optional[str] = None,
         speed: Optional[float] = None,
-        language: str = "en"
+        language: str = "en",
+        previous_text: Optional[str] = None,
+        next_text: Optional[str] = None
     ) -> Tuple[np.ndarray, int, Dict[str, Any]]:
         if not self.api_key:
             raise VoiceAuthError("ELEVENLABS_API_KEY is not configured in environment or .env")
@@ -235,15 +237,24 @@ class ElevenLabsVoiceProvider(BaseVoiceProvider):
             "xi-api-key": self.api_key,
             "Content-Type": "application/json"
         }
+        # Lower stability + some style = more expressive, less "newsreader" delivery.
+        # previous_text / next_text let ElevenLabs keep intonation continuous across beats
+        # that are requested separately.
         payload = {
             "text": norm_text,
             "model_id": self.model_id,
             "voice_settings": {
-                "stability": 0.50,
-                "similarity_boost": 0.75,
+                "stability": float(os.getenv("ELEVENLABS_STABILITY", "0.38")),
+                "similarity_boost": float(os.getenv("ELEVENLABS_SIMILARITY", "0.75")),
+                "style": float(os.getenv("ELEVENLABS_STYLE", "0.30")),
+                "use_speaker_boost": True,
                 "speed": round(target_speed, 2)
             }
         }
+        if previous_text:
+            payload["previous_text"] = normalize_narration_text(previous_text, model_id=self.model_id, language=language)
+        if next_text:
+            payload["next_text"] = normalize_narration_text(next_text, model_id=self.model_id, language=language)
 
         try:
             resp = requests.post(url, headers=headers, json=payload, timeout=20.0)
@@ -526,10 +537,14 @@ class UnifiedVoiceRouter:
         voice: Optional[str] = None,
         speed: Optional[float] = None,
         language: str = "en",
-        provider: str = DEFAULT_TTS_PROVIDER
+        provider: str = DEFAULT_TTS_PROVIDER,
+        previous_text: Optional[str] = None,
+        next_text: Optional[str] = None
     ) -> Tuple[np.ndarray, int, Dict[str, Any]]:
         """
         Synthesizes a beat of speech.
+        previous_text / next_text (optional) are passed to ElevenLabs as context so separate
+        beat requests keep continuous intonation; other providers ignore them.
         1. Checks disk cache first. If hit, returns instantly (0 credits spent).
         2. Routes to appropriate provider (ElevenLabs for EN, Sarvam for HI).
         3. If primary provider fails or has no quota, falls back seamlessly to Kokoro.
@@ -564,13 +579,16 @@ class UnifiedVoiceRouter:
             active_speed = float(speed) if speed is not None else DEFAULT_SPEED
 
         # 1. Check Disk Cache
+        context_key = ""
+        if target_provider == "elevenlabs" and (previous_text or next_text):
+            context_key = "|ctx:" + hashlib.sha1(f"{previous_text or ''}||{next_text or ''}".encode("utf-8")).hexdigest()[:12]
         cache_key = self.cache.compute_key(
             provider=target_provider,
             model=resolved_model,
             voice=resolved_voice,
             speed=active_speed,
             target_sr=SAMPLE_RATE,
-            text=clean_text
+            text=clean_text + context_key
         )
 
         cached = self.cache.get(cache_key)
@@ -606,7 +624,9 @@ class UnifiedVoiceRouter:
                     text=clean_text,
                     voice=resolved_voice,
                     speed=active_speed,
-                    language=lang_norm
+                    language=lang_norm,
+                    previous_text=previous_text,
+                    next_text=next_text
                 )
                 quota_tracker.record_success("elevenlabs")
             elif target_provider == "sarvam":

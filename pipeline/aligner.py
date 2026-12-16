@@ -253,7 +253,9 @@ def generate_kinetic_sfx_cues(
             # 2. Focal Kinetic Action / Word Anchor Trigger: synchronized with spoken anchor word
             action_time = round(beat_start + 1.35, 3)
             # If anchor word exists in word timings, snap to it
-            anchor_word = b_spec.get("anchor_word") or b_spec.get("action_verb")
+            svo = b_spec.get("svo_action") if isinstance(b_spec.get("svo_action"), dict) else {}
+            anchor_word = (b_spec.get("anchor_word") or svo.get("anchor_word")
+                           or b_spec.get("action_verb") or svo.get("action_verb"))
             if anchor_word and word_timings:
                 for wt in word_timings:
                     cw = wt.get("clean_word", "")
@@ -327,13 +329,6 @@ def generate_kinetic_sfx_cues(
                 "volume": 0.44,
                 "reason": "brand_signature_sparkle"
             })
-            # Tactile click as URL / subscribe button slides up
-            raw_cues.append({
-                "timestamp": round(beat_start + 1.25, 3),
-                "sound_type": "click",
-                "volume": 0.26,
-                "reason": "subscribe_cta_click"
-            })
 
     # Sort cues by timestamp
     raw_cues.sort(key=lambda x: x["timestamp"])
@@ -350,4 +345,54 @@ def generate_kinetic_sfx_cues(
             continue
         filtered_cues.append(c)
 
+    if spec is not None:
+        filtered_cues = vary_sfx_cues(filtered_cues, spec)
     return filtered_cues
+
+
+# Per-video SFX palettes: the transition and accent sounds change from video to video
+# instead of the same whoosh-at-every-beat pattern.
+SFX_PALETTES = [
+    {"transition": "whoosh", "accent": "pop"},
+    {"transition": "pop", "accent": "glass_ping"},
+    {"transition": "click", "accent": "pop"},
+    {"transition": "whoosh", "accent": "glass_ping"},
+    {"transition": "glass_ping", "accent": "click"},
+]
+
+
+def vary_sfx_cues(cues: List[Dict[str, Any]], spec: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """
+    Make the SFX bed different per video and less regular within a video:
+      * transition sounds come from a per-video palette, and not every beat gets one
+        (the hook and the proof always do);
+      * volumes vary by +-15% and timing by +-15 ms so repeated sounds are not identical.
+    Deterministic for a given spec id.
+    """
+    import hashlib
+    seed = int(hashlib.sha1(str(spec.get("id") or spec.get("title") or "short").encode()).hexdigest()[:8], 16)
+    rng = np.random.default_rng(seed)
+    palette = SFX_PALETTES[seed % len(SFX_PALETTES)]
+    roles = {}
+    for i, b in enumerate(spec.get("beats", []) or [], start=1):
+        if isinstance(b, dict):
+            roles[b.get("beat_id", i)] = str(b.get("role") or "")
+    out: List[Dict[str, Any]] = []
+    for c in cues:
+        c = dict(c)
+        reason = str(c.get("reason", ""))
+        m = re.match(r"beat_(\d+)_transition_entrance", reason)
+        if m:
+            bid = int(m.group(1))
+            role = roles.get(bid, "")
+            keep = bid == 1 or role in ("hook", "proof") or rng.random() > 0.35
+            if not keep:
+                continue
+            c["sound_type"] = palette["transition"]
+        elif c.get("sound_type") in ("pop", "click") and "metric_counter" not in reason:
+            c["sound_type"] = palette["accent"]
+        c["volume"] = round(float(c.get("volume", 0.3)) * float(rng.uniform(0.85, 1.15)), 3)
+        c["timestamp"] = round(max(0.0, float(c["timestamp"]) + float(rng.uniform(-0.015, 0.015))), 3)
+        out.append(c)
+    out.sort(key=lambda x: x["timestamp"])
+    return out

@@ -52,11 +52,13 @@ def test_tech_news_beats_use_distinct_mechanism_blueprints():
 
     layouts = [beat["visual_blueprint"]["layout"] for beat in spec["beats"]]
 
+    # Beat 4 only becomes race bars when the release has verified numbers; this spec has
+    # none, so it gets a non-numeric before/after visual instead of bars with invented lengths.
     assert layouts == [
         "pipeline_stages",
         "comparison_side_by_side",
         "layer_stack",
-        "horizontal_race_bars",
+        "split_flow",
         "catalog_routing",
     ]
     assert len(layouts) == len(set(layouts))

@@ -1,0 +1,2054 @@
+diff --git a/manim_engine/choreography/builders.py b/manim_engine/choreography/builders.py
+index 8ad190f..d4f7dee 100644
+--- a/manim_engine/choreography/builders.py
++++ b/manim_engine/choreography/builders.py
+@@ -41,6 +41,11 @@ class BuildStep:
+ 
+ # ---------------------------------------------------------------- helpers
+ 
++def _own_method(obj: Any, name: str):
++    """Manim's Mobject.__getattr__ fabricates get_* getters for any name; accept real methods only."""
++    return getattr(obj, name) if callable(getattr(type(obj), name, None)) else None
++
++
+ def texts_in(mobjects: Sequence[Mobject]) -> List[str]:
+     """Label strings of all Text-like mobjects in the given families."""
+     out: List[str] = []
+@@ -143,7 +148,7 @@ def derive_default_steps(comp: Mobject, max_steps: int = 4) -> List[BuildStep]:
+ 
+ 
+ def get_build_steps(comp: Mobject, max_steps: int = 4) -> List[BuildStep]:
+-    custom = getattr(comp, "get_build_steps", None)
++    custom = _own_method(comp, "get_build_steps")
+     steps: List[BuildStep] = []
+     if callable(custom):
+         try:
+@@ -206,7 +211,7 @@ def _focus_target(comp: Mobject) -> Optional[Mobject]:
+ 
+ 
+ def focus_animation(comp: Mobject, run_time: float) -> Animation:
+-    custom = getattr(comp, "get_focus_animation", None)
++    custom = _own_method(comp, "get_focus_animation")
+     if callable(custom):
+         try:
+             return custom(run_time=run_time)
+@@ -214,7 +219,7 @@ def focus_animation(comp: Mobject, run_time: float) -> Animation:
+             print(f"⚠️ get_focus_animation failed for {type(comp).__name__}: {e}")
+ 
+     # LLM-written bespoke visuals define their own "kinetic" action for the anchor word.
+-    if getattr(comp, "content_group", None) is None and callable(getattr(comp, "get_kinetic_animation", None)):
++    if getattr(comp, "content_group", None) is None and _own_method(comp, "get_kinetic_animation") is not None:
+         try:
+             return comp.get_kinetic_animation(run_time=run_time)
+         except Exception as e:
+diff --git a/manim_engine/primitives/typography.py b/manim_engine/primitives/typography.py
+index 40e07f8..62a1e57 100644
+--- a/manim_engine/primitives/typography.py
++++ b/manim_engine/primitives/typography.py
+@@ -22,6 +22,7 @@ def word_safe_truncate(text: str, max_chars: int) -> str:
+         return value
+     clipped = value[: max_chars + 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
+     return (clipped or value[:max_chars].rstrip()) + "…"
++from manim_engine.primitives.text_utils import trim_words  # noqa: F401 (re-export)
+ 
+ 
+ class CleanText(Text):
+diff --git a/manim_engine/primitives/visual_compositions.py b/manim_engine/primitives/visual_compositions.py
+index e8efaca..6f9f594 100644
+--- a/manim_engine/primitives/visual_compositions.py
++++ b/manim_engine/primitives/visual_compositions.py
+@@ -28,7 +28,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+ sys.path.append(str(PROJECT_ROOT))
+ 
+ from pipeline.config import FONT_HELVETICA
+-from manim_engine.primitives.typography import CleanText, word_safe_truncate
++from manim_engine.primitives.typography import CleanText, word_safe_truncate, trim_words
+ from manim_engine.primitives.isometric import create_isometric_slab, create_isometric_layer_stack
+ 
+ # Standard 3b1b Palette
+@@ -57,29 +57,31 @@ class BaseBlueprintComposition(Group):
+         super().__init__(**mobject_kwargs)
+         self.accent_color = accent_color
+ 
+-        # Clean top titles formatted for 9:16 mobile canvas
++        # Clean top titles formatted for 9:16 mobile canvas (word-boundary trimmed, readable on phones)
+         self.title = CleanText(
+             word_safe_truncate(title.upper(), 48),
+             font=FONT_HELVETICA,
+-            font_size=16,
++            font_size=20,
+             color=accent_color,
+             weight=BOLD
+         ).move_to([0, 5.3, 0])
+-        if self.title.width > 7.2:
+-            self.title.scale_to_fit_width(7.2)
++        if self.title.width > 7.4:
++            self.title.scale_to_fit_width(7.4)
+ 
+         self.sub = CleanText(
+             word_safe_truncate(sub, 80),
+             font=FONT_HELVETICA,
+-            font_size=11,
++            font_size=13,
+             color=COLOR_SLATE,
+             weight=NORMAL
+         ).next_to(self.title, DOWN, buff=0.15)
+-        if self.sub.width > 7.2:
+-            self.sub.scale_to_fit_width(7.2)
++        if self.sub.width > 7.4:
++            self.sub.scale_to_fit_width(7.4)
+ 
+         self.content_group = Group()
+         self.kinetic_elements = Group()
++        # Element outlined on the anchor word by the word-synced choreography (optional)
++        self.focus_target = None
+ 
+     def get_entrance_animation(self, run_time: float = 1.0) -> Animation:
+         """Returns the entrance animation for this composition. Defaults to FadeIn."""
+@@ -95,6 +97,151 @@ class BaseBlueprintComposition(Group):
+         """Returns subtle continuous micro-motion during voiceover speech."""
+         return self.content_group.animate(rate_func=there_and_back, run_time=run_time).scale(1.015)
+ 
++    # ------------------------------------------------------------ living-diagram motion
++    # Used by the word-synced timeline between cues, so a finished diagram keeps "working"
++    # (data flowing along its arrows, attention touring its parts) instead of sitting still
++    # for 5-8 seconds. Subclasses with bespoke motion define start_continuous_motion; the
++    # scene then uses that and skips this generic layer.
++
++    LIVE_PACKET_SPEED = 1.7      # world units per second
++    LIVE_LONG_CONNECTOR = 0.6    # shorter arrows are chained into one route through the nodes
++    LIVE_MAX_ROUTES = 6
++    LIVE_CURSOR_PERIOD = 1.8     # seconds per cursor stop
++    LIVE_CURSOR_MOVE = 0.45      # fraction of the period spent moving
++
++    def _live_connectors(self, visible) -> list:
++        found = []
++        for m in self.content_group.get_family():
++            if not isinstance(m, (Line, Arc, CubicBezier)) or isinstance(m, NumberLine):
++                continue
++            if visible is not None and m not in visible:
++                continue
++            try:
++                if m.get_stroke_opacity() < 0.3:
++                    continue
++                length = float(m.get_arc_length())
++            except Exception:
++                continue
++            if length >= 0.2:
++                found.append((m, length))
++        return found
++
++    def _live_routes(self, visible) -> list:
++        """(key, path, length) for each packet route among the visible connectors."""
++        conns = self._live_connectors(visible)
++        routes = [(f"conn{id(c)}", c, n) for c, n in conns if n >= self.LIVE_LONG_CONNECTOR]
++        short = [c for c, n in conns if n < self.LIVE_LONG_CONNECTOR]
++        if len(short) >= 2:
++            pts = []
++            for c in short:
++                pts += [np.array(c.get_start()), np.array(c.get_end())]
++            path = VMobject().set_points_as_corners(pts)
++            length = float(sum(np.linalg.norm(b - a) for a, b in zip(pts, pts[1:])))
++            routes.append(("chain" + "-".join(str(id(c)) for c in short), path, length))
++        return routes[: self.LIVE_MAX_ROUTES]
++
++    def _live_cursor_targets(self, visible) -> list:
++        def usable(m):
++            if isinstance(m, (Line, Arc, CubicBezier)) or getattr(m, "text", None):
++                return False
++            if visible is not None and not any(f in visible for f in m.get_family()):
++                return False
++            return 0.5 <= m.width <= 6.6 and 0.25 <= m.height <= 4.5
++
++        for pool in (self.kinetic_elements.submobjects, self.content_group.submobjects):
++            targets = [m for m in pool if usable(m)]
++            if len(targets) == 1 and len(targets[0].submobjects) >= 2:
++                targets = [m for m in targets[0].submobjects if usable(m)]
++            if len(targets) >= 2:
++                return targets[:8]
++        return []
++
++    def start_live_motion(self, visible=None) -> Group:
++        """Create motion for the parts that are visible now; returns new mobjects to add."""
++        if not hasattr(self, "_live_packets"):
++            self._live_packets, self._live_cursor = {}, None
++        new = Group()
++        accent = self.accent_color or COLOR_CYAN
++
++        for i, (key, path, length) in enumerate(self._live_routes(visible)):
++            if key in self._live_packets:
++                continue
++            # A longer chain replaces the shorter chain it grew from.
++            for old_key in [k for k in self._live_packets if k.startswith("chain") and key.startswith("chain")]:
++                for p in self._live_packets.pop(old_key):
++                    p.clear_updaters()
++                    p.set_opacity(0)
++            try:
++                color = path.get_stroke_color() if key.startswith("conn") else accent
++            except Exception:
++                color = accent
++            packets = []
++            for j in range(2 if key.startswith("chain") else 1):
++                packet = VGroup(
++                    Dot(radius=0.14, color=color, fill_opacity=0.32, stroke_width=0),
++                    Dot(radius=0.06, color=WHITE, fill_opacity=1.0, stroke_width=0),
++                )
++                packet.set_z_index(20)
++                state = {"a": (0.37 * i + 0.5 * j) % 1.0, "rate": self.LIVE_PACKET_SPEED / max(length, 0.1)}
++
++                def _follow(mob, dt, c=path, st=state):
++                    st["a"] = (st["a"] + st["rate"] * dt) % 1.0
++                    mob.move_to(c.point_from_proportion(st["a"]))
++                    fade = float(np.clip(np.sin(np.pi * st["a"]) * 3.0, 0.0, 1.0))
++                    mob[0].set_fill(opacity=0.32 * fade)
++                    mob[1].set_fill(opacity=fade)
++
++                _follow(packet, 0.0)
++                packet.add_updater(_follow)
++                packets.append(packet)
++                new.add(packet)
++            self._live_packets[key] = packets
++
++        # Diagrams without arrows (bars, grids, stacks, code): a soft focus cursor tours the parts.
++        if not self._live_packets:
++            targets = self._live_cursor_targets(visible)
++            if self._live_cursor is not None:
++                if len(targets) >= 2:
++                    self._live_cursor.live_state["targets"] = targets
++            elif len(targets) >= 2:
++                cursor = RoundedRectangle(corner_radius=0.12, width=1, height=1,
++                                          stroke_color=accent, stroke_width=3.0, fill_opacity=0.0)
++                cursor.set_z_index(20)
++                cursor.live_state = {"t": 0.0, "targets": targets}
++                period, move = self.LIVE_CURSOR_PERIOD, self.LIVE_CURSOR_MOVE
++
++                def _box(m):
++                    return np.array(m.get_center()), m.width + 0.3, m.height + 0.25
++
++                def _tour(mob, dt):
++                    st = mob.live_state
++                    st["t"] += dt
++                    tg = st["targets"]
++                    k = int(st["t"] // period)
++                    phase = (st["t"] % period) / period
++                    c1, w1, h1 = _box(tg[k % len(tg)])
++                    if phase < move and k > 0:
++                        c0, w0, h0 = _box(tg[(k - 1) % len(tg)])
++                        a = smooth(phase / move)
++                        c1, w1, h1 = c0 + (c1 - c0) * a, w0 + (w1 - w0) * a, h0 + (h1 - h0) * a
++                    mob.stretch_to_fit_width(max(w1, 0.2))
++                    mob.stretch_to_fit_height(max(h1, 0.2))
++                    mob.move_to(c1)
++
++                _tour(cursor, 0.0)
++                cursor.add_updater(_tour)
++                self._live_cursor = cursor
++                new.add(cursor)
++        return new
++
++    def stop_live_motion(self):
++        for packets in getattr(self, "_live_packets", {}).values():
++            for p in packets:
++                p.clear_updaters()
++        if getattr(self, "_live_cursor", None) is not None:
++            self._live_cursor.clear_updaters()
++        self._live_packets, self._live_cursor = {}, None
++
+ 
+ class BlueprintSplitFlow(BaseBlueprintComposition):
+     """
+@@ -117,7 +264,7 @@ class BlueprintSplitFlow(BaseBlueprintComposition):
+ 
+         # 1. Top Input Node
+         in_box = RoundedRectangle(corner_radius=0.12, width=4.8, height=0.9, color=COLOR_DARK_SLATE, fill_color=COLOR_PANEL_BG, fill_opacity=0.95, stroke_width=2.5).move_to([0, 3.4, 0])
+-        in_txt = CleanText(input_label[:28].upper(), font=FONT_HELVETICA, font_size=12, color=COLOR_WHITE, weight=BOLD).move_to(in_box)
++        in_txt = CleanText(trim_words(input_label, 28).upper(), font=FONT_HELVETICA, font_size=12, color=COLOR_WHITE, weight=BOLD).move_to(in_box)
+         in_node = VGroup(in_box, in_txt)
+ 
+         # 2. Central Splitter / Router Gate
+@@ -125,15 +272,15 @@ class BlueprintSplitFlow(BaseBlueprintComposition):
+             [-1.4, 1.4, 0], [0, 2.1, 0], [1.4, 1.4, 0], [0, 0.7, 0],
+             color=self.accent_color, fill_color="#0F172A", fill_opacity=0.95, stroke_width=3.0
+         )
+-        router_txt = CleanText(router_label[:20].upper(), font=FONT_HELVETICA, font_size=11, color=self.accent_color, weight=BOLD).move_to(router_diamond)
++        router_txt = CleanText(trim_words(router_label, 20).upper(), font=FONT_HELVETICA, font_size=11, color=self.accent_color, weight=BOLD).move_to(router_diamond)
+         router_node = VGroup(router_diamond, router_txt)
+ 
+         in_arrow = Arrow(start=in_box.get_bottom(), end=router_diamond.get_top(), color=COLOR_WHITE, buff=0.1, stroke_width=4.0)
+ 
+         # 3. Branch A (Left)
+         branch_a_box = RoundedRectangle(corner_radius=0.14, width=3.3, height=2.2, color=branch_a_color, fill_color=COLOR_PANEL_BG, fill_opacity=0.95, stroke_width=3.0).move_to([-1.9, -1.2, 0])
+-        a_title = CleanText(branch_a_label[:22].upper(), font=FONT_HELVETICA, font_size=12, color=branch_a_color, weight=BOLD).move_to(branch_a_box.get_top() + DOWN * 0.4)
+-        a_sub = CleanText(branch_a_sub[:28], font=FONT_HELVETICA, font_size=10, color=COLOR_SLATE).next_to(a_title, DOWN, buff=0.15)
++        a_title = CleanText(trim_words(branch_a_label, 22).upper(), font=FONT_HELVETICA, font_size=12, color=branch_a_color, weight=BOLD).move_to(branch_a_box.get_top() + DOWN * 0.4)
++        a_sub = CleanText(trim_words(branch_a_sub, 28), font=FONT_HELVETICA, font_size=10, color=COLOR_SLATE).next_to(a_title, DOWN, buff=0.15) if str(branch_a_sub).strip() else VGroup()
+         # Visual wave / grid inside branch A
+         a_sample_axes = Axes(x_range=[0, 3, 1], y_range=[-1, 1, 1], x_length=2.5, y_length=0.7, axis_config={"color": branch_a_color, "stroke_width": 1.0}).move_to(branch_a_box.get_bottom() + UP * 0.55)
+         a_wave = a_sample_axes.plot(lambda x: np.sin(2 * PI * x), color=branch_a_color, stroke_width=3.5)
+@@ -141,8 +288,8 @@ class BlueprintSplitFlow(BaseBlueprintComposition):
+ 
+         # 4. Branch B (Right)
+         branch_b_box = RoundedRectangle(corner_radius=0.14, width=3.3, height=2.2, color=branch_b_color, fill_color=COLOR_PANEL_BG, fill_opacity=0.95, stroke_width=3.0).move_to([1.9, -1.2, 0])
+-        b_title = CleanText(branch_b_label[:22].upper(), font=FONT_HELVETICA, font_size=12, color=branch_b_color, weight=BOLD).move_to(branch_b_box.get_top() + DOWN * 0.4)
+-        b_sub = CleanText(branch_b_sub[:28], font=FONT_HELVETICA, font_size=10, color=COLOR_SLATE).next_to(b_title, DOWN, buff=0.15)
++        b_title = CleanText(trim_words(branch_b_label, 22).upper(), font=FONT_HELVETICA, font_size=12, color=branch_b_color, weight=BOLD).move_to(branch_b_box.get_top() + DOWN * 0.4)
++        b_sub = CleanText(trim_words(branch_b_sub, 28), font=FONT_HELVETICA, font_size=10, color=COLOR_SLATE).next_to(b_title, DOWN, buff=0.15) if str(branch_b_sub).strip() else VGroup()
+         # Visual discrete steps inside branch B
+         b_steps = VGroup(*[
+             Rectangle(width=0.6, height=0.25 + 0.18 * i, color=branch_b_color, fill_color=branch_b_color, fill_opacity=0.8, stroke_width=1.5).move_to(branch_b_box.get_bottom() + UP * (0.35 + 0.1 * i) + LEFT * (0.8 - 0.7 * i))
+@@ -158,11 +305,24 @@ class BlueprintSplitFlow(BaseBlueprintComposition):
+         self.router_node = router_node
+         self.branch_a_group = branch_a_group
+         self.branch_b_group = branch_b_group
++        self.in_arrow = in_arrow
++        self.arrow_a = arrow_a
++        self.arrow_b = arrow_b
++        self.focus_target = router_node
+ 
+         self.content_group.add(in_node, in_arrow, router_node, arrow_a, arrow_b, branch_a_group, branch_b_group)
+         self.kinetic_elements.add(router_node, arrow_a, arrow_b)
+         self.add(self.title, self.sub, self.content_group)
+ 
++    def get_build_steps(self):
++        """Input -> router -> branch A -> branch B, each revealed as the narration reaches it."""
++        return [
++            [self.in_node],
++            [self.in_arrow, self.router_node],
++            [self.arrow_a, self.branch_a_group],
++            [self.arrow_b, self.branch_b_group],
++        ]
++
+ 
+ class BlueprintPipelineStages(BaseBlueprintComposition):
+     """
+@@ -171,12 +331,12 @@ class BlueprintPipelineStages(BaseBlueprintComposition):
+     """
+     def __init__(
+         self,
+-        stage_1_label: str = "RAW OBSERVATION",
+-        stage_1_sub: str = "Noisy high-dimensional inputs",
+-        stage_2_label: str = "TRANSFORMATION ENGINE",
+-        stage_2_sub: str = "Linear coordinate projection",
+-        stage_3_label: str = "CLEAN RECONSTRUCTION",
+-        stage_3_sub: str = "Zero-loss structured output",
++        stage_1_label: str = "INPUT",
++        stage_1_sub: str = "",
++        stage_2_label: str = "PROCESS",
++        stage_2_sub: str = "",
++        stage_3_label: str = "OUTPUT",
++        stage_3_sub: str = "",
+         accent_color: str = COLOR_CYAN,
+         **kwargs
+     ):
+@@ -211,8 +371,12 @@ class BlueprintPipelineStages(BaseBlueprintComposition):
+             ).move_to(box.get_left() + RIGHT * 0.9)
+             badge_txt = CleanText(f"STEP {idx+1}", font=FONT_HELVETICA, font_size=10, color=col, weight=BOLD).move_to(badge)
+ 
+-            t = CleanText(lbl[:26].upper(), font=FONT_HELVETICA, font_size=13, color=col, weight=BOLD).next_to(badge, RIGHT, buff=0.3)
+-            s = CleanText(sub_lbl[:45], font=FONT_HELVETICA, font_size=10, color=COLOR_SLATE).next_to(t, DOWN, buff=0.1, aligned_edge=LEFT)
++            t = CleanText(trim_words(lbl, 26).upper(), font=FONT_HELVETICA, font_size=13, color=col, weight=BOLD).next_to(badge, RIGHT, buff=0.3)
++            if str(sub_lbl).strip():
++                s = CleanText(trim_words(sub_lbl, 45), font=FONT_HELVETICA, font_size=10, color=COLOR_SLATE).next_to(t, DOWN, buff=0.1, aligned_edge=LEFT)
++            else:
++                t.move_to([t.get_center()[0], box.get_center()[1], 0])
++                s = VGroup()
+ 
+             grp = VGroup(box, badge, badge_txt, t, s)
+             stage_groups.append(grp)
+@@ -229,11 +393,20 @@ class BlueprintPipelineStages(BaseBlueprintComposition):
+ 
+         self.arrow_1 = arrow_1
+         self.arrow_2 = arrow_2
++        self.focus_target = stage_groups[1]
+ 
+         self.content_group.add(arrow_1, arrow_2)
+         self.kinetic_elements.add(stage_groups[1], arrow_1, arrow_2)
+         self.add(self.title, self.sub, self.content_group)
+ 
++    def get_build_steps(self):
++        """Stage 1 -> arrow + stage 2 -> arrow + stage 3."""
++        return [
++            [self.stage_groups[0]],
++            [self.arrow_1, self.stage_groups[1]],
++            [self.arrow_2, self.stage_groups[2]],
++        ]
++
+     def get_kinetic_animation(self, run_time: float = 1.5) -> Animation:
+         """Sequential packet flow across pipeline stages with glowing flash highlights."""
+         anim1 = self.arrow_1.animate(rate_func=there_and_back, run_time=run_time * 0.45).set_stroke(color=COLOR_CYAN, width=6.0)
+@@ -268,7 +441,7 @@ class BlueprintGridMemory(BaseBlueprintComposition):
+             stroke_width=2.0
+         ).move_to([0, 0.4, 0])
+ 
+-        header = CleanText(grid_title[:28].upper(), font=FONT_HELVETICA, font_size=12, color=accent_color, weight=BOLD).move_to(chassis.get_top() + DOWN * 0.4)
++        header = CleanText(trim_words(grid_title, 28).upper(), font=FONT_HELVETICA, font_size=12, color=accent_color, weight=BOLD).move_to(chassis.get_top() + DOWN * 0.4)
+ 
+         # 4x4 coordinate cell matrix
+         cells = VGroup()
+@@ -297,10 +470,10 @@ class BlueprintGridMemory(BaseBlueprintComposition):
+ 
+         # Bottom query hit badge cleanly separated below row 4
+         hit_badge = RoundedRectangle(corner_radius=0.1, width=3.3, height=0.5, color=COLOR_MINT, fill_color="#064E3B", fill_opacity=0.9, stroke_width=1.8).move_to([-1.65, chassis.get_bottom()[1] + 0.45, 0])
+-        hit_txt = CleanText(active_cell_label[:24], font=FONT_HELVETICA, font_size=9, color=COLOR_MINT, weight=BOLD).move_to(hit_badge)
++        hit_txt = CleanText(trim_words(active_cell_label, 24), font=FONT_HELVETICA, font_size=9, color=COLOR_MINT, weight=BOLD).move_to(hit_badge)
+ 
+         eff_badge = RoundedRectangle(corner_radius=0.1, width=3.1, height=0.5, color=COLOR_AMBER, fill_color="#451A03", fill_opacity=0.9, stroke_width=1.8).move_to([1.65, chassis.get_bottom()[1] + 0.45, 0])
+-        eff_txt = CleanText(efficiency_label[:20], font=FONT_HELVETICA, font_size=9, color=COLOR_AMBER, weight=BOLD).move_to(eff_badge)
++        eff_txt = CleanText(trim_words(efficiency_label, 20), font=FONT_HELVETICA, font_size=9, color=COLOR_AMBER, weight=BOLD).move_to(eff_badge)
+ 
+         badge_group = VGroup(hit_badge, hit_txt, eff_badge, eff_txt)
+ 
+@@ -308,11 +481,23 @@ class BlueprintGridMemory(BaseBlueprintComposition):
+         self.hit_cell = hit_cell
+         self.active_cell = hit_cell
+         self.badge_group = badge_group
++        self.chassis = chassis
++        self.grid_header = header
++        self.focus_target = hit_cell
+ 
+         self.content_group.add(chassis, header, cells, badge_group)
+         self.kinetic_elements.add(hit_cell, badge_group)
+         self.add(self.title, self.sub, self.content_group)
+ 
++    def get_build_steps(self):
++        """Empty memory -> cells fill row by row -> hit / efficiency badges."""
++        return [
++            [self.chassis, self.grid_header],
++            {"mobjects": [self.cells],
++             "animate": lambda rt: LaggedStart(*[FadeIn(c, scale=0.85) for c in self.cells], lag_ratio=0.06, run_time=rt)},
++            [self.badge_group],
++        ]
++
+     def get_kinetic_animation(self, run_time: float = 1.5) -> Animation:
+         """Matrix cell laser flash and query hit activation."""
+         if self.hit_cell:
+@@ -341,7 +526,7 @@ class BlueprintProjectionRays(BaseBlueprintComposition):
+         # 1. Top Camera Icon
+         cam_body = RoundedRectangle(corner_radius=0.1, width=2.4, height=0.9, color=COLOR_WHITE, fill_color=COLOR_PANEL_BG, fill_opacity=0.95, stroke_width=2.5).move_to([0, 3.2, 0])
+         cam_lens = Polygon([0.4, 2.9, 0], [0.9, 2.5, 0], [-0.9, 2.5, 0], [-0.4, 2.9, 0], color=COLOR_WHITE, fill_color=COLOR_WHITE, fill_opacity=0.3, stroke_width=2.0)
+-        cam_txt = CleanText(camera_label[:20].upper(), font=FONT_HELVETICA, font_size=10, color=COLOR_WHITE, weight=BOLD).move_to(cam_body)
++        cam_txt = CleanText(trim_words(camera_label, 20).upper(), font=FONT_HELVETICA, font_size=10, color=COLOR_WHITE, weight=BOLD).move_to(cam_body)
+         cam_group = VGroup(cam_body, cam_lens, cam_txt)
+ 
+         # 2. Middle Focal Plane (Tilted perspective rectangle)
+@@ -349,7 +534,7 @@ class BlueprintProjectionRays(BaseBlueprintComposition):
+             [-2.8, 1.0, 0], [2.8, 1.0, 0], [2.2, 0.2, 0], [-2.2, 0.2, 0],
+             color=accent_color, fill_color=accent_color, fill_opacity=0.2, stroke_width=2.5
+         )
+-        focal_txt = CleanText(focal_plane_label[:30].upper(), font=FONT_HELVETICA, font_size=9, color=accent_color, weight=BOLD).move_to(focal_plane)
++        focal_txt = CleanText(trim_words(focal_plane_label, 30).upper(), font=FONT_HELVETICA, font_size=9, color=accent_color, weight=BOLD).move_to(focal_plane)
+         plane_group = VGroup(focal_plane, focal_txt)
+ 
+         # 3. Ray lines projecting from lens through focal plane to ground points
+@@ -364,13 +549,37 @@ class BlueprintProjectionRays(BaseBlueprintComposition):
+         pt_right = Dot(point=[2.0, -1.8, 0], radius=0.18, color=COLOR_AMBER)
+ 
+         target_banner = RoundedRectangle(corner_radius=0.12, width=5.8, height=0.65, color=COLOR_CYAN, fill_color="#0F172A", fill_opacity=0.92, stroke_width=2.0).move_to([0, -2.7, 0])
+-        target_txt = CleanText(target_label[:32].upper(), font=FONT_HELVETICA, font_size=11, color=COLOR_CYAN, weight=BOLD).move_to(target_banner)
++        target_txt = CleanText(trim_words(target_label, 32).upper(), font=FONT_HELVETICA, font_size=11, color=COLOR_CYAN, weight=BOLD).move_to(target_banner)
+         target_group = VGroup(pt_left, pt_center, pt_right, target_banner, target_txt)
+ 
++        self.cam_group = cam_group
++        self.plane_group = plane_group
++        self.rays_group = rays_group
++        self.target_group = target_group
++        self.focus_target = pt_center
++
+         self.content_group.add(cam_group, plane_group, rays_group, target_group)
+         self.kinetic_elements.add(rays_group, pt_center)
+         self.add(self.title, self.sub, self.content_group)
+ 
++    def get_build_steps(self):
++        """Camera -> rays cast -> projection plane -> landing points."""
++        return [
++            [self.cam_group],
++            {"mobjects": [self.rays_group],
++             "animate": lambda rt: LaggedStart(*[Create(r) for r in self.rays_group], lag_ratio=0.25, run_time=rt)},
++            [self.plane_group],
++            [self.target_group],
++        ]
++
++    def get_focus_animation(self, run_time: float = 1.0):
++        flashes = [ShowPassingFlash(r.copy().set_stroke(color=YELLOW, width=7), time_width=0.5) for r in self.rays_group]
++        return AnimationGroup(
++            AnimationGroup(*flashes),
++            Circumscribe(self.target_group, color=self.accent_color, time_width=0.6),
++            run_time=run_time,
++        )
++
+ 
+ class BlueprintBarrierSeparation(BaseBlueprintComposition):
+     """
+@@ -389,7 +598,7 @@ class BlueprintBarrierSeparation(BaseBlueprintComposition):
+ 
+         # Left Conduit (Stream A)
+         tube_a = RoundedRectangle(corner_radius=0.16, width=2.6, height=5.2, color=COLOR_CYAN, fill_color=COLOR_PANEL_BG, fill_opacity=0.92, stroke_width=2.5).move_to([-2.1, 0.4, 0])
+-        lbl_a = CleanText(stream_a_label[:20].upper(), font=FONT_HELVETICA, font_size=10, color=COLOR_CYAN, weight=BOLD).move_to(tube_a.get_top() + DOWN * 0.4)
++        lbl_a = CleanText(trim_words(stream_a_label, 20).upper(), font=FONT_HELVETICA, font_size=10, color=COLOR_CYAN, weight=BOLD).move_to(tube_a.get_top() + DOWN * 0.4)
+         arrows_a = VGroup(*[
+             Arrow(start=[-2.1, 1.6 - 1.2 * i, 0], end=[-2.1, 0.8 - 1.2 * i, 0], color=COLOR_CYAN, stroke_width=3.5, buff=0)
+             for i in range(3)
+@@ -398,7 +607,7 @@ class BlueprintBarrierSeparation(BaseBlueprintComposition):
+ 
+         # Right Conduit (Stream B)
+         tube_b = RoundedRectangle(corner_radius=0.16, width=2.6, height=5.2, color=COLOR_AMBER, fill_color=COLOR_PANEL_BG, fill_opacity=0.92, stroke_width=2.5).move_to([2.1, 0.4, 0])
+-        lbl_b = CleanText(stream_b_label[:20].upper(), font=FONT_HELVETICA, font_size=10, color=COLOR_AMBER, weight=BOLD).move_to(tube_b.get_top() + DOWN * 0.4)
++        lbl_b = CleanText(trim_words(stream_b_label, 20).upper(), font=FONT_HELVETICA, font_size=10, color=COLOR_AMBER, weight=BOLD).move_to(tube_b.get_top() + DOWN * 0.4)
+         arrows_b = VGroup(*[
+             Arrow(start=[2.1, 1.6 - 1.2 * i, 0], end=[2.1, 0.8 - 1.2 * i, 0], color=COLOR_AMBER, stroke_width=3.5, buff=0)
+             for i in range(3)
+@@ -413,13 +622,39 @@ class BlueprintBarrierSeparation(BaseBlueprintComposition):
+             for i in range(8)
+         ])
+         barrier_badge = RoundedRectangle(corner_radius=0.1, width=4.6, height=0.6, color=COLOR_CORAL, fill_color="#450A0A", fill_opacity=0.95, stroke_width=2.0).move_to([0, -1.6, 0])
+-        barrier_txt = CleanText(barrier_label[:26].upper(), font=FONT_HELVETICA, font_size=10, color=COLOR_CORAL, weight=BOLD).move_to(barrier_badge)
++        barrier_txt = CleanText(trim_words(barrier_label, 26).upper(), font=FONT_HELVETICA, font_size=10, color=COLOR_CORAL, weight=BOLD).move_to(barrier_badge)
+         barrier_group = VGroup(barrier_wall, hatches, barrier_badge, barrier_txt)
+ 
++        self.group_a = group_a
++        self.group_b = group_b
++        self.barrier_group = barrier_group
++        self.arrows_a = arrows_a
++        self.arrows_b = arrows_b
++        self.focus_target = barrier_group
++
+         self.content_group.add(group_a, group_b, barrier_group)
+         self.kinetic_elements.add(barrier_group)
+         self.add(self.title, self.sub, self.content_group)
+ 
++    def get_build_steps(self):
++        """Stream A -> stream B -> the barrier slams down between them."""
++        return [
++            [self.group_a],
++            [self.group_b],
++            {"mobjects": [self.barrier_group],
++             "animate": lambda rt: AnimationGroup(
++                 GrowFromEdge(self.barrier_group[0], UP), FadeIn(self.barrier_group[1:]), run_time=rt)},
++        ]
++
++    def get_focus_animation(self, run_time: float = 1.0):
++        flows = [ShowPassingFlash(a.copy().set_stroke(color=YELLOW, width=7), time_width=0.6)
++                 for a in list(self.arrows_a) + list(self.arrows_b)]
++        return AnimationGroup(
++            LaggedStart(*flows, lag_ratio=0.1),
++            Circumscribe(self.barrier_group, color=COLOR_CORAL, time_width=0.6),
++            run_time=run_time,
++        )
++
+ 
+ class BlueprintTreeHierarchy(BaseBlueprintComposition):
+     """
+@@ -431,6 +666,10 @@ class BlueprintTreeHierarchy(BaseBlueprintComposition):
+         root_label: str = "DECISION QUERY",
+         optimal_label: str = "HIGH-CONFIDENCE PATH",
+         pruned_label: str = "PRUNED BRANCH",
++        left_node_label: str = "DEAD END",
++        right_node_label: str = "EXPLORE",
++        leaf_label: str = "PRUNE",
++        optimal_sub: str = "",
+         accent_color: str = COLOR_MINT,
+         **kwargs
+     ):
+@@ -438,41 +677,73 @@ class BlueprintTreeHierarchy(BaseBlueprintComposition):
+ 
+         # Root Node
+         root_box = RoundedRectangle(corner_radius=0.12, width=3.8, height=0.85, color=COLOR_WHITE, fill_color=COLOR_PANEL_BG, fill_opacity=0.95, stroke_width=2.5).move_to([0, 3.2, 0])
+-        root_txt = CleanText(root_label[:22].upper(), font=FONT_HELVETICA, font_size=11, color=COLOR_WHITE, weight=BOLD).move_to(root_box)
++        root_txt = CleanText(trim_words(root_label, 22).upper(), font=FONT_HELVETICA, font_size=11, color=COLOR_WHITE, weight=BOLD).move_to(root_box)
+         root_grp = VGroup(root_box, root_txt)
+ 
+         # Level 1 Nodes
+         node_left = Circle(radius=0.55, color=COLOR_CORAL, fill_color="#450A0A", fill_opacity=0.8, stroke_width=2.5).move_to([-2.1, 1.4, 0])
+-        txt_l = CleanText("FAIL", font=FONT_HELVETICA, font_size=9, color=COLOR_CORAL, weight=BOLD).move_to(node_left)
++        txt_l = CleanText(trim_words(left_node_label, 10).upper(), font=FONT_HELVETICA, font_size=9, color=COLOR_CORAL, weight=BOLD, max_width=0.95).move_to(node_left)
+         edge_l = Line(start=root_box.get_bottom(), end=node_left.get_top(), color=COLOR_CORAL, stroke_width=2.5)
+ 
+         node_right = Circle(radius=0.6, color=accent_color, fill_color="#064E3B", fill_opacity=0.9, stroke_width=3.5).move_to([2.1, 1.4, 0])
+-        txt_r = CleanText("EXPLORE", font=FONT_HELVETICA, font_size=9, color=accent_color, weight=BOLD).move_to(node_right)
++        txt_r = CleanText(trim_words(right_node_label, 10).upper(), font=FONT_HELVETICA, font_size=9, color=accent_color, weight=BOLD, max_width=1.05).move_to(node_right)
+         edge_r = Line(start=root_box.get_bottom(), end=node_right.get_top(), color=accent_color, stroke_width=4.0)
+ 
+         # Level 2 Nodes (from right node)
+         leaf_1 = Circle(radius=0.45, color=COLOR_SLATE, fill_color="#1E293B", fill_opacity=0.8, stroke_width=2.0).move_to([0.6, -0.6, 0])
+-        txt_leaf_1 = CleanText("PRUNE", font=FONT_HELVETICA, font_size=8, color=COLOR_SLATE, weight=BOLD).move_to(leaf_1)
++        txt_leaf_1 = CleanText(trim_words(leaf_label, 8).upper(), font=FONT_HELVETICA, font_size=8, color=COLOR_SLATE, weight=BOLD, max_width=0.8).move_to(leaf_1)
+         edge_leaf_1 = Line(start=node_right.get_bottom(), end=leaf_1.get_top(), color=COLOR_SLATE, stroke_width=2.0)
+ 
+         leaf_2 = RoundedRectangle(corner_radius=0.12, width=3.4, height=1.1, color=accent_color, fill_color="#064E3B", fill_opacity=0.95, stroke_width=3.0).move_to([2.2, -1.8, 0])
+-        leaf_2_t = CleanText(optimal_label[:20].upper(), font=FONT_HELVETICA, font_size=10, color=accent_color, weight=BOLD).move_to(leaf_2.get_top() + DOWN * 0.35)
+-        leaf_2_s = CleanText("Optimal 99.4% Choice", font=FONT_HELVETICA, font_size=9, color=COLOR_WHITE).next_to(leaf_2_t, DOWN, buff=0.1)
++        leaf_2_t = CleanText(trim_words(optimal_label, 20).upper(), font=FONT_HELVETICA, font_size=10, color=accent_color, weight=BOLD).move_to(leaf_2.get_top() + DOWN * 0.35)
+         edge_leaf_2 = Arrow(start=node_right.get_bottom() + RIGHT * 0.2, end=leaf_2.get_top(), color=accent_color, stroke_width=4.5, buff=0.1)
+-        leaf_grp = VGroup(leaf_2, leaf_2_t, leaf_2_s)
++        if optimal_sub:
++            # No hard-coded stats: the old "Optimal 99.4% Choice" appeared in every video.
++            leaf_2_s = CleanText(trim_words(optimal_sub, 26), font=FONT_HELVETICA, font_size=9, color=COLOR_WHITE).next_to(leaf_2_t, DOWN, buff=0.1)
++            leaf_grp = VGroup(leaf_2, leaf_2_t, leaf_2_s)
++        else:
++            leaf_2_t.move_to(leaf_2)
++            leaf_grp = VGroup(leaf_2, leaf_2_t)
+ 
+         # Pruned badge on left
+         pruned_box = RoundedRectangle(corner_radius=0.1, width=2.4, height=0.5, color=COLOR_CORAL, fill_color="#450A0A", fill_opacity=0.9, stroke_width=1.5).next_to(node_left, DOWN, buff=0.4)
+-        pruned_txt = CleanText(pruned_label[:16].upper(), font=FONT_HELVETICA, font_size=8, color=COLOR_CORAL, weight=BOLD).move_to(pruned_box)
++        pruned_txt = CleanText(trim_words(pruned_label, 16).upper(), font=FONT_HELVETICA, font_size=8, color=COLOR_CORAL, weight=BOLD).move_to(pruned_box)
+ 
+         self.root_node = root_grp
+         self.optimal_group = leaf_grp
+         self.pruned_group = VGroup(node_left, txt_l, edge_l, pruned_box, pruned_txt)
++        self.focus_target = leaf_grp
++        self._tree_parts = dict(
++            root=root_grp, edge_l=edge_l, node_l=VGroup(node_left, txt_l), edge_r=edge_r,
++            node_r=VGroup(node_right, txt_r), pruned=VGroup(pruned_box, pruned_txt),
++            edge_leaf_1=edge_leaf_1, leaf_1=VGroup(leaf_1, txt_leaf_1), edge_leaf_2=edge_leaf_2, leaf=leaf_grp,
++        )
+ 
+         self.content_group.add(root_grp, edge_l, node_left, txt_l, pruned_box, pruned_txt, edge_r, node_right, txt_r, edge_leaf_1, leaf_1, txt_leaf_1, edge_leaf_2, leaf_grp)
+         self.kinetic_elements.add(leaf_grp, edge_leaf_2)
+         self.add(self.title, self.sub, self.content_group)
+ 
++    def get_build_steps(self):
++        """Root -> two branches -> dead ends get pruned -> winning path."""
++        p = self._tree_parts
++        return [
++            [p["root"]],
++            [p["edge_l"], p["node_l"], p["edge_r"], p["node_r"]],
++            [p["edge_leaf_1"], p["leaf_1"], p["pruned"]],
++            [p["edge_leaf_2"], p["leaf"]],
++        ]
++
++    def get_focus_animation(self, run_time: float = 1.0):
++        p = self._tree_parts
++        path = [p["edge_r"], p["edge_leaf_2"]]
++        flashes = [ShowPassingFlash(e.copy().set_stroke(color=YELLOW, width=7), time_width=0.6) for e in path]
++        return AnimationGroup(
++            Succession(*flashes),
++            p["pruned"].animate.set_opacity(0.35),
++            Circumscribe(p["leaf"], color=self.accent_color, time_width=0.6),
++            run_time=run_time,
++        )
++
+ 
+ class BlueprintLayerStack(BaseBlueprintComposition):
+     """
+@@ -507,11 +778,27 @@ class BlueprintLayerStack(BaseBlueprintComposition):
+         self.stack_group = stack_grp
+         self.proj_rays = proj_rays
+         self.layer_groups = [stack_grp[i] for i in range(len(stack_grp))]
++        self.focus_target = stack_grp[-1]
+ 
+         self.content_group.add(stack_grp, proj_rays)
+         self.kinetic_elements.add(stack_grp[-1], proj_rays)
+         self.add(self.title, self.sub, self.content_group)
+ 
++    def get_build_steps(self):
++        """Layers stack up from the bottom; projection rays connect them with the top layer."""
++        steps = [[layer] for layer in self.layer_groups]
++        if steps:
++            steps[-1] = [self.proj_rays] + steps[-1]
++        return steps
++
++    def get_focus_animation(self, run_time: float = 1.0):
++        flashes = [ShowPassingFlash(r.copy().set_stroke(color=YELLOW, width=6), time_width=0.6) for r in self.proj_rays]
++        return AnimationGroup(
++            LaggedStart(*flashes, lag_ratio=0.15),
++            Circumscribe(self.stack_group[-1], color=self.accent_color, time_width=0.6),
++            run_time=run_time,
++        )
++
+     def get_kinetic_animation(self, run_time: float = 1.5) -> Animation:
+         """Ascending vertical projection beam kinetics into top synthesized tier."""
+         ray_flash = self.proj_rays.animate(rate_func=there_and_back, run_time=run_time * 0.5).set_stroke(color=COLOR_WHITE, width=3.5, opacity=1.0)
+@@ -530,6 +817,7 @@ class BlueprintConvergenceFunnel(BaseBlueprintComposition):
+         input_2_label: str = "VISION TOKENS",
+         input_3_label: str = "AUDIO SIGNALS",
+         fused_label: str = "UNIFIED MULTIMODAL CORE",
++        fused_sub: str = "",
+         accent_color: str = COLOR_CYAN,
+         **kwargs
+     ):
+@@ -547,7 +835,7 @@ class BlueprintConvergenceFunnel(BaseBlueprintComposition):
+ 
+         for lbl, col, x_pos in inputs:
+             box = RoundedRectangle(corner_radius=0.1, width=2.1, height=0.8, color=col, fill_color=COLOR_PANEL_BG, fill_opacity=0.95, stroke_width=2.0).move_to([x_pos, 2.8, 0])
+-            txt = CleanText(lbl[:16].upper(), font=FONT_HELVETICA, font_size=9, color=col, weight=BOLD).move_to(box)
++            txt = CleanText(trim_words(lbl, 16).upper(), font=FONT_HELVETICA, font_size=9, color=col, weight=BOLD).move_to(box)
+             node = VGroup(box, txt)
+             in_nodes.append(node)
+             self.content_group.add(node)
+@@ -558,14 +846,29 @@ class BlueprintConvergenceFunnel(BaseBlueprintComposition):
+ 
+         # Fused Core
+         fused_box = RoundedRectangle(corner_radius=0.16, width=6.2, height=1.6, color=accent_color, fill_color="#0F172A", fill_opacity=0.95, stroke_width=3.5).move_to(fused_pos)
+-        fused_t = CleanText(fused_label[:28].upper(), font=FONT_HELVETICA, font_size=13, color=accent_color, weight=BOLD).move_to(fused_box.get_top() + DOWN * 0.45)
+-        fused_s = CleanText("Harmonized Latent Representation", font=FONT_HELVETICA, font_size=10, color=COLOR_WHITE).next_to(fused_t, DOWN, buff=0.15)
+-        fused_group = VGroup(fused_box, fused_t, fused_s)
++        fused_t = CleanText(trim_words(fused_label, 28).upper(), font=FONT_HELVETICA, font_size=13, color=accent_color, weight=BOLD).move_to(fused_box.get_top() + DOWN * 0.45)
++        if fused_sub:
++            fused_s = CleanText(trim_words(fused_sub, 36), font=FONT_HELVETICA, font_size=10, color=COLOR_WHITE).next_to(fused_t, DOWN, buff=0.15)
++            fused_group = VGroup(fused_box, fused_t, fused_s)
++        else:
++            fused_t.move_to(fused_box)
++            fused_group = VGroup(fused_box, fused_t)
++
++        self.in_nodes = in_nodes
++        self.in_arrows = in_arrows
++        self.fused_group = fused_group
++        self.focus_target = fused_group
+ 
+         self.content_group.add(fused_group)
+         self.kinetic_elements.add(fused_group)
+         self.add(self.title, self.sub, self.content_group)
+ 
++    def get_build_steps(self):
++        """Each input appears as it is named; then all arrows converge into the fused core."""
++        steps = [[n] for n in self.in_nodes]
++        steps.append(list(self.in_arrows) + [self.fused_group])
++        return steps
++
+ 
+ class BlueprintCatalogRouting(BaseBlueprintComposition):
+     """
+@@ -578,6 +881,7 @@ class BlueprintCatalogRouting(BaseBlueprintComposition):
+         drawer_a_label: str = "DOMAIN EXPERT A",
+         drawer_b_label: str = "DOMAIN EXPERT B",
+         drawer_c_label: str = "DOMAIN EXPERT C",
++        index_sub: str = "",
+         accent_color: str = COLOR_CYAN,
+         **kwargs
+     ):
+@@ -585,9 +889,13 @@ class BlueprintCatalogRouting(BaseBlueprintComposition):
+ 
+         # Top Central Index Desk
+         index_box = RoundedRectangle(corner_radius=0.14, width=5.8, height=1.2, color=COLOR_WHITE, fill_color=COLOR_PANEL_BG, fill_opacity=0.95, stroke_width=2.5).move_to([0, 2.8, 0])
+-        index_t = CleanText(index_label[:24].upper(), font=FONT_HELVETICA, font_size=12, color=COLOR_WHITE, weight=BOLD).move_to(index_box.get_top() + DOWN * 0.35)
+-        index_s = CleanText("O(1) Hash Map / Index Lookup", font=FONT_HELVETICA, font_size=9, color=COLOR_SLATE).next_to(index_t, DOWN, buff=0.1)
+-        index_group = VGroup(index_box, index_t, index_s)
++        index_t = CleanText(trim_words(index_label, 24).upper(), font=FONT_HELVETICA, font_size=12, color=COLOR_WHITE, weight=BOLD).move_to(index_box.get_top() + DOWN * 0.35)
++        if index_sub:
++            index_s = CleanText(trim_words(index_sub, 34), font=FONT_HELVETICA, font_size=9, color=COLOR_SLATE).next_to(index_t, DOWN, buff=0.1)
++            index_group = VGroup(index_box, index_t, index_s)
++        else:
++            index_t.move_to(index_box)
++            index_group = VGroup(index_box, index_t)
+ 
+         # 3 Destination Drawers / Buckets
+         drawers_data = [
+@@ -600,7 +908,7 @@ class BlueprintCatalogRouting(BaseBlueprintComposition):
+         arrows = []
+         for lbl, col, x_pos in drawers_data:
+             d_box = RoundedRectangle(corner_radius=0.12, width=2.1, height=2.4, color=col, fill_color=COLOR_PANEL_BG, fill_opacity=0.92, stroke_width=2.5).move_to([x_pos, -1.0, 0])
+-            d_t = CleanText(lbl[:16].upper(), font=FONT_HELVETICA, font_size=9, color=col, weight=BOLD).move_to(d_box.get_top() + DOWN * 0.35)
++            d_t = CleanText(trim_words(lbl, 16).upper(), font=FONT_HELVETICA, font_size=9, color=col, weight=BOLD).move_to(d_box.get_top() + DOWN * 0.35)
+ 
+             # Slot lines inside drawer
+             slots = VGroup(*[
+@@ -617,27 +925,46 @@ class BlueprintCatalogRouting(BaseBlueprintComposition):
+ 
+         self.content_group.add(index_group)
+         self.kinetic_elements.add(drawers[1], arrows[1])  # Middle drawer active
++        self.index_group = index_group
++        self.drawers = drawers
++        self.drawer_arrows = arrows
++        self.focus_target = drawers[1]
+         self.add(self.title, self.sub, self.content_group)
+ 
++    def get_build_steps(self):
++        """Index first, then each destination as the narration routes to it."""
++        return [[self.index_group]] + [[a, d] for a, d in zip(self.drawer_arrows, self.drawers)]
++
++    def get_focus_animation(self, run_time: float = 1.0):
++        arrow = self.drawer_arrows[1]
++        return AnimationGroup(
++            ShowPassingFlash(arrow.copy().set_stroke(color=YELLOW, width=7), time_width=0.6),
++            Circumscribe(self.drawers[1], color=self.accent_color, time_width=0.6),
++            run_time=run_time,
++        )
++
+ 
+ class BlueprintSideBySideComparison(BaseBlueprintComposition):
+     """
+-    Direct dual-column contrast: Two opposing architectures compared side-by-side with
+-    properly aligned telemetry gauges, technical specs, and dynamic metrics.
+-    Eliminates crude cartoon X/checkmarks and empty placeholder voids.
++    Direct dual-column contrast: two approaches compared side by side.
++
++    Only shows what the script provides (titles, tags, up to 3 spec lines, optional stat
++    pill, optional load bar when a real ratio is given). The previous version always drew
++    BitNet-specific FP16 vs ternary matrices and "100% / 10%" load bars, which appeared in
++    every comparison regardless of the paper.
+     """
+     def __init__(
+         self,
+-        col_a_title: str = "BASELINE ARCHITECTURE",
+-        col_a_stat: str = "1.0x Compute / Full FP16",
+-        col_a_tag: str = "BASELINE",
+-        col_a_metric_lbl: str = "RESOURCE LOAD: 100%",
+-        col_a_ratio: float = 1.0,
+-        col_b_title: str = "OPTIMIZED ARCHITECTURE",
+-        col_b_stat: str = "0.1x Compute / Ternary Ops",
+-        col_b_tag: str = "PROPOSED SOTA",
+-        col_b_metric_lbl: str = "RESOURCE LOAD: 10%",
+-        col_b_ratio: float = 0.15,
++        col_a_title: str = "BASELINE",
++        col_a_stat: str = "",
++        col_a_tag: str = "BEFORE",
++        col_a_metric_lbl: str = "",
++        col_a_ratio: Optional[float] = None,
++        col_b_title: str = "PROPOSED",
++        col_b_stat: str = "",
++        col_b_tag: str = "AFTER",
++        col_b_metric_lbl: str = "",
++        col_b_ratio: Optional[float] = None,
+         col_a_specs: Optional[List[str]] = None,
+         col_b_specs: Optional[List[str]] = None,
+         accent_color: str = COLOR_MINT,
+@@ -645,121 +972,82 @@ class BlueprintSideBySideComparison(BaseBlueprintComposition):
+     ):
+         super().__init__(accent_color=accent_color, **kwargs)
+ 
+-        specs_a = col_a_specs or ["Dense Matrix Multiplication", "Memory Bandwidth Bound", "High Precision Floats"]
+-        specs_b = col_b_specs or ["Zero MatMul Kernel", "Bandwidth Unconstrained", "Bitwise / Ternary Logic"]
+-
+-        # Left Column (Traditional / Baseline)
+-        col_a_box = RoundedRectangle(
+-            corner_radius=0.16, width=3.35, height=4.6,
+-            color="#334155", fill_color=COLOR_PANEL_BG, fill_opacity=0.92, stroke_width=2.0
+-        ).move_to([-1.85, 0.45, 0])
+-        col_a_tag_m = CleanText(col_a_tag.upper()[:18], font=FONT_HELVETICA, font_size=8, color="#94A3B8", weight=BOLD).move_to(col_a_box.get_top() + DOWN * 0.32)
+-        col_a_t = CleanText(col_a_title[:18].upper(), font=FONT_HELVETICA, font_size=11, color=COLOR_CORAL, weight=BOLD).next_to(col_a_tag_m, DOWN, buff=0.10)
+-        if col_a_t.width > 2.9:
+-            col_a_t.scale_to_fit_width(2.9)
+-
+-        # Baseline Technical Schematic: 3x3 Continuous FP16 Weight Matrix
+-        matrix_a_cells = [
+-            ["+0.82", "-1.41", "+0.35"],
+-            ["-0.92", "+2.10", "-0.44"],
+-            ["+1.05", "-0.18", "+0.88"]
+-        ]
+-        grid_a = VGroup()
+-        for r_idx, row in enumerate(matrix_a_cells):
+-            for c_idx, val in enumerate(row):
+-                cell_box = RoundedRectangle(corner_radius=0.04, width=0.72, height=0.28, color="#475569", fill_color="#0F172A", fill_opacity=0.9, stroke_width=1.0)
+-                cell_txt = CleanText(val, font=FONT_HELVETICA, font_size=7.5, color=COLOR_WHITE if "+" in val else "#FCA5A5")
+-                cell_txt.move_to(cell_box)
+-                cell = VGroup(cell_box, cell_txt).move_to([-2.6 + c_idx * 0.75, 1.45 - r_idx * 0.32, 0])
+-                grid_a.add(cell)
+-
+-        op_a_badge = CleanText("OP: FP16 TENSOR MULTIPLY (MAC)", font=FONT_HELVETICA, font_size=7.5, color=COLOR_CORAL, weight=BOLD).move_to([-1.85, 0.35, 0])
+-
+-        # Baseline telemetry bar
+-        bar_a_bg = RoundedRectangle(corner_radius=0.06, width=2.7, height=0.24, color="#1E293B", fill_color="#0F172A", fill_opacity=0.9, stroke_width=1.0).move_to([-1.85, -0.05, 0])
+-        fill_w_a = max(0.3, min(2.6, 2.7 * col_a_ratio))
+-        bar_a_fill = RoundedRectangle(corner_radius=0.06, width=fill_w_a, height=0.20, color=COLOR_CORAL, fill_color=COLOR_CORAL, fill_opacity=0.88, stroke_width=0).move_to(bar_a_bg.get_center()).align_to(bar_a_bg, LEFT).shift(RIGHT * 0.05)
+-        bar_a_lbl = CleanText(col_a_metric_lbl[:24], font=FONT_HELVETICA, font_size=8, color="#F87171", weight=BOLD).next_to(bar_a_bg, DOWN, buff=0.10)
+-        bar_a_grp = VGroup(bar_a_bg, bar_a_fill, bar_a_lbl)
+-
+-        # Baseline feature specs
+-        specs_a_grp = VGroup()
+-        for idx, spec_text in enumerate(specs_a[:2]):
+-            dot = Dot(radius=0.03, color=COLOR_CORAL)
+-            t = CleanText(spec_text[:28], font=FONT_HELVETICA, font_size=8, color=COLOR_SLATE)
+-            if t.width > 2.4:
+-                t.scale_to_fit_width(2.4)
+-            row = VGroup(dot, t).arrange(RIGHT, buff=0.10).move_to([-1.85, -0.65 - 0.32 * idx, 0])
+-            specs_a_grp.add(row)
+-
+-        col_a_s = CleanText(col_a_stat[:28], font=FONT_HELVETICA, font_size=9, color=COLOR_WHITE, weight=BOLD)
+-        if col_a_s.width > 2.8:
+-            col_a_s.scale_to_fit_width(2.8)
+-        stat_a_pill = RoundedRectangle(corner_radius=0.08, width=col_a_s.width + 0.35, height=0.32, color="#334155", fill_color="#1E293B", fill_opacity=0.85, stroke_width=1.0).move_to([-1.85, col_a_box.get_bottom()[1] + 0.40, 0])
+-        col_a_s.move_to(stat_a_pill)
+-        grp_a = VGroup(col_a_box, col_a_tag_m, col_a_t, grid_a, op_a_badge, bar_a_grp, specs_a_grp, stat_a_pill, col_a_s)
+-
+-        # Right Column (Breakthrough / Optimized)
+-        col_b_box = RoundedRectangle(
+-            corner_radius=0.16, width=3.35, height=4.6,
+-            color=accent_color, fill_color="#052E26", fill_opacity=0.92, stroke_width=2.5
+-        ).move_to([1.85, 0.45, 0])
+-        col_b_tag_m = CleanText(col_b_tag.upper()[:18], font=FONT_HELVETICA, font_size=8, color=accent_color, weight=BOLD).move_to(col_b_box.get_top() + DOWN * 0.32)
+-        col_b_t = CleanText(col_b_title[:18].upper(), font=FONT_HELVETICA, font_size=11, color=COLOR_WHITE, weight=BOLD).next_to(col_b_tag_m, DOWN, buff=0.10)
+-        if col_b_t.width > 2.9:
+-            col_b_t.scale_to_fit_width(2.9)
+-
+-        # Optimized Technical Schematic: 3x3 Discrete Ternary BitLinear Matrix {-1, 0, +1}
+-        matrix_b_cells = [
+-            ["+1", " 0", "-1"],
+-            [" 0", "+1", " 0"],
+-            ["-1", " 0", "+1"]
+-        ]
+-        grid_b = VGroup()
+-        for r_idx, row in enumerate(matrix_b_cells):
+-            for c_idx, val in enumerate(row):
+-                cell_box = RoundedRectangle(corner_radius=0.04, width=0.72, height=0.28, color="#065F46", fill_color="#022C22", fill_opacity=0.95, stroke_width=1.0)
+-                cell_color = accent_color if "+1" in val else ("#94A3B8" if "0" in val else "#38BDF8")
+-                cell_txt = CleanText(val.strip(), font=FONT_HELVETICA, font_size=8, color=cell_color, weight=BOLD)
+-                cell_txt.move_to(cell_box)
+-                cell = VGroup(cell_box, cell_txt).move_to([1.1 + c_idx * 0.75, 1.45 - r_idx * 0.32, 0])
+-                grid_b.add(cell)
+-
+-        op_b_badge = CleanText("OP: BITWISE ADDITION ONLY (ADD)", font=FONT_HELVETICA, font_size=7.5, color=accent_color, weight=BOLD).move_to([1.85, 0.35, 0])
+-
+-        # Efficient telemetry bar
+-        bar_b_bg = RoundedRectangle(corner_radius=0.06, width=2.7, height=0.24, color="#064E3B", fill_color="#022C22", fill_opacity=0.9, stroke_width=1.0).move_to([1.85, -0.05, 0])
+-        fill_w_b = max(0.25, min(2.6, 2.7 * col_b_ratio))
+-        bar_b_fill = RoundedRectangle(corner_radius=0.06, width=fill_w_b, height=0.20, color=accent_color, fill_color=accent_color, fill_opacity=0.95, stroke_width=0).move_to(bar_b_bg.get_center()).align_to(bar_b_bg, LEFT).shift(RIGHT * 0.05)
+-        bar_b_lbl = CleanText(col_b_metric_lbl[:24], font=FONT_HELVETICA, font_size=8, color=accent_color, weight=BOLD).next_to(bar_b_bg, DOWN, buff=0.10)
+-        bar_b_grp = VGroup(bar_b_bg, bar_b_fill, bar_b_lbl)
+-
+-        # Proposed SOTA feature specs
+-        specs_b_grp = VGroup()
+-        for idx, spec_text in enumerate(specs_b[:2]):
+-            dot = Dot(radius=0.03, color=accent_color)
+-            t = CleanText(spec_text[:28], font=FONT_HELVETICA, font_size=8, color="#A7F3D0")
+-            if t.width > 2.4:
+-                t.scale_to_fit_width(2.4)
+-            row = VGroup(dot, t).arrange(RIGHT, buff=0.10).move_to([1.85, -0.65 - 0.32 * idx, 0])
+-            specs_b_grp.add(row)
+-
+-        col_b_s = CleanText(col_b_stat[:28], font=FONT_HELVETICA, font_size=9, color=COLOR_WHITE, weight=BOLD)
+-        if col_b_s.width > 2.8:
+-            col_b_s.scale_to_fit_width(2.8)
+-        stat_b_pill = RoundedRectangle(corner_radius=0.08, width=col_b_s.width + 0.35, height=0.32, color=accent_color, fill_color="#064E3B", fill_opacity=0.9, stroke_width=1.2).move_to([1.85, col_b_box.get_bottom()[1] + 0.40, 0])
+-        col_b_s.move_to(stat_b_pill)
+-        grp_b = VGroup(col_b_box, col_b_tag_m, col_b_t, grid_b, op_b_badge, bar_b_grp, specs_b_grp, stat_b_pill, col_b_s)
+-
+-        # Center VS divider pill
+-        vs_pill = RoundedRectangle(corner_radius=0.1, width=0.8, height=0.45, color="#475569", fill_color="#0F172A", fill_opacity=0.95, stroke_width=1.5).move_to([0, 0.45, 0])
+-        vs_txt = CleanText("VS", font=FONT_HELVETICA, font_size=10, color="#38BDF8", weight=BOLD).move_to(vs_pill)
++        def _column(x, title, tag, stat, specs, ratio, metric_lbl, edge_col, title_col, fill_col, dot_col):
++            box = RoundedRectangle(corner_radius=0.16, width=3.5, height=4.8, color=edge_col,
++                                   fill_color=fill_col, fill_opacity=0.92, stroke_width=2.5).move_to([x, 0.6, 0])
++            parts = VGroup(box)
++            tag_m = CleanText(trim_words(str(tag).upper(), 18), font=FONT_HELVETICA, font_size=11, color=COLOR_SLATE,
++                              weight=BOLD, max_width=3.0).move_to(box.get_top() + DOWN * 0.38)
++            title_m = CleanText(trim_words(str(title).upper(), 24), font=FONT_HELVETICA, font_size=15, color=title_col,
++                                weight=BOLD, max_width=3.1).next_to(tag_m, DOWN, buff=0.16)
++            parts.add(tag_m, title_m)
++            y = title_m.get_bottom()[1] - 0.45
++            spec_rows = VGroup()
++            for spec_text in (specs or [])[:3]:
++                if not str(spec_text).strip():
++                    continue
++                dot = Dot(radius=0.05, color=dot_col)
++                t = CleanText(trim_words(str(spec_text), 30), font=FONT_HELVETICA, font_size=11, color=COLOR_WHITE,
++                              max_width=2.75)
++                row = VGroup(dot, t).arrange(RIGHT, buff=0.14)
++                row.move_to([x, y, 0]).align_to(box, LEFT).shift(RIGHT * 0.3)
++                spec_rows.add(row)
++                y -= 0.55
++            parts.add(spec_rows)
++            if ratio is not None:
++                try:
++                    r = max(0.05, min(1.0, float(ratio)))
++                    bar_bg = RoundedRectangle(corner_radius=0.06, width=2.8, height=0.26, color="#1E293B",
++                                              fill_color="#0F172A", fill_opacity=0.9, stroke_width=1.0).move_to([x, y - 0.1, 0])
++                    bar = RoundedRectangle(corner_radius=0.06, width=2.75 * r, height=0.22, color=dot_col,
++                                           fill_color=dot_col, fill_opacity=0.9, stroke_width=0)
++                    bar.move_to(bar_bg).align_to(bar_bg, LEFT).shift(RIGHT * 0.025)
++                    parts.add(bar_bg, bar)
++                    if metric_lbl:
++                        parts.add(CleanText(trim_words(str(metric_lbl), 26), font=FONT_HELVETICA, font_size=10,
++                                            color=dot_col, weight=BOLD, max_width=2.9).next_to(bar_bg, DOWN, buff=0.1))
++                except (TypeError, ValueError):
++                    pass
++            if str(stat).strip():
++                stat_t = CleanText(trim_words(str(stat), 28), font=FONT_HELVETICA, font_size=12, color=COLOR_WHITE,
++                                   weight=BOLD, max_width=2.9)
++                pill = RoundedRectangle(corner_radius=0.08, width=stat_t.width + 0.4, height=0.42, color=edge_col,
++                                        fill_color="#0F172A", fill_opacity=0.9, stroke_width=1.2)
++                pill.move_to([x, box.get_bottom()[1] + 0.45, 0])
++                stat_t.move_to(pill)
++                parts.add(pill, stat_t)
++            return parts
++
++        grp_a = _column(-1.9, col_a_title, col_a_tag, col_a_stat, col_a_specs, col_a_ratio, col_a_metric_lbl,
++                        "#334155", COLOR_CORAL, COLOR_PANEL_BG, COLOR_CORAL)
++        grp_b = _column(1.9, col_b_title, col_b_tag, col_b_stat, col_b_specs, col_b_ratio, col_b_metric_lbl,
++                        accent_color, COLOR_WHITE, "#052E26", accent_color)
++
++        vs_pill = RoundedRectangle(corner_radius=0.1, width=0.8, height=0.46, color="#475569", fill_color="#0F172A",
++                                   fill_opacity=0.95, stroke_width=1.5).move_to([0, 0.6, 0])
++        vs_txt = CleanText("VS", font=FONT_HELVETICA, font_size=12, color="#38BDF8", weight=BOLD).move_to(vs_pill)
+         vs_grp = VGroup(vs_pill, vs_txt)
+ 
++        self.col_a = grp_a
++        self.col_b = grp_b
++        self.vs_grp = vs_grp
++        self.focus_target = grp_b
++
+         self.content_group.add(grp_a, grp_b, vs_grp)
+-        self.kinetic_elements.add(grp_b, bar_b_fill, stat_b_pill)
++        self.kinetic_elements.add(grp_b)
+         self.add(self.title, self.sub, self.content_group)
+ 
++    def get_build_steps(self):
++        """Old approach -> VS -> new approach."""
++        return [[self.col_a], [self.vs_grp], [self.col_b]]
++
++    def get_focus_animation(self, run_time: float = 1.0):
++        return AnimationGroup(
++            self.col_a.animate.set_opacity(0.45),
++            Circumscribe(self.col_b, color=self.accent_color, time_width=0.6),
++            run_time=run_time,
++        )
++
+ 
+ class BlueprintPaperFigure(BaseBlueprintComposition):
+     """
+@@ -828,7 +1116,7 @@ class BlueprintPaperFigure(BaseBlueprintComposition):
+         # 3. Fallback placeholder if neither exists
+         if not fig_mobj:
+             box = RoundedRectangle(corner_radius=0.18, width=6.2, height=3.6, color=accent_color, stroke_width=2).move_to([0, 0.9, 0])
+-            lbl = CleanText(title[:28], font_size=13, color=accent_color, weight=BOLD).move_to(box)
++            lbl = CleanText(trim_words(title, 28), font_size=13, color=accent_color, weight=BOLD).move_to(box)
+             fig_mobj = Group(box, lbl)
+ 
+         # Architectural lightbox chassis behind figure with glowing accent and corner brackets
+@@ -893,7 +1181,7 @@ class BlueprintPaperFigure(BaseBlueprintComposition):
+             badge_str = f"ARXIV: {arxiv_id} • {raw_b}"
+         else:
+             badge_str = raw_b
+-        badge_txt = CleanText(badge_str[:42], font_size=9, color="#10B981", weight=BOLD)
++        badge_txt = CleanText(trim_words(badge_str, 42), font_size=9, color="#10B981", weight=BOLD)
+         badge_pill = RoundedRectangle(
+             corner_radius=0.12,
+             width=badge_txt.width + 0.45,
+@@ -926,8 +1214,28 @@ class BlueprintPaperFigure(BaseBlueprintComposition):
+             self.laser_line
+         )
+         self.kinetic_elements.add(self.fig_mobj)
++        self.focus_target = self.fig_mobj
+         self.add(self.title, self.sub, self.content_group)
+ 
++    def get_build_steps(self):
++        """Lightbox frame -> the paper's figure -> citation badge (laser is used by the focus only)."""
++        return [
++            [self.glow_chassis, self.chassis, self.corner_brackets, self.lightbox_header],
++            {"mobjects": [self.fig_mobj], "animate": lambda rt: FadeIn(self.fig_mobj, scale=0.94, run_time=rt)},
++            [self.badge],
++        ]
++
++    def get_focus_animation(self, run_time: float = 1.0):
++        """A single scan line sweeps down the figure, then the figure is outlined."""
++        top_y = self.chassis.get_top()[1] - 0.45
++        bot_y = self.chassis.get_bottom()[1] + 0.45
++        return Succession(
++            FadeIn(self.laser_line, run_time=0.15 * run_time),
++            self.laser_line.animate(run_time=0.6 * run_time, rate_func=linear).shift(DOWN * (top_y - bot_y)),
++            AnimationGroup(FadeOut(self.laser_line), Circumscribe(self.fig_mobj, color=self.accent_color, time_width=0.6),
++                           run_time=0.25 * run_time),
++        )
++
+     def get_kinetic_animation(self, run_time: float = 1.5) -> Animation:
+         """Returns kinetic architectural laser sweep across the diagram."""
+         if hasattr(self, "laser_line") and hasattr(self, "chassis"):
+@@ -940,6 +1248,33 @@ class BlueprintPaperFigure(BaseBlueprintComposition):
+         return super().get_kinetic_animation(run_time=run_time)
+ 
+ 
++    def start_live_motion(self, visible=None) -> Group:
++        """Slow push-in on the figure while it is discussed (instead of a frozen still)."""
++        fig = getattr(self, "fig_mobj", None)
++        if fig is None or getattr(self, "_push_fn", None) is not None:
++            return Group()
++        if visible is not None and not any(f in visible for f in fig.get_family()):
++            return Group()
++        anchor = fig.get_center() + np.array([0.15 * fig.width, 0.12 * fig.height, 0.0])
++        state = {"t": 0.0, "s": 1.0}
++
++        def _push(mob, dt, st=state, a=anchor):
++            st["t"] += dt
++            target = 1.0 + 0.07 * smooth(min(st["t"] / 7.0, 1.0))
++            mob.scale(target / st["s"], about_point=a)
++            st["s"] = target
++
++        fig.add_updater(_push)
++        self._push_fn = _push
++        return Group()
++
++    def stop_live_motion(self):
++        fig = getattr(self, "fig_mobj", None)
++        if fig is not None and getattr(self, "_push_fn", None) is not None:
++            fig.remove_updater(self._push_fn)
++        self._push_fn = None
++
++
+ # Registry mapping layout names to concrete composition classes
+ BLUEPRINT_COMPOSITION_REGISTRY = {
+     "split_flow": BlueprintSplitFlow,
+@@ -1028,6 +1363,25 @@ def create_blueprint_composition(layout: str, params: Optional[Dict[str, Any]] =
+     cls = BLUEPRINT_COMPOSITION_REGISTRY.get(layout, BlueprintPipelineStages)
+     clean_params = dict(params) if params else {}
+     clean_params.pop("layout", None)
++
++    # Data guard: the race-bar and radar primitives fall back to built-in demo numbers
++    # (e.g. FlashAttention-3 TFLOPS) when given no data. Never let that reach a render:
++    # without real contestants/models, show a non-numeric composition instead.
++    numeric_data_key = {
++        "horizontal_race_bars": "contestants", "race_bars": "contestants", "benchmark_race": "contestants",
++        "drag_race_bars": "contestants", "radar_pareto_plot": "models", "radar_plot": "models",
++        "spider_chart": "models", "pareto_frontier": "models", "pareto_tradeoff": "models",
++    }.get(layout)
++    code_layouts = {"chalkboard_code_block", "chalkboard_code", "code_block", "code_execution_trace",
++                    "syntax_code_block", "code_kernel", "ast_code_trace", "ast_tree"}
++    missing_data = (
++        (numeric_data_key and not clean_params.get(numeric_data_key))
++        or (layout in code_layouts and not (clean_params.get("lines") or clean_params.get("code_lines")))
++    )
++    if missing_data:
++        print(f"⚠️ Layout '{layout}' has no verified data; rendering pipeline_stages instead of demo content.")
++        cls = BlueprintPipelineStages
++        clean_params = {k: v for k, v in clean_params.items() if k in ("title", "sub", "accent_color")}
+     try:
+         return cls(**clean_params)
+     except Exception as e:
+diff --git a/manim_engine/scenes/script_driven_scene.py b/manim_engine/scenes/script_driven_scene.py
+index c03f93e..4051436 100644
+--- a/manim_engine/scenes/script_driven_scene.py
++++ b/manim_engine/scenes/script_driven_scene.py
+@@ -22,7 +22,7 @@ from pipeline.config import (
+     VIDEO_WIDTH, VIDEO_HEIGHT, FRAME_WIDTH, FRAME_HEIGHT, BG_CARBON,
+     FONT_HELVETICA, CHANNEL_NAME, CHANNEL_HANDLE, CHANNEL_TAGLINE
+ )
+-from manim_engine.primitives.typography import CleanText, clean_text, word_safe_truncate
++from manim_engine.primitives.typography import CleanText, clean_text, word_safe_truncate, trim_words
+ 
+ # Alias Text -> CleanText so HUD headers and brand watermarks render with flawless subpixel typography
+ Text = CleanText
+@@ -55,6 +55,19 @@ class ScriptDrivenScene(MovingCameraScene):
+     def construct(self):
+         # 1. Load active specification & controllers
+         self.spec = self.load_spec()
++        # Figures that beats already request explicitly are reserved up front, so the
++        # rotation in _next_paper_figure never hands the same figure to an earlier beat.
++        self._used_figure_paths = set()
++        for _b in self.spec.get("beats", []):
++            _bp = _b.get("visual_blueprint") if isinstance(_b.get("visual_blueprint"), dict) else {}
++            for _src in (_b, _b.get("motif_params") or {}, _bp, _bp.get("params") or {}):
++                for _k in ("svg_path", "image_path", "paper_figure_path"):
++                    if isinstance(_src, dict) and _src.get(_k):
++                        self._used_figure_paths.add(str(_src[_k]))
++        # Preview mode (scripts/preview_beats.py): render only some beats, shifting the
++        # clock so the first previewed beat starts at t=0.
++        self.preview_beats = self._parse_preview_beats()
++        self.time_offset = self._preview_time_offset()
+         self.scheduler = KineticScheduler(self.spec)
+         self.spotlight_controller = SpotlightStagingController()
+         self.kinetic_camera = KineticCameraController()
+@@ -74,8 +87,162 @@ class ScriptDrivenScene(MovingCameraScene):
+         # 4. Choreograph Each Beat with Script-Driven Visuals
+         self.play_script_driven_choreography()
+ 
+-        # 5. Outro Brand Signature
+-        self.play_brand_outro()
++        # 5. Outro Brand Signature (skipped when previewing selected beats only)
++        total_beats = len(self.spec.get("beats", []))
++        if not self.preview_beats or total_beats in self.preview_beats:
++            self.play_brand_outro()
++
++    # ------------------------------------------------------------------ preview helpers
++
++    def _parse_preview_beats(self) -> set:
++        raw = os.environ.get("PREVIEW_BEATS", "").strip()
++        if not raw:
++            return set()
++        out = set()
++        for part in raw.split(","):
++            part = part.strip()
++            if part.isdigit():
++                out.add(int(part))
++        return out
++
++    def _preview_time_offset(self) -> float:
++        if not self.preview_beats:
++            return 0.0
++        starts = [float(b.get("start", 0.0)) for b in self.spec.get("beats", [])
++                  if b.get("beat_id") in self.preview_beats and b.get("start") is not None]
++        return min(starts) if starts else 0.0
++
++    def use_timeline_engine(self) -> bool:
++        """ANIMATION_ENGINE=legacy restores the old fade / pulse / breathing choreography."""
++        return os.environ.get("ANIMATION_ENGINE", "timeline").strip().lower() != "legacy"
++
++    # ------------------------------------------------------------------ word-synced choreography
++
++    def play_timeline_beat(self, b: Dict[str, Any], beat_id: int, motif: Mobject,
++                           beat_start: float, beat_end: float):
++        """
++        Plays one beat as a word-synced build:
++          1. the diagram is fitted to the safe area (bigger) and VLM-critic patches applied,
++          2. its build steps are revealed when the narration mentions them,
++          3. the key element is emphasised on the anchor word (signal flow + outline),
++          4. everything holds still in between and is cleared in the last ~0.35s.
++        Times in the spec are audio times; self.time_offset shifts them in preview mode.
++        """
++        from manim_engine.choreography.timeline import plan_beat_timeline
++        from manim_engine.choreography.builders import (
++            get_build_steps, reveal_step, focus_animation, fit_to_safe_area, apply_layout_override
++        )
++
++        self._safe_reset_camera()
++        persistent = set(self.mobjects)  # background, header, caption pill, ...
++
++        tray = self._build_formula_tray_mobject(beat_id)
++        has_formula = tray is not None and len(tray) > 0
++
++        fit_to_safe_area(motif, has_formula)
++        overrides = (self.spec.get("layout_overrides") or {}).get(str(beat_id), {}) or {}
++        apply_layout_override(motif, overrides.get("hero_visual"))
++        if has_formula:
++            apply_layout_override(tray, overrides.get("math_formula"))
++
++        steps = get_build_steps(motif)
++        events = plan_beat_timeline(
++            beat_start=beat_start,
++            beat_end=beat_end,
++            step_cues=[s.cues for s in steps],
++            word_timings=b.get("word_timings") or [],
++            anchor_word=(b.get("svo_action") or {}).get("anchor_word"),
++            has_formula=has_formula,
++            has_focus=True,
++        )
++        summary = ", ".join(
++            f"{e.kind}{e.index if e.kind == 'step' else ''}@{e.time:.2f}" + (f"('{e.cue}')" if e.cue else "")
++            for e in events
++        )
++        print(f"   🎞️ [Timeline] Beat {beat_id}: {len(steps)} build steps | {summary}")
++
++        last_step_index = max((e.index for e in events if e.kind == "step"), default=0)
++        motion_started = False
++        frame = 1.0 / max(1.0, float(config.frame_rate))
++
++        for ev in events:
++            target = ev.time - self.time_offset
++            now = self.renderer.time
++            if target - now > frame:
++                self.wait(target - now)
++
++            try:
++                if ev.kind == "step":
++                    anims = [reveal_step(steps[ev.index], ev.run_time)]
++                    if ev.with_formula and has_formula:
++                        anims.append(FadeIn(tray, shift=UP * 0.12))
++                    self.play(*anims, run_time=ev.run_time)
++                    if ev.index == last_step_index and not motion_started and hasattr(motif, "start_continuous_motion"):
++                        motif.start_continuous_motion()
++                        motion_started = True
++                    elif not hasattr(motif, "start_continuous_motion") and hasattr(type(motif), "start_live_motion"):
++                        # Keep the diagram alive between cues: packets flow along the arrows
++                        # that are on screen now (or a focus cursor tours bars/grids/stacks).
++                        live = motif.start_live_motion(set(self.get_mobject_family_members()))
++                        if live is not None and len(live.submobjects) > 0:
++                            self.add(*live.submobjects)
++                elif ev.kind == "focus":
++                    self.play(focus_animation(motif, ev.run_time), run_time=ev.run_time)
++                elif ev.kind == "exit":
++                    if motion_started and hasattr(motif, "stop_continuous_motion"):
++                        motif.stop_continuous_motion()
++                    if hasattr(type(motif), "stop_live_motion"):
++                        motif.stop_live_motion()
++                    to_clear = [m for m in self.mobjects if m not in persistent]
++                    if to_clear:
++                        self.play(*[FadeOut(m) for m in to_clear], run_time=ev.run_time)
++                        self.remove(*to_clear)
++            except Exception as e:
++                print(f"⚠️ [Timeline] Beat {beat_id} {ev.kind} event failed: {e}")
++                if ev.kind == "step":
++                    # Never leave a step invisible: show its mobjects directly.
++                    for m in steps[ev.index].mobjects:
++                        if m not in self.mobjects:
++                            self.add(m)
++                    if ev.with_formula and has_formula and tray not in self.mobjects:
++                        self.add(tray)
++
++        # Safety: nothing from this beat may leak into the next one.
++        leftovers = [m for m in self.mobjects if m not in persistent]
++        if leftovers:
++            self.remove(*leftovers)
++        self.current_motif = None
++        self.current_formula_mobj = None
++
++        remaining = (beat_end - self.time_offset) - self.renderer.time
++        if remaining > frame:
++            self.wait(remaining)
++
++    def _next_paper_figure(self, figure_id: Optional[str] = None) -> Optional[Dict[str, Any]]:
++        """Pick the requested figure, else the best-ranked figure not yet shown in this video."""
++        if not hasattr(self, "_used_figure_paths"):
++            self._used_figure_paths = set()
++        figures = [f for f in (self.spec.get("paper_figures") or []) if isinstance(f, dict)]
++
++        def on_disk(f: Dict[str, Any]) -> bool:
++            return any(f.get(k) and os.path.exists(str(f.get(k))) for k in ("svg_path", "image_path"))
++
++        def paths(f: Dict[str, Any]) -> set:
++            return {str(f.get(k)) for k in ("svg_path", "image_path") if f.get(k)}
++
++        available = [f for f in figures if on_disk(f)] or figures
++        if not available:
++            return None
++        if figure_id:
++            for f in available:
++                if f.get("figure_id") == figure_id:
++                    return f
++        unused = [f for f in available if not (paths(f) & self._used_figure_paths)]
++        if unused:
++            return unused[0]
++        # Every figure already shown once: cycle instead of repeating #1.
++        self._figure_cycle = getattr(self, "_figure_cycle", -1) + 1
++        return available[self._figure_cycle % len(available)]
+ 
+     def track_auxiliary_mobject(self, *mobjects: Any):
+         """Registers transient/auxiliary mobjects (particles, halos, overlays) to be cleaned up at beat exit."""
+@@ -201,7 +368,7 @@ class ScriptDrivenScene(MovingCameraScene):
+         self.current_caption_idx = -1
+ 
+         def update_caption(mob, dt):
+-            t = self.renderer.time
++            t = self.renderer.time + getattr(self, "time_offset", 0.0)
+             matched = False
+             for i, c in enumerate(self.caption_chunks):
+                 if c["start"] <= t < c["end"]:
+@@ -399,6 +566,8 @@ class ScriptDrivenScene(MovingCameraScene):
+             # Skip final outro beat, handled separately in play_brand_outro
+             if beat_id == total_beats:
+                 continue
++            if self.preview_beats and beat_id not in self.preview_beats:
++                continue
+ 
+             duration = self.get_beat_duration(beat_id, 6.5)
+             motif_type = b.get("motif_type")
+@@ -423,7 +592,7 @@ class ScriptDrivenScene(MovingCameraScene):
+                     motif_params.update(visual_blueprint["params"])
+ 
+             # Auto-enrich benchmark layouts with paper's empirical ground truth
+-            bm = self.spec.get("benchmark_comparison", {})
++            bm = self.spec.get("benchmark_comparison") or {}
+             curr_layout = motif_params.get("layout")
+             if curr_layout in ["horizontal_race_bars", "benchmark_race", "race_bars", "comparative_bars"]:
+                 motif_params["layout"] = "horizontal_race_bars"
+@@ -447,43 +616,38 @@ class ScriptDrivenScene(MovingCameraScene):
+ 
+             # Visual Engine 4.0: Composable Visual Blueprint (First-class citizen)
+             if beat_id == 5:
+-                # Beat 5 is the empirical victory / payoff beat.
+-                # Always elevate generic placeholders or comparison cards to authentic benchmark race bars!
+-                if not visual_blueprint or curr_layout in ["comparative_bars", "benchmark_bars", "comparison_side_by_side", None] or not motif_params.get("contestants"):
++                # Beat 5 is the empirical payoff beat. Upgrade placeholder / data-less
++                # numeric layouts to race bars ONLY when verified benchmark numbers exist;
++                # otherwise keep the director's non-numeric visual (never invent contestants).
++                needs_numbers = (
++                    not visual_blueprint
++                    or curr_layout in ["comparative_bars", "benchmark_bars", "comparison_side_by_side", None]
++                    or (curr_layout == "horizontal_race_bars" and not motif_params.get("contestants"))
++                )
++                b_comp = None
++                if needs_numbers:
+                     from pipeline.benchmark_extractor import BenchmarkExtractor
+-                    b_comp = BenchmarkExtractor().extract_or_fallback(self.spec)
+-                    if b_comp is not None:
+-                        motif_type = "visual_composition"
+-                        motif_params["layout"] = "horizontal_race_bars"
+-                        motif_params["contestants"] = [
+-                            {
+-                                "name": c.name,
+-                                "value": c.value,
+-                                "display_val": c.raw_str,
+-                                "is_hero": c.is_hero,
+-                                "color": c.color
+-                            }
+-                            for c in b_comp.contestants
+-                        ]
+-                        motif_params["metric_name"] = b_comp.metric_name
+-                        motif_params["unit"] = b_comp.unit
+-                        motif_params["delta_badge"] = b_comp.delta_badge
+-                        if not motif_params.get("title") or motif_params.get("title") in ["THE PERFORMANCE GAP", "ARCHITECTURAL OVERVIEW"]:
+-                            motif_params["title"] = b_comp.title
+-                        if not motif_params.get("sub"):
+-                            motif_params["sub"] = "Quantitative empirical evaluation against frontier baselines"
+-                    else:
+-                        # Benchmark extraction is intentionally strict: never invent
+-                        # numeric contestants when the paper has no grounded results.
+-                        # Use a non-numeric mechanism composition for the payoff beat.
+-                        motif_type = "visual_composition"
+-                        motif_params["layout"] = "pipeline_stages"
+-                        motif_params.pop("contestants", None)
+-                        motif_params.pop("metric_name", None)
+-                        motif_params.pop("unit", None)
+-                        motif_params.pop("delta_badge", None)
+-                        motif_params["title"] = motif_params.get("title") or "THE MECHANISM, STEP BY STEP"
+-                        motif_params["sub"] = motif_params.get("sub") or "The paper's grounded mechanism, without invented metrics"
++                    b_comp = BenchmarkExtractor().extract_verified(self.spec)
++                if b_comp is not None:
++                    motif_type = "visual_composition"
++                    motif_params["layout"] = "horizontal_race_bars"
++                    motif_params["contestants"] = [
++                        {
++                            "name": c.name,
++                            "value": c.value,
++                            "display_val": c.raw_str,
++                            "is_hero": c.is_hero,
++                            "color": c.color
++                        }
++                        for c in b_comp.contestants
++                    ]
++                    motif_params["metric_name"] = b_comp.metric_name
++                    motif_params["unit"] = b_comp.unit
++                    motif_params["delta_badge"] = b_comp.delta_badge
++                    if not motif_params.get("title") or motif_params.get("title") in ["THE PERFORMANCE GAP", "ARCHITECTURAL OVERVIEW"]:
++                        motif_params["title"] = b_comp.title
++                    if not motif_params.get("sub"):
++                        motif_params["sub"] = "Quantitative empirical evaluation against frontier baselines"
+                 else:
+                     motif_type = "visual_composition"
+             elif motif_type == "visual_composition" or motif_type in BLUEPRINT_COMPOSITION_REGISTRY:
+@@ -495,10 +659,10 @@ class ScriptDrivenScene(MovingCameraScene):
+                     motif_type = "visual_composition"
+ 
+             # Strict audio-synchronous timing anchors
+-            expected_start = float(b.get("start", self.renderer.time))
++            expected_start = float(b.get("start", self.renderer.time + self.time_offset))
+             expected_end = expected_start + duration
+-            if self.renderer.time < expected_start:
+-                wait_time = expected_start - self.renderer.time
++            if self.renderer.time < expected_start - self.time_offset:
++                wait_time = expected_start - self.time_offset - self.renderer.time
+                 if self.current_motif is not None:
+                     self.play_ambient_micro_motion(self.current_motif, motif_type, wait_time)
+                 else:
+@@ -510,12 +674,18 @@ class ScriptDrivenScene(MovingCameraScene):
+             if motif_type in ["paper_figure", "bespoke_svg", "dynamic_svg"]:
+                 current_svg = motif_params.get("svg_path") or b.get("svg_path") or b.get("paper_figure_path")
+                 current_img = motif_params.get("image_path") or b.get("image_path")
+-                if motif_type == "paper_figure" and self.spec.get("paper_figures"):
+-                    first_fig = self.spec["paper_figures"][0]
+-                    if not current_svg and first_fig.get("svg_path"):
+-                        current_svg = first_fig.get("svg_path")
+-                    if not current_img and first_fig.get("image_path"):
+-                        current_img = first_fig.get("image_path")
++                if motif_type == "paper_figure" and self.spec.get("paper_figures") and not (current_svg or current_img):
++                    # Rotate through the paper's figures instead of re-showing figure #1 in
++                    # every figure beat (the main source of "same snapshot" repetition).
++                    fig = self._next_paper_figure(motif_params.get("figure_id") or b.get("figure_id"))
++                    if fig:
++                        current_svg = fig.get("svg_path")
++                        current_img = fig.get("image_path")
++                        if fig.get("caption") and not motif_params.get("sub"):
++                            motif_params["sub"] = str(fig["caption"])
++                for used in (current_svg, current_img):
++                    if used:
++                        self._used_figure_paths.add(str(used))
+ 
+                 if current_svg and os.path.exists(current_svg):
+                     motif_params["svg_path"] = current_svg
+@@ -552,6 +722,12 @@ class ScriptDrivenScene(MovingCameraScene):
+             if motif is None:
+                 motif = create_script_motif(motif_type, motif_params)
+ 
++            # Word-synced choreography (default): build the diagram step by step as the
++            # narration mentions each part, emphasise the anchor word, hold still otherwise.
++            if self.use_timeline_engine():
++                self.play_timeline_beat(b, beat_id, motif, expected_start, expected_end)
++                continue
++
+             # Strict safe-zone enforcement to prevent overlapping with top headers or bottom subtitles
+             if motif.width > 7.2:
+                 motif.scale_to_fit_width(7.2)
+diff --git a/pipeline/visual_director.py b/pipeline/visual_director.py
+index b7cade5..063016f 100644
+--- a/pipeline/visual_director.py
++++ b/pipeline/visual_director.py
+@@ -17,6 +17,8 @@ sys.path.append(str(PROJECT_ROOT))
+ 
+ from pipeline.config import WORKSPACE_ROOT
+ from manim_engine.primitives.visual_compositions import BLUEPRINT_COMPOSITION_REGISTRY
++from manim_engine.primitives.text_utils import trim_words
++from pipeline.layout_params import normalize_layout_params
+ 
+ VISUAL_ASSETS_DIR = PROJECT_ROOT / "public" / "visual_assets"
+ VISUAL_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+@@ -28,6 +30,12 @@ class VisualDirector:
+     Directly aligns voiceover beats to intuitive, full-screen 3Blue1Brown visual compositions.
+     """
+ 
++    NUMERIC_LAYOUTS = {
++        "horizontal_race_bars", "race_bars", "benchmark_race", "drag_race_bars", "comparative_bars",
++        "radar_pareto_plot", "radar_plot", "spider_chart", "pareto_frontier", "pareto_tradeoff",
++    }
++    RADAR_LAYOUTS = {"radar_pareto_plot", "radar_plot", "spider_chart", "pareto_frontier", "pareto_tradeoff"}
++
+     def __init__(self):
+         self.api_key = os.environ.get("GEMINI_API_KEY")
+ 
+@@ -183,12 +191,69 @@ class VisualDirector:
+         category = str(spec.get("category") or spec.get("domain_taxonomy") or "").lower()
+         return category == "tech_news" or bool(spec.get("tech_news_metadata"))
+ 
++    @staticmethod
++    def _contestant_params(benchmark: Any) -> List[Dict[str, Any]]:
++        return [
++            {"name": c.name, "value": c.value, "display_val": c.raw_str, "is_hero": c.is_hero, "color": c.color}
++            for c in benchmark.contestants
++        ]
++
++    CODE_LAYOUTS = {
++        "chalkboard_code_block", "chalkboard_code", "code_block", "code_execution_trace",
++        "syntax_code_block", "code_kernel", "ast_code_trace", "ast_tree",
++    }
++
++    def _numeric_layout_has_data(self, blueprint: Dict[str, Any], verified_benchmark: Any, verified_code: bool = False) -> bool:
++        """
++        True if the blueprint is a plain layout, or a data layout with real data to show.
++        Fills race-bar contestants from the verified benchmark when the blueprint has none.
++        A numeric/code layout without data would otherwise render the primitive's demo
++        numbers or demo code, or invented values from the LLM.
++        """
++        layout = blueprint.get("layout")
++        if layout in self.CODE_LAYOUTS:
++            return verified_code  # code layouts are filled from the repo snippet by the code branch
++        if layout not in self.NUMERIC_LAYOUTS:
++            return True
++        params = blueprint.get("params") if isinstance(blueprint.get("params"), dict) else {}
++        if layout in self.RADAR_LAYOUTS:
++            return bool(params.get("models") or blueprint.get("models"))
++        if params.get("contestants") or blueprint.get("contestants"):
++            return True
++        if verified_benchmark is not None:
++            params = dict(params)
++            params["contestants"] = self._contestant_params(verified_benchmark)
++            params.setdefault("metric_name", verified_benchmark.metric_name)
++            params.setdefault("unit", verified_benchmark.unit)
++            if verified_benchmark.delta_badge:
++                params.setdefault("delta_badge", verified_benchmark.delta_badge)
++            blueprint["params"] = params
++            return True
++        return False
++
++    # Stock phrases that used to be baked into every synthesized diagram (and sometimes made
++    # claims the paper never made, e.g. "O(1) CONSTANT LATENCY", "dx/dt = v_theta(x, t)").
++    # They are dropped so pipeline.layout_params fills the slots from the beat instead.
++    FILLER_LABELS = {
++        "Semantic Representation", "Geometric Spatial Depth", "O(1) CONSTANT LATENCY",
++        "TEMPORAL FORGETTING", "Blur & Memory Wipeout", "O(1) Sharp Coherence",
++        "ORTHOGONAL PENALTY BARRIER", "Zero cross-stream interference", "L2: LATENT REASONING",
++        "L2: ROUTING & CONFIDENCE", "STREAM A", "EXPERT 3: REASONING", "Raw high-dimensional inputs",
++        "Core mathematical transformation", "Target reconstructed state", "OBSERVER CAMERA POSE",
++        "dx/dt = v_theta(x, t)", "PRUNED DEAD END", "DISCARDED PATH", "BASELINE PATH", "Prior approach",
++    }
++
++    def _strip_filler(self, cand: Dict[str, Any]) -> Dict[str, Any]:
++        return {k: v for k, v in cand.items() if not (isinstance(v, str) and v in self.FILLER_LABELS)}
++
+     def synthesize_visual_blueprint(
+         self,
+         beat: Dict[str, Any],
+         topic: str,
+         beat_id: int,
+-        used_layouts: Optional[set] = None
++        used_layouts: Optional[set] = None,
++        verified_benchmark: Any = None,
++        verified_code: Optional[Dict[str, Any]] = None
+     ) -> Dict[str, Any]:
+         """
+         Derives a rich, context-specific visual blueprint for a beat if not already provided
+@@ -211,12 +276,12 @@ class VisualDirector:
+         if any(k in text for k in ["vector", "flow", "drift", "field", "manifold", "trajectory", "stream", "continuous", "velocity", "diffusion", "denois", "fluid"]):
+             candidates.append({
+                 "layout": "vector_flow_field",
+-                "title": f"VECTOR FLOW FIELD: {subj.upper()[:16]}",
+-                "sub": v_focus[:65] or "Continuous velocity streamlines guiding latent trajectory drift",
++                "title": f"VECTOR FLOW FIELD: {trim_words(subj.upper(), 16)}",
++                "sub": trim_words(v_focus, 65) or "Continuous velocity streamlines guiding latent trajectory drift",
+                 "accent_color": "#38BDF8",
+-                "field_title": f"CONTINUOUS {topic.upper()[:16]} MANIFOLD",
+-                "source_label": f"SOURCE: {subj.upper()[:14]}",
+-                "target_label": f"TARGET: {obj.upper()[:14]}",
++                "field_title": f"CONTINUOUS {trim_words(topic.upper(), 16)} MANIFOLD",
++                "source_label": f"SOURCE: {trim_words(subj.upper(), 14)}",
++                "target_label": f"TARGET: {trim_words(obj.upper(), 14)}",
+                 "stream_formula": "dx/dt = v_theta(x, t)"
+             })
+ 
+@@ -224,12 +289,12 @@ class VisualDirector:
+         if any(k in text for k in ["neural", "activation", "synap", "network", "pulse", "firing", "deep layer", "neuron", "forward pass", "cascade"]):
+             candidates.append({
+                 "layout": "neural_activation_wave",
+-                "title": f"SYNAPTIC PROPAGATION: {subj.upper()[:14]}",
+-                "sub": v_focus[:65] or "Propagating activation wave across dense synaptic layers",
++                "title": f"SYNAPTIC PROPAGATION: {trim_words(subj.upper(), 14)}",
++                "sub": trim_words(v_focus, 65) or "Propagating activation wave across dense synaptic layers",
+                 "accent_color": "#A855F7",
+-                "input_label": f"L1: {subj.upper()[:14]}",
++                "input_label": f"L1: {trim_words(subj.upper(), 14)}",
+                 "hidden_label": "L2: LATENT REASONING",
+-                "output_label": f"L3: {obj.upper()[:14]}"
++                "output_label": f"L3: {trim_words(obj.upper(), 14)}"
+             })
+ 
+         # Physics Simulation 3: Attention Prism Refraction / Optical Splitting
+@@ -237,10 +302,10 @@ class VisualDirector:
+             candidates.append({
+                 "layout": "attention_prism_refraction",
+                 "title": "ATTENTION PRISM REFRACTION",
+-                "sub": v_focus[:65] or "Token laser beam refracted into Query, Key, and Value vectors",
++                "sub": trim_words(v_focus, 65) or "Token laser beam refracted into Query, Key, and Value vectors",
+                 "accent_color": "#F59E0B",
+-                "token_label": f"TOKEN: {subj.upper()[:14]}",
+-                "matrix_title": f"{topic.upper()[:16]} ATTENTION"
++                "token_label": f"TOKEN: {trim_words(subj.upper(), 14)}",
++                "matrix_title": f"{trim_words(topic.upper(), 16)} ATTENTION"
+             })
+ 
+         # Physics Simulation 4: 2.5D Loss Landscape / Gradient Descent Basin
+@@ -248,24 +313,24 @@ class VisualDirector:
+             candidates.append({
+                 "layout": "optimization_landscape",
+                 "title": "LOSS LANDSCAPE DESCENT",
+-                "sub": v_focus[:65] or "Optimization trajectory rolling through energy basin into global minimum",
++                "sub": trim_words(v_focus, 65) or "Optimization trajectory rolling through energy basin into global minimum",
+                 "accent_color": "#34D399",
+-                "landscape_title": f"{topic.upper()[:16]} OBJECTIVE SURFACE",
+-                "optima_label": f"OPTIMA: {obj.upper()[:14]}"
++                "landscape_title": f"{trim_words(topic.upper(), 16)} OBJECTIVE SURFACE",
++                "optima_label": f"OPTIMA: {trim_words(obj.upper(), 14)}"
+             })
+ 
+         # 1. Split / Diverging / Bifurcated Flow
+         if any(k in text for k in ["split", "dual", "bifurcat", "two path", "branch", "two stream", "decoupl", "separate semantic"]):
+             candidates.append({
+                 "layout": "split_flow",
+-                "title": f"BIFURCATED ROUTING: {subj.upper()[:18]}",
+-                "sub": v_focus[:65] or "Decoupling high-level semantics from low-level geometric depth",
++                "title": f"BIFURCATED ROUTING: {trim_words(subj.upper(), 18)}",
++                "sub": trim_words(v_focus, 65) or "Decoupling high-level semantics from low-level geometric depth",
+                 "accent_color": "#38BDF8",
+-                "input_label": f"UNIFIED {topic.upper()[:16]} STREAM",
+-                "router_label": f"{subj.upper()[:14]} ROUTER",
+-                "branch_a_label": f"STREAM A: {subj.upper()[:14]}",
++                "input_label": f"UNIFIED {trim_words(topic.upper(), 16)} STREAM",
++                "router_label": f"{trim_words(subj.upper(), 14)} ROUTER",
++                "branch_a_label": f"STREAM A: {trim_words(subj.upper(), 14)}",
+                 "branch_a_sub": "Semantic Representation",
+-                "branch_b_label": f"STREAM B: {obj.upper()[:14]}",
++                "branch_b_label": f"STREAM B: {trim_words(obj.upper(), 14)}",
+                 "branch_b_sub": "Geometric Spatial Depth"
+             })
+ 
+@@ -273,12 +338,12 @@ class VisualDirector:
+         if any(k in text for k in ["library", "catalog", "index", "desk", "drawer", "dispatch", "sort", "unbounded"]):
+             candidates.append({
+                 "layout": "catalog_routing",
+-                "title": f"CENTRAL INDEX DISPATCH: {subj.upper()[:16]}",
+-                "sub": v_focus[:65] or "Instant O(1) hash map routing queries to specialized drawers",
++                "title": f"CENTRAL INDEX DISPATCH: {trim_words(subj.upper(), 16)}",
++                "sub": trim_words(v_focus, 65) or "Instant O(1) hash map routing queries to specialized drawers",
+                 "accent_color": "#38BDF8",
+-                "index_label": f"{topic.upper()[:18]} INDEX DESK",
+-                "drawer_a_label": f"EXPERT 1: {subj[:12]}",
+-                "drawer_b_label": f"EXPERT 2: {obj[:12]}",
++                "index_label": f"{trim_words(topic.upper(), 18)} INDEX DESK",
++                "drawer_a_label": f"EXPERT 1: {trim_words(subj, 12)}",
++                "drawer_b_label": f"EXPERT 2: {trim_words(obj, 12)}",
+                 "drawer_c_label": "EXPERT 3: REASONING"
+             })
+ 
+@@ -286,90 +351,66 @@ class VisualDirector:
+         if any(k in text for k in ["camera math", "camera rays", "projective", "perspective", "sightline", "ray", "focal plane"]):
+             candidates.append({
+                 "layout": "projection_rays",
+-                "title": f"PROJECTIVE GEOMETRY: {subj.upper()[:18]}",
+-                "sub": v_focus[:65] or "Mapping camera rays to local stored spatial feature anchors",
++                "title": f"PROJECTIVE GEOMETRY: {trim_words(subj.upper(), 18)}",
++                "sub": trim_words(v_focus, 65) or "Mapping camera rays to local stored spatial feature anchors",
+                 "accent_color": "#38BDF8",
+                 "camera_label": "OBSERVER CAMERA POSE",
+-                "focal_plane_label": f"{topic.upper()[:18]} FOCAL PLANE",
+-                "target_label": f"ANCHOR: {obj.upper()[:22]}"
++                "focal_plane_label": f"{trim_words(topic.upper(), 18)} FOCAL PLANE",
++                "target_label": f"ANCHOR: {trim_words(obj.upper(), 22)}"
+             })
+ 
+         # 4. Memory / Cache / Grid / Matrix / Spatial Slots
+         if any(k in text for k in ["memory", "grid", "cache", "kv", "buffer", "matrix", "cell", "store", "slot"]):
+             candidates.append({
+                 "layout": "grid_memory",
+-                "title": f"SPATIAL MEMORY MATRIX: {subj.upper()[:18]}",
+-                "sub": v_focus[:65] or "O(1) constant-latency query over persistent memory grid",
++                "title": f"SPATIAL MEMORY MATRIX: {trim_words(subj.upper(), 18)}",
++                "sub": trim_words(v_focus, 65) or "O(1) constant-latency query over persistent memory grid",
+                 "accent_color": "#38BDF8",
+-                "grid_title": f"{topic.upper()[:22]} COORDINATE GRID",
+-                "active_cell_label": f"HIT: {subj.upper()[:14]}",
++                "grid_title": f"{trim_words(topic.upper(), 22)} COORDINATE GRID",
++                "active_cell_label": f"HIT: {trim_words(subj.upper(), 14)}",
+                 "efficiency_label": "O(1) CONSTANT LATENCY"
+             })
+ 
+-        # Showdown 1: Horizontal Benchmark Drag-Race Bars
+-        if any(k in text for k in ["throughput", "tflops", "race", "speedup", "faster", "benchmark", "leaderboard", "tokens/s", "drag race", "baseline", "outperform", "gflops", "speed"]):
++        # Showdown: Horizontal Benchmark Race Bars — only with verified numbers.
++        # (A radar plot is never synthesized here: we have no real multi-metric data.)
++        if verified_benchmark is not None and any(k in text for k in ["throughput", "tflops", "race", "speedup", "faster", "benchmark", "leaderboard", "tokens/s", "drag race", "baseline", "outperform", "gflops", "speed", "accuracy", "score"]):
+             candidates.append({
+                 "layout": "horizontal_race_bars",
+-                "title": f"BENCHMARK RACE: {subj.upper()[:16]}",
+-                "sub": v_focus[:65] or "Hardware throughput and execution speed drag race",
++                "title": verified_benchmark.title,
++                "sub": trim_words(v_focus, 65) or "Results reported in the paper",
+                 "accent_color": "#10B981",
+-                "metric_name": "THROUGHPUT",
+-                "unit": "TFLOPS",
+-                "contestants": [
+-                    {"name": f"{subj[:14]} (Ours)", "value": 1180.0, "display_val": "1,180 TFLOPS", "is_hero": True, "color": "#10B981"},
+-                    {"name": "Prior SOTA", "value": 660.0, "display_val": "660 TFLOPS", "is_hero": False, "color": "#38BDF8"},
+-                    {"name": "cuDNN Native", "value": 610.0, "display_val": "610 TFLOPS", "is_hero": False, "color": "#A855F7"},
+-                    {"name": "PyTorch Baseline", "value": 240.0, "display_val": "240 TFLOPS", "is_hero": False, "color": "#EF4444"}
+-                ],
+-                "delta_badge": "⚡ +78.8% SPEEDUP OVER PRIOR SOTA"
++                "metric_name": verified_benchmark.metric_name,
++                "unit": verified_benchmark.unit,
++                "contestants": self._contestant_params(verified_benchmark),
++                "delta_badge": verified_benchmark.delta_badge
+             })
+ 
+-        # Showdown 2: Radar / Spider Pareto Frontier Tradeoff
+-        if any(k in text for k in ["radar", "spider", "pareto", "tradeoff", "trade-off", "frontier", "dimensions", "cost efficiency", "compromise", "multi-dimensional"]):
+-            candidates.append({
+-                "layout": "radar_pareto_plot",
+-                "title": f"PARETO FRONTIER: {subj.upper()[:16]}",
+-                "sub": v_focus[:65] or "Multi-dimensional performance tradeoff across frontier architectures",
+-                "accent_color": "#10B981",
+-                "axes": ["Throughput", "VRAM Efficiency", "Accuracy", "Context Length", "Cost Efficiency"],
+-                "models": [
+-                    {"name": f"{subj[:14]} (Ours)", "scores": [0.94, 0.90, 0.92, 0.88, 0.96], "is_hero": True, "color": "#10B981", "fill_opacity": 0.35},
+-                    {"name": "Proprietary Incumbent", "scores": [0.62, 0.48, 0.95, 0.85, 0.22], "is_hero": False, "color": "#EF4444", "fill_opacity": 0.20}
+-                ],
+-                "delta_badge": "⚡ DOMINATES PARETO FRONTIER AT FRACTION OF COST"
+-            })
+-
+-        # Code Execution 1: Chalkboard Syntax Code Block & Live Register
+-        # Dedicated to Beat 3 or 4 when explaining the kernel implementation
+-        if (beat_id in [3, 4, 5] or beat_id is None) and any(k in (text + " " + topic.lower()) for k in ["function", "kernel", "algorithm", "implementation", "compile", "python", "cuda", "syntax", "source code", "snippet"]):
++        # Code Execution: Chalkboard Code Block — only with real repository code.
++        # (Previously this generated fake lines like `def execute_<verb>(tensor_in): ...`.)
++        if verified_code and verified_code.get("lines") and (beat_id in [3, 4, 5] or beat_id is None) and any(k in (text + " " + topic.lower()) for k in ["function", "kernel", "algorithm", "implementation", "compile", "python", "cuda", "syntax", "source code", "snippet"]):
+             candidates.append({
+                 "layout": "chalkboard_code_block",
+-                "title": f"KERNEL IMPLEMENTATION: {subj.upper()[:16]}",
+-                "sub": v_focus[:65] or "Core algorithmic loop running directly inside GPU memory",
++                "title": f"KERNEL IMPLEMENTATION: {trim_words(subj.upper(), 16)}",
++                "sub": trim_words(v_focus, 65) or "Core loop from the open-source repository",
+                 "accent_color": "#38BDF8",
+-                "filename": f"{subj.lower()[:12]}_kernel.py",
+-                "language": "python",
+-                "lines": [
+-                    f"def execute_{action.lower()[:10]}(tensor_in):",
+-                    f"    state = {subj.lower()[:12]}_cache()",
+-                    f"    out = fused_{action.lower()[:10]}_step(tensor_in)",
+-                    "    return synchronize(state, out)"
+-                ],
+-                "highlight_lines": [2, 3],
+-                "trace_register": f"⚡ ACTIVE STATE: {obj.upper()[:24]}",
+-                "delta_badge": "⚡ ZERO MEMORY COPY OVERHEAD"
++                "filename": verified_code.get("filename", "kernel.py"),
++                "language": verified_code.get("language", "python"),
++                "lines": verified_code.get("lines", []),
++                "highlight_lines": verified_code.get("highlight_lines", [1]),
++                "trace_register": verified_code.get("trace_register", f"⚡ ACTIVE STATE: {trim_words(obj.upper(), 24)}"),
++                "delta_badge": (verified_code.get("explanation") or "")[:52]
+             })
+ 
+         # 5. Mirror / Blur / Contrast / Side-by-Side Comparison
+         if any(k in text for k in ["mirror", "reflection", "forget", "blur", "versus", "compare", "traditional", "prior", "baseline", "monolithic"]):
+             candidates.append({
+                 "layout": "comparison_side_by_side",
+-                "title": f"COHERENCE VS DECAY: {subj.upper()[:16]}",
+-                "sub": v_focus[:65] or "Contrasting persistent spatial memory against temporal decay",
++                "title": f"COHERENCE VS DECAY: {trim_words(subj.upper(), 16)}",
++                "sub": trim_words(v_focus, 65) or "Contrasting persistent spatial memory against temporal decay",
+                 "accent_color": "#34D399",
+                 "col_a_title": "TEMPORAL FORGETTING",
+                 "col_a_stat": "Blur & Memory Wipeout",
+-                "col_b_title": f"{topic.upper()[:14]} PERSISTENCE",
++                "col_b_title": f"{trim_words(topic.upper(), 14)} PERSISTENCE",
+                 "col_b_stat": "O(1) Sharp Coherence"
+             })
+ 
+@@ -377,11 +418,11 @@ class VisualDirector:
+         if any(k in text for k in ["barrier", "wall", "penalty", "bleed", "isolate", "prevent", "guard", "forcefield"]):
+             candidates.append({
+                 "layout": "barrier_separation",
+-                "title": f"ORTHOGONAL BARRIER: {subj.upper()[:18]}",
+-                "sub": v_focus[:65] or "Strict penalty prevents cross-talk between latent streams",
++                "title": f"ORTHOGONAL BARRIER: {trim_words(subj.upper(), 18)}",
++                "sub": trim_words(v_focus, 65) or "Strict penalty prevents cross-talk between latent streams",
+                 "accent_color": "#EF4444",
+-                "stream_a_label": f"STREAM 1: {subj.upper()[:14]}",
+-                "stream_b_label": f"STREAM 2: {obj.upper()[:14]}",
++                "stream_a_label": f"STREAM 1: {trim_words(subj.upper(), 14)}",
++                "stream_b_label": f"STREAM 2: {trim_words(obj.upper(), 14)}",
+                 "barrier_label": "ORTHOGONAL PENALTY BARRIER",
+                 "barrier_sub": "Zero cross-stream interference"
+             })
+@@ -390,11 +431,11 @@ class VisualDirector:
+         if any(k in text for k in ["tree", "search", "mcts", "reason", "decision", "choice", "prun", "binary game"]):
+             candidates.append({
+                 "layout": "tree_hierarchy",
+-                "title": f"DECISION TREE: {subj.upper()[:18]}",
+-                "sub": v_focus[:65] or "Pruning low-confidence candidates to isolate optimal choice",
++                "title": f"DECISION TREE: {trim_words(subj.upper(), 18)}",
++                "sub": trim_words(v_focus, 65) or "Pruning low-confidence candidates to isolate optimal choice",
+                 "accent_color": "#34D399",
+-                "root_label": f"{topic.upper()[:16]} QUERY",
+-                "optimal_label": f"CHOSEN: {subj.upper()[:16]}",
++                "root_label": f"{trim_words(topic.upper(), 16)} QUERY",
++                "optimal_label": f"CHOSEN: {trim_words(subj.upper(), 16)}",
+                 "pruned_label": "PRUNED DEAD END"
+             })
+ 
+@@ -402,38 +443,38 @@ class VisualDirector:
+         if any(k in text for k in ["layer", "stack", "deep", "hierarchy", "level", "judgment", "scores"]):
+             candidates.append({
+                 "layout": "layer_stack",
+-                "title": f"LAYERED COMPOSITION: {subj.upper()[:18]}",
+-                "sub": v_focus[:65] or "Hierarchical abstraction assembling high-confidence decisions",
++                "title": f"LAYERED COMPOSITION: {trim_words(subj.upper(), 18)}",
++                "sub": trim_words(v_focus, 65) or "Hierarchical abstraction assembling high-confidence decisions",
+                 "accent_color": "#38BDF8",
+-                "bottom_layer": f"L1: {subj.upper()[:18]} INPUTS",
++                "bottom_layer": f"L1: {trim_words(subj.upper(), 18)} INPUTS",
+                 "mid_layer": "L2: ROUTING & CONFIDENCE",
+-                "top_layer": f"L3: {obj.upper()[:18]} OUTPUT"
++                "top_layer": f"L3: {trim_words(obj.upper(), 18)} OUTPUT"
+             })
+ 
+         # 9. Convergence / Funnel / Multimodal Fusion
+         if any(k in text for k in ["funnel", "multimodal", "fuse", "combine", "converge", "aggregate", "condens"]):
+             candidates.append({
+                 "layout": "convergence_funnel",
+-                "title": f"MULTIMODAL FUSION: {subj.upper()[:18]}",
+-                "sub": v_focus[:65] or "Harmonizing multiple streams into a unified representation",
++                "title": f"MULTIMODAL FUSION: {trim_words(subj.upper(), 18)}",
++                "sub": trim_words(v_focus, 65) or "Harmonizing multiple streams into a unified representation",
+                 "accent_color": "#38BDF8",
+                 "input_1_label": "STREAM A",
+-                "input_2_label": f"{subj[:12]}",
+-                "input_3_label": f"{obj[:12]}",
+-                "fused_label": f"{topic.upper()[:20]} UNIFIED CORE"
++                "input_2_label": f"{trim_words(subj, 12)}",
++                "input_3_label": f"{trim_words(obj, 12)}",
++                "fused_label": f"{trim_words(topic.upper(), 20)} UNIFIED CORE"
+             })
+ 
+         # Default fallback candidate: Sequential Pipeline Stages
+         pipeline_cand = {
+             "layout": "pipeline_stages",
+-            "title": f"{topic.upper()[:20]}: {subj.upper()[:16]}",
+-            "sub": v_focus[:65] or f"Sequential transformation from {subj.lower()} to {obj.lower()}",
++            "title": f"{trim_words(topic.upper(), 20)}: {trim_words(subj.upper(), 16)}",
++            "sub": trim_words(v_focus, 65) or f"Sequential transformation from {subj.lower()} to {obj.lower()}",
+             "accent_color": "#38BDF8",
+-            "stage_1_label": f"STAGE 1: {subj.upper()[:18]}",
++            "stage_1_label": f"STAGE 1: {trim_words(subj.upper(), 18)}",
+             "stage_1_sub": "Raw high-dimensional inputs",
+-            "stage_2_label": f"STAGE 2: {action.upper()[:18]} ENGINE",
++            "stage_2_label": f"STAGE 2: {trim_words(action.upper(), 18)} ENGINE",
+             "stage_2_sub": "Core mathematical transformation",
+-            "stage_3_label": f"STAGE 3: {obj.upper()[:18]}",
++            "stage_3_label": f"STAGE 3: {trim_words(obj.upper(), 18)}",
+             "stage_3_sub": "Target reconstructed state"
+         }
+         candidates.append(pipeline_cand)
+@@ -452,10 +493,58 @@ class VisualDirector:
+         # Select highest-retention candidate not already used in this video
+         for cand in sorted_candidates:
+             if cand["layout"] not in used:
+-                return cand
++                return self._strip_filler(cand)
++
++        # Keyword matches exhausted: rotate through other non-numeric layouts so beats
++        # that lost a fake race-bar / code visual don't all collapse to pipeline_stages.
++        generic_fallbacks = [
++            {
++                "layout": "layer_stack",
++                "title": f"LAYERED VIEW: {trim_words(subj.upper(), 18)}",
++                "sub": trim_words(v_focus, 65) or f"How {subj.lower()} builds up to {obj.lower()}",
++                "accent_color": "#38BDF8",
++                "bottom_layer": f"L1: {trim_words(subj.upper(), 18)}",
++                "mid_layer": f"L2: {trim_words(action.upper(), 18)}",
++                "top_layer": f"L3: {trim_words(obj.upper(), 18)}"
++            },
++            {
++                "layout": "split_flow",
++                "title": f"BEFORE VS AFTER: {trim_words(subj.upper(), 16)}",
++                "sub": trim_words(v_focus, 65) or f"Contrasting the old path with {subj.lower()}",
++                "accent_color": "#34D399",
++                "input_label": f"{trim_words(topic.upper(), 18)} INPUT",
++                "router_label": f"{trim_words(action.upper(), 14)}",
++                "branch_a_label": "BASELINE PATH",
++                "branch_a_sub": "Prior approach",
++                "branch_b_label": f"{trim_words(subj.upper(), 16)}",
++                "branch_b_sub": f"{trim_words(obj, 24)}"
++            },
++            {
++                "layout": "convergence_funnel",
++                "title": f"WHAT IT COMBINES: {trim_words(subj.upper(), 16)}",
++                "sub": trim_words(v_focus, 65) or f"Inputs converging into {obj.lower()}",
++                "accent_color": "#A855F7",
++                "input_1_label": f"{trim_words(subj, 12)}",
++                "input_2_label": f"{trim_words(action, 12)}",
++                "input_3_label": f"{trim_words(obj, 12)}",
++                "fused_label": f"{trim_words(topic.upper(), 20)}"
++            },
++            {
++                "layout": "tree_hierarchy",
++                "title": f"DECISION PATH: {trim_words(subj.upper(), 18)}",
++                "sub": trim_words(v_focus, 65) or f"Which branch leads to {obj.lower()}",
++                "accent_color": "#F59E0B",
++                "root_label": f"{trim_words(topic.upper(), 16)}",
++                "optimal_label": f"{trim_words(obj.upper(), 16)}",
++                "pruned_label": "DISCARDED PATH"
++            },
++        ]
++        for cand in generic_fallbacks:
++            if cand["layout"] not in used:
++                return self._strip_filler(cand)
+ 
+         # If all candidates used, fallback to the top match
+-        return sorted_candidates[0]
++        return self._strip_filler(sorted_candidates[0])
+ 
+     def prepare_storyboard_for_spec(
+         self,
+@@ -494,6 +583,17 @@ class VisualDirector:
+ 
+         used_layouts = set()
+ 
++        # Benchmark numbers backed by the spec (grounded) or the paper's LaTeX tables.
++        # None means there is nothing real to chart, so no beat gets a numeric layout.
++        from pipeline.benchmark_extractor import BenchmarkExtractor
++        verified_benchmark = BenchmarkExtractor().extract_verified(spec)
++        from pipeline.grounding import has_verified_code
++        verified_code = has_verified_code(spec)
++        if spec.get("code_snippet") and not verified_code:
++            print("   ℹ️ Ignoring code_snippet: not from a real repository (no repo_metadata or placeholder code).")
++        if verified_benchmark is None:
++            print("   ℹ️ No verified benchmark numbers found — numeric layouts (race bars / radar) disabled for this video.")
++
+         print(f"\n🎬 [VisualDirector 4.0] Designing Script-Driven Visual Storyboard for '{topic}'...")
+ 
+         for i, b in enumerate(beats):
+@@ -521,20 +621,18 @@ class VisualDirector:
+             # -------------------------------------------------------------
+             # BEAT 5: Automated Showdown & Benchmark Visualizer (Visual Engine 5.0)
+             # -------------------------------------------------------------
+-            if b_id == 5:
++            if b_id == 5 and verified_benchmark is not None:
+                 v_foc = b.get("visual_focus", "")
+                 if len(v_foc) > 55:
+-                    v_foc = v_foc[:55].rsplit(" ", 1)[0]
++                    v_foc = trim_words(v_foc, 55).rsplit(" ", 1)[0]
+ 
+-                from pipeline.benchmark_extractor import BenchmarkExtractor
+-                extractor = BenchmarkExtractor()
+-                b_comp = extractor.extract_or_fallback(spec)
++                b_comp = verified_benchmark
+ 
+                 b_text = (b.get("text", "") + " " + v_foc).lower()
+-                if any(k in b_text for k in ["radar", "spider", "pareto", "tradeoff", "trade-off", "frontier", "dimensions"]):
++                if b_comp.radar_models and any(k in b_text for k in ["radar", "spider", "pareto", "tradeoff", "trade-off", "frontier", "dimensions"]):
+                     layout_name = "radar_pareto_plot"
+                     params = {
+-                        "title": f"PARETO FRONTIER: {topic.upper()[:18]}",
++                        "title": f"TRADE-OFFS: {trim_words(topic.upper(), 26)}",
+                         "sub": v_foc or "Multi-dimensional performance tradeoff across frontier architectures",
+                         "axes": b_comp.radar_axes,
+                         "models": b_comp.radar_models,
+@@ -614,18 +712,18 @@ class VisualDirector:
+ 
+                 if (fig_svg and os.path.exists(fig_svg)) or (fig_img and os.path.exists(fig_img)):
+                     topic_core = topic.split(":")[0].strip().upper()
+-                    fig_title = f"{topic_core[:18]} ARCHITECTURE"
++                    fig_title = f"{trim_words(topic_core, 24)}: FIGURE"
+                     b["motif_type"] = "paper_figure"
+                     b["visual_blueprint"] = {
+                         "layout": "paper_figure",
+                         "title": fig_title,
+-                        "sub": b.get("visual_focus", "")[:65] or "Official architectural diagram from arXiv source",
++                        "sub": trim_words(b.get("visual_focus", ""), 65) or "Official architectural diagram from arXiv source",
+                         "params": {
+                             "svg_path": fig_svg,
+                             "image_path": fig_img,
+                             "arxiv_id": arxiv_id,
+                             "title": fig_title,
+-                            "sub": b.get("visual_focus", "")[:65] or "Official architectural diagram from arXiv source",
++                            "sub": trim_words(b.get("visual_focus", ""), 65) or "Official architectural diagram from arXiv source",
+                             "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+                             "caption": top_fig.get("caption", "Architecture Overview"),
+                             "preferred_renderer": "vector" if fig_svg else "raster"
+@@ -641,14 +739,14 @@ class VisualDirector:
+             # -------------------------------------------------------------
+             # BEAT 3 or 4: Open-Source Code Kernel (if code_snippet present)
+             # -------------------------------------------------------------
+-            code_data = spec.get("code_snippet")
++            code_data = spec.get("code_snippet") if verified_code else None
+             if code_data and "chalkboard_code_block" not in used_layouts and (b_id == 4 or (b_id == 3 and not paper_figures)):
+                 code_filename = code_data.get("filename", "kernel.py")
+                 b["motif_type"] = "chalkboard_code_block"
+                 b["kinetic_action"] = "pulse"
+                 code_params = {
+-                    "title": f"KERNEL CODE: {topic.upper()[:18]}",
+-                    "sub": b.get("visual_focus", "")[:65] or "Open-source kernel executing inside GPU memory",
++                    "title": f"CODE: {trim_words(topic.upper(), 28)}",
++                    "sub": trim_words(b.get("visual_focus", ""), 65) or "Open-source kernel executing inside GPU memory",
+                     "filename": code_filename,
+                     "language": code_data.get("language", "python"),
+                     "lines": code_data.get("lines", []),
+@@ -672,8 +770,15 @@ class VisualDirector:
+             # Composable Visual Blueprint (Visual Engine 4.0)
+             # -------------------------------------------------------------
+             blueprint = b.get("visual_blueprint")
+-            if not blueprint or not isinstance(blueprint, dict) or not blueprint.get("layout") or blueprint.get("layout") in used_layouts:
+-                blueprint = self.synthesize_visual_blueprint(b, topic, b_id, used_layouts=used_layouts)
++            if (
++                not blueprint or not isinstance(blueprint, dict) or not blueprint.get("layout")
++                or blueprint.get("layout") in used_layouts
++                or not self._numeric_layout_has_data(blueprint, verified_benchmark, verified_code)
++            ):
++                blueprint = self.synthesize_visual_blueprint(
++                    b, topic, b_id, used_layouts=used_layouts, verified_benchmark=verified_benchmark,
++                    verified_code=spec.get("code_snippet") if verified_code else None
++                )
+                 b["visual_blueprint"] = blueprint
+ 
+             layout = blueprint.get("layout", "pipeline_stages")
+@@ -682,8 +787,8 @@ class VisualDirector:
+             # Flatten top-level blueprint metadata into params for the composition
+             composition_params = {
+                 "layout": layout,
+-                "title": blueprint.get("title", f"{topic.upper()[:22]}: BEAT {b_id}"),
+-                "sub": blueprint.get("sub", b.get("visual_focus", "")[:65]),
++                "title": trim_words(str(blueprint.get("title") or topic).upper(), 40),
++                "sub": trim_words(str(blueprint.get("sub") or b.get("visual_focus", "")), 70),
+                 "accent_color": blueprint.get("accent_color", "#38BDF8"),
+             }
+             # Merge any explicit sub-params
+@@ -693,6 +798,17 @@ class VisualDirector:
+             if isinstance(params, dict):
+                 composition_params.update(params)
+ 
++            # Map mis-named / empty params onto the diagram's real label slots and fill
++            # the rest from the beat, so the diagram never shows its built-in demo labels.
++            label_params, filled = normalize_layout_params(layout, composition_params, b, topic)
++            composition_params.update(label_params)
++            if filled:
++                print(f"   🏷️ Beat {b_id}: filled diagram labels from the beat: {', '.join(filled)}")
++            if isinstance(blueprint.get("params"), dict):
++                # keep the scene's later params merge consistent with the normalized labels
++                blueprint["params"] = {k: v for k, v in label_params.items()
++                                       if k not in ("layout", "title", "sub", "accent_color")}
++
+             b["motif_type"] = "visual_composition"
+             b["motif_params"] = composition_params
+             b["kinetic_action"] = "blueprint_transform"

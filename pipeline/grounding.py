@@ -87,7 +87,7 @@ def build_source_text(meta: Optional[Dict[str, Any]], extra: Iterable[str] = ())
     """Concatenates the paper material the scriptwriter was given."""
     parts: List[str] = []
     if isinstance(meta, dict):
-        for key in ("title", "paper_title", "topic", "abstract", "summary", "angle", "description"):
+        for key in ("title", "paper_title", "topic", "abstract", "summary", "angle", "description", "paper_excerpts"):
             val = meta.get(key)
             if isinstance(val, str):
                 parts.append(val)

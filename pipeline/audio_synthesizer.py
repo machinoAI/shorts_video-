@@ -101,20 +101,45 @@ def synthesize_audio_for_spec(
     current_time = 0.0
     timing_data = []
 
+    # Delivery plan: pace by narrative role, sentence-level delivery for local voices,
+    # designed pauses (longer before the key idea and the proof), per-video rhythm.
+    from pipeline.prosody import build_prosody_plan, trim_silence
+    plan = build_prosody_plan(spec_data, base_speed=effective_speed, provider=prov)
+    spec_data["prosody_plan"] = plan.to_dict()
+    print(f"🎼 Prosody plan: {'sentence-level' if plan.split_sentences else 'beat-level'} delivery, "
+          f"speeds {[b.speed for b in plan.beats]}, pauses {[b.pause_after for b in plan.beats]}")
+
     beats = spec_data.get("beats", [])
-    for beat in beats:
+    for idx, (beat, bp) in enumerate(zip(beats, plan.beats)):
         text = beat["text"]
-        samples, sr, meta = router.synthesize_beat(
-            text=text,
-            voice=effective_voice,
-            speed=effective_speed,
-            language=lang,
-            provider=prov
-        )
+        pieces = []
+        meta = {}
+        for seg in bp.segments:
+            context = {}
+            if not plan.split_sentences:
+                # Paid voices read the whole beat; neighbouring beats give them the context
+                # they need to keep intonation continuous across separate requests.
+                context = {
+                    "previous_text": beats[idx - 1]["text"] if idx > 0 else None,
+                    "next_text": beats[idx + 1]["text"] if idx + 1 < len(beats) else None,
+                }
+            samples, sr, meta = router.synthesize_beat(
+                text=seg.text,
+                voice=effective_voice,
+                speed=seg.speed,
+                language=lang,
+                provider=prov,
+                **context
+            )
+            samples = trim_silence(np.asarray(samples, dtype=np.float32), sr)
+            pieces.append(samples)
+            if seg.gap_after > 0:
+                pieces.append(np.zeros(int(seg.gap_after * sr), dtype=np.float32))
+        samples = np.concatenate(pieces) if pieces else np.zeros(int(0.2 * sr), dtype=np.float32)
         dur = len(samples) / sr
         start = current_time
         end = start + dur
-        pause_dur = 0.30 if beat != beats[-1] else 0.50
+        pause_dur = bp.pause_after
 
         # Run Acoustic Forced Alignment on this beat
         word_timings = aligner.align_audio_segment(
@@ -126,6 +151,7 @@ def synthesize_audio_for_spec(
 
         timing_data.append({
             "beat_id": beat["beat_id"],
+            "role": bp.role,
             "text": text,
             "visual_focus": beat.get("visual_focus", ""),
             "start": round(start, 2),
@@ -135,49 +161,54 @@ def synthesize_audio_for_spec(
             "word_timings": word_timings,
             "provider": meta.get("provider", "tts"),
             "model": meta.get("model", ""),
-            "voice": meta.get("voice_id") or meta.get("speaker") or meta.get("voice")
+            "voice": meta.get("voice_id") or meta.get("speaker") or meta.get("voice"),
+            "speed": bp.speed,
         })
         provider_badge = meta.get("provider", "tts").upper()
-        print(f"   Beat {beat['beat_id']} [{start:.2f}s -> {end:.2f}s | {provider_badge} | Words: {len(word_timings)}]: \"{text[:45]}...\"")
+        print(f"   Beat {beat['beat_id']} [{bp.role} | {start:.2f}s -> {end:.2f}s | {provider_badge} {bp.speed:.2f}x | pause {pause_dur:.2f}s]: \"{text[:45]}...\"")
         all_audio.append(samples)
-        # Breath pause between beats
-        pause = np.zeros(int(pause_dur * sr), dtype=np.float32)
-        all_audio.append(pause)
+        all_audio.append(np.zeros(int(pause_dur * sr), dtype=np.float32))
         current_time = end + pause_dur
 
     narration_audio = np.concatenate(all_audio)
     total_len = len(narration_audio)
     total_duration = total_len / sr
 
-    # Dead-Air Audio Compression (skills/yt-edit/deadair.py)
-    try:
-        from pipeline.audio_generator import compress_dead_air
-        deadair_res = compress_dead_air(
-            audio_source=narration_audio,
-            cues=timing_data,
-            floor_ms=250.0,
-            target_gap_ms=150.0,
-            sample_rate=sr
-        )
-        if deadair_res.get("cuts_count", 0) > 0:
-            comp_seg = deadair_res["audio"]
-            comp_samples = np.array(comp_seg.get_array_of_samples(), dtype=np.float32) / 32767.0
-            if len(comp_samples) > 0:
-                narration_audio = comp_samples
-                total_len = len(narration_audio)
-                total_duration = total_len / sr
-                timing_data = deadair_res["adjusted_cues"]
-                for b in spec_data.get("beats", []):
-                    for td in timing_data:
-                        if td["beat_id"] == b.get("beat_id"):
-                            b["start"] = td["start"]
-                            b["end"] = td["end"]
-                            b["duration"] = td.get("duration", round(td["end"] - td["start"], 2))
-                            if "word_timings" in td:
-                                b["word_timings"] = td["word_timings"]
-                print(f"✂️ [Dead-Air Compression] Tightened {deadair_res['cuts_count']} gaps: removed {deadair_res['time_saved_s']}s dead air ({deadair_res['original_duration_s']}s -> {deadair_res['compressed_duration_s']}s)")
-    except Exception as e_deadair:
-        print(f"⚠️ Notice applying dead-air compression: {e_deadair}")
+    # TTS edge silence is trimmed per segment above and the remaining pauses are designed,
+    # so the old gap compressor (which squeezed every pause to 150 ms) is off by default.
+    if os.getenv("DEAD_AIR_COMPRESSION", "off").strip().lower() in ("1", "on", "true", "legacy"):
+        try:
+            from pipeline.audio_generator import compress_dead_air
+            deadair_res = compress_dead_air(
+                audio_source=narration_audio,
+                cues=timing_data,
+                floor_ms=250.0,
+                target_gap_ms=150.0,
+                sample_rate=sr
+            )
+            if deadair_res.get("cuts_count", 0) > 0:
+                comp_seg = deadair_res["audio"]
+                comp_samples = np.array(comp_seg.get_array_of_samples(), dtype=np.float32) / 32767.0
+                if len(comp_samples) > 0:
+                    narration_audio = comp_samples
+                    total_len = len(narration_audio)
+                    total_duration = total_len / sr
+                    timing_data = deadair_res["adjusted_cues"]
+                    print(f"✂️ [Dead-Air Compression] Tightened {deadair_res['cuts_count']} gaps")
+        except Exception as e_deadair:
+            print(f"⚠️ Notice applying dead-air compression: {e_deadair}")
+
+    # Keep the spec's beat timing in sync with the audio that was actually produced.
+    for b in spec_data.get("beats", []):
+        for td in timing_data:
+            if td["beat_id"] == b.get("beat_id"):
+                b["start"] = td["start"]
+                b["end"] = td["end"]
+                b["duration"] = td.get("duration", round(td["end"] - td["start"], 2))
+                b["slot_duration"] = td.get("slot_duration", b.get("slot_duration"))
+                b["role"] = b.get("role") or td.get("role")
+                if "word_timings" in td:
+                    b["word_timings"] = td["word_timings"]
 
     sf.write(narration_out, narration_audio, sr)
     print(f"   Total speech duration: {total_duration:.2f}s (Cache hits: {router.cache.stats['hits']})")
@@ -248,8 +279,11 @@ def synthesize_audio_for_spec(
             else:
                 soundtrack = soundtrack[:total_len]
         else:
-            print(f"🎹 Synthesizing procedural Lo-Fi ambient synth soundtrack ({total_duration:.2f}s)...")
-            soundtrack = generate_lofi_ambient_soundtrack(total_duration, sr=sr)
+            sections = [(td["start"], td.get("role", "stakes")) for td in timing_data]
+            print(f"🎹 Composing a per-video score ({total_duration:.2f}s, seed {plan.seed}, domain {domain})...")
+            soundtrack = generate_lofi_ambient_soundtrack(
+                total_duration, sr=sr, seed=plan.seed, sections=sections, domain=domain
+            )
 
         sf.write(soundtrack_out, soundtrack, sr)
 
@@ -268,6 +302,15 @@ def synthesize_audio_for_spec(
         if peak > 0.95:
             master = master * (0.95 / peak)
 
+    # Consistent, voice-forward level across uploads (-14 LUFS, -1 dBFS ceiling).
+    try:
+        from pipeline.loudness import normalize_loudness, integrated_loudness, TARGET_LUFS
+        before = integrated_loudness(master, sr)
+        master = normalize_loudness(master, sr, target_lufs=float(os.getenv("MASTER_TARGET_LUFS", TARGET_LUFS)))
+        print(f"🔈 Loudness: {before:.1f} LUFS -> {integrated_loudness(master, sr):.1f} LUFS")
+    except Exception as e_loud:
+        print(f"⚠️ Loudness normalisation skipped: {e_loud}")
+
     sf.write(master_out, master.astype(np.float32), sr)
     print(f"✅ Master audio mixed with dynamic ducking: {master_out}")
 
@@ -281,5 +324,6 @@ def synthesize_audio_for_spec(
         "ass_file": ass_out,
         "caption_chunks": caption_chunks,
         "timing_data": timing_data,
-        "total_duration": total_duration
+        "total_duration": total_duration,
+        "prosody_plan": plan.to_dict()
     }

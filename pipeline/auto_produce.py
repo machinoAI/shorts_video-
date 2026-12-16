@@ -359,6 +359,11 @@ def auto_produce(
     print("\n🚀 Step 5: Muxing broadcast MP4 with synchronized kinetic captions...")
     final_output = str(PROJECT_ROOT / f"final_{spec['id']}_{resolved_category}.mp4")
     mux_final_short(raw_video, master_audio, final_output)
+    try:
+        from pipeline.visual_director import record_visual_history
+        record_visual_history(spec)  # lets the next videos avoid repeating these layouts
+    except Exception as e_hist:
+        print(f"⚠️ Visual history notice: {e_hist}")
 
     # Step 6: Extract Inspection Keyframes & Generate High-CTR Poster
     print("\n📸 Step 6: Extracting inspection keyframes and generating high-CTR poster...")

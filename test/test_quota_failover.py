@@ -174,11 +174,11 @@ def test_script_generation_absent_api_key_produces_valid_6beat_schema():
             assert isinstance(beat.get("visual_blueprint"), dict)
             assert "layout" in beat["visual_blueprint"]
 
-        # Enforce exactly 5 math formulas (Beats 1 to 5)
+        # Formulas are optional (0-5); any that are kept are complete and tied to Beats 1-5.
         formulas = spec.get("math_formulas", [])
-        assert len(formulas) == 5
-        for f_idx, formula in enumerate(formulas, start=1):
-            assert formula["beat_id"] == f_idx
+        assert len(formulas) <= 5
+        for formula in formulas:
+            assert 1 <= formula["beat_id"] <= 5
             assert "latex" in formula and len(formula["latex"]) > 0
             assert "filename" in formula
 
@@ -472,7 +472,8 @@ def test_script_generation_full_cascade_to_deterministic():
         assert quota_tracker.is_exhausted("ollama") is True
 
         assert len(spec["beats"]) == 6
-        assert len(spec["math_formulas"]) == 5
+        # Only formulas that were actually written are kept (no generic placeholder math).
+        assert len(spec["math_formulas"]) <= 5
         assert spec["category"] == "mechanism_deepdive"
 
 
@@ -942,10 +943,8 @@ def test_enforce_script_schema_corrupted_svo_and_blueprints():
     assert "layout" in beat1["visual_blueprint"]
     assert "params" in beat1["visual_blueprint"]
 
-    formula1 = repaired["math_formulas"][0]
-    assert len(formula1["latex"]) > 0
-    assert len(formula1["filename"]) > 0
-    assert formula1["fontsize"] == 24
+    # A formula without LaTeX is dropped instead of being replaced by placeholder math.
+    assert repaired["math_formulas"] == []
 
 
 def test_groq_http_503_cascades_to_openrouter():

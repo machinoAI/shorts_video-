@@ -214,61 +214,48 @@ def enforce_script_schema(
 
     # If beat 6 was an empty outro, enforce crisp brand outro
     if beats[5]["text"].startswith("Beat 6"):
-        beats[5]["text"] = f"Follow {CHANNEL_NAME} for daily deep-dives into how modern AI actually works under the hood."
-        beats[5]["highlight_words"] = {CHANNEL_NAME: "#34D399"}
+        # Close the loop with the takeaway instead of a spoken "follow us" (the end card shows the brand).
+        packaging = clean_spec.get("packaging") if isinstance(clean_spec.get("packaging"), dict) else {}
+        brief = clean_spec.get("brief") if isinstance(clean_spec.get("brief"), dict) else {}
+        loop_line = packaging.get("takeaway") or brief.get("one_sentence_insight")
+        if isinstance(loop_line, str) and loop_line.strip():
+            beats[5]["text"] = loop_line.strip()
+            beats[5]["highlight_words"] = {}
+        else:
+            beats[5]["text"] = f"Follow {CHANNEL_NAME} for daily deep-dives into how modern AI actually works under the hood."
+            beats[5]["highlight_words"] = {CHANNEL_NAME: "#34D399"}
 
     clean_spec["beats"] = beats
 
-    # Ensure math_formulas has exactly 5 formulas (Beats 1..5)
+    # Keep only the formulas the scriptwriter actually wrote (0-5), normalised. Generic
+    # placeholder equations used to be backfilled into every empty slot, which put the same
+    # unrelated math (e.g. TopK gating, O(N) << O(N^2)) on screen for unrelated papers.
     raw_formulas = clean_spec.get("math_formulas")
     if not isinstance(raw_formulas, list):
         raw_formulas = []
-
-    default_latex = [
-        r"$\mathcal{O}(N) \ll \mathcal{O}(N^2)$",
-        r"$\mathbf{L}_{\mathrm{bottleneck}} = \sum_{i=1}^M \alpha_i \mathbf{v}_i$",
-        r"$\mathbf{y} = \mathrm{LayerNorm}(\mathbf{W}_p \mathbf{x} + \mathbf{b})$",
-        r"$\mathrm{TopK}(\sigma(\mathbf{W}_g \mathbf{x})) = \mathbf{e}^*$",
-        r"$\mathrm{Speedup} = T_{\mathrm{base}} / T_{\mathrm{new}}$"
-    ]
-
     math_formulas = []
-    for i in range(1, 6):
-        mf_match = None
-        for mf in raw_formulas:
-            if isinstance(mf, dict) and mf.get("beat_id") == i:
-                mf_match = mf
-                break
-
-        if mf_match:
-            f_item = dict(mf_match)
-        elif i - 1 < len(raw_formulas) and isinstance(raw_formulas[i - 1], dict):
-            f_item = dict(raw_formulas[i - 1])
-            f_item["beat_id"] = i
-        else:
-            f_item = {
-                "beat_id": i,
-                "latex": default_latex[i - 1],
-                "filename": f"{clean_id}_beat{i}_formula.svg",
-                "fontsize": 24,
-                "color": "#38BDF8",
-                "term_annotations": [{"term": "x", "label": "Feature Vector"}]
-            }
-
-        if "latex" not in f_item or not f_item["latex"]:
-            f_item["latex"] = default_latex[i - 1]
-        if "filename" not in f_item or not f_item["filename"]:
-            f_item["filename"] = f"{clean_id}_beat{i}_formula.svg"
-        if "fontsize" not in f_item:
-            f_item["fontsize"] = 24
-        if "color" not in f_item:
-            f_item["color"] = "#38BDF8"
+    used_beats = set()
+    for idx, mf in enumerate(raw_formulas):
+        if not isinstance(mf, dict) or not str(mf.get("latex") or "").strip():
+            continue
+        try:
+            bid = int(mf.get("beat_id") or (idx + 1))
+        except (TypeError, ValueError):
+            bid = idx + 1
+        if not 1 <= bid <= 5 or bid in used_beats:
+            continue
+        used_beats.add(bid)
+        f_item = dict(mf)
+        f_item["beat_id"] = bid
+        f_item.setdefault("fontsize", 24)
+        f_item.setdefault("color", "#38BDF8")
+        if not f_item.get("filename"):
+            f_item["filename"] = f"{clean_id}_beat{bid}_formula.svg"
         if not isinstance(f_item.get("term_annotations"), list):
-            f_item["term_annotations"] = [{"term": "x", "label": "Feature Vector"}]
+            f_item["term_annotations"] = []
         f_item["svg_filename"] = f_item["filename"]
-        f_item["beat_id"] = i
         math_formulas.append(f_item)
-
+    math_formulas.sort(key=lambda f: f["beat_id"])
     clean_spec["math_formulas"] = math_formulas
 
     # Ensure sfx_cues

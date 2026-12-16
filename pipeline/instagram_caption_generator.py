@@ -23,16 +23,17 @@ INSTAGRAM_SYSTEM_PROMPT = f"""You are the Lead Social Media Strategist & Technic
 Your task is to take structured technical model metadata and turn it into high-converting, viral, technical Instagram captions.
 
 ### INSTAGRAM POSTING RULES:
-1. THE HOOK: The first 1-2 lines must immediately stop the scroll (mention the model name, creator, and its biggest breakthrough or milestone). Do not use boring intros like "Introducing..." or "Check out...".
+1. THE HOOK: The first line must name the subject (the exact words people would search for, e.g. "NeRF" or "KV cache") and its single most surprising grounded fact. Instagram search reads captions, so the keyword belongs in the first 125 characters. Do not use boring intros like "Introducing..." or "Check out...".
 2. TECHNICAL SPECS: Break down parameters, context window, benchmark scores, and pricing into clean, bulleted, visually separated emoji points.
 3. THE TAKEAWAY: Explain in 1-2 sentences who this model is best for (e.g., agentic workflows, low-latency reasoning, edge devices, enterprise coding).
-4. CALL TO ACTION (CTA): Direct users to inspect full benchmarks, latency charts, and live comparisons at TheModelverse via the link in bio.
-5. HASHTAGS: Provide 15-20 highly targeted AI, developer, and machine learning hashtags appended at the end with proper spacing.
+4. CALL TO ACTION (CTA): One short question that invites a specific comment (an opinion or a use case), not "follow for more".
+5. HASHTAGS: Exactly 3 to 5 hashtags in total (Instagram rejects more than 5 per Reel). First the subject (#NeRF), then the field (#ComputerVision), then at most one broad tag (#AI). No hashtags inside the caption text.
+8. NUMBERS: Only use numbers that appear in the input data. Never round up or invent a figure.
 6. FORMATTING: Use clean paragraph line breaks. Never output markdown bold asterisks (**) inside the caption text, as Instagram does not parse markdown syntax—use unicode styling or clear uppercase headers instead.
 7. OUTPUT: Output ONLY a valid JSON object matching the requested schema. No surrounding chat or markdown code fence blocks if JSON mode is active.
 """
 
-INSTAGRAM_USER_PROMPT_TEMPLATE = """Generate a viral, technically authoritative Instagram post for the following foundation model on TheModelverse:
+INSTAGRAM_USER_PROMPT_TEMPLATE = """Generate a technically accurate, scroll-stopping Instagram Reel caption for the following topic:
 === INPUT DATA ===
 Model Name: {model_name}
 Provider / Creator: {provider}
@@ -48,7 +49,7 @@ Output a JSON object with the following exact keys:
 {{
   "hook": "Single line high-impact hook for preview thumbnails or reels",
   "caption": "The complete formatted Instagram caption including hook, technical specs, takeaway, and CTA (without hashtags)",
-  "hashtags": "Space-separated block of 15-20 high-reach hashtags",
+  "hashtags": "Space-separated block of 3-5 specific hashtags, subject first",
   "first_comment": "A follow-up engagement question + link-in-bio reminder for the first comment",
   "alt_text": "Clean accessibility alt text describing the model card poster"
 }}
@@ -182,15 +183,11 @@ def generate_fallback_caption(vars_dict: Dict[str, str]) -> Dict[str, str]:
         f"🌐 CONTEXT CAPABILITY: {vars_dict['context_window']}\n\n"
         f"THE TAKEAWAY:\n"
         f"This completely shifts the cost-to-performance curve for enterprise inference and high-throughput production models.\n\n"
-        f"Compare {m_name} and inspect complete benchmark teardowns at TheModelverse.\n\n"
-        f"🔗 Full benchmark teardown & live comparisons: link in bio!"
+        f"Where would {m_name} help you most? Tell us below 👇\n\n"
+        f"🔗 Paper and full breakdown: link in bio"
     )
 
-    hashtags = (
-        f"#TheModelverse #{re.sub(r'[^a-zA-Z0-9]', '', m_name)} #ArtificialIntelligence "
-        f"#MachineLearning #DeepLearning #LLM #GPUOptimization #InferenceEfficiency "
-        f"#AIResearch #arXiv #ComputerScience #SoftwareEngineering #DataScience #AIBenchmarks #TechReels"
-    )
+    hashtags = f"#{re.sub(r'[^a-zA-Z0-9]', '', m_name)} #MachineLearning #AI"
 
     first_comment = (
         f"What AI architecture or model breakthrough should we tear down next? Drop your thoughts below 👇\n\n"
@@ -198,7 +195,7 @@ def generate_fallback_caption(vars_dict: Dict[str, str]) -> Dict[str, str]:
     )
 
     alt_text = (
-        f"TheModelverse technical architecture card for {m_name} highlighting "
+        f"{CHANNEL_NAME} technical architecture card for {m_name} highlighting "
         f"{bench} and core design specifications."
     )
 
@@ -209,6 +206,22 @@ def generate_fallback_caption(vars_dict: Dict[str, str]) -> Dict[str, str]:
         "first_comment": strip_markdown_bold(first_comment),
         "alt_text": alt_text,
     }
+
+
+def _enforce_instagram_hashtags(spec: Dict[str, Any], data: Dict[str, str]) -> Dict[str, str]:
+    """Subject-first hashtags, at most 5 in total across caption + hashtag block."""
+    from pipeline import packaging
+    preferred = packaging.hashtags_for(spec, "instagram")
+    llm_tags = re.findall(r"#[A-Za-z0-9_]+", data.get("hashtags", "") or "")
+    merged, seen = [], set()
+    for t in preferred[:3] + llm_tags + preferred[3:]:
+        if t.lower() not in seen:
+            seen.add(t.lower())
+            merged.append(t)
+    caption_tags = re.findall(r"#[A-Za-z0-9_]+", data.get("caption", "") or "")
+    room = max(0, packaging.INSTAGRAM_HASHTAGS - len(caption_tags))
+    data["hashtags"] = " ".join(merged[:room])
+    return data
 
 
 def generate_instagram_post(
@@ -241,17 +254,22 @@ def generate_instagram_post(
                     data["hook"] = vars_dict["model_name"]
                 if "alt_text" not in data:
                     data["alt_text"] = f"Technical architecture card for {vars_dict['model_name']}"
-                return data
+                return _enforce_instagram_hashtags(spec, data)
     except Exception as e:
         print(f"⚠️ Instagram caption LLM generation encountered error ({e}). Using deterministic fallback.")
 
-    return generate_fallback_caption(vars_dict)
+    return _enforce_instagram_hashtags(spec, generate_fallback_caption(vars_dict))
 
 
 def format_full_caption_with_hashtags(post_data: Dict[str, str]) -> str:
     """Formats the final text passed to Meta Graph API caption parameter with clean dots spacing."""
     caption = post_data.get("caption", "").strip()
     hashtags = post_data.get("hashtags", "").strip()
+    # Instagram allows at most 5 hashtags per Reel, counted across the whole caption.
+    from pipeline.packaging import INSTAGRAM_HASHTAGS, limit_hashtags
+    caption = limit_hashtags(caption, INSTAGRAM_HASHTAGS)
+    used = len(re.findall(r"#[A-Za-z0-9_]+", caption))
+    hashtags = limit_hashtags(hashtags, max(0, INSTAGRAM_HASHTAGS - used)) if used < INSTAGRAM_HASHTAGS else ""
 
     if hashtags:
         return f"{caption}\n\n.\n.\n.\n{hashtags}"

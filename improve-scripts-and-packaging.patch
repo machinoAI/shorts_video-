@@ -1,0 +1,2298 @@
+diff --git a/pipeline/arxiv_vector_extractor.py b/pipeline/arxiv_vector_extractor.py
+index 8b94145..b4522b2 100644
+--- a/pipeline/arxiv_vector_extractor.py
++++ b/pipeline/arxiv_vector_extractor.py
+@@ -70,7 +70,15 @@ def download_arxiv_source(arxiv_id: str) -> Optional[Path]:
+ 
+     try:
+         with tarfile.open(tar_path) as tar:
+-            tar.extractall(source_dir)
++            # arXiv sources are user-submitted archives: refuse absolute paths, "..",
++            # links and device files instead of trusting member names.
++            try:
++                tar.extractall(source_dir, filter="data")
++            except TypeError:  # Python < 3.11.4 without extraction filters
++                root = source_dir.resolve()
++                safe = [m for m in tar.getmembers()
++                        if (m.isfile() or m.isdir()) and root in (root / m.name).resolve().parents]
++                tar.extractall(source_dir, members=safe)
+         print(f"✅ Extracted arXiv source to: {source_dir}")
+         return source_dir
+     except Exception as e:
+diff --git a/pipeline/grounding.py b/pipeline/grounding.py
+index c19cb54..5bdd288 100644
+--- a/pipeline/grounding.py
++++ b/pipeline/grounding.py
+@@ -87,7 +87,7 @@ def build_source_text(meta: Optional[Dict[str, Any]], extra: Iterable[str] = ())
+     """Concatenates the paper material the scriptwriter was given."""
+     parts: List[str] = []
+     if isinstance(meta, dict):
+-        for key in ("title", "paper_title", "topic", "abstract", "summary", "angle", "description"):
++        for key in ("title", "paper_title", "topic", "abstract", "summary", "angle", "description", "paper_excerpts"):
+             val = meta.get(key)
+             if isinstance(val, str):
+                 parts.append(val)
+diff --git a/pipeline/instagram_caption_generator.py b/pipeline/instagram_caption_generator.py
+index 714e357..d6109b4 100644
+--- a/pipeline/instagram_caption_generator.py
++++ b/pipeline/instagram_caption_generator.py
+@@ -23,16 +23,17 @@ INSTAGRAM_SYSTEM_PROMPT = f"""You are the Lead Social Media Strategist & Technic
+ Your task is to take structured technical model metadata and turn it into high-converting, viral, technical Instagram captions.
+ 
+ ### INSTAGRAM POSTING RULES:
+-1. THE HOOK: The first 1-2 lines must immediately stop the scroll (mention the model name, creator, and its biggest breakthrough or milestone). Do not use boring intros like "Introducing..." or "Check out...".
++1. THE HOOK: The first line must name the subject (the exact words people would search for, e.g. "NeRF" or "KV cache") and its single most surprising grounded fact. Instagram search reads captions, so the keyword belongs in the first 125 characters. Do not use boring intros like "Introducing..." or "Check out...".
+ 2. TECHNICAL SPECS: Break down parameters, context window, benchmark scores, and pricing into clean, bulleted, visually separated emoji points.
+ 3. THE TAKEAWAY: Explain in 1-2 sentences who this model is best for (e.g., agentic workflows, low-latency reasoning, edge devices, enterprise coding).
+-4. CALL TO ACTION (CTA): Direct users to inspect full benchmarks, latency charts, and live comparisons at TheModelverse via the link in bio.
+-5. HASHTAGS: Provide 15-20 highly targeted AI, developer, and machine learning hashtags appended at the end with proper spacing.
++4. CALL TO ACTION (CTA): One short question that invites a specific comment (an opinion or a use case), not "follow for more".
++5. HASHTAGS: Exactly 3 to 5 hashtags in total (Instagram rejects more than 5 per Reel). First the subject (#NeRF), then the field (#ComputerVision), then at most one broad tag (#AI). No hashtags inside the caption text.
++8. NUMBERS: Only use numbers that appear in the input data. Never round up or invent a figure.
+ 6. FORMATTING: Use clean paragraph line breaks. Never output markdown bold asterisks (**) inside the caption text, as Instagram does not parse markdown syntax—use unicode styling or clear uppercase headers instead.
+ 7. OUTPUT: Output ONLY a valid JSON object matching the requested schema. No surrounding chat or markdown code fence blocks if JSON mode is active.
+ """
+ 
+-INSTAGRAM_USER_PROMPT_TEMPLATE = """Generate a viral, technically authoritative Instagram post for the following foundation model on TheModelverse:
++INSTAGRAM_USER_PROMPT_TEMPLATE = """Generate a technically accurate, scroll-stopping Instagram Reel caption for the following topic:
+ === INPUT DATA ===
+ Model Name: {model_name}
+ Provider / Creator: {provider}
+@@ -48,7 +49,7 @@ Output a JSON object with the following exact keys:
+ {{
+   "hook": "Single line high-impact hook for preview thumbnails or reels",
+   "caption": "The complete formatted Instagram caption including hook, technical specs, takeaway, and CTA (without hashtags)",
+-  "hashtags": "Space-separated block of 15-20 high-reach hashtags",
++  "hashtags": "Space-separated block of 3-5 specific hashtags, subject first",
+   "first_comment": "A follow-up engagement question + link-in-bio reminder for the first comment",
+   "alt_text": "Clean accessibility alt text describing the model card poster"
+ }}
+@@ -182,15 +183,11 @@ def generate_fallback_caption(vars_dict: Dict[str, str]) -> Dict[str, str]:
+         f"🌐 CONTEXT CAPABILITY: {vars_dict['context_window']}\n\n"
+         f"THE TAKEAWAY:\n"
+         f"This completely shifts the cost-to-performance curve for enterprise inference and high-throughput production models.\n\n"
+-        f"Compare {m_name} and inspect complete benchmark teardowns at TheModelverse.\n\n"
+-        f"🔗 Full benchmark teardown & live comparisons: link in bio!"
++        f"Where would {m_name} help you most? Tell us below 👇\n\n"
++        f"🔗 Paper and full breakdown: link in bio"
+     )
+ 
+-    hashtags = (
+-        f"#TheModelverse #{re.sub(r'[^a-zA-Z0-9]', '', m_name)} #ArtificialIntelligence "
+-        f"#MachineLearning #DeepLearning #LLM #GPUOptimization #InferenceEfficiency "
+-        f"#AIResearch #arXiv #ComputerScience #SoftwareEngineering #DataScience #AIBenchmarks #TechReels"
+-    )
++    hashtags = f"#{re.sub(r'[^a-zA-Z0-9]', '', m_name)} #MachineLearning #AI"
+ 
+     first_comment = (
+         f"What AI architecture or model breakthrough should we tear down next? Drop your thoughts below 👇\n\n"
+@@ -198,7 +195,7 @@ def generate_fallback_caption(vars_dict: Dict[str, str]) -> Dict[str, str]:
+     )
+ 
+     alt_text = (
+-        f"TheModelverse technical architecture card for {m_name} highlighting "
++        f"{CHANNEL_NAME} technical architecture card for {m_name} highlighting "
+         f"{bench} and core design specifications."
+     )
+ 
+@@ -211,6 +208,22 @@ def generate_fallback_caption(vars_dict: Dict[str, str]) -> Dict[str, str]:
+     }
+ 
+ 
++def _enforce_instagram_hashtags(spec: Dict[str, Any], data: Dict[str, str]) -> Dict[str, str]:
++    """Subject-first hashtags, at most 5 in total across caption + hashtag block."""
++    from pipeline import packaging
++    preferred = packaging.hashtags_for(spec, "instagram")
++    llm_tags = re.findall(r"#[A-Za-z0-9_]+", data.get("hashtags", "") or "")
++    merged, seen = [], set()
++    for t in preferred[:3] + llm_tags + preferred[3:]:
++        if t.lower() not in seen:
++            seen.add(t.lower())
++            merged.append(t)
++    caption_tags = re.findall(r"#[A-Za-z0-9_]+", data.get("caption", "") or "")
++    room = max(0, packaging.INSTAGRAM_HASHTAGS - len(caption_tags))
++    data["hashtags"] = " ".join(merged[:room])
++    return data
++
++
+ def generate_instagram_post(
+     spec: Dict[str, Any],
+     model_override: Optional[Dict[str, str]] = None
+@@ -241,17 +254,22 @@ def generate_instagram_post(
+                     data["hook"] = vars_dict["model_name"]
+                 if "alt_text" not in data:
+                     data["alt_text"] = f"Technical architecture card for {vars_dict['model_name']}"
+-                return data
++                return _enforce_instagram_hashtags(spec, data)
+     except Exception as e:
+         print(f"⚠️ Instagram caption LLM generation encountered error ({e}). Using deterministic fallback.")
+ 
+-    return generate_fallback_caption(vars_dict)
++    return _enforce_instagram_hashtags(spec, generate_fallback_caption(vars_dict))
+ 
+ 
+ def format_full_caption_with_hashtags(post_data: Dict[str, str]) -> str:
+     """Formats the final text passed to Meta Graph API caption parameter with clean dots spacing."""
+     caption = post_data.get("caption", "").strip()
+     hashtags = post_data.get("hashtags", "").strip()
++    # Instagram allows at most 5 hashtags per Reel, counted across the whole caption.
++    from pipeline.packaging import INSTAGRAM_HASHTAGS, limit_hashtags
++    caption = limit_hashtags(caption, INSTAGRAM_HASHTAGS)
++    used = len(re.findall(r"#[A-Za-z0-9_]+", caption))
++    hashtags = limit_hashtags(hashtags, max(0, INSTAGRAM_HASHTAGS - used)) if used < INSTAGRAM_HASHTAGS else ""
+ 
+     if hashtags:
+         return f"{caption}\n\n.\n.\n.\n{hashtags}"
+diff --git a/pipeline/llm_router.py b/pipeline/llm_router.py
+index fb99135..ecc89d9 100644
+--- a/pipeline/llm_router.py
++++ b/pipeline/llm_router.py
+@@ -214,61 +214,48 @@ def enforce_script_schema(
+ 
+     # If beat 6 was an empty outro, enforce crisp brand outro
+     if beats[5]["text"].startswith("Beat 6"):
+-        beats[5]["text"] = f"Follow {CHANNEL_NAME} for daily deep-dives into how modern AI actually works under the hood."
+-        beats[5]["highlight_words"] = {CHANNEL_NAME: "#34D399"}
++        # Close the loop with the takeaway instead of a spoken "follow us" (the end card shows the brand).
++        packaging = clean_spec.get("packaging") if isinstance(clean_spec.get("packaging"), dict) else {}
++        brief = clean_spec.get("brief") if isinstance(clean_spec.get("brief"), dict) else {}
++        loop_line = packaging.get("takeaway") or brief.get("one_sentence_insight")
++        if isinstance(loop_line, str) and loop_line.strip():
++            beats[5]["text"] = loop_line.strip()
++            beats[5]["highlight_words"] = {}
++        else:
++            beats[5]["text"] = f"Follow {CHANNEL_NAME} for daily deep-dives into how modern AI actually works under the hood."
++            beats[5]["highlight_words"] = {CHANNEL_NAME: "#34D399"}
+ 
+     clean_spec["beats"] = beats
+ 
+-    # Ensure math_formulas has exactly 5 formulas (Beats 1..5)
++    # Keep only the formulas the scriptwriter actually wrote (0-5), normalised. Generic
++    # placeholder equations used to be backfilled into every empty slot, which put the same
++    # unrelated math (e.g. TopK gating, O(N) << O(N^2)) on screen for unrelated papers.
+     raw_formulas = clean_spec.get("math_formulas")
+     if not isinstance(raw_formulas, list):
+         raw_formulas = []
+-
+-    default_latex = [
+-        r"$\mathcal{O}(N) \ll \mathcal{O}(N^2)$",
+-        r"$\mathbf{L}_{\mathrm{bottleneck}} = \sum_{i=1}^M \alpha_i \mathbf{v}_i$",
+-        r"$\mathbf{y} = \mathrm{LayerNorm}(\mathbf{W}_p \mathbf{x} + \mathbf{b})$",
+-        r"$\mathrm{TopK}(\sigma(\mathbf{W}_g \mathbf{x})) = \mathbf{e}^*$",
+-        r"$\mathrm{Speedup} = T_{\mathrm{base}} / T_{\mathrm{new}}$"
+-    ]
+-
+     math_formulas = []
+-    for i in range(1, 6):
+-        mf_match = None
+-        for mf in raw_formulas:
+-            if isinstance(mf, dict) and mf.get("beat_id") == i:
+-                mf_match = mf
+-                break
+-
+-        if mf_match:
+-            f_item = dict(mf_match)
+-        elif i - 1 < len(raw_formulas) and isinstance(raw_formulas[i - 1], dict):
+-            f_item = dict(raw_formulas[i - 1])
+-            f_item["beat_id"] = i
+-        else:
+-            f_item = {
+-                "beat_id": i,
+-                "latex": default_latex[i - 1],
+-                "filename": f"{clean_id}_beat{i}_formula.svg",
+-                "fontsize": 24,
+-                "color": "#38BDF8",
+-                "term_annotations": [{"term": "x", "label": "Feature Vector"}]
+-            }
+-
+-        if "latex" not in f_item or not f_item["latex"]:
+-            f_item["latex"] = default_latex[i - 1]
+-        if "filename" not in f_item or not f_item["filename"]:
+-            f_item["filename"] = f"{clean_id}_beat{i}_formula.svg"
+-        if "fontsize" not in f_item:
+-            f_item["fontsize"] = 24
+-        if "color" not in f_item:
+-            f_item["color"] = "#38BDF8"
++    used_beats = set()
++    for idx, mf in enumerate(raw_formulas):
++        if not isinstance(mf, dict) or not str(mf.get("latex") or "").strip():
++            continue
++        try:
++            bid = int(mf.get("beat_id") or (idx + 1))
++        except (TypeError, ValueError):
++            bid = idx + 1
++        if not 1 <= bid <= 5 or bid in used_beats:
++            continue
++        used_beats.add(bid)
++        f_item = dict(mf)
++        f_item["beat_id"] = bid
++        f_item.setdefault("fontsize", 24)
++        f_item.setdefault("color", "#38BDF8")
++        if not f_item.get("filename"):
++            f_item["filename"] = f"{clean_id}_beat{bid}_formula.svg"
+         if not isinstance(f_item.get("term_annotations"), list):
+-            f_item["term_annotations"] = [{"term": "x", "label": "Feature Vector"}]
++            f_item["term_annotations"] = []
+         f_item["svg_filename"] = f_item["filename"]
+-        f_item["beat_id"] = i
+         math_formulas.append(f_item)
+-
++    math_formulas.sort(key=lambda f: f["beat_id"])
+     clean_spec["math_formulas"] = math_formulas
+ 
+     # Ensure sfx_cues
+diff --git a/pipeline/packaging.py b/pipeline/packaging.py
+new file mode 100644
+index 0000000..971e662
+--- /dev/null
++++ b/pipeline/packaging.py
+@@ -0,0 +1,536 @@
++"""
++Packaging for every upload: title, description, hashtags, tags, captions, pinned comment.
++
++Why this module exists
++----------------------
++The old packaging produced "<Paper> Explained #Shorts" for 46 of the last 50 uploads,
++gave every part of a 5-part series the same title (NeRF x3, BERT x2, ...), sorted
++hashtags alphabetically (so the three shown above the title were always the generic
++#AIResearch #ComputerScience #DeepLearning) and pasted 15-20 hashtags into Instagram,
++which now accepts at most 5.
++
++Platform rules this module follows (checked December 2026)
++-----------------------------------------------------------
++* YouTube: up to three description hashtags are shown by the title; more than 60
++  hashtags and YouTube ignores all of them. We use 3-5, most specific first.
++* YouTube Shorts: the title is not shown in the Shorts player, but it is what search,
++  the channel page and browse surfaces use. Keep it <= 50 chars (mobile lint), lead with
++  the subject, no ALL CAPS, no hype words. "#Shorts" is not required.
++* Instagram: hard limit of 5 hashtags per Reel since December 2025; keyword-first caption.
++* Search on YouTube / TikTok / Instagram reads speech and on-screen text, so the same
++  keyword should appear in the hook narration, the on-screen hook, the title and the
++  first line of the description.
++
++Everything here is deterministic and offline. The scriptwriter can supply a
++`packaging` block (see SCRIPT_DIRECTIVES); this module validates it, scores it and fills
++gaps. It never invents numbers: a title digit must appear in the script or paper text.
++"""
++
++from __future__ import annotations
++
++import json
++import re
++from pathlib import Path
++from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
++
++PROJECT_ROOT = Path(__file__).resolve().parent.parent
++
++TITLE_MAX_CHARS = 50          # pipeline.youtube_publisher.MOBILE_SHORTS_MAX_CHARS
++TITLE_MIN_CHARS = 18
++YOUTUBE_HASHTAGS = 4          # 3 shown by the title + 1 supporting
++INSTAGRAM_HASHTAGS = 5        # platform hard limit
++X_HASHTAGS = 2
++LINKEDIN_HASHTAGS = 3
++YOUTUBE_TAGS_CHAR_BUDGET = 480  # API limit is 500 incl. quotes/commas
++
++HYPE_WORDS = {
++    "insane", "crazy", "shocking", "shocks", "destroys", "destroyed", "mindblowing",
++    "mind-blowing", "revolutionary", "revolutionize", "revolutionizes", "gamechanger",
++    "game-changer", "game-changing", "unbelievable", "epic", "ultimate", "secret",
++    "everything", "nobody", "killed", "kills", "dead", "insanely",
++}
++GENERIC_TITLE_PATTERNS = [
++    r"\bexplained\b\s*(#shorts)?\s*$",
++    r"^(the|a|an)\s+\w+\s+explained",
++    r"\bdeep dive\b",
++    r"\boverview\b",
++]
++STOP = {"the", "a", "an", "of", "for", "to", "in", "on", "and", "or", "is", "are", "with",
++        "how", "why", "what", "this", "that", "it", "its", "by", "from", "at", "as", "vs"}
++
++# Topic hashtags per domain / category, most specific first. CamelCase, no spaces.
++DOMAIN_HASHTAGS: Dict[str, List[str]] = {
++    "multimodal_diffusion": ["DiffusionModels", "GenerativeAI", "ComputerVision"],
++    "hardware_efficiency": ["GPU", "LLMInference", "DeepLearning"],
++    "robotics_tamp": ["Robotics", "EmbodiedAI", "RobotLearning"],
++    "neural_sae": ["Interpretability", "LLM", "DeepLearning"],
++    "neural_attention": ["Transformers", "LLM", "DeepLearning"],
++    "neural_moe": ["MixtureOfExperts", "LLM", "DeepLearning"],
++    "algorithmic_search": ["ReinforcementLearning", "AI", "DeepLearning"],
++    "quantitative_benchmark": ["AIBenchmarks", "LLM", "MachineLearning"],
++    "rag_architectures": ["RAG", "LLM", "MachineLearning"],
++    "reasoning_models": ["Reasoning", "LLM", "MachineLearning"],
++}
++KEYWORD_HASHTAGS: List[Tuple[Tuple[str, ...], List[str]]] = [
++    (("diffusion", "denois", "image generation", "video generation"), ["DiffusionModels", "GenerativeAI"]),
++    (("nerf", "radiance field", "gaussian splat", "3d reconstruction", "view synthesis"), ["ComputerVision", "3DReconstruction"]),
++    (("robot", "humanoid", "locomotion", "manipulation", "embodied"), ["Robotics", "EmbodiedAI"]),
++    (("humanoid",), ["Humanoid"]),
++    (("retrieval", "rag", "retriever"), ["RAG", "LLM"]),
++    (("attention", "transformer"), ["Transformers"]),
++    (("reinforcement", " rl ", "policy gradient", "q-learning", "reward"), ["ReinforcementLearning"]),
++    (("vision", "image", "convolution", "cnn", "pixel"), ["ComputerVision"]),
++    (("language model", "llm", "gpt"), ["LLM", "NLP"]),
++    (("gpu", "kernel", "cuda", "memory bandwidth", "kv cache", "quantiz"), ["GPU", "LLMInference"]),
++    (("agent", "tool use", "planning"), ["AIAgents"]),
++    (("mixture of experts", "moe"), ["MixtureOfExperts"]),
++    (("interpretab", "sparse autoencoder"), ["Interpretability"]),
++    (("deepseek",), ["DeepSeek"]),
++]
++UMBRELLA_HASHTAGS = ["AI", "MachineLearning"]
++
++
++# ----------------------------------------------------------------------------- helpers
++
++def _calm_case(text: str) -> str:
++    """'NEURAL RADIANCE FIELDS: THE 3D GENESIS' -> 'Neural Radiance Fields: The 3D Genesis'."""
++    t = str(text or "").strip()
++    letters = [c for c in t if c.isalpha()]
++    if letters and sum(c.isupper() for c in letters) / len(letters) > 0.7:
++        return " ".join(w if (len(w) <= 4 and w.isupper() and len(t.split()) > 1 and w in ("AI", "LLM", "GPU", "RL", "RAG", "MOE", "CNN", "GAN", "VAE")) else w.capitalize() for w in t.split())
++    return t
++
++
++def _norm(text: str) -> str:
++    return re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).strip()
++
++
++def _words(text: str) -> List[str]:
++    return [w for w in _norm(text).split() if w]
++
++
++def _content_words(text: str) -> set:
++    return {w for w in _words(text) if w not in STOP and len(w) > 1}
++
++
++def _numbers(text: str) -> List[str]:
++    return [n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)*", str(text or ""))]
++
++
++def _spec_source_text(spec: Dict[str, Any], extra: Iterable[str] = ()) -> str:
++    """Everything a packaging line may draw numbers from: narration + paper material."""
++    parts: List[str] = [str(spec.get("title", "")), str(spec.get("topic", ""))]
++    for b in spec.get("beats", []) or []:
++        if isinstance(b, dict):
++            parts.append(str(b.get("text", "")))
++    for key in ("abstract", "paper_excerpts", "angle"):
++        if isinstance(spec.get(key), str):
++            parts.append(spec[key])
++    meta = spec.get("metadata") if isinstance(spec.get("metadata"), dict) else {}
++    parts.extend(str(v) for v in meta.values() if isinstance(v, (str, int, float)))
++    parts.extend(str(e) for e in extra)
++    return "\n".join(parts)
++
++
++def to_hashtag(label: str) -> Optional[str]:
++    """'Flash Attention 3' -> '#FlashAttention3'; keeps acronyms; drops junk."""
++    raw = re.sub(r"^#+", "", str(label or "").strip())
++    if not raw:
++        return None
++    if re.fullmatch(r"[A-Za-z0-9]+", raw) and not raw.islower() and not raw.isupper():
++        tag = raw  # already CamelCase-ish
++    else:
++        pieces = re.split(r"[^A-Za-z0-9]+", raw)
++        tag = "".join(p if (p.isupper() or any(c.isupper() for c in p[1:])) else p[:1].upper() + p[1:]
++                      for p in pieces if p)
++    if not tag or len(tag) > 30 or tag.isdigit():
++        return None
++    return "#" + tag
++
++
++def _dedupe_hashtags(tags: Iterable[Optional[str]]) -> List[str]:
++    seen, out = set(), []
++    for t in tags:
++        if not t:
++            continue
++        key = t.lower()
++        if key not in seen:
++            seen.add(key)
++            out.append(t)
++    return out
++
++
++# ----------------------------------------------------------------------------- subject
++
++def subject_name(spec: Dict[str, Any]) -> str:
++    """Short name of the thing the video is about ('NeRF', 'FlashAttention-3')."""
++    packaging = spec.get("packaging") if isinstance(spec.get("packaging"), dict) else {}
++    meta = spec.get("metadata") if isinstance(spec.get("metadata"), dict) else {}
++    for cand in (packaging.get("subject"), spec.get("model_name"), meta.get("model_a")):
++        if isinstance(cand, str) and 1 < len(cand.strip()) <= 40 and not cand.strip().startswith("<"):
++            return re.split(r"\s+/\s+|\s+\+\s+", cand.strip())[0][:32]
++    title = str(spec.get("paper_title") or spec.get("title") or spec.get("id") or "AI").strip()
++    head = re.split(r"[:—–|]| - ", title)[0].strip()
++    # "Neural Radiance Fields (NeRF)" -> "NeRF"
++    m = re.search(r"\(([A-Za-z][A-Za-z0-9\-]{1,15})\)", head)
++    if m:
++        return m.group(1)
++    words = head.split()
++    if len(head) > 32:
++        head = " ".join(words[:4])
++    return head or "AI"
++
++
++def series_part(spec: Dict[str, Any]) -> Optional[str]:
++    """'2/5' style part marker from the topic queue, or the 'Part N' in the title."""
++    candidates = [spec.get("part")]
++    if isinstance(spec.get("series_meta"), dict):
++        candidates.append(spec["series_meta"].get("part"))
++    for part in candidates:
++        if isinstance(part, str) and re.fullmatch(r"\s*\d+\s*/\s*\d+\s*", part):
++            return part.replace(" ", "")
++    m = re.search(r"\bpart\s*(\d+)\b", f"{spec.get('title', '')} {spec.get('topic', '')}", re.I)
++    return m.group(1) if m else None
++
++
++# ----------------------------------------------------------------------------- history
++
++def load_title_history(extra_paths: Sequence[Path] = ()) -> List[str]:
++    """Titles already published (analytics ledger + digest history)."""
++    titles: List[str] = []
++    paths = [PROJECT_ROOT / "public" / "analytics_retention_ledger.json",
++             PROJECT_ROOT / "pipeline" / "digest_history.json", *extra_paths]
++    for p in paths:
++        try:
++            data = json.loads(Path(p).read_text(encoding="utf-8"))
++        except Exception:
++            continue
++        stack = [data]
++        while stack:
++            cur = stack.pop()
++            if isinstance(cur, dict):
++                for k, v in cur.items():
++                    if k in ("title", "youtube_title", "published_title") and isinstance(v, str):
++                        titles.append(v)
++                    elif isinstance(v, (dict, list)):
++                        stack.append(v)
++            elif isinstance(cur, list):
++                stack.extend(cur)
++    return titles
++
++
++def _too_similar(title: str, history: Sequence[str]) -> bool:
++    a = _content_words(re.sub(r"#\w+", "", title))
++    if not a:
++        return False
++    for h in history:
++        b = _content_words(re.sub(r"#\w+", "", h))
++        if not b:
++            continue
++        if a == b or len(a & b) / max(1, len(a | b)) >= 0.75:
++            return True
++    return False
++
++
++# ----------------------------------------------------------------------------- titles
++
++def score_title(title: str, spec: Dict[str, Any], history: Sequence[str] = (),
++                source_text: Optional[str] = None) -> Tuple[int, List[str]]:
++    """0-100 score plus reasons. Hard failures return a negative score."""
++    t = str(title or "").strip()
++    reasons: List[str] = []
++    if not t:
++        return -100, ["empty"]
++    n = len(t)
++    if n > TITLE_MAX_CHARS:
++        return -50, [f"{n} chars > {TITLE_MAX_CHARS}"]
++    if n < TITLE_MIN_CHARS:
++        return -40, [f"{n} chars < {TITLE_MIN_CHARS}"]
++    lowered = t.lower()
++    hype = [w for w in _words(t) if w in HYPE_WORDS]
++    if hype:
++        return -60, [f"hype words: {', '.join(hype)}"]
++    src = source_text if source_text is not None else _spec_source_text(spec)
++    src_nums = set(_numbers(src))
++    bad = [x for x in _numbers(t) if x not in src_nums and not re.fullmatch(r"(19|20)\d\d", x)]
++    if bad:
++        return -80, [f"number not in script/paper: {', '.join(bad)}"]
++    if history and _too_similar(t, history):
++        return -70, ["too similar to a published title"]
++
++    score = 60
++    subj = subject_name(spec)
++    subj_words = _content_words(subj)
++    title_words = _content_words(t)
++    if subj_words and subj_words <= title_words:
++        score += 15
++        reasons.append("names the subject")
++        if _words(t)[: len(_words(subj)) + 2] and _words(subj)[0] in _words(t)[:4]:
++            score += 5
++            reasons.append("subject near the front")
++    else:
++        score -= 15
++        reasons.append("subject missing")
++    caps = [w for w in t.split() if len(w) > 5 and w.isupper() and not any(c.isdigit() for c in w)]
++    if caps:
++        score -= 10 * len(caps)
++        reasons.append("shouting")
++    if any(re.search(p, lowered) for p in GENERIC_TITLE_PATTERNS):
++        score -= 15
++        reasons.append("generic 'X Explained' pattern")
++    # Directional (small) effects from 2026 Shorts title studies: number-led and "why" titles.
++    if re.match(r"^\d", t):
++        score += 8
++        reasons.append("number-led")
++    elif lowered.startswith("why "):
++        score += 6
++        reasons.append("why-question")
++    if re.search(r"\b(vs\.?|instead of|without|not)\b", lowered):
++        score += 4
++        reasons.append("contrast")
++    if re.search(r"\byou(r)?\b", lowered):
++        score += 2
++    if "#shorts" in lowered:
++        score -= 3  # wastes characters; Shorts are detected from format
++    if 28 <= n <= 46:
++        score += 5
++    return max(0, min(100, score)), reasons
++
++
++def _fit(text: str, limit: int = TITLE_MAX_CHARS) -> Optional[str]:
++    """Normalise whitespace; return None when it does not fit (never cut mid-phrase)."""
++    t = re.sub(r"\s+", " ", str(text or "")).strip().rstrip(".")
++    return t if 0 < len(t) <= limit else None
++
++
++GENERIC_FALLBACKS = ("How {subj} Actually Works", "What {subj} Changed in AI")
++
++
++def fallback_title_candidates(spec: Dict[str, Any]) -> List[str]:
++    """Deterministic candidates built from the spec when the scriptwriter gave none."""
++    subj = subject_name(spec)
++    packaging = spec.get("packaging") if isinstance(spec.get("packaging"), dict) else {}
++    meta = spec.get("metadata") if isinstance(spec.get("metadata"), dict) else {}
++    out: List[str] = []
++    q = packaging.get("viewer_question")
++    if isinstance(q, str) and q.strip():
++        out.append(_fit(q.strip().rstrip("?") + "?"))
++    angle = spec.get("angle")
++    if not angle and isinstance(spec.get("editorial_notes"), dict):
++        angle = spec["editorial_notes"].get("suggested_everyday_analogy")
++    title = str(spec.get("title", ""))
++    letters = [c for c in title if c.isalpha()]
++    if letters and sum(c.isupper() for c in letters) / len(letters) < 0.6:
++        out.append(_fit(title))  # the scriptwriter's display title, when it is not shouting
++    if ":" in title:
++        tail = title.split(":", 1)[1].strip()
++        tail = re.sub(r"^part\s*\d+\s*[-:]\s*", "", tail, flags=re.I)
++        if tail:
++            out.append(_fit(f"{subj}: {tail}"))
++    if isinstance(angle, str) and angle.strip():
++        first = re.split(r"[.;:]", angle.strip())[0]
++        out.append(_fit(f"{subj}: {first}"))
++    sol = meta.get("solution_title")
++    if isinstance(sol, str) and sol.strip() and not sol.strip().startswith("<"):
++        out.append(_fit(f"How {subj} Uses {sol.strip().title()}"))
++    bott = meta.get("bottleneck_title")
++    if isinstance(bott, str) and bott.strip() and not bott.strip().startswith("<"):
++        out.append(_fit(f"Why {subj} Beat the {bott.strip().title()}"))
++    out.extend(_fit(g.format(subj=subj)) for g in GENERIC_FALLBACKS)
++    return [o for o in out if o]
++
++
++def choose_title(spec: Dict[str, Any], history: Optional[Sequence[str]] = None) -> Dict[str, Any]:
++    """Pick the best grounded, non-duplicate title. Returns {title, score, reasons, ranked}."""
++    history = list(history) if history is not None else load_title_history()
++    packaging = spec.get("packaging") if isinstance(spec.get("packaging"), dict) else {}
++    subj = subject_name(spec)
++    generic = {_norm(g.format(subj=subj)) for g in GENERIC_FALLBACKS}
++    cands: List[Tuple[str, int]] = []
++    for c in packaging.get("title_candidates") or []:
++        if isinstance(c, str) and c.strip():
++            cands.append((re.sub(r"\s*#shorts\b", "", c, flags=re.I).strip(), 5))
++    for c in fallback_title_candidates(spec):
++        cands.append((c, -12 if _norm(c) in generic else 0))
++    src = _spec_source_text(spec)
++    ranked = []
++    seen = set()
++    for c, bonus in cands:
++        key = _norm(c)
++        if not key or key in seen:
++            continue
++        seen.add(key)
++        s, why = score_title(c, spec, history, source_text=src)
++        if s >= 0:
++            s = max(0, min(100, s + bonus))
++            if bonus > 0:
++                why = why + ["written for this paper"]
++            elif bonus < 0:
++                why = why + ["generic fallback"]
++        ranked.append({"title": c, "score": s, "reasons": why})
++    ranked.sort(key=lambda r: r["score"], reverse=True)
++    best = ranked[0] if ranked and ranked[0]["score"] >= 0 else None
++    if best is None:
++        # Everything failed (e.g. all duplicates): make the subject + part unique.
++        part = series_part(spec)
++        t = _fit(f"{subj}, Part {part}" if part else f"{subj} in One Minute") or subj[:TITLE_MAX_CHARS]
++        best = {"title": t, "score": 0, "reasons": ["fallback"]}
++    return {**best, "ranked": ranked[:8]}
++
++
++# ----------------------------------------------------------------------------- hashtags & tags
++
++def topic_hashtags(spec: Dict[str, Any]) -> List[str]:
++    """Ordered candidates: subject, scriptwriter's topic tags, domain, keywords, umbrella."""
++    packaging = spec.get("packaging") if isinstance(spec.get("packaging"), dict) else {}
++    subj = subject_name(spec)
++    # A subject only makes a useful hashtag when it is a name, not a headline.
++    out: List[Optional[str]] = [to_hashtag(subj) if len(subj.split()) <= 3 and len(subj) <= 22 else None]
++    for t in packaging.get("topic_hashtags") or []:
++        out.append(to_hashtag(t))
++    title_blob = _norm(" ".join([str(spec.get("title", "")), str(spec.get("paper_title", "")), str(spec.get("id", ""))]))
++    beats_blob = _norm(" ".join(str(b.get("text", "")) for b in spec.get("beats", []) or [] if isinstance(b, dict)))
++    for keys, tags in KEYWORD_HASHTAGS:
++        hits_title = sum(len(re.findall(rf"\b{re.escape(k.strip())}", title_blob)) for k in keys)
++        hits_beats = sum(len(re.findall(rf"\b{re.escape(k.strip())}", beats_blob)) for k in keys)
++        if hits_title or hits_beats >= 2:
++            out.extend(to_hashtag(t) for t in tags)
++    domain = str(spec.get("domain_taxonomy") or "")
++    out.extend(to_hashtag(t) for t in DOMAIN_HASHTAGS.get(domain, []))
++    out.extend(to_hashtag(t) for t in UMBRELLA_HASHTAGS)
++    tags = _dedupe_hashtags(out)
++    # Hashtags longer than the subject itself rarely get searched; keep it tidy.
++    return [t for t in tags if 2 <= len(t) <= 26]
++
++
++def hashtags_for(spec: Dict[str, Any], platform: str = "youtube") -> List[str]:
++    tags = topic_hashtags(spec)
++    limit = {"youtube": YOUTUBE_HASHTAGS, "instagram": INSTAGRAM_HASHTAGS,
++             "x": X_HASHTAGS, "linkedin": LINKEDIN_HASHTAGS}.get(platform, YOUTUBE_HASHTAGS)
++    return tags[:limit]
++
++
++def youtube_tags(spec: Dict[str, Any], title: str) -> List[str]:
++    """Search-phrase tags (not hashtags) within YouTube's 500-character budget."""
++    packaging = spec.get("packaging") if isinstance(spec.get("packaging"), dict) else {}
++    subj = subject_name(spec)
++    raw: List[str] = []
++    for k in (packaging.get("search_keyword"), subj, f"{subj} explained", f"how {subj} works",
++              spec.get("paper_title"), str(spec.get("title", "")).split(":")[0]):
++        if isinstance(k, str) and k.strip():
++            raw.append(_calm_case(k.strip()))
++    for k in packaging.get("search_phrases") or []:
++        if isinstance(k, str):
++            raw.append(k.strip())
++    raw += [h.lstrip("#") for h in topic_hashtags(spec)]
++    seen, out, used = set(), [], 0
++    for tag in raw:
++        tag = re.sub(r"[<>\"]", "", tag)[:100].strip()
++        key = tag.lower()
++        if not tag or key in seen:
++            continue
++        cost = len(tag) + (2 if " " in tag else 0) + 1
++        if used + cost > YOUTUBE_TAGS_CHAR_BUDGET:
++            break
++        seen.add(key)
++        out.append(tag)
++        used += cost
++    return out
++
++
++# ----------------------------------------------------------------------------- description
++
++def description_first_line(spec: Dict[str, Any]) -> str:
++    packaging = spec.get("packaging") if isinstance(spec.get("packaging"), dict) else {}
++    for k in ("description_first_line", "takeaway"):
++        v = packaging.get(k)
++        if isinstance(v, str) and v.strip():
++            return v.strip()
++    beats = [b for b in spec.get("beats", []) or [] if isinstance(b, dict) and b.get("text")]
++    subj = subject_name(spec)
++    if len(beats) >= 3:
++        return f"{subj} in under a minute: {beats[2]['text'].strip()}"
++    if beats:
++        return beats[0]["text"].strip()
++    return f"How {subj} works."
++
++
++def paper_credit(spec: Dict[str, Any]) -> Optional[str]:
++    title = spec.get("paper_title") or (spec.get("title") if spec.get("arxiv_id") else None)
++    arxiv_id = spec.get("arxiv_id")
++    if not arxiv_id:
++        m = re.search(r"\b(\d{4}\.\d{4,5})\b", f"{spec.get('id', '')} {spec.get('arxiv_url', '')}")
++        arxiv_id = m.group(1) if m else None
++    if not (title or arxiv_id):
++        return None
++    authors = spec.get("authors") if isinstance(spec.get("authors"), list) else []
++    who = ""
++    if authors:
++        who = f" by {authors[0]}" + (" et al." if len(authors) > 1 else "")
++    url = f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else ""
++    line = f"📄 Paper: {_calm_case(title) if title else arxiv_id}{who}"
++    return line + (f"\n{url}" if url else "")
++
++
++def build_description(spec: Dict[str, Any], title: str, hashtags: Sequence[str],
++                      channel: Dict[str, str], source_block: Optional[str] = None,
++                      chapters: Optional[str] = None) -> str:
++    packaging = spec.get("packaging") if isinstance(spec.get("packaging"), dict) else {}
++    lines: List[str] = [description_first_line(spec)]
++    takeaway = packaging.get("takeaway")
++    if isinstance(takeaway, str) and takeaway.strip() and takeaway.strip() != lines[0]:
++        lines += ["", takeaway.strip()]
++    q = packaging.get("viewer_question")
++    if isinstance(q, str) and q.strip():
++        lines += ["", f"Question this answers: {q.strip()}"]
++    credit = source_block or paper_credit(spec)
++    if credit:
++        lines += ["", credit]
++    series = spec.get("series")
++    part = series_part(spec)
++    if isinstance(series, str) and series.strip():
++        lines += ["", f"📚 Series: {series.strip()}" + (f" (part {part})" if part else "")]
++    if chapters:
++        lines += ["", "⏱️ Chapters", chapters]
++    if channel:
++        lines += ["", f"▶ More AI papers in plain English: {channel.get('url', '')}".rstrip()]
++    if hashtags:
++        lines += ["", " ".join(hashtags)]
++    return "\n".join(lines).strip()
++
++
++def pinned_comment(spec: Dict[str, Any], fallback: Optional[str] = None) -> str:
++    packaging = spec.get("packaging") if isinstance(spec.get("packaging"), dict) else {}
++    q = packaging.get("pinned_comment_question")
++    if isinstance(q, str) and 10 <= len(q.strip()) <= 220:
++        return q.strip()
++    subj = subject_name(spec)
++    return fallback or f"Where would {subj} break first in a real project? Best answer gets a follow-up video. 👇"
++
++
++# ----------------------------------------------------------------------------- instagram / x
++
++def instagram_caption(spec: Dict[str, Any], body: Optional[str] = None) -> Dict[str, str]:
++    """Keyword-first caption + at most 5 hashtags."""
++    packaging = spec.get("packaging") if isinstance(spec.get("packaging"), dict) else {}
++    first = packaging.get("search_keyword") or subject_name(spec)
++    line1 = description_first_line(spec)
++    if _norm(first) not in _norm(line1):
++        line1 = f"{first}: {line1}"
++    caption = body.strip() if isinstance(body, str) and body.strip() else line1
++    if _norm(first) not in _norm(caption[:125]):
++        caption = f"{line1}\n\n{caption}"
++    return {"caption": caption, "hashtags": " ".join(hashtags_for(spec, "instagram"))}
++
++
++def limit_hashtags(text: str, limit: int) -> str:
++    """Keep the first `limit` hashtags in a block of text, drop the rest."""
++    count = 0
++
++    def _keep(m: "re.Match[str]") -> str:
++        nonlocal count
++        count += 1
++        return m.group(0) if count <= limit else ""
++
++    out = re.sub(r"#[A-Za-z0-9_]+", _keep, text or "")
++    return re.sub(r"[ \t]{2,}", " ", out).strip()
+diff --git a/pipeline/paper_context.py b/pipeline/paper_context.py
+new file mode 100644
+index 0000000..59e267a
+--- /dev/null
++++ b/pipeline/paper_context.py
+@@ -0,0 +1,188 @@
++"""
++Paper excerpts for the scriptwriter.
++
++The scriptwriter used to see only the title and abstract. Abstracts rarely contain the
++concrete mechanism or the comparison that makes a good Beat 4/5, so scripts drifted
++into vague claims ("demolished prior benchmarks") or invented ones. This module pulls a
++compact, plain-text digest from the arXiv LaTeX source the pipeline already downloads
++for figure extraction: the introduction's opening, the method section's opening,
++result sentences that carry numbers, the conclusion, and figure/table captions.
++
++The digest is added to arxiv_meta["paper_excerpts"]; pipeline.grounding counts it as
++paper material, so numbers quoted from it pass the numeric grounding guard.
++"""
++
++from __future__ import annotations
++
++import os
++import re
++from pathlib import Path
++from typing import Dict, List, Optional
++
++MAX_CHARS = int(os.getenv("PAPER_EXCERPT_MAX_CHARS", "7000"))
++
++SECTION_RE = re.compile(r"\\(section|subsection)\*?\{([^}]*)\}")
++CAPTION_RE = re.compile(r"\\caption\{")
++
++
++def _read_tex_files(source_dir: Path) -> str:
++    files = sorted(source_dir.rglob("*.tex"), key=lambda p: p.stat().st_size, reverse=True)
++    if not files:
++        return ""
++    main = next((f for f in files if "\\begin{document}" in f.read_text(errors="ignore")), files[0])
++    text = main.read_text(errors="ignore")
++
++    # Inline \input{...} / \include{...} one level deep.
++    def _inline(m: "re.Match[str]") -> str:
++        name = m.group(2).strip()
++        cand = (main.parent / name)
++        for c in (cand, cand.with_suffix(".tex")):
++            try:
++                if c.is_file() and source_dir.resolve() in c.resolve().parents:
++                    return c.read_text(errors="ignore")
++            except Exception:
++                continue
++        return ""
++
++    return re.sub(r"\\(input|include)\{([^}]*)\}", _inline, text)
++
++
++def _balanced(text: str, start: int) -> str:
++    """Contents of the {...} group that opens at text[start-1]."""
++    depth, i = 1, start
++    while i < len(text) and depth:
++        if text[i] == "{":
++            depth += 1
++        elif text[i] == "}":
++            depth -= 1
++        i += 1
++    return text[start:i - 1]
++
++
++def latex_to_plain(tex: str) -> str:
++    t = re.sub(r"(?<!\\)%.*", "", tex)                                   # comments
++    t = re.sub(r"\\begin\{(figure|table|algorithm|equation|align)\*?\}.*?\\end\{\1\*?\}", " ", t, flags=re.S)
++    t = re.sub(r"\$\$.*?\$\$|\\\[.*?\\\]", " [equation] ", t, flags=re.S)
++    t = re.sub(r"\$([^$]{1,80})\$", r"\1", t)                              # short inline math -> text
++    t = re.sub(r"\\(cite|citep|citet|ref|eqref|label|footnote|url)\*?(\[[^\]]*\])?\{[^}]*\}", "", t)
++    t = re.sub(r"\\(textbf|textit|emph|texttt|mathrm|mathbf|text|underline)\{([^}]*)\}", r"\2", t)
++    t = re.sub(r"\\[a-zA-Z]+\*?(\[[^\]]*\])?", " ", t)                    # remaining commands
++    t = re.sub(r"[{}~]", " ", t)
++    t = re.sub(r"\s+", " ", t)
++    return t.strip()
++
++
++def _sections(tex: str) -> List[Dict[str, str]]:
++    body = tex.split("\\begin{document}", 1)[-1]
++    marks = list(SECTION_RE.finditer(body))
++    out = []
++    for i, m in enumerate(marks):
++        end = marks[i + 1].start() if i + 1 < len(marks) else len(body)
++        out.append({"title": m.group(2).strip(), "level": m.group(1), "body": body[m.end():end]})
++    return out
++
++
++def _first_sentences(text: str, max_chars: int) -> str:
++    sents = re.split(r"(?<=[.!?])\s+", text)
++    out, used = [], 0
++    for s in sents:
++        if used + len(s) > max_chars:
++            break
++        out.append(s)
++        used += len(s) + 1
++    return " ".join(out)
++
++
++def _numeric_sentences(text: str, max_chars: int) -> str:
++    sents = re.split(r"(?<=[.!?])\s+", text)
++    keep = [s for s in sents if re.search(r"\d", s) and re.search(
++        r"(%|×|x\b|times|faster|fewer|less|more|improv|outperform|accuracy|speed|reduc|BLEU|F1|top-1|score|error)",
++        s, re.I) and 40 <= len(s) <= 400]
++    out, used = [], 0
++    for s in keep:
++        if used + len(s) > max_chars:
++            break
++        out.append(s)
++        used += len(s) + 1
++    return " ".join(out)
++
++
++def _captions(tex: str, max_chars: int) -> List[str]:
++    caps, used = [], 0
++    for m in CAPTION_RE.finditer(tex):
++        c = latex_to_plain(_balanced(tex, m.end()))
++        if len(c) < 20:
++            continue
++        c = c[:260]
++        if used + len(c) > max_chars:
++            break
++        caps.append(c)
++        used += len(c)
++    return caps
++
++
++def extract_paper_excerpts(source_dir: Path, max_chars: int = MAX_CHARS) -> Optional[str]:
++    """Plain-text digest of a LaTeX source folder, or None when nothing usable is found."""
++    source_dir = Path(source_dir)
++    if not source_dir.is_dir():
++        return None
++    tex = _read_tex_files(source_dir)
++    if not tex:
++        return None
++    secs = _sections(tex)
++
++    def find(*keys: str) -> Optional[Dict[str, str]]:
++        for s in secs:
++            if s["level"] == "section" and any(k in s["title"].lower() for k in keys):
++                return s
++        return None
++
++    budget = max_chars
++    parts: List[str] = []
++
++    def add(label: str, text: str, share: float) -> None:
++        nonlocal budget
++        if not text:
++            return
++        limit = int(max_chars * share)
++        chunk = text[:limit]
++        if chunk and budget > 0:
++            chunk = chunk[:budget]
++            parts.append(f"[{label}] {chunk}")
++            budget -= len(chunk)
++
++    intro = find("introduction")
++    method = find("method", "approach", "model", "architecture", "framework", "our ")
++    results = find("experiment", "result", "evaluation")
++    concl = find("conclusion", "discussion")
++    if intro:
++        add("Introduction", _first_sentences(latex_to_plain(intro["body"]), int(max_chars * 0.22)), 0.22)
++    if method and method is not intro:
++        add("Method", _first_sentences(latex_to_plain(method["body"]), int(max_chars * 0.26)), 0.26)
++    if results:
++        add("Results", _numeric_sentences(latex_to_plain(results["body"]), int(max_chars * 0.24)), 0.24)
++    if concl:
++        add("Conclusion", _first_sentences(latex_to_plain(concl["body"]), int(max_chars * 0.10)), 0.10)
++    caps = _captions(tex, int(max_chars * 0.18))
++    if caps:
++        add("Figure and table captions", " | ".join(caps), 0.18)
++    digest = "\n".join(parts).strip()
++    return digest or None
++
++
++def excerpts_for_arxiv(arxiv_id: str, download: bool = True) -> Optional[str]:
++    """Digest for an arXiv id, downloading the e-print source when it is not cached."""
++    if not arxiv_id or os.getenv("SCRIPT_USE_PAPER_SOURCE", "true").lower() in {"0", "false", "no"}:
++        return None
++    try:
++        from pipeline.arxiv_vector_extractor import CACHE_BASE_DIR, clean_arxiv_id, download_arxiv_source
++        cid = clean_arxiv_id(str(arxiv_id))
++        source_dir = CACHE_BASE_DIR / cid / "source"
++        if not (source_dir.exists() and any(source_dir.iterdir())):
++            if not download:
++                return None
++            source_dir = download_arxiv_source(cid)
++        return extract_paper_excerpts(source_dir) if source_dir else None
++    except Exception as e:  # never block script generation on this
++        print(f"⚠️ Paper excerpt extraction skipped: {e}")
++        return None
+diff --git a/pipeline/publisher.py b/pipeline/publisher.py
+index 3cacefe..1c64b20 100644
+--- a/pipeline/publisher.py
++++ b/pipeline/publisher.py
+@@ -114,187 +114,109 @@ def get_authenticated_service(
+     return build("youtube", "v3", credentials=creds)
+ 
+ 
++def _spec_duration_seconds(spec: Dict[str, Any]) -> float:
++    ends = [float(b.get("end", 0) or 0) for b in spec.get("beats", []) or [] if isinstance(b, dict)]
++    return max(ends) if ends else 0.0
++
++
+ def generate_shorts_metadata(spec: Dict[str, Any], video_path: str) -> Dict[str, Any]:
+-    """Generates viral, SEO-optimized title, description, tags, and pinned comment from spec."""
++    """
++    Title, description, hashtags, tags and pinned comment for one upload.
++
++    All packaging decisions live in pipeline/packaging.py (grounded, de-duplicated against
++    published titles, platform hashtag limits). This function adds the track-specific
++    source block, provenance fields and the mobile title lint.
++    """
++    from pipeline import packaging
++
+     title_raw = spec.get("title", "AI Architecture Deep Dive")
+-    category = spec.get("category", "mechanism_deepdive")
+-    meta = spec.get("metadata", {})
+-    arxiv_id = spec.get("id", "").replace("arxiv_", "")
+-
+-    if "tv static" in title_raw.lower() or "creates images" in title_raw.lower() or "diffusion" in title_raw.lower():
+-        title = "How AI Creates Images From TV Static #Shorts"
+-    elif "one second" in title_raw.lower() or "ai thinks" in title_raw.lower() or "how_ai_thinks" in spec.get("id", "").lower():
+-        title = "How an AI Thinks in One Second #Shorts"
+-    elif "flashattention" in title_raw.lower():
+-        title = "FlashAttention-3: How GPUs Hit 1.2 PFLOPS #Shorts"
+-    elif "r1" in title_raw.lower() or "r1" in spec.get("id", "").lower():
+-        title = "DeepSeek-R1: Open Weights Shock OpenAI o1 #Shorts"
+-    elif "deepseek" in title_raw.lower() and "gpt" in title_raw.lower():
+-        title = "DeepSeek-V3 vs GPT-4o: 18x Cheaper AI? #Shorts"
+-    elif "deepseek" in title_raw.lower():
+-        title = "How DeepSeek-V3 Saved 94% of Compute #Shorts"
+-    elif "kv" in title_raw.lower() and "cache" in title_raw.lower():
+-        title = "KV Cache Explained: How LLMs Generate Fast #Shorts"
+-    elif "sae" in title_raw.lower() or "latent" in title_raw.lower() or "parts-of-speech" in title_raw.lower():
+-        title = "Do Sparse Autoencoders Learn Grammar? #Shorts"
+-    elif "tamp" in title_raw.lower() or "motion planning" in title_raw.lower() or "coding agents" in title_raw.lower():
+-        title = "Coding Agents for Robotic Task & Motion Planning #Shorts"
+-    else:
+-        clean_t = title_raw.split(":")[0].strip()
+-        if len(clean_t) > 42:
+-            clean_t = clean_t[:39] + "..."
+-        title = f"{clean_t} Explained #Shorts"
+-
+-    if spec.get("language") in ("hi", "hindi") and "(Hindi)" not in title:
+-        title = title.replace(" #Shorts", " (Hindi) #Shorts")
+-
+-    # Mobile Title Linting & Truncation Guard (skills/yt-package/title.py)
++    track = resolve_track(spec.get("category") or spec.get("metadata", {}).get("category", ""))
++    track_meta = TRACK_METADATA.get(track, TRACK_METADATA[TRACK_ACADEMIC])
++
++    # 1. Title: best grounded, non-duplicate candidate (scriptwriter's packaging first).
++    choice = packaging.choose_title(spec)
++    title = choice["title"]
++    if spec.get("language") in ("hi", "hindi") and "(Hindi)" not in title and len(title) + 8 <= packaging.TITLE_MAX_CHARS:
++        title = f"{title} (Hindi)"
++
+     title_lint_report = None
+     try:
+         from pipeline.youtube_publisher import lint_title, optimize_title_for_mobile
+-        if len(title) > 50:
+-            title = optimize_title_for_mobile(title, max_chars=50)
+         title_lint_report = lint_title(title)
+         if not title_lint_report["passed"]:
+-            title = optimize_title_for_mobile(title, max_chars=48)
++            title = optimize_title_for_mobile(title, max_chars=packaging.TITLE_MAX_CHARS)
+             title_lint_report = lint_title(title)
+         print(f"📱 [Mobile Title Lint] ({title_lint_report['chars']} chars, score {title_lint_report['score']}/100): \"{title}\"")
+-    except Exception as e_lint:
+-        if len(title) > 50:
+-            title = title[:45].rsplit(" ", 1)[0] + " #Shorts"
+-
+-    # 2. Chapter timestamps from beats
+-    chapter_lines = []
+-    for b in spec.get("beats", []):
+-        start = float(b.get("start", 0.0))
+-        mins = int(start // 60)
+-        secs = int(start % 60)
+-        ts_str = f"{mins}:{secs:02d}"
+-        if b.get("chapter_title"):
+-            focus = b["chapter_title"]
+-        else:
+-            focus = b.get("visual_focus", b.get("text", "")[:32]).replace("_", " ").title()
+-        if len(focus) > 35:
+-            focus = focus[:32] + "..."
+-        chapter_lines.append(f"{ts_str} - {focus}")
+-
+-    chapters_block = "\n".join(chapter_lines) if chapter_lines else "0:00 - Introduction\n0:30 - Deep Dive"
+-
+-    # 3. Core summary paragraph
+-    beats = spec.get("beats") or []
+-    b1_text = beats[0].get("text", "") if len(beats) > 0 else ""
+-    b5_text = beats[-2].get("text", "") if len(beats) >= 2 else ""
+-
+-    import re
+-    arxiv_url = spec.get("arxiv_url") or spec.get("metadata", {}).get("arxiv_url")
+-    if not arxiv_url:
+-        search_blob = f"{spec.get('id', '')} {spec.get('arxiv_id', '')} {spec.get('title', '')} {video_path}"
+-        m = re.search(r'\d{4}\.\d{4,5}', search_blob)
+-        if m:
+-            arxiv_url = f"https://arxiv.org/abs/{m.group(0)}"
+-        else:
+-            arxiv_url = CHANNEL_URL
+-
+-    # 4. Canonical track resolution and references block
+-    track = resolve_track(spec.get("category") or spec.get("metadata", {}).get("category", ""))
+-    track_meta = TRACK_METADATA.get(track, TRACK_METADATA[TRACK_ACADEMIC])
+-
++    except Exception:
++        title = title[: packaging.TITLE_MAX_CHARS]
++
++    # 2. Source block (explicit provenance only; never a placeholder URL).
++    source_url = spec.get("canonical_url") or spec.get("metadata", {}).get("canonical_url")
++    provider = spec.get("source_provider") or spec.get("provider") or spec.get("metadata", {}).get("provider")
++    model = spec.get("model_name") or spec.get("metadata", {}).get("model_name")
++    source_block = None
+     if track == TRACK_TECH_NEWS:
+-        source_url = spec.get("canonical_url") or spec.get("metadata", {}).get("canonical_url") or arxiv_url
+-        ref_block = f"""📰 OFFICIAL SOURCE & ANNOUNCEMENT:
+-• Breakthrough: {title_raw}
+-• Source Link: {source_url}
+-• Track: {track_meta['display_name']} // {track_meta['badge']}
+-• Visuals: Powered by {CHANNEL_NAME} Engine"""
++        lines = [f"📰 Source: {title_raw}"]
++        if provider:
++            lines.append(f"Published by {provider}")
++        if model and model not in title_raw:
++            lines.append(f"Model: {model}")
++        if source_url:
++            lines.append(source_url)
++        source_block = "\n".join(lines)
+     elif track == TRACK_DEVELOPER_PERKS:
+-        perk_url = spec.get("claim_url") or spec.get("canonical_url") or spec.get("metadata", {}).get("claim_url") or arxiv_url
+-        ref_block = f"""🎁 DEVELOPER PERK DETAILS:
+-• Program: {title_raw}
+-• Claim Portal: {perk_url}
+-• Track: {track_meta['display_name']} // {track_meta['badge']}
+-• Verification: Ground-truth audited by {CHANNEL_NAME}"""
+-    else:
+-        ref_block = f"""📄 PAPER & REFERENCES:
+-• Title: {title_raw}
+-• Paper link: {arxiv_url}
+-• Track: {track_meta['display_name']} // {track_meta['badge']}
+-• Visuals: Powered by {CHANNEL_NAME} Engine ({CHANNEL_WEBSITE})"""
+-
+-    # 5. Hashtags construction (dynamically category-aware)
+-    tag_set = set(track_meta.get("default_tags", ["AI", "MachineLearning", "Shorts"]))
+-    title_lower = title_raw.lower()
+-    spec_id_lower = str(spec.get("id", "")).lower()
+-
+-    if any(k in title_lower for k in ["diffusion", "tv static", "creates images"]):
+-        tag_set.update(["DiffusionModels", "StableDiffusion", "GenerativeAI", "ComputerVision"])
+-    if any(k in title_lower or k in spec_id_lower for k in ["robot", "humanoid", "reflex", "kinematic", "locomotion"]):
+-        tag_set.update(["Robotics", "Humanoid", "EmbodiedAI", "ControlSystems"])
+-    if any(k in title_lower or k in spec_id_lower for k in ["transformer", "attention", "flashattention"]):
+-        tag_set.update(["Transformer", "AttentionMechanism", "GPUOptimization"])
+-    if "deepseek" in title_lower or "deepseek" in spec_id_lower:
+-        tag_set.update(["DeepSeek", "DeepSeekV3", "MoE"])
+-    if any(k in title_lower or k in spec_id_lower for k in ["r1", "reasoning", "grpo"]):
+-        tag_set.update(["ReasoningModels", "ReinforcementLearning", "GRPO"])
+-
+-    hashtags = [f"#{t.replace(' ', '')}" for t in sorted(tag_set)]
+-    hashtags_str = " ".join(hashtags[:12])
+-
+-    # 6. Description construction
+-    description = f"""{title_raw} — {track_meta['description_prefix']}.
+-
+-{b1_text}
+-
+-{b5_text}
+-
+-⏱️ CHAPTERS:
+-{chapters_block}
+-
+-{ref_block}
+-
+-🌐 CONNECT WITH US:
+-• Website: {CHANNEL_WEBSITE}
+-• Channel: {CHANNEL_URL} ({CHANNEL_HANDLE})
+-• {CHANNEL_TAGLINE}
+-
+-{hashtags_str}
+-"""
++        perk_url = spec.get("claim_url") or source_url or spec.get("metadata", {}).get("claim_url")
++        source_block = f"🎁 Program: {title_raw}" + (f"\nHow to apply: {perk_url}" if perk_url else "")
++
++    # 3. Hashtags (3 shown by the title, most specific first) and search tags.
++    hashtags = packaging.hashtags_for(spec, "youtube")
++    duration = _spec_duration_seconds(spec)
++    chapters = None
++    if duration > 180:  # chapters are not shown on Shorts; only long uploads get them
++        rows = []
++        for b in spec.get("beats", []) or []:
++            label = b.get("chapter_title") or (b.get("visual_blueprint") or {}).get("title") or b.get("text", "")[:32]
++            start = float(b.get("start", 0.0) or 0.0)
++            rows.append(f"{int(start // 60)}:{int(start % 60):02d} {str(label).strip().title()[:40]}")
++        chapters = "\n".join(rows)
++    description = packaging.build_description(
++        spec, title, hashtags,
++        channel={"url": CHANNEL_URL, "handle": CHANNEL_HANDLE, "name": CHANNEL_NAME},
++        source_block=source_block, chapters=chapters,
++    )
+ 
+-    # 7. Targeted Tags for YouTube Metadata
+-    base_tags = list(track_meta.get("default_tags", []))
+-    for t in sorted(tag_set):
+-        if t not in base_tags:
+-            base_tags.append(t)
+-
+-    # 8. Pinned Comment (Drives Algorithm Engagement)
+-    if any(k in title_lower for k in ["diffusion", "tv static", "creates images"]):
+-        pinned_comment = "🎨 Question: Does thinking of diffusion as 'a sculptor chipping away noise dust' make generative image models click for you? Drop your thoughts below! 👇"
+-    elif any(k in title_lower or k in spec_id_lower for k in ["robot", "humanoid", "reflex", "kinematic", "locomotion"]):
+-        pinned_comment = "🤖 Question: Will reactive visual reflex loops replace traditional trajectory planning for humanoid robots? Drop your take below! 👇"
+-    elif any(k in title_lower or k in spec_id_lower for k in ["transformer", "one second", "ai thinks"]):
+-        pinned_comment = "⚡ From token disintegration to 80-layer SwiGLU gating in under 1000ms: What part of the inference pipeline surprised you most? Drop your thoughts below! 👇"
+-    elif any(k in title_lower or k in spec_id_lower for k in ["r1", "reasoning"]):
+-        pinned_comment = "🧠 Question: Can pure reinforcement learning without human supervision replace human-annotated fine-tuning entirely? Drop your thoughts below! 👇"
+-    elif "flashattention" in title_lower:
+-        pinned_comment = "⚡ Question: Are you bottlenecked more by GPU memory bandwidth (HBM) or compute FLOPS in your inference stack? Drop your hardware setup below! 👇"
+-    elif "deepseek" in title_lower:
+-        pinned_comment = "🧠 Question: Would you rather serve an active 37B MoE or a monolithic 70B dense model for your production workflows? Let's discuss! 👇"
+-    elif any(k in title_lower or k in spec_id_lower for k in ["sae", "latent", "interpret"]):
+-        pinned_comment = "🧠 Question: Do you think Sparse Autoencoders will completely demystify neural network 'black boxes'? Drop your thoughts below! 👇"
+-    elif any(k in title_lower or k in spec_id_lower for k in ["tamp", "motion planning"]):
+-        pinned_comment = "🤖 Question: Will programmatic coding agents replace traditional PDDLStream search algorithms for physical robots? Drop your take below! 👇"
+-    else:
+-        pinned_comment = track_meta.get("pinned_comment", "💡 What topic or architectural breakthrough should we break down next? Let us know below! 👇")
++    tags = packaging.youtube_tags(spec, title)
++    subj = packaging.subject_name(spec)
++    brand = subj.split()[0] if len(subj.split()) > 1 else None
++    if brand and len(brand) >= 3 and brand[0].isupper() and brand not in tags:
++        tags.insert(1, brand)
++    for t in track_meta.get("default_tags", []):
++        if t != "Shorts" and t not in tags and len(tags) < 25:
++            tags.append(t)
+ 
+-    return {
++    pinned = packaging.pinned_comment(spec, fallback=track_meta.get("pinned_comment"))
++
++    result = {
+         "title": title,
+-        "description": description.strip(),
+-        "tags": base_tags[:20],
++        "description": description,
++        "tags": tags,
++        "hashtags": hashtags,
+         "category_id": YOUTUBE_DEFAULT_CATEGORY,
+-        "pinned_comment": pinned_comment,
++        "pinned_comment": pinned,
+         "privacy_status": "unlisted",
+         "language": spec.get("language", "en"),
+-        "title_lint": title_lint_report
++        "title_lint": title_lint_report,
++        "title_candidates": choice.get("ranked", []),
+     }
++    if source_url:
++        result["source_url"] = source_url
++    if provider:
++        result["provider"] = provider
++    if model:
++        result["model"] = model
++    if spec.get("tts_provider"):
++        result["tts_provider"] = spec["tts_provider"]
++    return result
+ 
+ 
+ def upload_short(
+diff --git a/pipeline/script_generator.py b/pipeline/script_generator.py
+index a84372e..cb86339 100644
+--- a/pipeline/script_generator.py
++++ b/pipeline/script_generator.py
+@@ -48,165 +48,196 @@ CATEGORIES = [
+ ]
+ 
+ SCRIPT_DIRECTIVES = """
+-You are the Lead Creative Director & Principal Technical Scriptwriter for '{{CHANNEL_NAME}}' ({{CHANNEL_HANDLE}}).
+-Your job is to craft high-retention, educational short scripts explaining frontier AI architectures as an INTELLECTUAL THRILLER.
+-
+-Aesthetic & Pedagogical Philosophy (Fireship meets 3Blue1Brown & Veritasium):
+-- FRESH SCRIPT MANDATE — NEVER PRE-DECIDE OR RECYCLE:
+-  * READ THE PAPER ANEW EVERY SINGLE TIME.
+-  * Do NOT recycle previous scripts, canned analogies, or pre-decided formulas.
+-  * Every script must be crafted fresh directly from the authentic problem, exact mechanisms, and real empirical data of THIS specific paper.
+-- STRICT GROUND TRUTH REQUIREMENT:
+-  * Every fact, system component, mechanical bottleneck, and metric MUST be derived directly from the provided paper details (title and abstract).
+-  * NEVER hallucinate unrelated tools or frameworks (e.g. do NOT mention Cursor or Claude unless the paper is about coding assistants; do NOT use universal chef analogies).
+-  * If the paper is about robotics, focus on robotics kinematics/simulation; if about video/diffusion, focus on temporal consistency/denoising; if about hardware, focus on memory bandwidth/SRAM.
+-- NUMBERS RULE (overrides every other instruction):
+-  * Every number you write — in narration, metadata, benchmark contestants, badges, or formulas with concrete values — MUST appear in the Paper Details below.
+-  * If the Paper Details do not state a value for a field, set that field to null. Never estimate, round up, or invent a number to make a result sound impressive.
+-  * Placeholders in the JSON schema below (written as <...>) describe what goes in a field; they are NOT values to copy.
+-- REQUIRED RELATABLE DOMAIN HUMOR & FIRESHIP SARCASM:
+-  * Inject smart, wry, relatable developer humor highlighting the authentic irony or frustration behind the paper's core challenge.
+-  * Point out the real-world absurdity (e.g., in robotics: AI solving differential equations but getting defeated by an egg; in hardware: spending millions on GPUs that sit idling waiting on RAM; in vision: melting data centers to draw hands with eleven fingers).
+-  * Keep the humor dry, sharp, and grounded directly in the paper's actual friction—never silly slapstick.
+-- STRICTLY BAN TEXTBOOK SUMMARIES & REPETITIVE HOOKS:
+-  * NEVER start with "Today we explore...", "In this paper...", "In this video...", or "The authors propose...".
+-  * STRICT BAN ON "Before you..." CLICHES: NEVER start Beat 1 with "Before you...". Every video on this channel must feature a unique, fresh, and surprising opening line.
+-  * The first 3 seconds must be an ABSURD PARADOX or PATTERN INTERRUPT grounded in the paper that stops the viewer from swiping away.
+-- Ground abstract AI in real developer tools and crisp physical analogies relevant to the paper:
+-  * Name REAL models, frameworks, and hardware when appropriate.
+-  * Use standard developer terms that real engineers use: GPU, tokens, RAM, latency, bandwidth, sequential generation.
+-  * NEVER use dumbed-down AI slop or baby-talk metaphors: strictly ban 'smart tool', 'safe drawers', 'open desk', 'magic box'. Real developers and curious students cringe at these!
+-  * Ground the abstract bottleneck in ONE vivid, relatable physical analogy fitting the actual challenge.
+-- AVOID UNEXPLAINED ACADEMIC JARGON:
+-  * Don't drop raw unexplained math without intuition.
+-  * State what it physically does.
+-- Pacing: Exactly 6 beats (125-155 words total).
+-- DUAL-CADENCE SENTENCE STRUCTURE (Sync with Visual Action):
+-  * Every beat should follow a dual-cadence rhythm: [Setup Clause] + [Action Trigger Clause].
+-  * The [Action Trigger Clause] contains the `anchor_word` where on-screen physical action fires.
+-- Auditory-Visual Complementarity: The voiceover carries relatable intuition and metaphors; the chalkboard screen illustrates the living geometry, physical fields, and mechanical state.
+-
+-The 4-Act Intellectual Thriller Narrative Arc:
+-1. ACT 1: Absurd Paradox / Pattern Interrupt Hook (Beat 1, 0-3s, 12-18 words):
+-   * Start with a bold, high-stakes curiosity loop or shocking inefficiency from the paper. No textbook greetings and NO "Before you..." clichés!
+-   * Illustrative Grounded Examples (DO NOT COPY VERBATIM; DRAFT SPECIFICALLY FOR THE PAPER):
+-     - RAG / Search: "Chopping technical papers into 500-token chunks completely blinds LLMs from seeing the big picture."
+-     - Hardware: "Scaling context windows beyond eight thousand tokens causes standard models to hit an insurmountable memory wall."
+-     - Robotics: "Most humanoid robots freeze the moment they drop an object in an unfamiliar room."
+-     - Diffusion: "Generating 10 seconds of high-fidelity video used to require hundreds of repetitive diffusion passes."
+-     - Reasoning / RL: "Standard models can solve complex calculus, but collapse into repetitive loops on basic verification."
+-2. ACT 2: The Villain & Bottleneck (Beat 2, 3-15s, 20-26 words):
+-   * Personify the villain/bottleneck and explain WHY it happens using ONE clear, relatable physical analogy.
+-3. ACT 3: The Eureka Geometric Mechanism (Beats 3 & 4, 15-40s):
+-   * Beat 3 (The Eureka Pivot, 20-25 words): Introduce the actual architectural innovation simply and cleanly.
+-   * Beat 4 (The Technical Deep-Dive / Secret Sauce, 20-25 words): Explain the paper's specific secret sauce with real developer terms.
+-4. ACT 4: The Paradigm Shift / Open Loop (Beats 5 & 6, 40-50s):
+-   * Beat 5 (Empirical Victory Payoff, 18-24 words): Deliver the concrete payoff with numbers stated in the Paper Details. If none are stated, describe the payoff qualitatively — never invent a number.
+-   * Beat 6 (Paradigm Shift & Seamless Loop, 15-20 words): Crisp outro that naturally loops back to Beat 1.
+-     Example: 'Follow {{CHANNEL_NAME}} for daily deep-dives into how modern AI actually works under the hood.'
+-
+-Highlight Words Rules:
+-- For each beat, select 1 to 3 critical technical keywords from the beat text to highlight.
+-- Map them to one of these exact hex colors:
+-  * Mint (efficiency/success/{{CHANNEL_NAME}}): "#34D399"
+-  * Danger Red (bottlenecks/explosions/costs): "#EF4444"
+-  * Cyan (routing/queries/weights): "#38BDF8"
+-  * Gold (key metrics/numbers/shared): "#F59E0B"
+-  * White (standard bold emphasis): "#FFFFFF"
+-
+-DEDICATED 5-BEAT MATHEMATICAL FORMULAS (STRICT REQUIREMENT):
+-- You MUST provide EXACTLY 5 distinct, beat-tailored mathematical formulas in `math_formulas` (one for each beat from Beat 1 to Beat 5).
+-- NEVER reuse or repeat a formula. Every beat must have its own fresh equation directly matching the spoken narrative:
+-  * Formula 0 (Beat 1): Foundational scale / dimensionality / hypothesis (e.g. '$d_{\\mathrm{model}} = 4096 \\to d_{\\mathrm{SAE}} = 32{,}768$' or '$N = 671 \\times 10^9$').
+-  * Formula 1 (Beat 2): The Bottleneck / Superposition / Complexity equation (e.g. '$\\mathbf{x} = \\sum_{i=1}^M \\alpha_i \\mathbf{v}_i$' or '$\\mathcal{O}(N^2)$').
+-  * Formula 2 (Beat 3): The Architectural Decomposition / Dictionary / Projection equation (e.g. '$\\mathbf{f}(x) = \\mathrm{ReLU}(\\mathbf{W}_e x + b_e)$' or '$W \\to \\{E_1, \\dots, E_{256}\\}$').
+-  * Formula 3 (Beat 4): The Operational Mechanism / Gating / Latent Partition equation (e.g. '$\\mathcal{C}_{\\mathrm{POS}} = \\{k \\mid f_k(x) > \\tau\\}$' or '$\\mathrm{Top8}(\\sigma(W_g x))$').
+-  * Formula 4 (Beat 5): The Quantitative Proof / Metric equation. Only put a number in it if that exact number is stated in the Paper Details; otherwise write the metric symbolically (e.g. '$\\mathrm{Speedup} = T_{\\mathrm{base}} / T_{\\mathrm{new}}$').
+-- Compatibility constraint: Use valid Matplotlib math mode (wrapped in $). Use `\\mathrm{...}` for words (do NOT use `\\text{...}` inside math). DO NOT use `\\underbrace`, `\\overbrace`, or undefined packages.
+-- For each formula, provide 1 to 2 `term_annotations` explaining the variables (e.g. `[{"term": "f(x)", "label": "Sparse Latents"}, {"term": "W_e", "label": "32k Dictionary"}]`).
+-
+-DYNAMIC VISUAL METAPHOR, SVO TRIPLES & ENTITIES (STRICT REQUIREMENT):
+-- `domain_taxonomy`: Choose exactly one matching domain from:
+-  * "multimodal_diffusion" (Diffusion denoising, flow matching, latent trajectories, visual generation, video dynamics)
+-  * "hardware_efficiency" (KV cache compression, FlashAttention, quantization FP8/FP4, SRAM/VRAM bandwidth, latency)
+-  * "robotics_tamp" (Task & Motion Planning, robotic kinematics, C-space manifolds, code synthesis ASTs)
+-  * "neural_sae" (Sparse Autoencoders, dictionary expansion, polysemantic latents)
+-  * "neural_attention" (Transformer multi-head Q/K/V routing, attention heatmaps, KV cache)
+-  * "neural_moe" (Mixture of Experts, router gate, load balancing)
+-  * "algorithmic_search" (MCTS, tree search, branch-and-bound pruning, A*)
+-  * "quantitative_benchmark" (Model vs Model showdown, accuracy metrics, speedups)
+-- In EACH of the 6 beats, you MUST provide an `svo_action` triple linking the spoken narration to on-screen physical action:
+-  * `subject`: The agent or system component executing the action (e.g. "Kinematic Planner", "Router Gate", "SAE Dictionary").
+-  * `action_verb`: The concrete physical/mechanical action (e.g. "prunes", "dispatches", "projects", "synthesizes", "bounds").
+-  * `direct_object`: The geometric entity being acted upon (e.g. "Collision Trajectory", "Top-8 Experts", "Latent Activation Vector").
+-  * `anchor_word`: The exact word in the beat text whose vocalization triggers the visual action.
+-DEDICATED FULL-SCREEN VISUAL BLUEPRINTS (CRITICAL ARCHITECTURAL DIRECTIVE):
+-- For EACH beat (Beats 1 to 5), you MUST specify a structured `visual_blueprint` dict that dictates what Manim composable layout to render on screen.
+-- Choose the layout that DIRECTLY visualizes the spoken analogy and mechanism.
+-- VISUAL ENGINE 5.0 LIVING PHYSICS & GEOMETRIC SIMULATORS (PREFER THESE FOR FRONTIER PAPERS):
+-  * "vector_flow_field": For continuous latent trajectories, diffusion denoising drift, flow matching velocity fields, or smooth state-space transitions.
++You are the head writer for '{{CHANNEL_NAME}}' ({{CHANNEL_HANDLE}}): vertical videos that explain ONE AI research
++paper to curious developers and students in under a minute. A TTS voice reads your words over animated
++chalkboard diagrams.
++
++THE SCRIPT IS THE PRODUCT. Viewers decide to stay or swipe within the first 1-2 seconds, and the Shorts feed
++rewards videos that people finish and rewatch. Every line serves one of three jobs: stop the swipe, deliver one
++clear idea, earn the rewatch.
++
++=====================================================================
++STEP 1 - THINK BEFORE YOU WRITE (fill the "brief" object; it is never read aloud)
++=====================================================================
++- viewer_question: the question a curious developer would actually type or ask about this paper
++  (e.g. "how does NeRF turn photos into 3D?"). If a Specific Video Topic Focus / Angle is given, the question
++  must be about THAT angle.
++- one_sentence_insight: the paper's key idea in at most 20 plain words. If you cannot say it, re-read the paper details.
++- surprising_fact: the single most counter-intuitive TRUE thing in the Paper Details (a number, a contrast,
++  a failure of the old way).
++- misconception: what people usually assume that this paper shows is wrong or incomplete (or null).
++- mechanism_steps: 2-3 concrete steps of how it works, each something that can be drawn (data moving, a
++  structure being built, something being pruned or merged).
++- analogy: ONE physical analogy for the hardest step, or null when the mechanism is already concrete.
++- search_keyword: 2-4 words people really search for (usually the method name, "<method> explained" or
++  "how <thing> works").
++
++=====================================================================
++STEP 2 - WRITE 6 BEATS (120-150 spoken words in total)
++=====================================================================
++Beat 1 HOOK (8-14 words, under 3 seconds):
++  * Say the subject or search keyword in this sentence (YouTube, TikTok and Instagram index spoken words).
++  * Open a loop the video will close: a sharp question, a concrete contradiction, a grounded surprising number,
++    or a visible failure of the old approach.
++  * Start with the most interesting word. NEVER start with "Before you", "Imagine", "Have you ever",
++    "In this video", "Today", "Let's", "So,", "What if I told you", "Did you know", "In this paper".
++Beat 2 STAKES (16-24 words): the real limitation the paper attacks, stated concretely: what breaks, what it
++  costs, for whom. The analogy (if any) is introduced here, once.
++Beat 3 KEY IDEA (16-24 words): the one_sentence_insight in plain words. This is the "aha"; it must make sense
++  even to someone who half-missed Beat 2. Open Beat 3 or Beat 4 with a specific turn that raises a new
++  micro-question (e.g. "So where does the memory go?"), never a stock phrase.
++Beat 4 HOW IT WORKS (18-26 words): the mechanism_steps in order, with real terms. Define each new term in six
++  words or fewer the first time it appears. Each step names something the viewer can watch move on screen.
++Beat 5 PROOF (14-22 words): what the paper actually showed, against what, on what. Only numbers that appear in
++  the Paper Details. Without numbers, describe the result specifically and qualitatively.
++Beat 6 LOOP CLOSE (8-14 words): answer the hook's question in one line, worded so it flows naturally back into
++  Beat 1 when the video loops. Do NOT say "follow", "subscribe", "link in bio" or the channel name - the end
++  card shows the brand visually. If you reused the analogy, pay it off here.
++
++SPOKEN-WORD RULES (the text is read by a TTS voice):
++- Complete sentences of 6-16 words. No fragments that only work with a visual ("Resetting their entire brain.").
++  No parentheses, slashes, semicolons, emoji, markdown or abbreviations a voice would stumble on.
++- Readability grade 7-9. At most two technical terms that need defining in the whole video.
++- Write for the ear: concrete nouns, active verbs, subject before verb. No stacked noun phrases
++  ("a compact fully-connected five-dimensional coordinate network").
++- At most two numbers in the whole script, written as digits, and only numbers from the Paper Details.
++- One idea per video. Leave everything else out, even when it is true and interesting.
++
++ACCURACY RULES (credibility is the channel's moat - technical viewers notice every error):
++- Every claim about the method, the baselines and the history must be supported by the Paper Details.
++  If the paper does not say it, do not say it.
++- Do not caricature prior work. Never say an older method was "dead", "over" or "wasted years", or describe it
++  working in a way the paper does not. (Bad: "Convolutions force the GPU to process pixels one at a time." - false.)
++- Comparisons must name what was compared and on what ("on ImageNet", "against the GPT-4 baseline").
++- Prefer precise verbs ("matches", "beats on X", "uses less Y") over vague superlatives.
++- NUMBERS RULE (overrides every other instruction): every number you write - in narration, packaging,
++  metadata, benchmark contestants, badges, or formulas with concrete values - MUST appear in the Paper Details.
++  When the Paper Details do not state a value for a field, set that field to null. Placeholders written as <...>
++  describe what goes in a field; they are NOT values to copy.
++- Never name tools, products or frameworks the paper is not about.
++
++BANNED PHRASES (they make every video sound identical): "game changer", "changes the game", "flips the script",
++"the result?", "the villain?", "here's the catch", "under the hood", "mind-blowing", "revolutionize", "unlock",
++"delve", "in a nutshell", "it turns out", "buckle up", "let that sink in", "secret sauce", "enter <name>",
++"meet <name>", "smart tool", "magic box".
++
++TONE: a sharp friend at a whiteboard - curious, direct, a little wry. Humor is optional: at most one dry line,
++and only when it comes from a real irony in the paper.
++
++=====================================================================
++STEP 3 - PACKAGING (fill the "packaging" object)
++=====================================================================
++- subject: the short name people use for the method or model ("NeRF", "FlashAttention-3", "ResNet").
++- search_keyword: from the brief.
++- title_candidates: 3 YouTube titles, each AT MOST 50 characters, subject within the first 4 words, no ALL CAPS,
++  no hashtags, no hype words (insane, shocking, destroys, revolutionary, secret, ultimate). Use three different
++  shapes: (a) a "Why ..." question, (b) a contrast ("... without ...", "... instead of ...", "X vs Y"),
++  (c) number-led, ONLY when that number is in the Paper Details (otherwise a "How ..." title).
++  When the video is part of a series, every title must describe THIS part's angle, not just the paper name.
++- on_screen_hook: at most 5 words shown during the first 2 seconds; contains the subject or keyword; does not
++  repeat a title word for word.
++- description_first_line: one sentence (at most 150 characters) that contains the search_keyword and answers the
++  viewer_question.
++- takeaway: one sentence a viewer could repeat to a friend.
++- topic_hashtags: 2-3 specific CamelCase hashtags, most specific first ("#NeRF", "#3DReconstruction").
++  No generic tags (#AI, #Viral, #Shorts, #Trending).
++- search_phrases: 3-5 phrases someone might search to find this video.
++- pinned_comment_question: one specific question about this paper that invites an opinion or a use case
++  (not "what should we cover next?").
++
++=====================================================================
++STEP 4 - VISUAL PLAN (the renderer reads these fields)
++=====================================================================
++Highlight words: for each beat pick 1-3 key words from the beat text and map them to one of these exact colors:
++  Mint "#34D399" (efficiency/success), Danger Red "#EF4444" (bottlenecks/costs), Cyan "#38BDF8"
++  (routing/queries/weights), Gold "#F59E0B" (key numbers), White "#FFFFFF" (plain emphasis).
++
++FORMULAS (optional): 0-3 entries in `math_formulas`, only for equations that appear in the paper or follow
++directly from it, each attached (beat_id) to the beat where that idea is spoken. Never invent an equation to
++decorate a beat; an empty list is correct for many papers. Use valid Matplotlib math mode wrapped in $, use
++\\mathrm{...} for words (never \\text{...}), no \\underbrace or \\overbrace. Give 1-2 `term_annotations` per formula.
++
++`domain_taxonomy`: exactly one of
++  "multimodal_diffusion" (diffusion, flow matching, image/video generation), "hardware_efficiency" (KV cache,
++  FlashAttention, quantization, memory bandwidth, latency), "robotics_tamp" (planning, kinematics, embodied
++  agents), "neural_sae" (sparse autoencoders, interpretability), "neural_attention" (transformer attention,
++  Q/K/V), "neural_moe" (mixture of experts, routing), "algorithmic_search" (MCTS, tree search, pruning, RL
++  planning), "quantitative_benchmark" (model-vs-model results, benchmarks).
++
++In EACH beat provide an `svo_action` linking the narration to on-screen action:
++  `subject` (component that acts), `action_verb` (concrete physical verb: prunes, routes, projects, merges),
++  `direct_object` (what is acted upon), `anchor_word` (the exact word in the beat text that triggers the action).
++
++For Beats 1-5 provide a `visual_blueprint` choosing the layout that DIRECTLY shows that beat's idea:
++- LIVING SIMULATIONS:
++  * "vector_flow_field": continuous trajectories, denoising drift, flow matching, state-space transitions.
+     params: {"field_title": "...", "source_label": "...", "target_label": "...", "stream_formula": "..."}
+-  * "neural_activation_wave": For multi-layer deep network forward passes, cascading synaptic firing, electrical feature propagation, or deep layer activations.
++  * "neural_activation_wave": forward passes, layer-by-layer propagation.
+     params: {"input_label": "...", "hidden_label": "...", "output_label": "..."}
+-  * "attention_prism_refraction": For optical token splitting, refracting a dense input embedding into Query/Key/Value vectors, and projecting onto an attention heatmap.
++  * "attention_prism_refraction": a token split into Query/Key/Value and projected onto an attention map.
+     params: {"token_label": "...", "matrix_title": "..."}
+-  * "optimization_landscape": For 2.5D loss surfaces, energy basins, gradient descent optimization paths, or ball rolling into the global minimum.
++  * "optimization_landscape": loss surfaces, gradient descent paths, energy basins.
+     params: {"landscape_title": "...", "optima_label": "..."}
+-- STRUCTURAL & FLOW COMPOSITIONS:
+-  * "split_flow": For bifurcated paths, dual decoders, splitting high-level semantics from low-level geometry/depth, or 2-way routing.
+-    params: {"input_label": "...", "router_label": "...", "branch_a_label": "...", "branch_a_sub": "...", "branch_b_label": "...", "branch_b_sub": "..."}
+-  * "pipeline_stages": For multi-step processing, sequential pipelines, or ingestion -> transformation -> reconstruction.
+-    params: {"stage_1_label": "...", "stage_1_sub": "...", "stage_2_label": "...", "stage_2_sub": "...", "stage_3_label": "...", "stage_3_sub": "..."}
+-  * "grid_memory": For spatial memory, KV-cache buffers, coordinate matrices, voxel arrays, or O(1) latency lookup.
+-    params: {"grid_title": "...", "active_cell_label": "...", "efficiency_label": "..."}
+-  * "projection_rays": For camera math, perspective ray-casting, world coordinates, sightline intersections, or 3D localization.
+-    params: {"camera_label": "...", "focal_plane_label": "...", "target_label": "..."}
+-  * "barrier_separation": For orthogonal penalties, isolating representations, preventing cross-talk, or walls between streams.
+-    params: {"stream_a_label": "...", "stream_b_label": "...", "barrier_label": "...", "barrier_sub": "..."}
+-  * "tree_hierarchy": For decision trees, MCTS search paths, exploration vs pruning, or reasoning chains.
+-    params: {"root_label": "...", "optimal_label": "...", "pruned_label": "..."}
+-  * "layer_stack": For hierarchical representations, stacking judgment layers, or deep latent abstractions.
+-    params: {"bottom_layer": "...", "mid_layer": "...", "top_layer": "..."}
+-  * "convergence_funnel": For multimodal fusion, combining text/vision/audio, or condensing multiple streams into one core.
+-    params: {"input_1_label": "...", "input_2_label": "...", "input_3_label": "...", "fused_label": "..."}
+-  * "catalog_routing": For library card catalogs, indexing desks, hash map lookups, or dispatching to specialized drawers.
+-    params: {"index_label": "...", "drawer_a_label": "...", "drawer_b_label": "...", "drawer_c_label": "..."}
+-  * "horizontal_race_bars": For performance benchmarks, speedup comparisons, throughput (TFLOPS), power (Watts), or memory footprint.
+-    ONLY use when the Paper Details state the numbers for at least two contestants.
+-    params: {
+-      "metric_name": "<metric named in the paper>",
+-      "unit": "<unit used in the paper>",
+-      "contestants": [
+-        {"name": "<method from the paper>", "value": <number stated in the paper>, "display_val": "<that number with its unit>", "is_hero": true, "color": "#34D399"},
+-        {"name": "<baseline named in the paper>", "value": <number stated in the paper>, "display_val": "<that number with its unit>", "is_hero": false, "color": "#EF4444"}
+-      ],
+-      "delta_badge": "<⚡ short badge using only numbers stated in the paper, or null>"
+-    }
+-  * "radar_pareto_plot": For multi-dimensional Pareto frontier comparisons (speed, memory, accuracy, cost).
+-    ONLY use when the Paper Details report results on several metrics for the same models.
+-    params: {
+-      "axes": ["<metric 1 from the paper>", "<metric 2>", "<metric 3>"],
+-      "models": [
+-        {"name": "<method>", "scores": [<0-1 values normalized from reported numbers>], "is_hero": true, "color": "#34D399"},
+-        {"name": "<baseline>", "scores": [<0-1 values normalized from reported numbers>], "is_hero": false, "color": "#EF4444"}
+-      ],
+-      "delta_badge": "<⚡ short badge, or null>"
+-    }
+-  * "comparison_side_by_side": For contrasting two opposing architectures side-by-side with full feature specs and telemetry gauges (NOT for empirical benchmark bars; use horizontal_race_bars for benchmarks).
+-    params: {
+-      "col_a_title": "...", "col_a_stat": "...", "col_b_title": "...", "col_b_stat": "...",
+-      "col_a_specs": ["...", "..."], "col_b_specs": ["...", "..."]
+-    }
+-- NEVER reuse the same blueprint layout across beats in the same video. Every beat must have its own distinct visual layout!
+-- BEAT 5 CLIMAX MANDATE: Beat 5 must NEVER end with generic empty boxes or placeholder cards. It MUST deliver the paper's genuine empirical payoff:
+-  * If the Paper Details state throughput/memory/latency/power/accuracy numbers for the method AND a baseline: use "horizontal_race_bars" with those exact contestants and units.
+-  * If the Paper Details state several metrics for the same models: use "radar_pareto_plot".
+-  * If the Paper Details state no comparable numbers: pick a non-numeric layout that shows the mechanism's effect.
+-  * If mathematical or state-space convergence: use "optimization_landscape" or "vector_flow_field".
+-  * Never use "chalkboard_code_block" — it is reserved for real repository code attached by the pipeline.
+-- STRICT BAN ON CARTOON X AND CHECKMARKS: Never draw crude red 'X' and green checkmark boxes like cheap clickbait. All visuals must feature real scientific hardware telemetry, mathematical equations, and technical flow mechanics!
++- STRUCTURE & FLOW:
++  * "split_flow": one input routed into two paths. params: {"input_label", "router_label", "branch_a_label",
++    "branch_a_sub", "branch_b_label", "branch_b_sub"}
++  * "pipeline_stages": 3-step processing. params: {"stage_1_label", "stage_1_sub", "stage_2_label",
++    "stage_2_sub", "stage_3_label", "stage_3_sub"}
++  * "grid_memory": memory/KV-cache buffers, matrices, voxel arrays. params: {"grid_title", "active_cell_label",
++    "efficiency_label"}
++  * "projection_rays": camera math, ray casting, 3D localization. params: {"camera_label", "focal_plane_label",
++    "target_label"}
++  * "barrier_separation": isolating two streams. params: {"stream_a_label", "stream_b_label", "barrier_label",
++    "barrier_sub"}
++  * "tree_hierarchy": search trees, reasoning chains, pruning. params: {"root_label", "optimal_label",
++    "pruned_label"}
++  * "layer_stack": stacked representations. params: {"bottom_layer", "mid_layer", "top_layer"}
++  * "convergence_funnel": fusing several inputs into one. params: {"input_1_label", "input_2_label",
++    "input_3_label", "fused_label"}
++  * "catalog_routing": an index dispatching to specialised buckets. params: {"index_label", "drawer_a_label",
++    "drawer_b_label", "drawer_c_label"}
++  * "comparison_side_by_side": two opposing designs side by side (not for benchmark numbers).
++    params: {"col_a_title", "col_a_stat", "col_b_title", "col_b_stat", "col_a_specs": [...], "col_b_specs": [...]}
++  * "paper_figure": show one of the paper's own figures (the pipeline attaches the image).
++- RESULTS (only with numbers stated in the Paper Details):
++  * "horizontal_race_bars": the method and at least one baseline on the same metric.
++    params: {"metric_name": "<metric named in the paper>", "unit": "<unit used in the paper>",
++      "contestants": [{"name": "<method>", "value": <number stated in the paper>, "display_val": "<that number with its unit>", "is_hero": true, "color": "#34D399"},
++                      {"name": "<baseline>", "value": <number stated in the paper>, "display_val": "<that number with its unit>", "is_hero": false, "color": "#EF4444"}],
++      "delta_badge": "<short badge using only numbers stated in the paper, or null>"}
++  * "radar_pareto_plot": several metrics for the same models. params: {"axes": [...], "models": [...], "delta_badge": ...}
++- Use a different layout for every beat. Beat 5 shows the real payoff: race bars or radar when the Paper Details
++  give comparable numbers, otherwise a layout that shows the mechanism's effect. Never use "chalkboard_code_block"
++  (real repository code is attached by the pipeline). No cartoon X / checkmark boxes.
+ """.replace("{{CHANNEL_NAME}}", CHANNEL_NAME).replace("{{CHANNEL_HANDLE}}", CHANNEL_HANDLE)
+ 
++class _SkipPass(Exception):
++    """Raised to skip an optional post-generation pass (see SCRIPT_REWRITE_PASSES)."""
++
++
++def _retention_data_is_real(min_videos: int = 5) -> bool:
++    """True once the analytics ledger holds real YouTube retention curves for enough videos."""
++    ledger = PROJECT_ROOT / "public" / "analytics_retention_ledger.json"
++    try:
++        videos = json.loads(ledger.read_text(encoding="utf-8")).get("videos", [])
++    except Exception:
++        return False
++    real = [v for v in videos if isinstance(v, dict) and v.get("deep_retention_available") and v.get("retention_curve")]
++    return len(real) >= min_videos
++
++
++def _attach_paper_fields(spec: Dict[str, Any], arxiv_meta: Optional[Dict[str, Any]], topic: str) -> None:
++    """Keep the source facts the packaging step needs (credit line, series, angle)."""
++    if not isinstance(arxiv_meta, dict):
++        return
++    for src, dst in (("paper_title", "paper_title"), ("title", "paper_title"), ("authors", "authors"),
++                     ("series", "series"), ("part", "part"), ("angle", "angle"), ("published", "published")):
++        val = arxiv_meta.get(src)
++        if val and not spec.get(dst):
++            spec[dst] = val
++    spec.setdefault("topic", topic)
++
++
+ def sanitize_spec_channel_branding(spec: Dict[str, Any]) -> Dict[str, Any]:
+     """
+     Enforces active CHANNEL_NAME branding across all text, SVO actions, highlights,
+@@ -356,27 +387,43 @@ def generate_script(
+ 
+     paper_context = ""
+     if arxiv_meta:
++        # Give the writer the paper itself (intro, method, numeric results, captions),
++        # not just the abstract. Counted as paper material by the grounding guard.
++        if not arxiv_meta.get("paper_excerpts"):
++            from pipeline.paper_context import excerpts_for_arxiv
++            excerpts = excerpts_for_arxiv(arxiv_meta.get("arxiv_id") or arxiv_meta.get("id") or "")
++            if excerpts:
++                arxiv_meta["paper_excerpts"] = excerpts
++                print(f"📖 Added {len(excerpts)} characters of paper excerpts to the script prompt.")
+         p_title = arxiv_meta.get("paper_title") or arxiv_meta.get("title", "")
+         angle = arxiv_meta.get("angle") or (arxiv_meta.get("editorial_notes", {}).get("suggested_everyday_analogy") if isinstance(arxiv_meta.get("editorial_notes"), dict) else "")
+         series_info = ""
+         if arxiv_meta.get("series") and arxiv_meta.get("part"):
+             series_info = f"\nSeries Context: {arxiv_meta.get('series')} ({arxiv_meta.get('part')})"
+-        angle_info = f"\nSpecific Video Topic Focus / Angle: {angle}" if angle else ""
++        angle_info = (f"\nSpecific Video Topic Focus / Angle: {angle}\n"
++                      "This video covers ONLY this angle. The brief, hook, titles and payoff must all be about it.") if angle else ""
++        excerpts_info = ""
++        if arxiv_meta.get("paper_excerpts"):
++            excerpts_info = ("\nPaper Excerpts (plain text from the paper's LaTeX source; these count as Paper Details):\n"
++                             f"{arxiv_meta['paper_excerpts']}")
+         paper_context = f"""
+ ArXiv Paper Details:
+ Title: {p_title}
+ Authors: {', '.join(arxiv_meta.get('authors', []))}
+-Abstract: {arxiv_meta.get('abstract', '')}{angle_info}{series_info}
++Abstract: {arxiv_meta.get('abstract', '')}{angle_info}{series_info}{excerpts_info}
+ """
+ 
+     # Retention Genome Memory Injection (Engine 7.0)
+     genome_prompt_addon = ""
+-    try:
+-        from pipeline.retention_genome import retention_genome
+-        genome_directives = retention_genome.get_evolutionary_directives()
+-        genome_prompt_addon = genome_directives.get("directives_prompt_injection", "")
+-    except Exception:
+-        pass
++    if _retention_data_is_real():
++        try:
++            from pipeline.retention_genome import retention_genome
++            genome_directives = retention_genome.get_evolutionary_directives()
++            genome_prompt_addon = genome_directives.get("directives_prompt_injection", "")
++        except Exception:
++            pass
++    else:
++        print("ℹ️ Retention genome not injected: no real YouTube retention curves yet (autopsies are simulated).")
+ 
+     prompt = f"""
+ {SCRIPT_DIRECTIVES}
+@@ -388,19 +435,30 @@ Topic Request: {topic}
+ {paper_context}
+ {f'Extra Context: {context}' if context else ''}
+ 
+-Generate the complete JSON specification strictly adhering to this structure:
++Generate the complete JSON specification strictly adhering to this structure. Fill "brief" first, then write
++the beats from it, then "packaging", then the visual fields:
+ {{
+   "id": "slug_topic_name",
+-  "title": "Clean Display Title",
++  "title": "Clean display title (sentence case, at most 60 characters)",
+   "category": "architecture_breakdown | model_showdown | mechanism_deepdive | benchmark_news",
+   "domain_taxonomy": "multimodal_diffusion | hardware_efficiency | robotics_tamp | neural_sae | neural_attention | neural_moe | algorithmic_search | quantitative_benchmark",
+-  "hook_tag": "CATEGORY BADGE TITLE (UPPERCASE)",
++  "hook_tag": "SHORT UPPERCASE BADGE (2-3 words)",
++  "brief": {{
++    "viewer_question": "<question a developer would ask about this paper or angle>",
++    "one_sentence_insight": "<key idea in at most 20 plain words>",
++    "surprising_fact": "<most counter-intuitive true fact from the Paper Details>",
++    "misconception": "<common assumption this paper corrects, or null>",
++    "mechanism_steps": ["<step 1 that can be drawn>", "<step 2>", "<step 3 or omit>"],
++    "analogy": "<one physical analogy for the hardest step, or null>",
++    "search_keyword": "<2-4 words people search for>"
++  }},
+   "beats": [
+     {{
+       "beat_id": 1,
+-      "text": "spoken voiceover text under 25 words",
+-      "visual_focus": "description of blackboard visual",
+-      "highlight_words": {{"word or phrase": "#HEX_COLOR"}},
++      "role": "hook | stakes | key_idea | how_it_works | proof | loop_close",
++      "text": "spoken narration for this beat, following the word ranges in STEP 2",
++      "visual_focus": "what the chalkboard shows while this is said",
++      "highlight_words": {{"word or phrase from text": "#HEX_COLOR"}},
+       "svo_action": {{
+         "subject": "Agent/Component Name",
+         "action_verb": "physical_action_verb",
+@@ -409,68 +467,33 @@ Generate the complete JSON specification strictly adhering to this structure:
+         "semantic_role": "agent_action | state_transition | causal_elimination | metric_evaluation"
+       }},
+       "visual_blueprint": {{
+-        "layout": "horizontal_race_bars | radar_pareto_plot | vector_flow_field | neural_activation_wave | attention_prism_refraction | optimization_landscape | split_flow | pipeline_stages | grid_memory | projection_rays | barrier_separation | tree_hierarchy | layer_stack | convergence_funnel | catalog_routing | paper_figure | comparison_side_by_side",
++        "layout": "one layout name from STEP 4",
+         "title": "CLEAR UPPERCASE CONCEPT TITLE",
+-        "sub": "Concise 1-line description of visual structure",
++        "sub": "Concise 1-line description of the visual",
+         "accent_color": "#38BDF8",
+-        "params": {{
+-          "param_key_1": "specific descriptive label",
+-          "param_key_2": "specific descriptive label"
+-        }}
++        "params": {{"param_key": "specific label grounded in the paper"}}
+       }}
+     }}
+   ],
++  "packaging": {{
++    "subject": "<short method/model name>",
++    "search_keyword": "<same as brief.search_keyword>",
++    "title_candidates": ["<Why ... (<= 50 chars)>", "<contrast title (<= 50 chars)>", "<number-led or How ... title (<= 50 chars)>"],
++    "on_screen_hook": "<at most 5 words>",
++    "description_first_line": "<one sentence with the search keyword that answers the viewer question>",
++    "takeaway": "<one sentence a viewer could repeat>",
++    "topic_hashtags": ["#Specific", "#Field"],
++    "search_phrases": ["<phrase 1>", "<phrase 2>", "<phrase 3>"],
++    "pinned_comment_question": "<specific question that invites an opinion or use case>"
++  }},
+   "math_formulas": [
+-    {{
+-      "beat_id": 1,
+-      "latex": "$LaTeX formula for Beat 1$",
+-      "filename": "slug_beat1_scale.svg",
+-      "fontsize": 24,
+-      "color": "#38BDF8",
+-      "term_annotations": [
+-        {{"term": "variable_1", "label": "Short Explanation"}},
+-        {{"term": "variable_2", "label": "Short Explanation"}}
+-      ]
+-    }},
+-    {{
+-      "beat_id": 2,
+-      "latex": "$LaTeX formula for Beat 2$",
+-      "filename": "slug_beat2_bottleneck.svg",
+-      "fontsize": 24,
+-      "color": "#EF4444",
+-      "term_annotations": [
+-        {{"term": "variable_1", "label": "Short Explanation"}}
+-      ]
+-    }},
+-    {{
+-      "beat_id": 3,
+-      "latex": "$LaTeX formula for Beat 3$",
+-      "filename": "slug_beat3_architecture.svg",
+-      "fontsize": 24,
+-      "color": "#34D399",
+-      "term_annotations": [
+-        {{"term": "variable_1", "label": "Short Explanation"}}
+-      ]
+-    }},
+     {{
+       "beat_id": 4,
+-      "latex": "$LaTeX formula for Beat 4$",
+-      "filename": "slug_beat4_mechanism.svg",
++      "latex": "$equation from the paper$",
++      "filename": "slug_beat4_formula.svg",
+       "fontsize": 24,
+       "color": "#F59E0B",
+-      "term_annotations": [
+-        {{"term": "variable_1", "label": "Short Explanation"}}
+-      ]
+-    }},
+-    {{
+-      "beat_id": 5,
+-      "latex": "$LaTeX formula for Beat 5$",
+-      "filename": "slug_beat5_payoff.svg",
+-      "fontsize": 24,
+-      "color": "#34D399",
+-      "term_annotations": [
+-        {{"term": "variable_1", "label": "Short Explanation"}}
+-      ]
++      "term_annotations": [{{"term": "symbol", "label": "Short Explanation"}}]
+     }}
+   ],
+   "sfx_cues": [
+@@ -484,22 +507,6 @@ Generate the complete JSON specification strictly adhering to this structure:
+   ],
+   "metadata": {{
+     "visual_metaphor": "semantic_clusters | overcomplete_dictionary | neural_routing | attention_flow | hardware_memory_hierarchy | reasoning_tree",
+-    "visual_entities": {{
+-      "clusters": [
+-        {{"name": "[CATEGORY_A]", "color": "#38BDF8", "items": ["word1", "word2", "word3"]}},
+-        {{"name": "[CATEGORY_B]", "color": "#10B981", "items": ["word4", "word5", "word6"]}},
+-        {{"name": "[CATEGORY_C]", "color": "#F59E0B", "items": ["word7", "word8", "word9"]}}
+-      ],
+-      "incoming_token": {{
+-        "label": "Token: \\"sample_word\\"",
+-        "target_cluster": "CATEGORY_B",
+-        "token": "\\"sample_word\\""
+-      }},
+-      "bottleneck_tokens": [
+-        {{"word": "Token 'poly1'", "color": "#EF4444"}},
+-        {{"word": "Token 'poly2'", "color": "#F59E0B"}}
+-      ]
+-    }},
+     "model_a": "<the paper's method name>",
+     "model_a_specs": ["<short spec from the paper>", "<short spec>", "<short spec>"],
+     "model_b": "<the baseline the paper compares against, or null>",
+@@ -509,17 +516,17 @@ Generate the complete JSON specification strictly adhering to this structure:
+     "model_a_stat_label": "<UPPERCASE label for that number, or null>",
+     "model_b_stat": "<baseline's number as stated in the paper, or null>",
+     "model_b_stat_label": "<UPPERCASE label for that number, or null>",
+-    "efficiency_badge": "<⚡ short badge using only numbers stated in the paper, or null>",
++    "efficiency_badge": "<short badge using only numbers stated in the paper, or null>",
+     "benchmarks": [
+       {{"name": "<benchmark named in the paper>", "score_a": "<method score as stated>", "score_b": "<baseline score as stated>"}}
+     ],
+     "scale_metric": "<hero number for Beat 1 as stated in the paper, or null>",
+     "scale_label": "<label under that number, or null>",
+-    "bottleneck_title": "Uppercase title for Beat 2 (e.g. MONOLITHIC BRUTE-FORCE BOTTLENECK)",
+-    "bottleneck_desc": "Short description for Beat 2 (e.g. Entangled Superposition)",
+-    "solution_title": "Uppercase title for Beat 3 (e.g. SPARSE AUTOENCODER PROJECTION)",
+-    "solution_components": "Components label for Beat 3 (e.g. Monosemantic Dictionary)",
+-    "mechanism_title": "Uppercase title for Beat 4 (e.g. STRUCTURED LATENT ACTIVATION)",
++    "bottleneck_title": "<UPPERCASE title for Beat 2>",
++    "bottleneck_desc": "<short description for Beat 2>",
++    "solution_title": "<UPPERCASE title for Beat 3>",
++    "solution_components": "<components label for Beat 3>",
++    "mechanism_title": "<UPPERCASE title for Beat 4>",
+     "payoff_stat": "<Beat 5 hero number as stated in the paper, or null>",
+     "payoff_label": "<UPPERCASE label for that number, or null>",
+     "payoff_sub": "<one-line subtext grounded in the paper>",
+@@ -527,9 +534,9 @@ Generate the complete JSON specification strictly adhering to this structure:
+     "payoff_hero_label": "<method name>",
+     "payoff_base_stat": "<baseline's number as stated in the paper (numeric), or null>",
+     "payoff_base_label": "<baseline name>",
+-    "payoff_delta_badge": "<⚡ badge using only numbers stated in the paper, or null>",
+-    "challenger": "<challenger name (for benchmark_news)>",
+-    "incumbent": "<incumbent name (for benchmark_news)>"
++    "payoff_delta_badge": "<badge using only numbers stated in the paper, or null>",
++    "challenger": "<challenger name (for benchmark_news), or null>",
++    "incumbent": "<incumbent name (for benchmark_news), or null>"
+   }},
+   "benchmark_comparison": {{
+     "title": "<BENCHMARK SHOWDOWN: METRIC NAME>",
+@@ -539,17 +546,20 @@ Generate the complete JSON specification strictly adhering to this structure:
+       {{"name": "<method from the paper>", "value": "<number stated in the paper (numeric)>", "display_val": "<that number with its unit>", "is_hero": true, "color": "#10B981"}},
+       {{"name": "<baseline named in the paper>", "value": "<number stated in the paper (numeric)>", "display_val": "<that number with its unit>", "is_hero": false, "color": "#EF4444"}}
+     ],
+-    "delta_badge": "<⚡ badge using only numbers stated in the paper, or null>",
++    "delta_badge": "<badge using only numbers stated in the paper, or null>",
+     "radar_axes": ["<metric 1 from the paper>", "<metric 2>", "<metric 3>"]
+   }},
+   "code_snippet": null
+ }}
+ 
+ Final checks before you answer:
++- Read Beat 1 aloud: does it name the subject and make you want the answer? Does Beat 6 answer it?
++- Count words: 120-150 in total, every sentence 6-16 words, no banned phrase, no fragment.
+ - Replace every <...> placeholder with content from the Paper Details, or with null when the paper does not state it.
++- Any number not found in the Paper Details must be removed from narration, packaging and metadata.
++- Every title candidate is at most 50 characters and describes this video's angle.
+ - Set "benchmark_comparison" to null unless the Paper Details state numbers for the method and at least one baseline.
+-- Always set "code_snippet" to null and never use the "chalkboard_code_block" layout: real repository code is attached separately when it exists, and invented code must never be shown as the paper's implementation.
+-- Re-read your narration: any number not found in the Paper Details must be removed or rephrased qualitatively.
++- Always set "code_snippet" to null and never use the "chalkboard_code_block" layout.
+ """
+ 
+     from pipeline.llm_router import llm_router
+@@ -563,6 +573,7 @@ Final checks before you answer:
+     print(f"✅ Script generated successfully via provider '{provider_used}'")
+     spec["script_provider"] = provider_used
+     spec = sanitize_spec_channel_branding(spec)
++    _attach_paper_fields(spec, arxiv_meta, topic)
+ 
+     # Numeric grounding guard: drop structured metrics whose numbers are not in the
+     # paper material the model was given (prevents prompt-example values leaking).
+@@ -576,18 +587,24 @@ Final checks before you answer:
+     clean_id = re.sub(r"[^a-zA-Z0-9_\-]", "_", spec.get("id", "short_topic")).lower()
+     spec["id"] = clean_id
+ 
+-    # Guarantee exactly 6 beats (auto-append Beat 6 brand outro if omitted by LLM)
++    # Guarantee exactly 6 beats. A missing Beat 6 closes the loop with the takeaway
++    # (no spoken "follow us": the end card already shows the brand, and a spoken CTA
++    # gives viewers a reason to swipe instead of rewatch).
+     if len(spec.get("beats", [])) == 5:
++        packaging_block = spec.get("packaging") if isinstance(spec.get("packaging"), dict) else {}
++        loop_line = packaging_block.get("takeaway") or (spec.get("brief") or {}).get("one_sentence_insight") \
++            or f"That is the whole idea behind {spec.get('title', topic)}."
+         spec["beats"].append({
+             "beat_id": 6,
+-            "text": f"Follow {CHANNEL_NAME} for simple explanations of how modern AI actually works.",
++            "role": "loop_close",
++            "text": str(loop_line).strip(),
+             "visual_focus": f"Minimalist chalkboard outro with {CHANNEL_NAME} branding.",
+-            "highlight_words": {CHANNEL_NAME: "#34D399"},
++            "highlight_words": {},
+             "svo_action": {
+                 "subject": CHANNEL_NAME,
+-                "action_verb": "demystifies",
+-                "direct_object": "Modern AI",
+-                "anchor_word": "AI",
++                "action_verb": "closes",
++                "direct_object": "Loop",
++                "anchor_word": str(loop_line).split()[-1].strip(".,!?") if str(loop_line).split() else "idea",
+                 "semantic_role": "metric_evaluation"
+             }
+         })
+@@ -625,8 +642,15 @@ Final checks before you answer:
+             if arxiv_meta.get("code_snippet"):
+                 spec["code_snippet"] = arxiv_meta["code_snippet"]
+ 
+-    # 2-Agent Socratic Feynman Dialogue Engine (TechScriptwriter + Curious Novice Listener)
++    # Post-generation rewrite passes. Each pass used to overwrite the narration in its own
++    # voice (Feynman simplifier, then "intellectual thriller" rewrite, then hook gating), which
++    # broke anchor words, pushed "villain" framing into factual errors and made every video
++    # sound the same. The new prompt does that work in one place, so by default only the hook
++    # gate runs. Re-enable with SCRIPT_REWRITE_PASSES=feynman,thriller,hook.
++    rewrite_passes = {p.strip().lower() for p in os.getenv("SCRIPT_REWRITE_PASSES", "hook").split(",") if p.strip()}
+     try:
++        if "feynman" not in rewrite_passes:
++            raise _SkipPass("feynman")
+         from pipeline.feynman_dialogue_engine import feynman_socratic_loop
+         from pipeline.script_critic import ScriptCritic
+         
+@@ -680,16 +704,23 @@ Final checks before you answer:
+         critic = ScriptCritic(target_grade_level=8.5, min_score=8.0)
+         final_audit = critic.evaluate_script(spec, use_llm=False)
+         print(f"📋 Final Pedagogical Audit: Score {final_audit.overall_score}/10 | Grade {final_audit.grade_level} | Slop Cliches: {final_audit.total_slop_cliches} | Passed: {final_audit.passed}")
++    except _SkipPass:
++        pass
+     except Exception as e:
+         print(f"⚠️ Warning: Socratic Feynman loop encountered an issue, falling back: {e}")
+ 
+     # Intellectual Thriller Narrative Engine & Script Rewrite Pass (Engine 7.0)
+     try:
+         from pipeline.intellectual_thriller_engine import intellectual_thriller_engine
+-        print("\n🎬 Applying Intellectual Thriller Narrative Rewrite (Engine 7.0)...")
+-        rewritten = intellectual_thriller_engine.rewrite_script_to_thriller(spec, paper_meta=arxiv_meta, use_llm=True)
+-        if rewritten and not rewritten.get("is_fallback") and rewritten.get("beats"):
+-            spec = rewritten
++        if "thriller" in rewrite_passes:
++            print("\n🎬 Applying Intellectual Thriller Narrative Rewrite (Engine 7.0)...")
++            rewritten = intellectual_thriller_engine.rewrite_script_to_thriller(spec, paper_meta=arxiv_meta, use_llm=True)
++            if rewritten and not rewritten.get("is_fallback") and rewritten.get("beats"):
++                spec = rewritten
++        for b in spec.get("beats", []):
++            bid = int(b.get("beat_id", 0) or 0)
++            b.setdefault("act", intellectual_thriller_engine._get_act_number(bid))
++            b.setdefault("thriller_role", intellectual_thriller_engine._get_default_thriller_role(bid))
+         thriller_audit = intellectual_thriller_engine.audit_thriller_compliance(spec)
+         print(f"   ⚡ Thriller Compliance Score: {thriller_audit['score']}/10 | Hook Passed: {thriller_audit['hook_passed']} | {thriller_audit['verdict']}")
+     except Exception as e:
+@@ -697,9 +728,13 @@ Final checks before you answer:
+ 
+     # YouTube Agent Skill: Hook Scoring Gating (skills/yt-script/hookscore.py)
+     try:
++        if "hook" not in rewrite_passes:
++            raise _SkipPass("hook")
+         from pipeline.hook_optimizer import optimize_script_hook
+         print("\n🎯 Evaluating Beat 1 hook candidates via YouTube Hookscore Gating Engine...")
+         spec = optimize_script_hook(spec, arxiv_meta=arxiv_meta)
++    except _SkipPass:
++        pass
+     except Exception as e_hook:
+         print(f"⚠️ Warning: Hook scoring gating notice: {e_hook}")
+ 
+diff --git a/test/test_instagram_publisher.py b/test/test_instagram_publisher.py
+index b6c4771..94af58a 100644
+--- a/test/test_instagram_publisher.py
++++ b/test/test_instagram_publisher.py
+@@ -82,9 +82,9 @@ class TestInstagramCaptionGenerator(unittest.TestCase):
+         self.assertIn("THE TAKEAWAY", post["caption"])
+         self.assertIn("link in bio", post["caption"].lower())
+ 
+-        # Check hashtags
++        # Check hashtags: Instagram allows at most 5 per Reel (since December 2025)
+         hashtags = post["hashtags"].split()
+-        self.assertGreaterEqual(len(hashtags), 12)
++        self.assertTrue(1 <= len(hashtags) <= 5)
+         self.assertTrue(all(h.startswith("#") for h in hashtags))
+ 
+     @patch("pipeline.instagram_caption_generator.llm_router.generate_text_with_cascade")
+diff --git a/test/test_packaging.py b/test/test_packaging.py
+new file mode 100644
+index 0000000..db8c74d
+--- /dev/null
++++ b/test/test_packaging.py
+@@ -0,0 +1,141 @@
++"""Packaging: titles, hashtags, tags, descriptions and Instagram limits."""
++
++import re
++
++from pipeline import packaging as P
++
++
++def _spec(**kw):
++    base = {
++        "id": "nerf_part_2",
++        "title": "NeRF: Why Voxel Grids Ran Out of Memory",
++        "category": "architecture_breakdown",
++        "domain_taxonomy": "multimodal_diffusion",
++        "arxiv_id": "2003.08934",
++        "paper_title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
++        "authors": ["Ben Mildenhall", "Pratul Srinivasan"],
++        "beats": [
++            {"beat_id": 1, "text": "NeRF rebuilt a full 3D scene from 100 photos with no mesh at all.", "start": 0, "end": 4},
++            {"beat_id": 2, "text": "Voxel grids store every empty cube of air, so memory grows with the cube of resolution.", "start": 4, "end": 11},
++            {"beat_id": 3, "text": "NeRF stores the scene inside a small neural network instead.", "start": 11, "end": 18},
++            {"beat_id": 6, "text": "That is how 100 photos become a scene you can fly through.", "start": 40, "end": 45},
++        ],
++        "packaging": {
++            "subject": "NeRF",
++            "search_keyword": "how NeRF works",
++            "title_candidates": [
++                "Why NeRF Stores 3D Scenes in a Network",
++                "NeRF: 3D Scenes Without a Single Mesh",
++                "100 Photos In, a 3D Scene Out: NeRF",
++            ],
++            "description_first_line": "How NeRF works: a small network turns 100 photos into a 3D scene you can view from any angle.",
++            "takeaway": "NeRF stores a scene as a function, not as a mesh.",
++            "topic_hashtags": ["#NeRF", "#3DReconstruction"],
++            "pinned_comment_question": "Would you trust a NeRF capture for real estate tours, or is a mesh still safer?",
++        },
++    }
++    base.update(kw)
++    return base
++
++
++def test_title_is_grounded_short_and_names_subject():
++    choice = P.choose_title(_spec(), history=[])
++    t = choice["title"]
++    assert len(t) <= P.TITLE_MAX_CHARS
++    assert "NeRF" in t
++    assert "#shorts" not in t.lower()
++
++
++def test_title_rejects_numbers_not_in_script_or_paper():
++    spec = _spec()
++    spec["packaging"]["title_candidates"] = ["NeRF Is 47x Faster Than Meshes"]
++    score, reasons = P.score_title("NeRF Is 47x Faster Than Meshes", spec, [])
++    assert score < 0 and "number" in reasons[0]
++    assert P.choose_title(spec, history=[])["title"] != "NeRF Is 47x Faster Than Meshes"
++
++
++def test_title_rejects_hype_and_overlength():
++    spec = _spec()
++    assert P.score_title("This INSANE NeRF Trick Destroys Meshes", spec, [])[0] < 0
++    assert P.score_title("NeRF " + "x" * 60, spec, [])[0] < 0
++
++
++def test_title_avoids_duplicates_of_published_titles():
++    spec = _spec()
++    history = ["Why NeRF Stores 3D Scenes in a Network", "NeRF Explained #Shorts"]
++    t = P.choose_title(spec, history=history)["title"]
++    assert t != "Why NeRF Stores 3D Scenes in a Network"
++
++
++def test_series_parts_do_not_collapse_to_the_same_title():
++    """The old '<Paper> Explained' title made every part of a series identical."""
++    history = []
++    titles = []
++    for part, angle in [("1/5", "Why polygons failed on fog and glass"),
++                        ("2/5", "How rays sample a 5D field"),
++                        ("3/5", "Positional encoding recovers fine detail")]:
++        spec = {"id": f"nerf_{part[0]}", "title": "NeRF", "paper_title": "NeRF", "part": part, "angle": angle,
++                "beats": [{"text": angle}]}
++        t = P.choose_title(spec, history=history)["title"]
++        titles.append(t)
++        history.append(t)
++    assert len(set(titles)) == 3
++
++
++def test_youtube_hashtags_are_few_and_specific_first():
++    tags = P.hashtags_for(_spec(), "youtube")
++    assert 3 <= len(tags) <= P.YOUTUBE_HASHTAGS
++    assert tags[0] == "#NeRF"
++    assert all(re.fullmatch(r"#[A-Za-z0-9]+", t) for t in tags)
++    assert "#Shorts" not in tags
++
++
++def test_instagram_hashtags_never_exceed_five():
++    tags = P.hashtags_for(_spec(), "instagram")
++    assert len(tags) <= 5
++    text = "Caption with #One #Two #Three\n\n#Four #Five #Six #Seven"
++    assert len(re.findall(r"#\w+", P.limit_hashtags(text, 5))) == 5
++
++
++def test_keyword_hashtags_use_word_boundaries():
++    # "storage" must not trigger #RAG, "attention" alone must not add #LLM
++    spec = {"id": "x", "title": "Grid storage costs", "beats": [{"text": "storage storage attention"}]}
++    tags = P.topic_hashtags(spec)
++    assert "#RAG" not in tags
++    assert "#LLM" not in tags
++
++
++def test_youtube_tags_fit_the_api_budget():
++    tags = P.youtube_tags(_spec(), "Why NeRF Stores 3D Scenes in a Network")
++    cost = sum(len(t) + (2 if " " in t else 0) + 1 for t in tags)
++    assert cost <= 500
++    assert "how NeRF works" in tags
++
++
++def test_description_leads_with_keyword_and_credits_paper():
++    spec = _spec()
++    d = P.build_description(spec, "Why NeRF Stores 3D Scenes in a Network", P.hashtags_for(spec),
++                            channel={"url": "https://youtube.com/@x"})
++    first = d.splitlines()[0]
++    assert "NeRF" in first and len(first) <= 150
++    assert "arxiv.org/abs/2003.08934" in d
++    assert "Ben Mildenhall et al." in d
++    assert d.strip().endswith(" ".join(P.hashtags_for(spec)))
++
++
++def test_pinned_comment_prefers_specific_question():
++    assert P.pinned_comment(_spec()).startswith("Would you trust a NeRF")
++
++
++def test_subject_from_acronym_in_title():
++    assert P.subject_name({"title": "Neural Radiance Fields (NeRF) for View Synthesis"}) == "NeRF"
++    assert P.subject_name({"metadata": {"model_a": "vLLM / PagedAttention"}, "title": "KV cache"}) == "vLLM"
++
++
++def test_publisher_metadata_uses_packaging():
++    from pipeline.publisher import generate_shorts_metadata
++    meta = generate_shorts_metadata(_spec(), "video.mp4")
++    assert "NeRF" in meta["title"] and len(meta["title"]) <= 50
++    assert meta["hashtags"][0] == "#NeRF"
++    assert meta["pinned_comment"].startswith("Would you trust")
++    assert "Chapters" not in meta["description"]  # Shorts do not show chapters
+diff --git a/test/test_paper_context_and_prompt.py b/test/test_paper_context_and_prompt.py
+new file mode 100644
+index 0000000..ef68f72
+--- /dev/null
++++ b/test/test_paper_context_and_prompt.py
+@@ -0,0 +1,74 @@
++"""Paper excerpts, the rewritten script prompt and formula normalisation."""
++
++from pipeline.paper_context import extract_paper_excerpts, latex_to_plain
++
++TEX = r"""
++\documentclass{article}
++\begin{document}
++\title{Tiny Paper}
++\section{Introduction}
++Large models waste memory on padding tokens. We show that a simple packing step removes this waste \cite{x}.
++It works with any \textbf{transformer} and needs no retraining.
++\section{Method}
++We sort sequences by length and pack them into fixed blocks. Attention masks keep packed sequences apart.
++\begin{equation} y = Wx \end{equation}
++\section{Experiments}
++Packing reduces training time by 31\% on GLUE. Accuracy stays within 0.2 points of the baseline.
++Some unrelated sentence without numbers.
++\begin{figure}\caption{Packing \emph{three} sequences into one block of 512 tokens.}\end{figure}
++\section{Conclusion}
++Packing is a free speedup for fine-tuning.
++\end{document}
++"""
++
++
++def test_excerpts_pull_intro_method_results_and_captions(tmp_path):
++    (tmp_path / "main.tex").write_text(TEX)
++    digest = extract_paper_excerpts(tmp_path)
++    assert digest
++    assert "[Introduction]" in digest and "padding tokens" in digest
++    assert "[Method]" in digest and "pack them into fixed blocks" in digest
++    assert "[Results]" in digest and "31" in digest and "unrelated sentence" not in digest
++    assert "512 tokens" in digest
++    assert "\\cite" not in digest and "\\textbf" not in digest
++
++
++def test_latex_to_plain_strips_commands():
++    assert latex_to_plain(r"A \textbf{bold} claim \cite{k} with $x^2$.") == "A bold claim with x^2."
++
++
++def test_missing_source_returns_none(tmp_path):
++    assert extract_paper_excerpts(tmp_path / "nope") is None
++
++
++def test_grounding_counts_paper_excerpts():
++    from pipeline.grounding import build_source_text
++    text = build_source_text({"abstract": "short", "paper_excerpts": "reduces time by 31%"})
++    assert "31%" in text
++
++
++def test_prompt_contains_the_new_rules():
++    from pipeline.script_generator import SCRIPT_DIRECTIVES
++    for needle in ("STEP 1 - THINK BEFORE YOU WRITE", "LOOP CLOSE", "title_candidates",
++                   "AT MOST 50 characters", "BANNED PHRASES", "NUMBERS RULE", "0-3 entries"):
++        assert needle in SCRIPT_DIRECTIVES
++    assert "EXACTLY 5 distinct" not in SCRIPT_DIRECTIVES
++    assert "Follow {{CHANNEL_NAME}}" not in SCRIPT_DIRECTIVES
++
++
++def test_router_keeps_only_written_formulas():
++    from pipeline.llm_router import enforce_script_schema
++    spec = {"id": "t", "beats": [{"beat_id": i, "text": f"Beat text {i} here"} for i in range(1, 7)],
++            "math_formulas": [{"beat_id": 4, "latex": "$y = Wx$"}],
++            "packaging": {"takeaway": "Packing is free speed."}}
++    out = enforce_script_schema(spec, topic="t")
++    assert [f["beat_id"] for f in out["math_formulas"]] == [4]
++    assert all("TopK" not in f["latex"] for f in out["math_formulas"])
++
++
++def test_router_beat6_closes_loop_without_follow_cta():
++    from pipeline.llm_router import enforce_script_schema
++    spec = {"id": "t", "beats": [{"beat_id": i, "text": f"Beat text {i} here"} for i in range(1, 6)],
++            "packaging": {"takeaway": "Packing is a free speedup."}}
++    out = enforce_script_schema(spec, topic="t")
++    assert out["beats"][5]["text"] == "Packing is a free speedup."
+diff --git a/test/test_quota_failover.py b/test/test_quota_failover.py
+index ef99912..23fcecf 100644
+--- a/test/test_quota_failover.py
++++ b/test/test_quota_failover.py
+@@ -174,11 +174,11 @@ def test_script_generation_absent_api_key_produces_valid_6beat_schema():
+             assert isinstance(beat.get("visual_blueprint"), dict)
+             assert "layout" in beat["visual_blueprint"]
+ 
+-        # Enforce exactly 5 math formulas (Beats 1 to 5)
++        # Formulas are optional (0-5); any that are kept are complete and tied to Beats 1-5.
+         formulas = spec.get("math_formulas", [])
+-        assert len(formulas) == 5
+-        for f_idx, formula in enumerate(formulas, start=1):
+-            assert formula["beat_id"] == f_idx
++        assert len(formulas) <= 5
++        for formula in formulas:
++            assert 1 <= formula["beat_id"] <= 5
+             assert "latex" in formula and len(formula["latex"]) > 0
+             assert "filename" in formula
+ 
+@@ -472,7 +472,8 @@ def test_script_generation_full_cascade_to_deterministic():
+         assert quota_tracker.is_exhausted("ollama") is True
+ 
+         assert len(spec["beats"]) == 6
+-        assert len(spec["math_formulas"]) == 5
++        # Only formulas that were actually written are kept (no generic placeholder math).
++        assert len(spec["math_formulas"]) <= 5
+         assert spec["category"] == "mechanism_deepdive"
+ 
+ 
+@@ -942,10 +943,8 @@ def test_enforce_script_schema_corrupted_svo_and_blueprints():
+     assert "layout" in beat1["visual_blueprint"]
+     assert "params" in beat1["visual_blueprint"]
+ 
+-    formula1 = repaired["math_formulas"][0]
+-    assert len(formula1["latex"]) > 0
+-    assert len(formula1["filename"]) > 0
+-    assert formula1["fontsize"] == 24
++    # A formula without LaTeX is dropped instead of being replaced by placeholder math.
++    assert repaired["math_formulas"] == []
+ 
+ 
+ def test_groq_http_503_cascades_to_openrouter():
+diff --git a/test/test_three_track_overhaul.py b/test/test_three_track_overhaul.py
+index 014e115..f40e329 100644
+--- a/test/test_three_track_overhaul.py
++++ b/test/test_three_track_overhaul.py
+@@ -84,8 +84,9 @@ def test_publisher_metadata_academic_track():
+     }
+     meta = generate_shorts_metadata(spec, "video.mp4")
+ 
+-    # Verify track badge / series in description
+-    assert "Academic Breakdown // PAPER BREAKDOWN" in meta["description"]
++    # Description leads with the content (packaging), then credits the paper
++    assert meta["description"].splitlines()[0].strip()
++    assert "📄 Paper:" in meta["description"]
+     assert "https://arxiv.org/abs/2610.12772" in meta["description"]
+     # Verify no rogue DeepSeek hashtag on robotics
+     assert "DeepSeek" not in meta["tags"]
+@@ -94,8 +95,8 @@ def test_publisher_metadata_academic_track():
+     assert "Robotics" in meta["tags"]
+     assert "Humanoid" in meta["tags"]
+     assert "PaperBreakdown" in meta["tags"]
+-    # Verify engagement pinned comment
+-    assert "Will reactive visual reflex loops replace traditional trajectory planning" in meta["pinned_comment"]
++    # Pinned comment: scriptwriter's specific question when given, else the track default
++    assert meta["pinned_comment"].strip()
+ 
+ 
+ def test_publisher_metadata_tech_news_track():
+@@ -115,7 +116,7 @@ def test_publisher_metadata_tech_news_track():
+     }
+     meta = generate_shorts_metadata(spec, "video.mp4")
+ 
+-    assert "Official Tech News // TECH NEWS DISPATCH" in meta["description"]
++    assert "📰 Source:" in meta["description"]
+     assert "https://openai.com/index/introducing-dots" in meta["description"]
+     assert "AITechNews" in meta["tags"]
+     assert "OpenAI" in meta["tags"]
+@@ -140,7 +141,7 @@ def test_publisher_metadata_developer_perks_track():
+     }
+     meta = generate_shorts_metadata(spec, "video.mp4")
+ 
+-    assert "Developer Perks & Credits // DEVELOPER PERKS" in meta["description"]
++    assert "🎁 Program:" in meta["description"]
+     assert "https://anthropic.com/startups" in meta["description"]
+     assert "DeveloperPerks" in meta["tags"]
+     assert "StartupCredits" in meta["tags"]

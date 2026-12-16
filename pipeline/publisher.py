@@ -114,187 +114,109 @@ def get_authenticated_service(
     return build("youtube", "v3", credentials=creds)
 
 
+def _spec_duration_seconds(spec: Dict[str, Any]) -> float:
+    ends = [float(b.get("end", 0) or 0) for b in spec.get("beats", []) or [] if isinstance(b, dict)]
+    return max(ends) if ends else 0.0
+
+
 def generate_shorts_metadata(spec: Dict[str, Any], video_path: str) -> Dict[str, Any]:
-    """Generates viral, SEO-optimized title, description, tags, and pinned comment from spec."""
+    """
+    Title, description, hashtags, tags and pinned comment for one upload.
+
+    All packaging decisions live in pipeline/packaging.py (grounded, de-duplicated against
+    published titles, platform hashtag limits). This function adds the track-specific
+    source block, provenance fields and the mobile title lint.
+    """
+    from pipeline import packaging
+
     title_raw = spec.get("title", "AI Architecture Deep Dive")
-    category = spec.get("category", "mechanism_deepdive")
-    meta = spec.get("metadata", {})
-    arxiv_id = spec.get("id", "").replace("arxiv_", "")
-
-    if "tv static" in title_raw.lower() or "creates images" in title_raw.lower() or "diffusion" in title_raw.lower():
-        title = "How AI Creates Images From TV Static #Shorts"
-    elif "one second" in title_raw.lower() or "ai thinks" in title_raw.lower() or "how_ai_thinks" in spec.get("id", "").lower():
-        title = "How an AI Thinks in One Second #Shorts"
-    elif "flashattention" in title_raw.lower():
-        title = "FlashAttention-3: How GPUs Hit 1.2 PFLOPS #Shorts"
-    elif "r1" in title_raw.lower() or "r1" in spec.get("id", "").lower():
-        title = "DeepSeek-R1: Open Weights Shock OpenAI o1 #Shorts"
-    elif "deepseek" in title_raw.lower() and "gpt" in title_raw.lower():
-        title = "DeepSeek-V3 vs GPT-4o: 18x Cheaper AI? #Shorts"
-    elif "deepseek" in title_raw.lower():
-        title = "How DeepSeek-V3 Saved 94% of Compute #Shorts"
-    elif "kv" in title_raw.lower() and "cache" in title_raw.lower():
-        title = "KV Cache Explained: How LLMs Generate Fast #Shorts"
-    elif "sae" in title_raw.lower() or "latent" in title_raw.lower() or "parts-of-speech" in title_raw.lower():
-        title = "Do Sparse Autoencoders Learn Grammar? #Shorts"
-    elif "tamp" in title_raw.lower() or "motion planning" in title_raw.lower() or "coding agents" in title_raw.lower():
-        title = "Coding Agents for Robotic Task & Motion Planning #Shorts"
-    else:
-        clean_t = title_raw.split(":")[0].strip()
-        if len(clean_t) > 42:
-            clean_t = clean_t[:39] + "..."
-        title = f"{clean_t} Explained #Shorts"
-
-    if spec.get("language") in ("hi", "hindi") and "(Hindi)" not in title:
-        title = title.replace(" #Shorts", " (Hindi) #Shorts")
-
-    # Mobile Title Linting & Truncation Guard (skills/yt-package/title.py)
-    title_lint_report = None
-    try:
-        from pipeline.youtube_publisher import lint_title, optimize_title_for_mobile
-        if len(title) > 50:
-            title = optimize_title_for_mobile(title, max_chars=50)
-        title_lint_report = lint_title(title)
-        if not title_lint_report["passed"]:
-            title = optimize_title_for_mobile(title, max_chars=48)
-            title_lint_report = lint_title(title)
-        print(f"📱 [Mobile Title Lint] ({title_lint_report['chars']} chars, score {title_lint_report['score']}/100): \"{title}\"")
-    except Exception as e_lint:
-        if len(title) > 50:
-            title = title[:45].rsplit(" ", 1)[0] + " #Shorts"
-
-    # 2. Chapter timestamps from beats
-    chapter_lines = []
-    for b in spec.get("beats", []):
-        start = float(b.get("start", 0.0))
-        mins = int(start // 60)
-        secs = int(start % 60)
-        ts_str = f"{mins}:{secs:02d}"
-        if b.get("chapter_title"):
-            focus = b["chapter_title"]
-        else:
-            focus = b.get("visual_focus", b.get("text", "")[:32]).replace("_", " ").title()
-        if len(focus) > 35:
-            focus = focus[:32] + "..."
-        chapter_lines.append(f"{ts_str} - {focus}")
-
-    chapters_block = "\n".join(chapter_lines) if chapter_lines else "0:00 - Introduction\n0:30 - Deep Dive"
-
-    # 3. Core summary paragraph
-    beats = spec.get("beats") or []
-    b1_text = beats[0].get("text", "") if len(beats) > 0 else ""
-    b5_text = beats[-2].get("text", "") if len(beats) >= 2 else ""
-
-    import re
-    arxiv_url = spec.get("arxiv_url") or spec.get("metadata", {}).get("arxiv_url")
-    if not arxiv_url:
-        search_blob = f"{spec.get('id', '')} {spec.get('arxiv_id', '')} {spec.get('title', '')} {video_path}"
-        m = re.search(r'\d{4}\.\d{4,5}', search_blob)
-        if m:
-            arxiv_url = f"https://arxiv.org/abs/{m.group(0)}"
-        else:
-            arxiv_url = CHANNEL_URL
-
-    # 4. Canonical track resolution and references block
     track = resolve_track(spec.get("category") or spec.get("metadata", {}).get("category", ""))
     track_meta = TRACK_METADATA.get(track, TRACK_METADATA[TRACK_ACADEMIC])
 
+    # 1. Title: best grounded, non-duplicate candidate (scriptwriter's packaging first).
+    choice = packaging.choose_title(spec)
+    title = choice["title"]
+    if spec.get("language") in ("hi", "hindi") and "(Hindi)" not in title and len(title) + 8 <= packaging.TITLE_MAX_CHARS:
+        title = f"{title} (Hindi)"
+
+    title_lint_report = None
+    try:
+        from pipeline.youtube_publisher import lint_title, optimize_title_for_mobile
+        title_lint_report = lint_title(title)
+        if not title_lint_report["passed"]:
+            title = optimize_title_for_mobile(title, max_chars=packaging.TITLE_MAX_CHARS)
+            title_lint_report = lint_title(title)
+        print(f"📱 [Mobile Title Lint] ({title_lint_report['chars']} chars, score {title_lint_report['score']}/100): \"{title}\"")
+    except Exception:
+        title = title[: packaging.TITLE_MAX_CHARS]
+
+    # 2. Source block (explicit provenance only; never a placeholder URL).
+    source_url = spec.get("canonical_url") or spec.get("metadata", {}).get("canonical_url")
+    provider = spec.get("source_provider") or spec.get("provider") or spec.get("metadata", {}).get("provider")
+    model = spec.get("model_name") or spec.get("metadata", {}).get("model_name")
+    source_block = None
     if track == TRACK_TECH_NEWS:
-        source_url = spec.get("canonical_url") or spec.get("metadata", {}).get("canonical_url") or arxiv_url
-        ref_block = f"""📰 OFFICIAL SOURCE & ANNOUNCEMENT:
-• Breakthrough: {title_raw}
-• Source Link: {source_url}
-• Track: {track_meta['display_name']} // {track_meta['badge']}
-• Visuals: Powered by {CHANNEL_NAME} Engine"""
+        lines = [f"📰 Source: {title_raw}"]
+        if provider:
+            lines.append(f"Published by {provider}")
+        if model and model not in title_raw:
+            lines.append(f"Model: {model}")
+        if source_url:
+            lines.append(source_url)
+        source_block = "\n".join(lines)
     elif track == TRACK_DEVELOPER_PERKS:
-        perk_url = spec.get("claim_url") or spec.get("canonical_url") or spec.get("metadata", {}).get("claim_url") or arxiv_url
-        ref_block = f"""🎁 DEVELOPER PERK DETAILS:
-• Program: {title_raw}
-• Claim Portal: {perk_url}
-• Track: {track_meta['display_name']} // {track_meta['badge']}
-• Verification: Ground-truth audited by {CHANNEL_NAME}"""
-    else:
-        ref_block = f"""📄 PAPER & REFERENCES:
-• Title: {title_raw}
-• Paper link: {arxiv_url}
-• Track: {track_meta['display_name']} // {track_meta['badge']}
-• Visuals: Powered by {CHANNEL_NAME} Engine ({CHANNEL_WEBSITE})"""
+        perk_url = spec.get("claim_url") or source_url or spec.get("metadata", {}).get("claim_url")
+        source_block = f"🎁 Program: {title_raw}" + (f"\nHow to apply: {perk_url}" if perk_url else "")
 
-    # 5. Hashtags construction (dynamically category-aware)
-    tag_set = set(track_meta.get("default_tags", ["AI", "MachineLearning", "Shorts"]))
-    title_lower = title_raw.lower()
-    spec_id_lower = str(spec.get("id", "")).lower()
+    # 3. Hashtags (3 shown by the title, most specific first) and search tags.
+    hashtags = packaging.hashtags_for(spec, "youtube")
+    duration = _spec_duration_seconds(spec)
+    chapters = None
+    if duration > 180:  # chapters are not shown on Shorts; only long uploads get them
+        rows = []
+        for b in spec.get("beats", []) or []:
+            label = b.get("chapter_title") or (b.get("visual_blueprint") or {}).get("title") or b.get("text", "")[:32]
+            start = float(b.get("start", 0.0) or 0.0)
+            rows.append(f"{int(start // 60)}:{int(start % 60):02d} {str(label).strip().title()[:40]}")
+        chapters = "\n".join(rows)
+    description = packaging.build_description(
+        spec, title, hashtags,
+        channel={"url": CHANNEL_URL, "handle": CHANNEL_HANDLE, "name": CHANNEL_NAME},
+        source_block=source_block, chapters=chapters,
+    )
 
-    if any(k in title_lower for k in ["diffusion", "tv static", "creates images"]):
-        tag_set.update(["DiffusionModels", "StableDiffusion", "GenerativeAI", "ComputerVision"])
-    if any(k in title_lower or k in spec_id_lower for k in ["robot", "humanoid", "reflex", "kinematic", "locomotion"]):
-        tag_set.update(["Robotics", "Humanoid", "EmbodiedAI", "ControlSystems"])
-    if any(k in title_lower or k in spec_id_lower for k in ["transformer", "attention", "flashattention"]):
-        tag_set.update(["Transformer", "AttentionMechanism", "GPUOptimization"])
-    if "deepseek" in title_lower or "deepseek" in spec_id_lower:
-        tag_set.update(["DeepSeek", "DeepSeekV3", "MoE"])
-    if any(k in title_lower or k in spec_id_lower for k in ["r1", "reasoning", "grpo"]):
-        tag_set.update(["ReasoningModels", "ReinforcementLearning", "GRPO"])
+    tags = packaging.youtube_tags(spec, title)
+    subj = packaging.subject_name(spec)
+    brand = subj.split()[0] if len(subj.split()) > 1 else None
+    if brand and len(brand) >= 3 and brand[0].isupper() and brand not in tags:
+        tags.insert(1, brand)
+    for t in track_meta.get("default_tags", []):
+        if t != "Shorts" and t not in tags and len(tags) < 25:
+            tags.append(t)
 
-    hashtags = [f"#{t.replace(' ', '')}" for t in sorted(tag_set)]
-    hashtags_str = " ".join(hashtags[:12])
+    pinned = packaging.pinned_comment(spec, fallback=track_meta.get("pinned_comment"))
 
-    # 6. Description construction
-    description = f"""{title_raw} — {track_meta['description_prefix']}.
-
-{b1_text}
-
-{b5_text}
-
-⏱️ CHAPTERS:
-{chapters_block}
-
-{ref_block}
-
-🌐 CONNECT WITH US:
-• Website: {CHANNEL_WEBSITE}
-• Channel: {CHANNEL_URL} ({CHANNEL_HANDLE})
-• {CHANNEL_TAGLINE}
-
-{hashtags_str}
-"""
-
-    # 7. Targeted Tags for YouTube Metadata
-    base_tags = list(track_meta.get("default_tags", []))
-    for t in sorted(tag_set):
-        if t not in base_tags:
-            base_tags.append(t)
-
-    # 8. Pinned Comment (Drives Algorithm Engagement)
-    if any(k in title_lower for k in ["diffusion", "tv static", "creates images"]):
-        pinned_comment = "🎨 Question: Does thinking of diffusion as 'a sculptor chipping away noise dust' make generative image models click for you? Drop your thoughts below! 👇"
-    elif any(k in title_lower or k in spec_id_lower for k in ["robot", "humanoid", "reflex", "kinematic", "locomotion"]):
-        pinned_comment = "🤖 Question: Will reactive visual reflex loops replace traditional trajectory planning for humanoid robots? Drop your take below! 👇"
-    elif any(k in title_lower or k in spec_id_lower for k in ["transformer", "one second", "ai thinks"]):
-        pinned_comment = "⚡ From token disintegration to 80-layer SwiGLU gating in under 1000ms: What part of the inference pipeline surprised you most? Drop your thoughts below! 👇"
-    elif any(k in title_lower or k in spec_id_lower for k in ["r1", "reasoning"]):
-        pinned_comment = "🧠 Question: Can pure reinforcement learning without human supervision replace human-annotated fine-tuning entirely? Drop your thoughts below! 👇"
-    elif "flashattention" in title_lower:
-        pinned_comment = "⚡ Question: Are you bottlenecked more by GPU memory bandwidth (HBM) or compute FLOPS in your inference stack? Drop your hardware setup below! 👇"
-    elif "deepseek" in title_lower:
-        pinned_comment = "🧠 Question: Would you rather serve an active 37B MoE or a monolithic 70B dense model for your production workflows? Let's discuss! 👇"
-    elif any(k in title_lower or k in spec_id_lower for k in ["sae", "latent", "interpret"]):
-        pinned_comment = "🧠 Question: Do you think Sparse Autoencoders will completely demystify neural network 'black boxes'? Drop your thoughts below! 👇"
-    elif any(k in title_lower or k in spec_id_lower for k in ["tamp", "motion planning"]):
-        pinned_comment = "🤖 Question: Will programmatic coding agents replace traditional PDDLStream search algorithms for physical robots? Drop your take below! 👇"
-    else:
-        pinned_comment = track_meta.get("pinned_comment", "💡 What topic or architectural breakthrough should we break down next? Let us know below! 👇")
-
-    return {
+    result = {
         "title": title,
-        "description": description.strip(),
-        "tags": base_tags[:20],
+        "description": description,
+        "tags": tags,
+        "hashtags": hashtags,
         "category_id": YOUTUBE_DEFAULT_CATEGORY,
-        "pinned_comment": pinned_comment,
+        "pinned_comment": pinned,
         "privacy_status": "unlisted",
         "language": spec.get("language", "en"),
-        "title_lint": title_lint_report
+        "title_lint": title_lint_report,
+        "title_candidates": choice.get("ranked", []),
     }
+    if source_url:
+        result["source_url"] = source_url
+    if provider:
+        result["provider"] = provider
+    if model:
+        result["model"] = model
+    if spec.get("tts_provider"):
+        result["tts_provider"] = spec["tts_provider"]
+    return result
 
 
 def upload_short(

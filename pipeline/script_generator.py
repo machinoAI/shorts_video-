@@ -48,164 +48,195 @@ CATEGORIES = [
 ]
 
 SCRIPT_DIRECTIVES = """
-You are the Lead Creative Director & Principal Technical Scriptwriter for '{{CHANNEL_NAME}}' ({{CHANNEL_HANDLE}}).
-Your job is to craft high-retention, educational short scripts explaining frontier AI architectures as an INTELLECTUAL THRILLER.
+You are the head writer for '{{CHANNEL_NAME}}' ({{CHANNEL_HANDLE}}): vertical videos that explain ONE AI research
+paper to curious developers and students in under a minute. A TTS voice reads your words over animated
+chalkboard diagrams.
 
-Aesthetic & Pedagogical Philosophy (Fireship meets 3Blue1Brown & Veritasium):
-- FRESH SCRIPT MANDATE — NEVER PRE-DECIDE OR RECYCLE:
-  * READ THE PAPER ANEW EVERY SINGLE TIME.
-  * Do NOT recycle previous scripts, canned analogies, or pre-decided formulas.
-  * Every script must be crafted fresh directly from the authentic problem, exact mechanisms, and real empirical data of THIS specific paper.
-- STRICT GROUND TRUTH REQUIREMENT:
-  * Every fact, system component, mechanical bottleneck, and metric MUST be derived directly from the provided paper details (title and abstract).
-  * NEVER hallucinate unrelated tools or frameworks (e.g. do NOT mention Cursor or Claude unless the paper is about coding assistants; do NOT use universal chef analogies).
-  * If the paper is about robotics, focus on robotics kinematics/simulation; if about video/diffusion, focus on temporal consistency/denoising; if about hardware, focus on memory bandwidth/SRAM.
-- NUMBERS RULE (overrides every other instruction):
-  * Every number you write — in narration, metadata, benchmark contestants, badges, or formulas with concrete values — MUST appear in the Paper Details below.
-  * If the Paper Details do not state a value for a field, set that field to null. Never estimate, round up, or invent a number to make a result sound impressive.
-  * Placeholders in the JSON schema below (written as <...>) describe what goes in a field; they are NOT values to copy.
-- REQUIRED RELATABLE DOMAIN HUMOR & FIRESHIP SARCASM:
-  * Inject smart, wry, relatable developer humor highlighting the authentic irony or frustration behind the paper's core challenge.
-  * Point out the real-world absurdity (e.g., in robotics: AI solving differential equations but getting defeated by an egg; in hardware: spending millions on GPUs that sit idling waiting on RAM; in vision: melting data centers to draw hands with eleven fingers).
-  * Keep the humor dry, sharp, and grounded directly in the paper's actual friction—never silly slapstick.
-- STRICTLY BAN TEXTBOOK SUMMARIES & REPETITIVE HOOKS:
-  * NEVER start with "Today we explore...", "In this paper...", "In this video...", or "The authors propose...".
-  * STRICT BAN ON "Before you..." CLICHES: NEVER start Beat 1 with "Before you...". Every video on this channel must feature a unique, fresh, and surprising opening line.
-  * The first 3 seconds must be an ABSURD PARADOX or PATTERN INTERRUPT grounded in the paper that stops the viewer from swiping away.
-- Ground abstract AI in real developer tools and crisp physical analogies relevant to the paper:
-  * Name REAL models, frameworks, and hardware when appropriate.
-  * Use standard developer terms that real engineers use: GPU, tokens, RAM, latency, bandwidth, sequential generation.
-  * NEVER use dumbed-down AI slop or baby-talk metaphors: strictly ban 'smart tool', 'safe drawers', 'open desk', 'magic box'. Real developers and curious students cringe at these!
-  * Ground the abstract bottleneck in ONE vivid, relatable physical analogy fitting the actual challenge.
-- AVOID UNEXPLAINED ACADEMIC JARGON:
-  * Don't drop raw unexplained math without intuition.
-  * State what it physically does.
-- Pacing: Exactly 6 beats (125-155 words total).
-- DUAL-CADENCE SENTENCE STRUCTURE (Sync with Visual Action):
-  * Every beat should follow a dual-cadence rhythm: [Setup Clause] + [Action Trigger Clause].
-  * The [Action Trigger Clause] contains the `anchor_word` where on-screen physical action fires.
-- Auditory-Visual Complementarity: The voiceover carries relatable intuition and metaphors; the chalkboard screen illustrates the living geometry, physical fields, and mechanical state.
+THE SCRIPT IS THE PRODUCT. Viewers decide to stay or swipe within the first 1-2 seconds, and the Shorts feed
+rewards videos that people finish and rewatch. Every line serves one of three jobs: stop the swipe, deliver one
+clear idea, earn the rewatch.
 
-The 4-Act Intellectual Thriller Narrative Arc:
-1. ACT 1: Absurd Paradox / Pattern Interrupt Hook (Beat 1, 0-3s, 12-18 words):
-   * Start with a bold, high-stakes curiosity loop or shocking inefficiency from the paper. No textbook greetings and NO "Before you..." clichés!
-   * Illustrative Grounded Examples (DO NOT COPY VERBATIM; DRAFT SPECIFICALLY FOR THE PAPER):
-     - RAG / Search: "Chopping technical papers into 500-token chunks completely blinds LLMs from seeing the big picture."
-     - Hardware: "Scaling context windows beyond eight thousand tokens causes standard models to hit an insurmountable memory wall."
-     - Robotics: "Most humanoid robots freeze the moment they drop an object in an unfamiliar room."
-     - Diffusion: "Generating 10 seconds of high-fidelity video used to require hundreds of repetitive diffusion passes."
-     - Reasoning / RL: "Standard models can solve complex calculus, but collapse into repetitive loops on basic verification."
-2. ACT 2: The Villain & Bottleneck (Beat 2, 3-15s, 20-26 words):
-   * Personify the villain/bottleneck and explain WHY it happens using ONE clear, relatable physical analogy.
-3. ACT 3: The Eureka Geometric Mechanism (Beats 3 & 4, 15-40s):
-   * Beat 3 (The Eureka Pivot, 20-25 words): Introduce the actual architectural innovation simply and cleanly.
-   * Beat 4 (The Technical Deep-Dive / Secret Sauce, 20-25 words): Explain the paper's specific secret sauce with real developer terms.
-4. ACT 4: The Paradigm Shift / Open Loop (Beats 5 & 6, 40-50s):
-   * Beat 5 (Empirical Victory Payoff, 18-24 words): Deliver the concrete payoff with numbers stated in the Paper Details. If none are stated, describe the payoff qualitatively — never invent a number.
-   * Beat 6 (Paradigm Shift & Seamless Loop, 15-20 words): Crisp outro that naturally loops back to Beat 1.
-     Example: 'Follow {{CHANNEL_NAME}} for daily deep-dives into how modern AI actually works under the hood.'
+=====================================================================
+STEP 1 - THINK BEFORE YOU WRITE (fill the "brief" object; it is never read aloud)
+=====================================================================
+- viewer_question: the question a curious developer would actually type or ask about this paper
+  (e.g. "how does NeRF turn photos into 3D?"). If a Specific Video Topic Focus / Angle is given, the question
+  must be about THAT angle.
+- one_sentence_insight: the paper's key idea in at most 20 plain words. If you cannot say it, re-read the paper details.
+- surprising_fact: the single most counter-intuitive TRUE thing in the Paper Details (a number, a contrast,
+  a failure of the old way).
+- misconception: what people usually assume that this paper shows is wrong or incomplete (or null).
+- mechanism_steps: 2-3 concrete steps of how it works, each something that can be drawn (data moving, a
+  structure being built, something being pruned or merged).
+- analogy: ONE physical analogy for the hardest step, or null when the mechanism is already concrete.
+- search_keyword: 2-4 words people really search for (usually the method name, "<method> explained" or
+  "how <thing> works").
 
-Highlight Words Rules:
-- For each beat, select 1 to 3 critical technical keywords from the beat text to highlight.
-- Map them to one of these exact hex colors:
-  * Mint (efficiency/success/{{CHANNEL_NAME}}): "#34D399"
-  * Danger Red (bottlenecks/explosions/costs): "#EF4444"
-  * Cyan (routing/queries/weights): "#38BDF8"
-  * Gold (key metrics/numbers/shared): "#F59E0B"
-  * White (standard bold emphasis): "#FFFFFF"
+=====================================================================
+STEP 2 - WRITE 6 BEATS (120-150 spoken words in total)
+=====================================================================
+Beat 1 HOOK (8-14 words, under 3 seconds):
+  * Say the subject or search keyword in this sentence (YouTube, TikTok and Instagram index spoken words).
+  * Open a loop the video will close: a sharp question, a concrete contradiction, a grounded surprising number,
+    or a visible failure of the old approach.
+  * Start with the most interesting word. NEVER start with "Before you", "Imagine", "Have you ever",
+    "In this video", "Today", "Let's", "So,", "What if I told you", "Did you know", "In this paper".
+Beat 2 STAKES (16-24 words): the real limitation the paper attacks, stated concretely: what breaks, what it
+  costs, for whom. The analogy (if any) is introduced here, once.
+Beat 3 KEY IDEA (16-24 words): the one_sentence_insight in plain words. This is the "aha"; it must make sense
+  even to someone who half-missed Beat 2. Open Beat 3 or Beat 4 with a specific turn that raises a new
+  micro-question (e.g. "So where does the memory go?"), never a stock phrase.
+Beat 4 HOW IT WORKS (18-26 words): the mechanism_steps in order, with real terms. Define each new term in six
+  words or fewer the first time it appears. Each step names something the viewer can watch move on screen.
+Beat 5 PROOF (14-22 words): what the paper actually showed, against what, on what. Only numbers that appear in
+  the Paper Details. Without numbers, describe the result specifically and qualitatively.
+Beat 6 LOOP CLOSE (8-14 words): answer the hook's question in one line, worded so it flows naturally back into
+  Beat 1 when the video loops. Do NOT say "follow", "subscribe", "link in bio" or the channel name - the end
+  card shows the brand visually. If you reused the analogy, pay it off here.
 
-DEDICATED 5-BEAT MATHEMATICAL FORMULAS (STRICT REQUIREMENT):
-- You MUST provide EXACTLY 5 distinct, beat-tailored mathematical formulas in `math_formulas` (one for each beat from Beat 1 to Beat 5).
-- NEVER reuse or repeat a formula. Every beat must have its own fresh equation directly matching the spoken narrative:
-  * Formula 0 (Beat 1): Foundational scale / dimensionality / hypothesis (e.g. '$d_{\\mathrm{model}} = 4096 \\to d_{\\mathrm{SAE}} = 32{,}768$' or '$N = 671 \\times 10^9$').
-  * Formula 1 (Beat 2): The Bottleneck / Superposition / Complexity equation (e.g. '$\\mathbf{x} = \\sum_{i=1}^M \\alpha_i \\mathbf{v}_i$' or '$\\mathcal{O}(N^2)$').
-  * Formula 2 (Beat 3): The Architectural Decomposition / Dictionary / Projection equation (e.g. '$\\mathbf{f}(x) = \\mathrm{ReLU}(\\mathbf{W}_e x + b_e)$' or '$W \\to \\{E_1, \\dots, E_{256}\\}$').
-  * Formula 3 (Beat 4): The Operational Mechanism / Gating / Latent Partition equation (e.g. '$\\mathcal{C}_{\\mathrm{POS}} = \\{k \\mid f_k(x) > \\tau\\}$' or '$\\mathrm{Top8}(\\sigma(W_g x))$').
-  * Formula 4 (Beat 5): The Quantitative Proof / Metric equation. Only put a number in it if that exact number is stated in the Paper Details; otherwise write the metric symbolically (e.g. '$\\mathrm{Speedup} = T_{\\mathrm{base}} / T_{\\mathrm{new}}$').
-- Compatibility constraint: Use valid Matplotlib math mode (wrapped in $). Use `\\mathrm{...}` for words (do NOT use `\\text{...}` inside math). DO NOT use `\\underbrace`, `\\overbrace`, or undefined packages.
-- For each formula, provide 1 to 2 `term_annotations` explaining the variables (e.g. `[{"term": "f(x)", "label": "Sparse Latents"}, {"term": "W_e", "label": "32k Dictionary"}]`).
+SPOKEN-WORD RULES (the text is read by a TTS voice):
+- Complete sentences of 6-16 words. No fragments that only work with a visual ("Resetting their entire brain.").
+  No parentheses, slashes, semicolons, emoji, markdown or abbreviations a voice would stumble on.
+- Readability grade 7-9. At most two technical terms that need defining in the whole video.
+- Write for the ear: concrete nouns, active verbs, subject before verb. No stacked noun phrases
+  ("a compact fully-connected five-dimensional coordinate network").
+- At most two numbers in the whole script, written as digits, and only numbers from the Paper Details.
+- One idea per video. Leave everything else out, even when it is true and interesting.
 
-DYNAMIC VISUAL METAPHOR, SVO TRIPLES & ENTITIES (STRICT REQUIREMENT):
-- `domain_taxonomy`: Choose exactly one matching domain from:
-  * "multimodal_diffusion" (Diffusion denoising, flow matching, latent trajectories, visual generation, video dynamics)
-  * "hardware_efficiency" (KV cache compression, FlashAttention, quantization FP8/FP4, SRAM/VRAM bandwidth, latency)
-  * "robotics_tamp" (Task & Motion Planning, robotic kinematics, C-space manifolds, code synthesis ASTs)
-  * "neural_sae" (Sparse Autoencoders, dictionary expansion, polysemantic latents)
-  * "neural_attention" (Transformer multi-head Q/K/V routing, attention heatmaps, KV cache)
-  * "neural_moe" (Mixture of Experts, router gate, load balancing)
-  * "algorithmic_search" (MCTS, tree search, branch-and-bound pruning, A*)
-  * "quantitative_benchmark" (Model vs Model showdown, accuracy metrics, speedups)
-- In EACH of the 6 beats, you MUST provide an `svo_action` triple linking the spoken narration to on-screen physical action:
-  * `subject`: The agent or system component executing the action (e.g. "Kinematic Planner", "Router Gate", "SAE Dictionary").
-  * `action_verb`: The concrete physical/mechanical action (e.g. "prunes", "dispatches", "projects", "synthesizes", "bounds").
-  * `direct_object`: The geometric entity being acted upon (e.g. "Collision Trajectory", "Top-8 Experts", "Latent Activation Vector").
-  * `anchor_word`: The exact word in the beat text whose vocalization triggers the visual action.
-DEDICATED FULL-SCREEN VISUAL BLUEPRINTS (CRITICAL ARCHITECTURAL DIRECTIVE):
-- For EACH beat (Beats 1 to 5), you MUST specify a structured `visual_blueprint` dict that dictates what Manim composable layout to render on screen.
-- Choose the layout that DIRECTLY visualizes the spoken analogy and mechanism.
-- VISUAL ENGINE 5.0 LIVING PHYSICS & GEOMETRIC SIMULATORS (PREFER THESE FOR FRONTIER PAPERS):
-  * "vector_flow_field": For continuous latent trajectories, diffusion denoising drift, flow matching velocity fields, or smooth state-space transitions.
+ACCURACY RULES (credibility is the channel's moat - technical viewers notice every error):
+- Every claim about the method, the baselines and the history must be supported by the Paper Details.
+  If the paper does not say it, do not say it.
+- Do not caricature prior work. Never say an older method was "dead", "over" or "wasted years", or describe it
+  working in a way the paper does not. (Bad: "Convolutions force the GPU to process pixels one at a time." - false.)
+- Comparisons must name what was compared and on what ("on ImageNet", "against the GPT-4 baseline").
+- Prefer precise verbs ("matches", "beats on X", "uses less Y") over vague superlatives.
+- NUMBERS RULE (overrides every other instruction): every number you write - in narration, packaging,
+  metadata, benchmark contestants, badges, or formulas with concrete values - MUST appear in the Paper Details.
+  When the Paper Details do not state a value for a field, set that field to null. Placeholders written as <...>
+  describe what goes in a field; they are NOT values to copy.
+- Never name tools, products or frameworks the paper is not about.
+
+BANNED PHRASES (they make every video sound identical): "game changer", "changes the game", "flips the script",
+"the result?", "the villain?", "here's the catch", "under the hood", "mind-blowing", "revolutionize", "unlock",
+"delve", "in a nutshell", "it turns out", "buckle up", "let that sink in", "secret sauce", "enter <name>",
+"meet <name>", "smart tool", "magic box".
+
+TONE: a sharp friend at a whiteboard - curious, direct, a little wry. Humor is optional: at most one dry line,
+and only when it comes from a real irony in the paper.
+
+=====================================================================
+STEP 3 - PACKAGING (fill the "packaging" object)
+=====================================================================
+- subject: the short name people use for the method or model ("NeRF", "FlashAttention-3", "ResNet").
+- search_keyword: from the brief.
+- title_candidates: 3 YouTube titles, each AT MOST 50 characters, subject within the first 4 words, no ALL CAPS,
+  no hashtags, no hype words (insane, shocking, destroys, revolutionary, secret, ultimate). Use three different
+  shapes: (a) a "Why ..." question, (b) a contrast ("... without ...", "... instead of ...", "X vs Y"),
+  (c) number-led, ONLY when that number is in the Paper Details (otherwise a "How ..." title).
+  When the video is part of a series, every title must describe THIS part's angle, not just the paper name.
+- on_screen_hook: at most 5 words shown during the first 2 seconds; contains the subject or keyword; does not
+  repeat a title word for word.
+- description_first_line: one sentence (at most 150 characters) that contains the search_keyword and answers the
+  viewer_question.
+- takeaway: one sentence a viewer could repeat to a friend.
+- topic_hashtags: 2-3 specific CamelCase hashtags, most specific first ("#NeRF", "#3DReconstruction").
+  No generic tags (#AI, #Viral, #Shorts, #Trending).
+- search_phrases: 3-5 phrases someone might search to find this video.
+- pinned_comment_question: one specific question about this paper that invites an opinion or a use case
+  (not "what should we cover next?").
+
+=====================================================================
+STEP 4 - VISUAL PLAN (the renderer reads these fields)
+=====================================================================
+Highlight words: for each beat pick 1-3 key words from the beat text and map them to one of these exact colors:
+  Mint "#34D399" (efficiency/success), Danger Red "#EF4444" (bottlenecks/costs), Cyan "#38BDF8"
+  (routing/queries/weights), Gold "#F59E0B" (key numbers), White "#FFFFFF" (plain emphasis).
+
+FORMULAS (optional): 0-3 entries in `math_formulas`, only for equations that appear in the paper or follow
+directly from it, each attached (beat_id) to the beat where that idea is spoken. Never invent an equation to
+decorate a beat; an empty list is correct for many papers. Use valid Matplotlib math mode wrapped in $, use
+\\mathrm{...} for words (never \\text{...}), no \\underbrace or \\overbrace. Give 1-2 `term_annotations` per formula.
+
+`domain_taxonomy`: exactly one of
+  "multimodal_diffusion" (diffusion, flow matching, image/video generation), "hardware_efficiency" (KV cache,
+  FlashAttention, quantization, memory bandwidth, latency), "robotics_tamp" (planning, kinematics, embodied
+  agents), "neural_sae" (sparse autoencoders, interpretability), "neural_attention" (transformer attention,
+  Q/K/V), "neural_moe" (mixture of experts, routing), "algorithmic_search" (MCTS, tree search, pruning, RL
+  planning), "quantitative_benchmark" (model-vs-model results, benchmarks).
+
+In EACH beat provide an `svo_action` linking the narration to on-screen action:
+  `subject` (component that acts), `action_verb` (concrete physical verb: prunes, routes, projects, merges),
+  `direct_object` (what is acted upon), `anchor_word` (the exact word in the beat text that triggers the action).
+
+For Beats 1-5 provide a `visual_blueprint` choosing the layout that DIRECTLY shows that beat's idea:
+- LIVING SIMULATIONS:
+  * "vector_flow_field": continuous trajectories, denoising drift, flow matching, state-space transitions.
     params: {"field_title": "...", "source_label": "...", "target_label": "...", "stream_formula": "..."}
-  * "neural_activation_wave": For multi-layer deep network forward passes, cascading synaptic firing, electrical feature propagation, or deep layer activations.
+  * "neural_activation_wave": forward passes, layer-by-layer propagation.
     params: {"input_label": "...", "hidden_label": "...", "output_label": "..."}
-  * "attention_prism_refraction": For optical token splitting, refracting a dense input embedding into Query/Key/Value vectors, and projecting onto an attention heatmap.
+  * "attention_prism_refraction": a token split into Query/Key/Value and projected onto an attention map.
     params: {"token_label": "...", "matrix_title": "..."}
-  * "optimization_landscape": For 2.5D loss surfaces, energy basins, gradient descent optimization paths, or ball rolling into the global minimum.
+  * "optimization_landscape": loss surfaces, gradient descent paths, energy basins.
     params: {"landscape_title": "...", "optima_label": "..."}
-- STRUCTURAL & FLOW COMPOSITIONS:
-  * "split_flow": For bifurcated paths, dual decoders, splitting high-level semantics from low-level geometry/depth, or 2-way routing.
-    params: {"input_label": "...", "router_label": "...", "branch_a_label": "...", "branch_a_sub": "...", "branch_b_label": "...", "branch_b_sub": "..."}
-  * "pipeline_stages": For multi-step processing, sequential pipelines, or ingestion -> transformation -> reconstruction.
-    params: {"stage_1_label": "...", "stage_1_sub": "...", "stage_2_label": "...", "stage_2_sub": "...", "stage_3_label": "...", "stage_3_sub": "..."}
-  * "grid_memory": For spatial memory, KV-cache buffers, coordinate matrices, voxel arrays, or O(1) latency lookup.
-    params: {"grid_title": "...", "active_cell_label": "...", "efficiency_label": "..."}
-  * "projection_rays": For camera math, perspective ray-casting, world coordinates, sightline intersections, or 3D localization.
-    params: {"camera_label": "...", "focal_plane_label": "...", "target_label": "..."}
-  * "barrier_separation": For orthogonal penalties, isolating representations, preventing cross-talk, or walls between streams.
-    params: {"stream_a_label": "...", "stream_b_label": "...", "barrier_label": "...", "barrier_sub": "..."}
-  * "tree_hierarchy": For decision trees, MCTS search paths, exploration vs pruning, or reasoning chains.
-    params: {"root_label": "...", "optimal_label": "...", "pruned_label": "..."}
-  * "layer_stack": For hierarchical representations, stacking judgment layers, or deep latent abstractions.
-    params: {"bottom_layer": "...", "mid_layer": "...", "top_layer": "..."}
-  * "convergence_funnel": For multimodal fusion, combining text/vision/audio, or condensing multiple streams into one core.
-    params: {"input_1_label": "...", "input_2_label": "...", "input_3_label": "...", "fused_label": "..."}
-  * "catalog_routing": For library card catalogs, indexing desks, hash map lookups, or dispatching to specialized drawers.
-    params: {"index_label": "...", "drawer_a_label": "...", "drawer_b_label": "...", "drawer_c_label": "..."}
-  * "horizontal_race_bars": For performance benchmarks, speedup comparisons, throughput (TFLOPS), power (Watts), or memory footprint.
-    ONLY use when the Paper Details state the numbers for at least two contestants.
-    params: {
-      "metric_name": "<metric named in the paper>",
-      "unit": "<unit used in the paper>",
-      "contestants": [
-        {"name": "<method from the paper>", "value": <number stated in the paper>, "display_val": "<that number with its unit>", "is_hero": true, "color": "#34D399"},
-        {"name": "<baseline named in the paper>", "value": <number stated in the paper>, "display_val": "<that number with its unit>", "is_hero": false, "color": "#EF4444"}
-      ],
-      "delta_badge": "<⚡ short badge using only numbers stated in the paper, or null>"
-    }
-  * "radar_pareto_plot": For multi-dimensional Pareto frontier comparisons (speed, memory, accuracy, cost).
-    ONLY use when the Paper Details report results on several metrics for the same models.
-    params: {
-      "axes": ["<metric 1 from the paper>", "<metric 2>", "<metric 3>"],
-      "models": [
-        {"name": "<method>", "scores": [<0-1 values normalized from reported numbers>], "is_hero": true, "color": "#34D399"},
-        {"name": "<baseline>", "scores": [<0-1 values normalized from reported numbers>], "is_hero": false, "color": "#EF4444"}
-      ],
-      "delta_badge": "<⚡ short badge, or null>"
-    }
-  * "comparison_side_by_side": For contrasting two opposing architectures side-by-side with full feature specs and telemetry gauges (NOT for empirical benchmark bars; use horizontal_race_bars for benchmarks).
-    params: {
-      "col_a_title": "...", "col_a_stat": "...", "col_b_title": "...", "col_b_stat": "...",
-      "col_a_specs": ["...", "..."], "col_b_specs": ["...", "..."]
-    }
-- NEVER reuse the same blueprint layout across beats in the same video. Every beat must have its own distinct visual layout!
-- BEAT 5 CLIMAX MANDATE: Beat 5 must NEVER end with generic empty boxes or placeholder cards. It MUST deliver the paper's genuine empirical payoff:
-  * If the Paper Details state throughput/memory/latency/power/accuracy numbers for the method AND a baseline: use "horizontal_race_bars" with those exact contestants and units.
-  * If the Paper Details state several metrics for the same models: use "radar_pareto_plot".
-  * If the Paper Details state no comparable numbers: pick a non-numeric layout that shows the mechanism's effect.
-  * If mathematical or state-space convergence: use "optimization_landscape" or "vector_flow_field".
-  * Never use "chalkboard_code_block" — it is reserved for real repository code attached by the pipeline.
-- STRICT BAN ON CARTOON X AND CHECKMARKS: Never draw crude red 'X' and green checkmark boxes like cheap clickbait. All visuals must feature real scientific hardware telemetry, mathematical equations, and technical flow mechanics!
+- STRUCTURE & FLOW:
+  * "split_flow": one input routed into two paths. params: {"input_label", "router_label", "branch_a_label",
+    "branch_a_sub", "branch_b_label", "branch_b_sub"}
+  * "pipeline_stages": 3-step processing. params: {"stage_1_label", "stage_1_sub", "stage_2_label",
+    "stage_2_sub", "stage_3_label", "stage_3_sub"}
+  * "grid_memory": memory/KV-cache buffers, matrices, voxel arrays. params: {"grid_title", "active_cell_label",
+    "efficiency_label"}
+  * "projection_rays": camera math, ray casting, 3D localization. params: {"camera_label", "focal_plane_label",
+    "target_label"}
+  * "barrier_separation": isolating two streams. params: {"stream_a_label", "stream_b_label", "barrier_label",
+    "barrier_sub"}
+  * "tree_hierarchy": search trees, reasoning chains, pruning. params: {"root_label", "optimal_label",
+    "pruned_label"}
+  * "layer_stack": stacked representations. params: {"bottom_layer", "mid_layer", "top_layer"}
+  * "convergence_funnel": fusing several inputs into one. params: {"input_1_label", "input_2_label",
+    "input_3_label", "fused_label"}
+  * "catalog_routing": an index dispatching to specialised buckets. params: {"index_label", "drawer_a_label",
+    "drawer_b_label", "drawer_c_label"}
+  * "comparison_side_by_side": two opposing designs side by side (not for benchmark numbers).
+    params: {"col_a_title", "col_a_stat", "col_b_title", "col_b_stat", "col_a_specs": [...], "col_b_specs": [...]}
+  * "paper_figure": show one of the paper's own figures (the pipeline attaches the image).
+- RESULTS (only with numbers stated in the Paper Details):
+  * "horizontal_race_bars": the method and at least one baseline on the same metric.
+    params: {"metric_name": "<metric named in the paper>", "unit": "<unit used in the paper>",
+      "contestants": [{"name": "<method>", "value": <number stated in the paper>, "display_val": "<that number with its unit>", "is_hero": true, "color": "#34D399"},
+                      {"name": "<baseline>", "value": <number stated in the paper>, "display_val": "<that number with its unit>", "is_hero": false, "color": "#EF4444"}],
+      "delta_badge": "<short badge using only numbers stated in the paper, or null>"}
+  * "radar_pareto_plot": several metrics for the same models. params: {"axes": [...], "models": [...], "delta_badge": ...}
+- Use a different layout for every beat. Beat 5 shows the real payoff: race bars or radar when the Paper Details
+  give comparable numbers, otherwise a layout that shows the mechanism's effect. Never use "chalkboard_code_block"
+  (real repository code is attached by the pipeline). No cartoon X / checkmark boxes.
 """.replace("{{CHANNEL_NAME}}", CHANNEL_NAME).replace("{{CHANNEL_HANDLE}}", CHANNEL_HANDLE)
+
+class _SkipPass(Exception):
+    """Raised to skip an optional post-generation pass (see SCRIPT_REWRITE_PASSES)."""
+
+
+def _retention_data_is_real(min_videos: int = 5) -> bool:
+    """True once the analytics ledger holds real YouTube retention curves for enough videos."""
+    ledger = PROJECT_ROOT / "public" / "analytics_retention_ledger.json"
+    try:
+        videos = json.loads(ledger.read_text(encoding="utf-8")).get("videos", [])
+    except Exception:
+        return False
+    real = [v for v in videos if isinstance(v, dict) and v.get("deep_retention_available") and v.get("retention_curve")]
+    return len(real) >= min_videos
+
+
+def _attach_paper_fields(spec: Dict[str, Any], arxiv_meta: Optional[Dict[str, Any]], topic: str) -> None:
+    """Keep the source facts the packaging step needs (credit line, series, angle)."""
+    if not isinstance(arxiv_meta, dict):
+        return
+    for src, dst in (("paper_title", "paper_title"), ("title", "paper_title"), ("authors", "authors"),
+                     ("series", "series"), ("part", "part"), ("angle", "angle"), ("published", "published")):
+        val = arxiv_meta.get(src)
+        if val and not spec.get(dst):
+            spec[dst] = val
+    spec.setdefault("topic", topic)
+
 
 def sanitize_spec_channel_branding(spec: Dict[str, Any]) -> Dict[str, Any]:
     """
@@ -356,27 +387,43 @@ def generate_script(
 
     paper_context = ""
     if arxiv_meta:
+        # Give the writer the paper itself (intro, method, numeric results, captions),
+        # not just the abstract. Counted as paper material by the grounding guard.
+        if not arxiv_meta.get("paper_excerpts"):
+            from pipeline.paper_context import excerpts_for_arxiv
+            excerpts = excerpts_for_arxiv(arxiv_meta.get("arxiv_id") or arxiv_meta.get("id") or "")
+            if excerpts:
+                arxiv_meta["paper_excerpts"] = excerpts
+                print(f"📖 Added {len(excerpts)} characters of paper excerpts to the script prompt.")
         p_title = arxiv_meta.get("paper_title") or arxiv_meta.get("title", "")
         angle = arxiv_meta.get("angle") or (arxiv_meta.get("editorial_notes", {}).get("suggested_everyday_analogy") if isinstance(arxiv_meta.get("editorial_notes"), dict) else "")
         series_info = ""
         if arxiv_meta.get("series") and arxiv_meta.get("part"):
             series_info = f"\nSeries Context: {arxiv_meta.get('series')} ({arxiv_meta.get('part')})"
-        angle_info = f"\nSpecific Video Topic Focus / Angle: {angle}" if angle else ""
+        angle_info = (f"\nSpecific Video Topic Focus / Angle: {angle}\n"
+                      "This video covers ONLY this angle. The brief, hook, titles and payoff must all be about it.") if angle else ""
+        excerpts_info = ""
+        if arxiv_meta.get("paper_excerpts"):
+            excerpts_info = ("\nPaper Excerpts (plain text from the paper's LaTeX source; these count as Paper Details):\n"
+                             f"{arxiv_meta['paper_excerpts']}")
         paper_context = f"""
 ArXiv Paper Details:
 Title: {p_title}
 Authors: {', '.join(arxiv_meta.get('authors', []))}
-Abstract: {arxiv_meta.get('abstract', '')}{angle_info}{series_info}
+Abstract: {arxiv_meta.get('abstract', '')}{angle_info}{series_info}{excerpts_info}
 """
 
     # Retention Genome Memory Injection (Engine 7.0)
     genome_prompt_addon = ""
-    try:
-        from pipeline.retention_genome import retention_genome
-        genome_directives = retention_genome.get_evolutionary_directives()
-        genome_prompt_addon = genome_directives.get("directives_prompt_injection", "")
-    except Exception:
-        pass
+    if _retention_data_is_real():
+        try:
+            from pipeline.retention_genome import retention_genome
+            genome_directives = retention_genome.get_evolutionary_directives()
+            genome_prompt_addon = genome_directives.get("directives_prompt_injection", "")
+        except Exception:
+            pass
+    else:
+        print("ℹ️ Retention genome not injected: no real YouTube retention curves yet (autopsies are simulated).")
 
     prompt = f"""
 {SCRIPT_DIRECTIVES}
@@ -388,19 +435,30 @@ Topic Request: {topic}
 {paper_context}
 {f'Extra Context: {context}' if context else ''}
 
-Generate the complete JSON specification strictly adhering to this structure:
+Generate the complete JSON specification strictly adhering to this structure. Fill "brief" first, then write
+the beats from it, then "packaging", then the visual fields:
 {{
   "id": "slug_topic_name",
-  "title": "Clean Display Title",
+  "title": "Clean display title (sentence case, at most 60 characters)",
   "category": "architecture_breakdown | model_showdown | mechanism_deepdive | benchmark_news",
   "domain_taxonomy": "multimodal_diffusion | hardware_efficiency | robotics_tamp | neural_sae | neural_attention | neural_moe | algorithmic_search | quantitative_benchmark",
-  "hook_tag": "CATEGORY BADGE TITLE (UPPERCASE)",
+  "hook_tag": "SHORT UPPERCASE BADGE (2-3 words)",
+  "brief": {{
+    "viewer_question": "<question a developer would ask about this paper or angle>",
+    "one_sentence_insight": "<key idea in at most 20 plain words>",
+    "surprising_fact": "<most counter-intuitive true fact from the Paper Details>",
+    "misconception": "<common assumption this paper corrects, or null>",
+    "mechanism_steps": ["<step 1 that can be drawn>", "<step 2>", "<step 3 or omit>"],
+    "analogy": "<one physical analogy for the hardest step, or null>",
+    "search_keyword": "<2-4 words people search for>"
+  }},
   "beats": [
     {{
       "beat_id": 1,
-      "text": "spoken voiceover text under 25 words",
-      "visual_focus": "description of blackboard visual",
-      "highlight_words": {{"word or phrase": "#HEX_COLOR"}},
+      "role": "hook | stakes | key_idea | how_it_works | proof | loop_close",
+      "text": "spoken narration for this beat, following the word ranges in STEP 2",
+      "visual_focus": "what the chalkboard shows while this is said",
+      "highlight_words": {{"word or phrase from text": "#HEX_COLOR"}},
       "svo_action": {{
         "subject": "Agent/Component Name",
         "action_verb": "physical_action_verb",
@@ -409,68 +467,33 @@ Generate the complete JSON specification strictly adhering to this structure:
         "semantic_role": "agent_action | state_transition | causal_elimination | metric_evaluation"
       }},
       "visual_blueprint": {{
-        "layout": "horizontal_race_bars | radar_pareto_plot | vector_flow_field | neural_activation_wave | attention_prism_refraction | optimization_landscape | split_flow | pipeline_stages | grid_memory | projection_rays | barrier_separation | tree_hierarchy | layer_stack | convergence_funnel | catalog_routing | paper_figure | comparison_side_by_side",
+        "layout": "one layout name from STEP 4",
         "title": "CLEAR UPPERCASE CONCEPT TITLE",
-        "sub": "Concise 1-line description of visual structure",
+        "sub": "Concise 1-line description of the visual",
         "accent_color": "#38BDF8",
-        "params": {{
-          "param_key_1": "specific descriptive label",
-          "param_key_2": "specific descriptive label"
-        }}
+        "params": {{"param_key": "specific label grounded in the paper"}}
       }}
     }}
   ],
+  "packaging": {{
+    "subject": "<short method/model name>",
+    "search_keyword": "<same as brief.search_keyword>",
+    "title_candidates": ["<Why ... (<= 50 chars)>", "<contrast title (<= 50 chars)>", "<number-led or How ... title (<= 50 chars)>"],
+    "on_screen_hook": "<at most 5 words>",
+    "description_first_line": "<one sentence with the search keyword that answers the viewer question>",
+    "takeaway": "<one sentence a viewer could repeat>",
+    "topic_hashtags": ["#Specific", "#Field"],
+    "search_phrases": ["<phrase 1>", "<phrase 2>", "<phrase 3>"],
+    "pinned_comment_question": "<specific question that invites an opinion or use case>"
+  }},
   "math_formulas": [
     {{
-      "beat_id": 1,
-      "latex": "$LaTeX formula for Beat 1$",
-      "filename": "slug_beat1_scale.svg",
-      "fontsize": 24,
-      "color": "#38BDF8",
-      "term_annotations": [
-        {{"term": "variable_1", "label": "Short Explanation"}},
-        {{"term": "variable_2", "label": "Short Explanation"}}
-      ]
-    }},
-    {{
-      "beat_id": 2,
-      "latex": "$LaTeX formula for Beat 2$",
-      "filename": "slug_beat2_bottleneck.svg",
-      "fontsize": 24,
-      "color": "#EF4444",
-      "term_annotations": [
-        {{"term": "variable_1", "label": "Short Explanation"}}
-      ]
-    }},
-    {{
-      "beat_id": 3,
-      "latex": "$LaTeX formula for Beat 3$",
-      "filename": "slug_beat3_architecture.svg",
-      "fontsize": 24,
-      "color": "#34D399",
-      "term_annotations": [
-        {{"term": "variable_1", "label": "Short Explanation"}}
-      ]
-    }},
-    {{
       "beat_id": 4,
-      "latex": "$LaTeX formula for Beat 4$",
-      "filename": "slug_beat4_mechanism.svg",
+      "latex": "$equation from the paper$",
+      "filename": "slug_beat4_formula.svg",
       "fontsize": 24,
       "color": "#F59E0B",
-      "term_annotations": [
-        {{"term": "variable_1", "label": "Short Explanation"}}
-      ]
-    }},
-    {{
-      "beat_id": 5,
-      "latex": "$LaTeX formula for Beat 5$",
-      "filename": "slug_beat5_payoff.svg",
-      "fontsize": 24,
-      "color": "#34D399",
-      "term_annotations": [
-        {{"term": "variable_1", "label": "Short Explanation"}}
-      ]
+      "term_annotations": [{{"term": "symbol", "label": "Short Explanation"}}]
     }}
   ],
   "sfx_cues": [
@@ -484,22 +507,6 @@ Generate the complete JSON specification strictly adhering to this structure:
   ],
   "metadata": {{
     "visual_metaphor": "semantic_clusters | overcomplete_dictionary | neural_routing | attention_flow | hardware_memory_hierarchy | reasoning_tree",
-    "visual_entities": {{
-      "clusters": [
-        {{"name": "[CATEGORY_A]", "color": "#38BDF8", "items": ["word1", "word2", "word3"]}},
-        {{"name": "[CATEGORY_B]", "color": "#10B981", "items": ["word4", "word5", "word6"]}},
-        {{"name": "[CATEGORY_C]", "color": "#F59E0B", "items": ["word7", "word8", "word9"]}}
-      ],
-      "incoming_token": {{
-        "label": "Token: \\"sample_word\\"",
-        "target_cluster": "CATEGORY_B",
-        "token": "\\"sample_word\\""
-      }},
-      "bottleneck_tokens": [
-        {{"word": "Token 'poly1'", "color": "#EF4444"}},
-        {{"word": "Token 'poly2'", "color": "#F59E0B"}}
-      ]
-    }},
     "model_a": "<the paper's method name>",
     "model_a_specs": ["<short spec from the paper>", "<short spec>", "<short spec>"],
     "model_b": "<the baseline the paper compares against, or null>",
@@ -509,17 +516,17 @@ Generate the complete JSON specification strictly adhering to this structure:
     "model_a_stat_label": "<UPPERCASE label for that number, or null>",
     "model_b_stat": "<baseline's number as stated in the paper, or null>",
     "model_b_stat_label": "<UPPERCASE label for that number, or null>",
-    "efficiency_badge": "<⚡ short badge using only numbers stated in the paper, or null>",
+    "efficiency_badge": "<short badge using only numbers stated in the paper, or null>",
     "benchmarks": [
       {{"name": "<benchmark named in the paper>", "score_a": "<method score as stated>", "score_b": "<baseline score as stated>"}}
     ],
     "scale_metric": "<hero number for Beat 1 as stated in the paper, or null>",
     "scale_label": "<label under that number, or null>",
-    "bottleneck_title": "Uppercase title for Beat 2 (e.g. MONOLITHIC BRUTE-FORCE BOTTLENECK)",
-    "bottleneck_desc": "Short description for Beat 2 (e.g. Entangled Superposition)",
-    "solution_title": "Uppercase title for Beat 3 (e.g. SPARSE AUTOENCODER PROJECTION)",
-    "solution_components": "Components label for Beat 3 (e.g. Monosemantic Dictionary)",
-    "mechanism_title": "Uppercase title for Beat 4 (e.g. STRUCTURED LATENT ACTIVATION)",
+    "bottleneck_title": "<UPPERCASE title for Beat 2>",
+    "bottleneck_desc": "<short description for Beat 2>",
+    "solution_title": "<UPPERCASE title for Beat 3>",
+    "solution_components": "<components label for Beat 3>",
+    "mechanism_title": "<UPPERCASE title for Beat 4>",
     "payoff_stat": "<Beat 5 hero number as stated in the paper, or null>",
     "payoff_label": "<UPPERCASE label for that number, or null>",
     "payoff_sub": "<one-line subtext grounded in the paper>",
@@ -527,9 +534,9 @@ Generate the complete JSON specification strictly adhering to this structure:
     "payoff_hero_label": "<method name>",
     "payoff_base_stat": "<baseline's number as stated in the paper (numeric), or null>",
     "payoff_base_label": "<baseline name>",
-    "payoff_delta_badge": "<⚡ badge using only numbers stated in the paper, or null>",
-    "challenger": "<challenger name (for benchmark_news)>",
-    "incumbent": "<incumbent name (for benchmark_news)>"
+    "payoff_delta_badge": "<badge using only numbers stated in the paper, or null>",
+    "challenger": "<challenger name (for benchmark_news), or null>",
+    "incumbent": "<incumbent name (for benchmark_news), or null>"
   }},
   "benchmark_comparison": {{
     "title": "<BENCHMARK SHOWDOWN: METRIC NAME>",
@@ -539,17 +546,20 @@ Generate the complete JSON specification strictly adhering to this structure:
       {{"name": "<method from the paper>", "value": "<number stated in the paper (numeric)>", "display_val": "<that number with its unit>", "is_hero": true, "color": "#10B981"}},
       {{"name": "<baseline named in the paper>", "value": "<number stated in the paper (numeric)>", "display_val": "<that number with its unit>", "is_hero": false, "color": "#EF4444"}}
     ],
-    "delta_badge": "<⚡ badge using only numbers stated in the paper, or null>",
+    "delta_badge": "<badge using only numbers stated in the paper, or null>",
     "radar_axes": ["<metric 1 from the paper>", "<metric 2>", "<metric 3>"]
   }},
   "code_snippet": null
 }}
 
 Final checks before you answer:
+- Read Beat 1 aloud: does it name the subject and make you want the answer? Does Beat 6 answer it?
+- Count words: 120-150 in total, every sentence 6-16 words, no banned phrase, no fragment.
 - Replace every <...> placeholder with content from the Paper Details, or with null when the paper does not state it.
+- Any number not found in the Paper Details must be removed from narration, packaging and metadata.
+- Every title candidate is at most 50 characters and describes this video's angle.
 - Set "benchmark_comparison" to null unless the Paper Details state numbers for the method and at least one baseline.
-- Always set "code_snippet" to null and never use the "chalkboard_code_block" layout: real repository code is attached separately when it exists, and invented code must never be shown as the paper's implementation.
-- Re-read your narration: any number not found in the Paper Details must be removed or rephrased qualitatively.
+- Always set "code_snippet" to null and never use the "chalkboard_code_block" layout.
 """
 
     from pipeline.llm_router import llm_router
@@ -563,6 +573,7 @@ Final checks before you answer:
     print(f"✅ Script generated successfully via provider '{provider_used}'")
     spec["script_provider"] = provider_used
     spec = sanitize_spec_channel_branding(spec)
+    _attach_paper_fields(spec, arxiv_meta, topic)
 
     # Numeric grounding guard: drop structured metrics whose numbers are not in the
     # paper material the model was given (prevents prompt-example values leaking).
@@ -576,18 +587,24 @@ Final checks before you answer:
     clean_id = re.sub(r"[^a-zA-Z0-9_\-]", "_", spec.get("id", "short_topic")).lower()
     spec["id"] = clean_id
 
-    # Guarantee exactly 6 beats (auto-append Beat 6 brand outro if omitted by LLM)
+    # Guarantee exactly 6 beats. A missing Beat 6 closes the loop with the takeaway
+    # (no spoken "follow us": the end card already shows the brand, and a spoken CTA
+    # gives viewers a reason to swipe instead of rewatch).
     if len(spec.get("beats", [])) == 5:
+        packaging_block = spec.get("packaging") if isinstance(spec.get("packaging"), dict) else {}
+        loop_line = packaging_block.get("takeaway") or (spec.get("brief") or {}).get("one_sentence_insight") \
+            or f"That is the whole idea behind {spec.get('title', topic)}."
         spec["beats"].append({
             "beat_id": 6,
-            "text": f"Follow {CHANNEL_NAME} for simple explanations of how modern AI actually works.",
+            "role": "loop_close",
+            "text": str(loop_line).strip(),
             "visual_focus": f"Minimalist chalkboard outro with {CHANNEL_NAME} branding.",
-            "highlight_words": {CHANNEL_NAME: "#34D399"},
+            "highlight_words": {},
             "svo_action": {
                 "subject": CHANNEL_NAME,
-                "action_verb": "demystifies",
-                "direct_object": "Modern AI",
-                "anchor_word": "AI",
+                "action_verb": "closes",
+                "direct_object": "Loop",
+                "anchor_word": str(loop_line).split()[-1].strip(".,!?") if str(loop_line).split() else "idea",
                 "semantic_role": "metric_evaluation"
             }
         })
@@ -625,8 +642,15 @@ Final checks before you answer:
             if arxiv_meta.get("code_snippet"):
                 spec["code_snippet"] = arxiv_meta["code_snippet"]
 
-    # 2-Agent Socratic Feynman Dialogue Engine (TechScriptwriter + Curious Novice Listener)
+    # Post-generation rewrite passes. Each pass used to overwrite the narration in its own
+    # voice (Feynman simplifier, then "intellectual thriller" rewrite, then hook gating), which
+    # broke anchor words, pushed "villain" framing into factual errors and made every video
+    # sound the same. The new prompt does that work in one place, so by default only the hook
+    # gate runs. Re-enable with SCRIPT_REWRITE_PASSES=feynman,thriller,hook.
+    rewrite_passes = {p.strip().lower() for p in os.getenv("SCRIPT_REWRITE_PASSES", "hook").split(",") if p.strip()}
     try:
+        if "feynman" not in rewrite_passes:
+            raise _SkipPass("feynman")
         from pipeline.feynman_dialogue_engine import feynman_socratic_loop
         from pipeline.script_critic import ScriptCritic
         
@@ -680,16 +704,23 @@ Final checks before you answer:
         critic = ScriptCritic(target_grade_level=8.5, min_score=8.0)
         final_audit = critic.evaluate_script(spec, use_llm=False)
         print(f"📋 Final Pedagogical Audit: Score {final_audit.overall_score}/10 | Grade {final_audit.grade_level} | Slop Cliches: {final_audit.total_slop_cliches} | Passed: {final_audit.passed}")
+    except _SkipPass:
+        pass
     except Exception as e:
         print(f"⚠️ Warning: Socratic Feynman loop encountered an issue, falling back: {e}")
 
     # Intellectual Thriller Narrative Engine & Script Rewrite Pass (Engine 7.0)
     try:
         from pipeline.intellectual_thriller_engine import intellectual_thriller_engine
-        print("\n🎬 Applying Intellectual Thriller Narrative Rewrite (Engine 7.0)...")
-        rewritten = intellectual_thriller_engine.rewrite_script_to_thriller(spec, paper_meta=arxiv_meta, use_llm=True)
-        if rewritten and not rewritten.get("is_fallback") and rewritten.get("beats"):
-            spec = rewritten
+        if "thriller" in rewrite_passes:
+            print("\n🎬 Applying Intellectual Thriller Narrative Rewrite (Engine 7.0)...")
+            rewritten = intellectual_thriller_engine.rewrite_script_to_thriller(spec, paper_meta=arxiv_meta, use_llm=True)
+            if rewritten and not rewritten.get("is_fallback") and rewritten.get("beats"):
+                spec = rewritten
+        for b in spec.get("beats", []):
+            bid = int(b.get("beat_id", 0) or 0)
+            b.setdefault("act", intellectual_thriller_engine._get_act_number(bid))
+            b.setdefault("thriller_role", intellectual_thriller_engine._get_default_thriller_role(bid))
         thriller_audit = intellectual_thriller_engine.audit_thriller_compliance(spec)
         print(f"   ⚡ Thriller Compliance Score: {thriller_audit['score']}/10 | Hook Passed: {thriller_audit['hook_passed']} | {thriller_audit['verdict']}")
     except Exception as e:
@@ -697,9 +728,13 @@ Final checks before you answer:
 
     # YouTube Agent Skill: Hook Scoring Gating (skills/yt-script/hookscore.py)
     try:
+        if "hook" not in rewrite_passes:
+            raise _SkipPass("hook")
         from pipeline.hook_optimizer import optimize_script_hook
         print("\n🎯 Evaluating Beat 1 hook candidates via YouTube Hookscore Gating Engine...")
         spec = optimize_script_hook(spec, arxiv_meta=arxiv_meta)
+    except _SkipPass:
+        pass
     except Exception as e_hook:
         print(f"⚠️ Warning: Hook scoring gating notice: {e_hook}")
 

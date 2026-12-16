@@ -41,6 +41,11 @@ class BuildStep:
 
 # ---------------------------------------------------------------- helpers
 
+def _own_method(obj: Any, name: str):
+    """Manim's Mobject.__getattr__ fabricates get_* getters for any name; accept real methods only."""
+    return getattr(obj, name) if callable(getattr(type(obj), name, None)) else None
+
+
 def texts_in(mobjects: Sequence[Mobject]) -> List[str]:
     """Label strings of all Text-like mobjects in the given families."""
     out: List[str] = []
@@ -143,7 +148,7 @@ def derive_default_steps(comp: Mobject, max_steps: int = 4) -> List[BuildStep]:
 
 
 def get_build_steps(comp: Mobject, max_steps: int = 4) -> List[BuildStep]:
-    custom = getattr(comp, "get_build_steps", None)
+    custom = _own_method(comp, "get_build_steps")
     steps: List[BuildStep] = []
     if callable(custom):
         try:
@@ -206,7 +211,7 @@ def _focus_target(comp: Mobject) -> Optional[Mobject]:
 
 
 def focus_animation(comp: Mobject, run_time: float) -> Animation:
-    custom = getattr(comp, "get_focus_animation", None)
+    custom = _own_method(comp, "get_focus_animation")
     if callable(custom):
         try:
             return custom(run_time=run_time)
@@ -214,7 +219,7 @@ def focus_animation(comp: Mobject, run_time: float) -> Animation:
             print(f"⚠️ get_focus_animation failed for {type(comp).__name__}: {e}")
 
     # LLM-written bespoke visuals define their own "kinetic" action for the anchor word.
-    if getattr(comp, "content_group", None) is None and callable(getattr(comp, "get_kinetic_animation", None)):
+    if getattr(comp, "content_group", None) is None and _own_method(comp, "get_kinetic_animation") is not None:
         try:
             return comp.get_kinetic_animation(run_time=run_time)
         except Exception as e:

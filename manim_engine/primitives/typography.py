@@ -22,6 +22,7 @@ def word_safe_truncate(text: str, max_chars: int) -> str:
         return value
     clipped = value[: max_chars + 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
     return (clipped or value[:max_chars].rstrip()) + "…"
+from manim_engine.primitives.text_utils import trim_words  # noqa: F401 (re-export)
 
 
 class CleanText(Text):

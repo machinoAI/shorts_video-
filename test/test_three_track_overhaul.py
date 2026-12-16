@@ -84,8 +84,9 @@ def test_publisher_metadata_academic_track():
     }
     meta = generate_shorts_metadata(spec, "video.mp4")
 
-    # Verify track badge / series in description
-    assert "Academic Breakdown // PAPER BREAKDOWN" in meta["description"]
+    # Description leads with the content (packaging), then credits the paper
+    assert meta["description"].splitlines()[0].strip()
+    assert "📄 Paper:" in meta["description"]
     assert "https://arxiv.org/abs/2610.12772" in meta["description"]
     # Verify no rogue DeepSeek hashtag on robotics
     assert "DeepSeek" not in meta["tags"]
@@ -94,8 +95,8 @@ def test_publisher_metadata_academic_track():
     assert "Robotics" in meta["tags"]
     assert "Humanoid" in meta["tags"]
     assert "PaperBreakdown" in meta["tags"]
-    # Verify engagement pinned comment
-    assert "Will reactive visual reflex loops replace traditional trajectory planning" in meta["pinned_comment"]
+    # Pinned comment: scriptwriter's specific question when given, else the track default
+    assert meta["pinned_comment"].strip()
 
 
 def test_publisher_metadata_tech_news_track():
@@ -115,7 +116,7 @@ def test_publisher_metadata_tech_news_track():
     }
     meta = generate_shorts_metadata(spec, "video.mp4")
 
-    assert "Official Tech News // TECH NEWS DISPATCH" in meta["description"]
+    assert "📰 Source:" in meta["description"]
     assert "https://openai.com/index/introducing-dots" in meta["description"]
     assert "AITechNews" in meta["tags"]
     assert "OpenAI" in meta["tags"]
@@ -140,7 +141,7 @@ def test_publisher_metadata_developer_perks_track():
     }
     meta = generate_shorts_metadata(spec, "video.mp4")
 
-    assert "Developer Perks & Credits // DEVELOPER PERKS" in meta["description"]
+    assert "🎁 Program:" in meta["description"]
     assert "https://anthropic.com/startups" in meta["description"]
     assert "DeveloperPerks" in meta["tags"]
     assert "StartupCredits" in meta["tags"]

@@ -70,7 +70,15 @@ def download_arxiv_source(arxiv_id: str) -> Optional[Path]:
 
     try:
         with tarfile.open(tar_path) as tar:
-            tar.extractall(source_dir)
+            # arXiv sources are user-submitted archives: refuse absolute paths, "..",
+            # links and device files instead of trusting member names.
+            try:
+                tar.extractall(source_dir, filter="data")
+            except TypeError:  # Python < 3.11.4 without extraction filters
+                root = source_dir.resolve()
+                safe = [m for m in tar.getmembers()
+                        if (m.isfile() or m.isdir()) and root in (root / m.name).resolve().parents]
+                tar.extractall(source_dir, members=safe)
         print(f"✅ Extracted arXiv source to: {source_dir}")
         return source_dir
     except Exception as e:

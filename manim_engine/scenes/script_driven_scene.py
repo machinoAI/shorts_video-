@@ -22,7 +22,7 @@ from pipeline.config import (
     VIDEO_WIDTH, VIDEO_HEIGHT, FRAME_WIDTH, FRAME_HEIGHT, BG_CARBON,
     FONT_HELVETICA, CHANNEL_NAME, CHANNEL_HANDLE, CHANNEL_TAGLINE
 )
-from manim_engine.primitives.typography import CleanText, clean_text, word_safe_truncate
+from manim_engine.primitives.typography import CleanText, clean_text, word_safe_truncate, trim_words
 
 # Alias Text -> CleanText so HUD headers and brand watermarks render with flawless subpixel typography
 Text = CleanText
@@ -44,6 +44,18 @@ from manim_engine.controllers import SpotlightStagingController, KineticCameraCo
 from manim_engine.primitives.particles import create_formula_sparkle_burst, create_formula_halo_pulse
 
 
+# Per-video colour themes. The brand background stays; grid, accents, the hook card and the
+# caption highlight change from video to video so consecutive uploads do not look identical.
+SCENE_THEMES = [
+    {"name": "cyan",   "grid": "#38BDF8", "dot": "#2D3748", "accent": "#38BDF8", "word": "#FDE047", "bg": "#0A0D14"},
+    {"name": "mint",   "grid": "#34D399", "dot": "#27363A", "accent": "#34D399", "word": "#FDE047", "bg": "#0A0E12"},
+    {"name": "amber",  "grid": "#F59E0B", "dot": "#3A3326", "accent": "#F59E0B", "word": "#38BDF8", "bg": "#0D0C10"},
+    {"name": "violet", "grid": "#A78BFA", "dot": "#2F2B45", "accent": "#A78BFA", "word": "#FDE047", "bg": "#0C0B14"},
+    {"name": "rose",   "grid": "#FB7185", "dot": "#3A2A33", "accent": "#FB7185", "word": "#FDE047", "bg": "#0D0B11"},
+]
+ROLE_BY_POSITION = {1: "hook", 2: "stakes", 3: "key_idea", 4: "how_it_works", 5: "proof", 6: "loop_close"}
+
+
 class ScriptDrivenScene(MovingCameraScene):
     """
     Intelligent Script-Driven Visual Engine (Visual Engine 7.0).
@@ -55,9 +67,26 @@ class ScriptDrivenScene(MovingCameraScene):
     def construct(self):
         # 1. Load active specification & controllers
         self.spec = self.load_spec()
+        # Figures that beats already request explicitly are reserved up front, so the
+        # rotation in _next_paper_figure never hands the same figure to an earlier beat.
+        self._used_figure_paths = set()
+        for _b in self.spec.get("beats", []):
+            _bp = _b.get("visual_blueprint") if isinstance(_b.get("visual_blueprint"), dict) else {}
+            for _src in (_b, _b.get("motif_params") or {}, _bp, _bp.get("params") or {}):
+                for _k in ("svg_path", "image_path", "paper_figure_path"):
+                    if isinstance(_src, dict) and _src.get(_k):
+                        self._used_figure_paths.add(str(_src[_k]))
+        # Preview mode (scripts/preview_beats.py): render only some beats, shifting the
+        # clock so the first previewed beat starts at t=0.
+        self.preview_beats = self._parse_preview_beats()
+        self.time_offset = self._preview_time_offset()
         self.scheduler = KineticScheduler(self.spec)
         self.spotlight_controller = SpotlightStagingController()
         self.kinetic_camera = KineticCameraController()
+
+        import hashlib
+        _seed = int(hashlib.sha1(str(self.spec.get("id", "short")).encode("utf-8")).hexdigest()[:8], 16)
+        self.theme = SCENE_THEMES[_seed % len(SCENE_THEMES)]
 
         # 2. Setup 3b1b Chalkboard Canvas (#0A0D14 + dot matrix lattice)
         self.setup_chalkboard()
@@ -71,11 +100,168 @@ class ScriptDrivenScene(MovingCameraScene):
         # 3.5 Setup Synchronized Kinetic Subtitle Pill
         self.setup_kinetic_captions()
 
+        # 3.6 On-screen hook card for the first ~2 seconds (keyword + open loop)
+        self.setup_hook_card()
+
         # 4. Choreograph Each Beat with Script-Driven Visuals
         self.play_script_driven_choreography()
 
-        # 5. Outro Brand Signature
-        self.play_brand_outro()
+        # 5. Outro Brand Signature (skipped when previewing selected beats only)
+        total_beats = len(self.spec.get("beats", []))
+        if not self.preview_beats or total_beats in self.preview_beats:
+            self.play_brand_outro()
+
+    # ------------------------------------------------------------------ preview helpers
+
+    def _parse_preview_beats(self) -> set:
+        raw = os.environ.get("PREVIEW_BEATS", "").strip()
+        if not raw:
+            return set()
+        out = set()
+        for part in raw.split(","):
+            part = part.strip()
+            if part.isdigit():
+                out.add(int(part))
+        return out
+
+    def _preview_time_offset(self) -> float:
+        if not self.preview_beats:
+            return 0.0
+        starts = [float(b.get("start", 0.0)) for b in self.spec.get("beats", [])
+                  if b.get("beat_id") in self.preview_beats and b.get("start") is not None]
+        return min(starts) if starts else 0.0
+
+    def use_timeline_engine(self) -> bool:
+        """ANIMATION_ENGINE=legacy restores the old fade / pulse / breathing choreography."""
+        return os.environ.get("ANIMATION_ENGINE", "timeline").strip().lower() != "legacy"
+
+    # ------------------------------------------------------------------ word-synced choreography
+
+    def play_timeline_beat(self, b: Dict[str, Any], beat_id: int, motif: Mobject,
+                           beat_start: float, beat_end: float):
+        """
+        Plays one beat as a word-synced build:
+          1. the diagram is fitted to the safe area (bigger) and VLM-critic patches applied,
+          2. its build steps are revealed when the narration mentions them,
+          3. the key element is emphasised on the anchor word (signal flow + outline),
+          4. everything holds still in between and is cleared in the last ~0.35s.
+        Times in the spec are audio times; self.time_offset shifts them in preview mode.
+        """
+        from manim_engine.choreography.timeline import plan_beat_timeline
+        from manim_engine.choreography.builders import (
+            get_build_steps, reveal_step, focus_animation, fit_to_safe_area, apply_layout_override
+        )
+
+        self._safe_reset_camera()
+        persistent = set(self.mobjects)  # background, header, caption pill, ...
+
+        tray = self._build_formula_tray_mobject(beat_id)
+        has_formula = tray is not None and len(tray) > 0
+
+        fit_to_safe_area(motif, has_formula)
+        overrides = (self.spec.get("layout_overrides") or {}).get(str(beat_id), {}) or {}
+        apply_layout_override(motif, overrides.get("hero_visual"))
+        if has_formula:
+            apply_layout_override(tray, overrides.get("math_formula"))
+
+        steps = get_build_steps(motif)
+        events = plan_beat_timeline(
+            beat_start=beat_start,
+            beat_end=beat_end,
+            step_cues=[s.cues for s in steps],
+            word_timings=b.get("word_timings") or [],
+            anchor_word=(b.get("svo_action") or {}).get("anchor_word"),
+            has_formula=has_formula,
+            has_focus=True,
+        )
+        summary = ", ".join(
+            f"{e.kind}{e.index if e.kind == 'step' else ''}@{e.time:.2f}" + (f"('{e.cue}')" if e.cue else "")
+            for e in events
+        )
+        print(f"   🎞️ [Timeline] Beat {beat_id}: {len(steps)} build steps | {summary}")
+
+        last_step_index = max((e.index for e in events if e.kind == "step"), default=0)
+        motion_started = False
+        frame = 1.0 / max(1.0, float(config.frame_rate))
+
+        for ev in events:
+            target = ev.time - self.time_offset
+            now = self.renderer.time
+            if target - now > frame:
+                self.wait(target - now)
+
+            try:
+                if ev.kind == "step":
+                    anims = [reveal_step(steps[ev.index], ev.run_time)]
+                    if ev.with_formula and has_formula:
+                        anims.append(FadeIn(tray, shift=UP * 0.12))
+                    self.play(*anims, run_time=ev.run_time)
+                    if ev.index == last_step_index and not motion_started and hasattr(motif, "start_continuous_motion"):
+                        motif.start_continuous_motion()
+                        motion_started = True
+                    elif not hasattr(motif, "start_continuous_motion") and hasattr(type(motif), "start_live_motion"):
+                        # Keep the diagram alive between cues: packets flow along the arrows
+                        # that are on screen now (or a focus cursor tours bars/grids/stacks).
+                        live = motif.start_live_motion(set(self.get_mobject_family_members()))
+                        if live is not None and len(live.submobjects) > 0:
+                            self.add(*live.submobjects)
+                elif ev.kind == "focus":
+                    self.play(focus_animation(motif, ev.run_time), run_time=ev.run_time)
+                elif ev.kind == "exit":
+                    if motion_started and hasattr(motif, "stop_continuous_motion"):
+                        motif.stop_continuous_motion()
+                    if hasattr(type(motif), "stop_live_motion"):
+                        motif.stop_live_motion()
+                    to_clear = [m for m in self.mobjects if m not in persistent]
+                    if to_clear:
+                        self.play(*[FadeOut(m) for m in to_clear], run_time=ev.run_time)
+                        self.remove(*to_clear)
+            except Exception as e:
+                print(f"⚠️ [Timeline] Beat {beat_id} {ev.kind} event failed: {e}")
+                if ev.kind == "step":
+                    # Never leave a step invisible: show its mobjects directly.
+                    for m in steps[ev.index].mobjects:
+                        if m not in self.mobjects:
+                            self.add(m)
+                    if ev.with_formula and has_formula and tray not in self.mobjects:
+                        self.add(tray)
+
+        # Safety: nothing from this beat may leak into the next one.
+        leftovers = [m for m in self.mobjects if m not in persistent]
+        if leftovers:
+            self.remove(*leftovers)
+        self.current_motif = None
+        self.current_formula_mobj = None
+
+        remaining = (beat_end - self.time_offset) - self.renderer.time
+        if remaining > frame:
+            self.wait(remaining)
+
+    def _next_paper_figure(self, figure_id: Optional[str] = None) -> Optional[Dict[str, Any]]:
+        """Pick the requested figure, else the best-ranked figure not yet shown in this video."""
+        if not hasattr(self, "_used_figure_paths"):
+            self._used_figure_paths = set()
+        figures = [f for f in (self.spec.get("paper_figures") or []) if isinstance(f, dict)]
+
+        def on_disk(f: Dict[str, Any]) -> bool:
+            return any(f.get(k) and os.path.exists(str(f.get(k))) for k in ("svg_path", "image_path"))
+
+        def paths(f: Dict[str, Any]) -> set:
+            return {str(f.get(k)) for k in ("svg_path", "image_path") if f.get(k)}
+
+        available = [f for f in figures if on_disk(f)] or figures
+        if not available:
+            return None
+        if figure_id:
+            for f in available:
+                if f.get("figure_id") == figure_id:
+                    return f
+        unused = [f for f in available if not (paths(f) & self._used_figure_paths)]
+        if unused:
+            return unused[0]
+        # Every figure already shown once: cycle instead of repeating #1.
+        self._figure_cycle = getattr(self, "_figure_cycle", -1) + 1
+        return available[self._figure_cycle % len(available)]
 
     def track_auxiliary_mobject(self, *mobjects: Any):
         """Registers transient/auxiliary mobjects (particles, halos, overlays) to be cleaned up at beat exit."""
@@ -118,22 +304,23 @@ class ScriptDrivenScene(MovingCameraScene):
 
     def setup_chalkboard(self):
         """Constructs the signature 3Blue1Brown carbon chalkboard with architectural matrix depth (Depth Layer 1)."""
-        self.camera.background_color = "#0A0D14"
+        theme = getattr(self, "theme", SCENE_THEMES[0])
+        self.camera.background_color = theme["bg"]
         bg_group = VGroup()
 
         # Subtle architectural coordinate grid lines
         grid_lines = VGroup()
         for x in np.arange(-3.6, 3.7, 1.8):
-            grid_lines.add(Line([x, -7.0, 0], [x, 7.0, 0], stroke_width=0.75, stroke_opacity=0.07, color="#38BDF8"))
+            grid_lines.add(Line([x, -7.0, 0], [x, 7.0, 0], stroke_width=0.75, stroke_opacity=0.07, color=theme["grid"]))
         for y in np.arange(-6.0, 6.1, 1.8):
-            grid_lines.add(Line([-4.0, y, 0], [4.0, y, 0], stroke_width=0.75, stroke_opacity=0.07, color="#38BDF8"))
+            grid_lines.add(Line([-4.0, y, 0], [4.0, y, 0], stroke_width=0.75, stroke_opacity=0.07, color=theme["grid"]))
         bg_group.add(grid_lines)
 
         # Dot matrix lattice
         dots = VGroup()
         for x in np.arange(-3.6, 3.7, 0.9):
             for y in np.arange(-6.0, 6.1, 0.9):
-                dots.add(Dot(point=[x, y, 0], radius=0.016, color="#2D3748", fill_opacity=0.38))
+                dots.add(Dot(point=[x, y, 0], radius=0.016, color=theme["dot"], fill_opacity=0.38))
         bg_group.add(dots)
 
         # Ambient corner crosshairs / telemetry ticks
@@ -199,9 +386,25 @@ class ScriptDrivenScene(MovingCameraScene):
             return
 
         self.current_caption_idx = -1
+        theme = getattr(self, "theme", SCENE_THEMES[0])
+        self._caption_state = {"glyph_ranges": [], "words": [], "txt": None, "active": -2}
+
+        def _glyph_ranges(text: str, n_glyphs: int):
+            """Map each word to its glyph slice. Depending on the Manim version, Text keeps
+            spaces as empty glyphs (one submobject per character) or drops them."""
+            ranges = []
+            if n_glyphs == len(text):
+                for m in re.finditer(r"\S+", text):
+                    ranges.append((m.start(), m.end()))
+                return ranges
+            pos = 0
+            for w in text.split():
+                ranges.append((pos, pos + len(w)))
+                pos += len(w)
+            return ranges if pos == n_glyphs else []
 
         def update_caption(mob, dt):
-            t = self.renderer.time
+            t = self.renderer.time + getattr(self, "time_offset", 0.0)
             matched = False
             for i, c in enumerate(self.caption_chunks):
                 if c["start"] <= t < c["end"]:
@@ -209,17 +412,13 @@ class ScriptDrivenScene(MovingCameraScene):
                     if self.current_caption_idx != i:
                         self.current_caption_idx = i
                         raw_text = c["text"]
-                        highlight = c.get("highlight_word", "")
-                        h_color = c.get("highlight_color", "#FDE047")
-                        t2c = {highlight: h_color} if highlight and highlight in raw_text else {}
-
                         txt = Text(
                             raw_text,
                             font=FONT_HELVETICA,
                             font_size=19,
                             weight=BOLD,
-                            color=WHITE,
-                            t2c=t2c
+                            color="#94A3B8",
+                            disable_ligatures=True,  # one glyph per character, so words map to glyph slices
                         )
                         if txt.width > 6.0:
                             txt.scale_to_fit_width(6.0)
@@ -235,14 +434,117 @@ class ScriptDrivenScene(MovingCameraScene):
                             stroke_width=1.4
                         )
                         cam_center = self.camera.frame.get_center()
-                        mob.become(VGroup(bg, txt).move_to([cam_center[0], cam_center[1] + self.caption_target_y, 0]))
+                        VGroup(bg, txt).move_to([cam_center[0], cam_center[1] + self.caption_target_y, 0]).set_z_index(60)
+                        # Swap children directly (become() re-aligns families, which breaks
+                        # per-glyph colouring when chunks have different lengths).
+                        mob.remove(*mob.submobjects)
+                        mob.add(bg, txt)
+                        live_txt = txt
+                        self._caption_state = {
+                            "glyph_ranges": _glyph_ranges(raw_text, len(live_txt.submobjects)) if live_txt is not None else [],
+                            "words": c.get("words") or [],
+                            "txt": live_txt,
+                            "active": -2,
+                            "highlight": c.get("highlight_word", ""),
+                        }
+                        if not self._caption_state["glyph_ranges"] and live_txt is not None:
+                            live_txt.set_color(WHITE)  # glyph mapping failed: plain white captions
+                    # Word-by-word highlight: spoken words white, the current word in the theme
+                    # colour, upcoming words dimmed.
+                    st = self._caption_state
+                    ranges, words, live_txt = st["glyph_ranges"], st["words"], st["txt"]
+                    if ranges and live_txt is not None:
+                        if words and len(words) == len(ranges):
+                            active = -1
+                            for wi, w in enumerate(words):
+                                if t >= float(w.get("start", 0.0)) - 0.04:
+                                    active = wi
+                        else:
+                            frac = (t - c["start"]) / max(0.05, c["end"] - c["start"])
+                            active = min(len(ranges) - 1, int(frac * len(ranges)))
+                        if active != st["active"]:
+                            st["active"] = active
+                            for wi, (g0, g1) in enumerate(ranges):
+                                color = WHITE if wi < active else ("#94A3B8" if wi > active else theme["word"])
+                                for g in live_txt.submobjects[g0:g1]:
+                                    g.set_color(color)
                     break
 
             if not matched and self.current_caption_idx != -1:
                 self.current_caption_idx = -1
-                mob.become(VGroup())
+                mob.remove(*mob.submobjects)
 
         self.caption_container.add_updater(update_caption)
+
+    def _beat_role(self, beat_id: int) -> str:
+        for i, b in enumerate(self.spec.get("beats", []), start=1):
+            if b.get("beat_id", i) == beat_id:
+                role = str(b.get("role") or "").strip().lower()
+                if role:
+                    return role
+        return ROLE_BY_POSITION.get(beat_id, "how_it_works")
+
+    def _is_proof_beat(self, beat_id: int) -> bool:
+        return self._beat_role(beat_id) == "proof"
+
+    def setup_hook_card(self, show_until: float = 1.9):
+        """
+        Big on-screen hook for the first ~2 seconds: the keyword viewers (and search) read
+        before the diagram takes over. Driven by an updater on the audio clock, so it never
+        delays the beat timeline; the diagram builds underneath a dimming scrim.
+        """
+        packaging = self.spec.get("packaging") if isinstance(self.spec.get("packaging"), dict) else {}
+        text = str(packaging.get("on_screen_hook") or self.spec.get("hook_tag") or "").strip()
+        if not text or getattr(self, "time_offset", 0.0) > 0.5:
+            return
+        theme = getattr(self, "theme", SCENE_THEMES[0])
+        words = text.upper().split()
+        lines, cur = [], ""
+        for w in words:  # at most ~14 characters per line, 3 lines
+            if cur and len(cur) + 1 + len(w) > 14:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = f"{cur} {w}".strip()
+        if cur:
+            lines.append(cur)
+        lines = lines[:3]
+        title = VGroup(*[
+            Text(line, font=FONT_HELVETICA, font_size=54, weight=BOLD,
+                 color=(theme["accent"] if k == len(lines) - 1 else WHITE))
+            for k, line in enumerate(lines)
+        ]).arrange(DOWN, buff=0.22)
+        if title.width > 7.4:
+            title.scale_to_fit_width(7.4)
+        bar = Rectangle(width=min(7.6, title.width + 0.4), height=0.08, fill_color=theme["accent"],
+                        fill_opacity=1.0, stroke_width=0).next_to(title, DOWN, buff=0.35)
+        scrim = Rectangle(width=9.4, height=10.0, fill_color=theme["bg"], fill_opacity=0.9,
+                          stroke_width=0).move_to([0, 1.4, 0])
+        card = VGroup(scrim, VGroup(title, bar).move_to([0, 1.6, 0]))
+        card.set_z_index(70)
+        state = {"scale": 1.0}
+
+        def _alpha(t: float) -> float:
+            if t < 0.18:
+                return t / 0.18
+            if t < show_until - 0.35:
+                return 1.0
+            return max(0.0, (show_until - t) / 0.35)
+
+        def _update(mob, dt):
+            t = self.renderer.time + getattr(self, "time_offset", 0.0)
+            a = _alpha(t)
+            mob[0].set_fill(opacity=0.9 * a)
+            mob[1].set_opacity(a)
+            # small pop-in, then a slow push
+            target = 0.92 + 0.08 * min(1.0, t / 0.18) + 0.03 * min(1.0, t / show_until)
+            mob[1].scale(target / state["scale"])
+            state["scale"] = target
+
+        card.add_updater(_update)
+        _update(card, 0.0)
+        self.add(card)
+        self.hook_card = card
 
     def get_beat_duration(self, beat_id: int, default_dur: float = 6.0) -> float:
         """Calculates duration allotted to the specific beat."""
@@ -268,7 +570,7 @@ class ScriptDrivenScene(MovingCameraScene):
         # A second formula tray there creates an avoidable collision and
         # repeats the same quantitative claim, so reserve Beat 5 for the
         # benchmark visual only.
-        if beat_id == 5:
+        if self._is_proof_beat(beat_id):
             return None
 
         formulas = self.spec.get("math_formulas", [])
@@ -363,7 +665,7 @@ class ScriptDrivenScene(MovingCameraScene):
         # Benchmark compositions reserve the -2.6 region for their own
         # payoff annotation. Keep the formula tray below it but above the
         # subtitle safe zone to prevent visible overlap.
-        tray_y = -3.0 if beat_id == 5 else -2.6
+        tray_y = -3.0 if self._is_proof_beat(beat_id) else -2.6
         tray_group.move_to([0, tray_y, 0])
         return tray_group
 
@@ -399,6 +701,8 @@ class ScriptDrivenScene(MovingCameraScene):
             # Skip final outro beat, handled separately in play_brand_outro
             if beat_id == total_beats:
                 continue
+            if self.preview_beats and beat_id not in self.preview_beats:
+                continue
 
             duration = self.get_beat_duration(beat_id, 6.5)
             motif_type = b.get("motif_type")
@@ -423,7 +727,7 @@ class ScriptDrivenScene(MovingCameraScene):
                     motif_params.update(visual_blueprint["params"])
 
             # Auto-enrich benchmark layouts with paper's empirical ground truth
-            bm = self.spec.get("benchmark_comparison", {})
+            bm = self.spec.get("benchmark_comparison") or {}
             curr_layout = motif_params.get("layout")
             if curr_layout in ["horizontal_race_bars", "benchmark_race", "race_bars", "comparative_bars"]:
                 motif_params["layout"] = "horizontal_race_bars"
@@ -446,44 +750,39 @@ class ScriptDrivenScene(MovingCameraScene):
             ]
 
             # Visual Engine 4.0: Composable Visual Blueprint (First-class citizen)
-            if beat_id == 5:
-                # Beat 5 is the empirical victory / payoff beat.
-                # Always elevate generic placeholders or comparison cards to authentic benchmark race bars!
-                if not visual_blueprint or curr_layout in ["comparative_bars", "benchmark_bars", "comparison_side_by_side", None] or not motif_params.get("contestants"):
+            if self._is_proof_beat(beat_id):
+                # The proof beat is the empirical payoff beat. Upgrade placeholder / data-less
+                # numeric layouts to race bars ONLY when verified benchmark numbers exist;
+                # otherwise keep the director's non-numeric visual (never invent contestants).
+                needs_numbers = (
+                    not visual_blueprint
+                    or curr_layout in ["comparative_bars", "benchmark_bars", "comparison_side_by_side", None]
+                    or (curr_layout == "horizontal_race_bars" and not motif_params.get("contestants"))
+                )
+                b_comp = None
+                if needs_numbers:
                     from pipeline.benchmark_extractor import BenchmarkExtractor
-                    b_comp = BenchmarkExtractor().extract_or_fallback(self.spec)
-                    if b_comp is not None:
-                        motif_type = "visual_composition"
-                        motif_params["layout"] = "horizontal_race_bars"
-                        motif_params["contestants"] = [
-                            {
-                                "name": c.name,
-                                "value": c.value,
-                                "display_val": c.raw_str,
-                                "is_hero": c.is_hero,
-                                "color": c.color
-                            }
-                            for c in b_comp.contestants
-                        ]
-                        motif_params["metric_name"] = b_comp.metric_name
-                        motif_params["unit"] = b_comp.unit
-                        motif_params["delta_badge"] = b_comp.delta_badge
-                        if not motif_params.get("title") or motif_params.get("title") in ["THE PERFORMANCE GAP", "ARCHITECTURAL OVERVIEW"]:
-                            motif_params["title"] = b_comp.title
-                        if not motif_params.get("sub"):
-                            motif_params["sub"] = "Quantitative empirical evaluation against frontier baselines"
-                    else:
-                        # Benchmark extraction is intentionally strict: never invent
-                        # numeric contestants when the paper has no grounded results.
-                        # Use a non-numeric mechanism composition for the payoff beat.
-                        motif_type = "visual_composition"
-                        motif_params["layout"] = "pipeline_stages"
-                        motif_params.pop("contestants", None)
-                        motif_params.pop("metric_name", None)
-                        motif_params.pop("unit", None)
-                        motif_params.pop("delta_badge", None)
-                        motif_params["title"] = motif_params.get("title") or "THE MECHANISM, STEP BY STEP"
-                        motif_params["sub"] = motif_params.get("sub") or "The paper's grounded mechanism, without invented metrics"
+                    b_comp = BenchmarkExtractor().extract_verified(self.spec)
+                if b_comp is not None:
+                    motif_type = "visual_composition"
+                    motif_params["layout"] = "horizontal_race_bars"
+                    motif_params["contestants"] = [
+                        {
+                            "name": c.name,
+                            "value": c.value,
+                            "display_val": c.raw_str,
+                            "is_hero": c.is_hero,
+                            "color": c.color
+                        }
+                        for c in b_comp.contestants
+                    ]
+                    motif_params["metric_name"] = b_comp.metric_name
+                    motif_params["unit"] = b_comp.unit
+                    motif_params["delta_badge"] = b_comp.delta_badge
+                    if not motif_params.get("title") or motif_params.get("title") in ["THE PERFORMANCE GAP", "ARCHITECTURAL OVERVIEW"]:
+                        motif_params["title"] = b_comp.title
+                    if not motif_params.get("sub"):
+                        motif_params["sub"] = "Quantitative empirical evaluation against frontier baselines"
                 else:
                     motif_type = "visual_composition"
             elif motif_type == "visual_composition" or motif_type in BLUEPRINT_COMPOSITION_REGISTRY:
@@ -495,10 +794,10 @@ class ScriptDrivenScene(MovingCameraScene):
                     motif_type = "visual_composition"
 
             # Strict audio-synchronous timing anchors
-            expected_start = float(b.get("start", self.renderer.time))
+            expected_start = float(b.get("start", self.renderer.time + self.time_offset))
             expected_end = expected_start + duration
-            if self.renderer.time < expected_start:
-                wait_time = expected_start - self.renderer.time
+            if self.renderer.time < expected_start - self.time_offset:
+                wait_time = expected_start - self.time_offset - self.renderer.time
                 if self.current_motif is not None:
                     self.play_ambient_micro_motion(self.current_motif, motif_type, wait_time)
                 else:
@@ -510,12 +809,18 @@ class ScriptDrivenScene(MovingCameraScene):
             if motif_type in ["paper_figure", "bespoke_svg", "dynamic_svg"]:
                 current_svg = motif_params.get("svg_path") or b.get("svg_path") or b.get("paper_figure_path")
                 current_img = motif_params.get("image_path") or b.get("image_path")
-                if motif_type == "paper_figure" and self.spec.get("paper_figures"):
-                    first_fig = self.spec["paper_figures"][0]
-                    if not current_svg and first_fig.get("svg_path"):
-                        current_svg = first_fig.get("svg_path")
-                    if not current_img and first_fig.get("image_path"):
-                        current_img = first_fig.get("image_path")
+                if motif_type == "paper_figure" and self.spec.get("paper_figures") and not (current_svg or current_img):
+                    # Rotate through the paper's figures instead of re-showing figure #1 in
+                    # every figure beat (the main source of "same snapshot" repetition).
+                    fig = self._next_paper_figure(motif_params.get("figure_id") or b.get("figure_id"))
+                    if fig:
+                        current_svg = fig.get("svg_path")
+                        current_img = fig.get("image_path")
+                        if fig.get("caption") and not motif_params.get("sub"):
+                            motif_params["sub"] = str(fig["caption"])
+                for used in (current_svg, current_img):
+                    if used:
+                        self._used_figure_paths.add(str(used))
 
                 if current_svg and os.path.exists(current_svg):
                     motif_params["svg_path"] = current_svg
@@ -551,6 +856,12 @@ class ScriptDrivenScene(MovingCameraScene):
 
             if motif is None:
                 motif = create_script_motif(motif_type, motif_params)
+
+            # Word-synced choreography (default): build the diagram step by step as the
+            # narration mentions each part, emphasise the anchor word, hold still otherwise.
+            if self.use_timeline_engine():
+                self.play_timeline_beat(b, beat_id, motif, expected_start, expected_end)
+                continue
 
             # Strict safe-zone enforcement to prevent overlapping with top headers or bottom subtitles
             if motif.width > 7.2:
@@ -662,7 +973,7 @@ class ScriptDrivenScene(MovingCameraScene):
             action_time = min(1.3, duration * 0.26)
             camera_action_anim = None
 
-            if beat_id == 5:
+            if self._is_proof_beat(beat_id):
                 # Climax Peak: High-energy snap zoom framing the empirical victory / SOTA delta badge
                 try:
                     camera_action_anim = self.kinetic_camera.get_hero_metric_snap_animation(

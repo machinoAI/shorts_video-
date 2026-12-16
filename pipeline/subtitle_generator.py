@@ -131,7 +131,10 @@ def _format_chunk(
         "text": text,
         "highlight_word": highlight,
         "highlight_color": color,
-        "is_outro": is_outro
+        "is_outro": is_outro,
+        # per-word timing for word-by-word caption highlighting in the scene
+        "words": [{"word": item["word"], "start": round(float(item.get("start", start_t)), 3),
+                   "end": round(float(item.get("end", end_t)), 3)} for item in words_in_chunk],
     }
 
 

@@ -82,9 +82,9 @@ class TestInstagramCaptionGenerator(unittest.TestCase):
         self.assertIn("THE TAKEAWAY", post["caption"])
         self.assertIn("link in bio", post["caption"].lower())
 
-        # Check hashtags
+        # Check hashtags: Instagram allows at most 5 per Reel (since December 2025)
         hashtags = post["hashtags"].split()
-        self.assertGreaterEqual(len(hashtags), 12)
+        self.assertTrue(1 <= len(hashtags) <= 5)
         self.assertTrue(all(h.startswith("#") for h in hashtags))
 
     @patch("pipeline.instagram_caption_generator.llm_router.generate_text_with_cascade")

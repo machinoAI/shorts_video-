@@ -665,6 +665,11 @@ def main():
     final_output = str(PROJECT_ROOT / f"final_{spec['id']}_{category}.mp4")
     if not args.dry_run:
         mux_final_short(raw_video, master_audio, final_output)
+        try:
+            from pipeline.visual_director import record_visual_history
+            record_visual_history(spec)  # lets the next videos avoid repeating these layouts
+        except Exception as e_hist:
+            print(f"⚠️ Visual history notice: {e_hist}")
     else:
         print("⏩ [Dry-Run] Bypassing final muxing.")
 
