@@ -1,0 +1,1703 @@
+{
+  "id": "bert_bidirectional_transformers",
+  "title": "BERT: The Cloze Task Revolution",
+  "category": "mechanism_deepdive",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "MECHANISM DEEPDIVE",
+  "beats": [
+    {
+      "beat_id": 1,
+      "text": "Early language models read sentences with horse blinders on. Permanently blind to future words.",
+      "visual_focus": "Chalkboard showing a linear sentence stream where all future tokens are occluded by an impenetrable wall.",
+      "highlight_words": {
+        "horse blinders": "#EF4444",
+        "blind to future words": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Language models",
+        "action_verb": "ignore",
+        "direct_object": "future context",
+        "anchor_word": "blinders",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "barrier_separation",
+        "title": "UNIDIRECTIONAL BLIND SPOT",
+        "sub": "Left-to-right generation hides the future",
+        "accent_color": "#EF4444",
+        "params": {
+          "occlusion_ratio": 0.5,
+          "direction": "left_to_right"
+        }
+      },
+      "thriller_role": "pattern_interrupt_hook",
+      "act": 1,
+      "hook_score": 34,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "barrier_separation",
+        "title": "UNIDIRECTIONAL BLIND SPOT",
+        "sub": "Left-to-right generation hides the future",
+        "accent_color": "#EF4444",
+        "occlusion_ratio": 0.5,
+        "direction": "left_to_right"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.23,
+      "duration": 5.23,
+      "word_timings": [
+        {
+          "word": "Early",
+          "clean_word": "early",
+          "phonemes": "\u02c8\u025c\u02d0li",
+          "start": 0.015,
+          "end": 0.26,
+          "duration": 0.245,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 0.26,
+          "end": 0.79,
+          "duration": 0.53,
+          "frame_ahead_trigger": 0.22
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 0.79,
+          "end": 1.195,
+          "duration": 0.405,
+          "frame_ahead_trigger": 0.75
+        },
+        {
+          "word": "read",
+          "clean_word": "read",
+          "phonemes": "\u0279\u02c8i\u02d0d",
+          "start": 1.195,
+          "end": 1.475,
+          "duration": 0.28,
+          "frame_ahead_trigger": 1.155
+        },
+        {
+          "word": "sentences",
+          "clean_word": "sentences",
+          "phonemes": "s\u02c8\u025bnt\u0259ns\u1d7bz",
+          "start": 1.475,
+          "end": 2.02,
+          "duration": 0.545,
+          "frame_ahead_trigger": 1.435
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 2.02,
+          "end": 2.2,
+          "duration": 0.18,
+          "frame_ahead_trigger": 1.98
+        },
+        {
+          "word": "horse",
+          "clean_word": "horse",
+          "phonemes": "h\u02c8\u0254\u02d0\u0279s",
+          "start": 2.2,
+          "end": 2.555,
+          "duration": 0.355,
+          "frame_ahead_trigger": 2.16
+        },
+        {
+          "word": "blinders",
+          "clean_word": "blinders",
+          "phonemes": "bl\u02c8a\u026and\u025az",
+          "start": 2.555,
+          "end": 3.02,
+          "duration": 0.465,
+          "frame_ahead_trigger": 2.515
+        },
+        {
+          "word": "on.",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 3.02,
+          "end": 3.183,
+          "duration": 0.164,
+          "frame_ahead_trigger": 2.98
+        },
+        {
+          "word": "Permanently",
+          "clean_word": "permanently",
+          "phonemes": "p\u02c8\u025c\u02d0m\u0259n\u0259ntli",
+          "start": 3.183,
+          "end": 3.885,
+          "duration": 0.702,
+          "frame_ahead_trigger": 3.143
+        },
+        {
+          "word": "blind",
+          "clean_word": "blind",
+          "phonemes": "bl\u02c8a\u026and",
+          "start": 3.885,
+          "end": 4.285,
+          "duration": 0.4,
+          "frame_ahead_trigger": 3.845
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 4.285,
+          "end": 4.405,
+          "duration": 0.12,
+          "frame_ahead_trigger": 4.245
+        },
+        {
+          "word": "future",
+          "clean_word": "future",
+          "phonemes": "fj\u02c8u\u02d0t\u0283\u025a",
+          "start": 4.405,
+          "end": 4.745,
+          "duration": 0.34,
+          "frame_ahead_trigger": 4.365
+        },
+        {
+          "word": "words.",
+          "clean_word": "words",
+          "phonemes": "w\u02c8\u025c\u02d0dz",
+          "start": 4.745,
+          "end": 5.15,
+          "duration": 0.405,
+          "frame_ahead_trigger": 4.705
+        }
+      ],
+      "audio_duration": 5.23,
+      "slot_duration": 5.38
+    },
+    {
+      "beat_id": 2,
+      "text": "Strict left-to-right processing crippled language comprehension. Models were forced to guess meanings blindly. Oblivious to the crucial context waiting at the sentence end.",
+      "visual_focus": "An attention node struggling to resolve ambiguous polysemous words because forward attention vectors are artificially zeroed out.",
+      "highlight_words": {
+        "crippled language comprehension": "#EF4444",
+        "guess meanings blindly": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Sequential models",
+        "action_verb": "strangle",
+        "direct_object": "semantic context",
+        "anchor_word": "bottleneck",
+        "semantic_role": "causal_friction"
+      },
+      "visual_blueprint": {
+        "layout": "vector_flow_field",
+        "title": "VECTOR FLOW FIELD: SEQUENTIAL MODEL",
+        "sub": "An attention node struggling to resolve ambiguous polysemous word",
+        "accent_color": "#38BDF8",
+        "field_title": "CONTINUOUS BERT: THE CLOZE  MANIFOLD",
+        "source_label": "SOURCE: SEQUENTIAL MOD",
+        "target_label": "TARGET: SEMANTIC CONTE",
+        "stream_formula": "dx/dt = v_theta(x, t)"
+      },
+      "thriller_role": "villain_bottleneck",
+      "act": 2,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "vector_flow_field",
+        "title": "VECTOR FLOW FIELD: SEQUENTIAL MODEL",
+        "sub": "An attention node struggling to resolve ambiguous polysemous word",
+        "accent_color": "#38BDF8",
+        "field_title": "CONTINUOUS BERT: THE CLOZE  MANIFOLD",
+        "source_label": "SOURCE: SEQUENTIAL MOD",
+        "target_label": "TARGET: SEMANTIC CONTE",
+        "stream_formula": "dx/dt = v_theta(x, t)"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 5.38,
+      "end": 14.68,
+      "duration": 9.3,
+      "word_timings": [
+        {
+          "word": "Strict",
+          "clean_word": "strict",
+          "phonemes": "st\u0279\u02c8\u026akt",
+          "start": 5.392,
+          "end": 5.798,
+          "duration": 0.407,
+          "frame_ahead_trigger": 5.502
+        },
+        {
+          "word": "left-to-right",
+          "clean_word": "lefttoright",
+          "phonemes": "l\u02c8\u025bft\u0259\u0279\u02cca\u026at",
+          "start": 5.798,
+          "end": 6.547,
+          "duration": 0.748,
+          "frame_ahead_trigger": 5.908
+        },
+        {
+          "word": "processing",
+          "clean_word": "processing",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0s\u025bs\u026a\u014b",
+          "start": 6.547,
+          "end": 6.952,
+          "duration": 0.405,
+          "frame_ahead_trigger": 6.657
+        },
+        {
+          "word": "crippled",
+          "clean_word": "crippled",
+          "phonemes": "k\u0279\u02c8\u026ap\u0259ld",
+          "start": 6.952,
+          "end": 7.562,
+          "duration": 0.61,
+          "frame_ahead_trigger": 7.062
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 7.562,
+          "end": 8.007,
+          "duration": 0.445,
+          "frame_ahead_trigger": 7.672
+        },
+        {
+          "word": "comprehension.",
+          "clean_word": "comprehension",
+          "phonemes": "k\u02cc\u0251\u02d0mp\u0279ih\u02c8\u025bn\u0283\u0259n",
+          "start": 8.007,
+          "end": 8.957,
+          "duration": 0.95,
+          "frame_ahead_trigger": 8.117
+        },
+        {
+          "word": "Models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 8.957,
+          "end": 9.367,
+          "duration": 0.41,
+          "frame_ahead_trigger": 9.067
+        },
+        {
+          "word": "were",
+          "clean_word": "were",
+          "phonemes": "w\u025c\u02d0",
+          "start": 9.367,
+          "end": 9.542,
+          "duration": 0.175,
+          "frame_ahead_trigger": 9.477
+        },
+        {
+          "word": "forced",
+          "clean_word": "forced",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279st",
+          "start": 9.542,
+          "end": 9.957,
+          "duration": 0.415,
+          "frame_ahead_trigger": 9.652
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 9.957,
+          "end": 10.107,
+          "duration": 0.15,
+          "frame_ahead_trigger": 10.067
+        },
+        {
+          "word": "guess",
+          "clean_word": "guess",
+          "phonemes": "\u0261\u02c8\u025bs",
+          "start": 10.107,
+          "end": 10.329,
+          "duration": 0.223,
+          "frame_ahead_trigger": 10.217
+        },
+        {
+          "word": "meanings",
+          "clean_word": "meanings",
+          "phonemes": "m\u02c8i\u02d0n\u026a\u014bz",
+          "start": 10.329,
+          "end": 10.794,
+          "duration": 0.465,
+          "frame_ahead_trigger": 10.439
+        },
+        {
+          "word": "blindly.",
+          "clean_word": "blindly",
+          "phonemes": "bl\u02c8a\u026andli",
+          "start": 10.794,
+          "end": 11.317,
+          "duration": 0.523,
+          "frame_ahead_trigger": 10.904
+        },
+        {
+          "word": "Oblivious",
+          "clean_word": "oblivious",
+          "phonemes": "\u0259bl\u02c8\u026avi\u0259s",
+          "start": 11.317,
+          "end": 11.827,
+          "duration": 0.51,
+          "frame_ahead_trigger": 11.427
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 11.827,
+          "end": 12.082,
+          "duration": 0.255,
+          "frame_ahead_trigger": 11.937
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 12.082,
+          "end": 12.13,
+          "duration": 0.048,
+          "frame_ahead_trigger": 12.192
+        },
+        {
+          "word": "crucial",
+          "clean_word": "crucial",
+          "phonemes": "k\u0279\u02c8u\u02d0\u0283\u0259l",
+          "start": 12.13,
+          "end": 12.627,
+          "duration": 0.497,
+          "frame_ahead_trigger": 12.24
+        },
+        {
+          "word": "context",
+          "clean_word": "context",
+          "phonemes": "k\u02c8\u0251\u02d0nt\u025bkst",
+          "start": 12.627,
+          "end": 13.152,
+          "duration": 0.525,
+          "frame_ahead_trigger": 12.737
+        },
+        {
+          "word": "waiting",
+          "clean_word": "waiting",
+          "phonemes": "w\u02c8e\u026a\u027e\u026a\u014b",
+          "start": 13.152,
+          "end": 13.622,
+          "duration": 0.47,
+          "frame_ahead_trigger": 13.262
+        },
+        {
+          "word": "at",
+          "clean_word": "at",
+          "phonemes": "\u00e6t",
+          "start": 13.622,
+          "end": 13.752,
+          "duration": 0.13,
+          "frame_ahead_trigger": 13.732
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 13.752,
+          "end": 13.832,
+          "duration": 0.08,
+          "frame_ahead_trigger": 13.862
+        },
+        {
+          "word": "sentence",
+          "clean_word": "sentence",
+          "phonemes": "s\u02c8\u025bnt\u0259ns",
+          "start": 13.832,
+          "end": 14.282,
+          "duration": 0.45,
+          "frame_ahead_trigger": 13.942
+        },
+        {
+          "word": "end.",
+          "clean_word": "end",
+          "phonemes": "\u02c8\u025bnd",
+          "start": 14.282,
+          "end": 14.512,
+          "duration": 0.23,
+          "frame_ahead_trigger": 14.392
+        }
+      ],
+      "audio_duration": 9.3,
+      "slot_duration": 9.45
+    },
+    {
+      "beat_id": 3,
+      "text": "BERT demolished this bottleneck using Masked Language Modeling. Instead of sequential guessing. It turns pre-training into an omnidirectional fill-in-the-blank puzzle.",
+      "visual_focus": "Sentences glow with random words replaced by a highlighted [MASK] token as light beams converge from both sides simultaneously.",
+      "highlight_words": {
+        "Masked Language Modeling": "#10B981",
+        "omnidirectional fill-in-the-blank": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "BERT",
+        "action_verb": "converts",
+        "direct_object": "text into cloze puzzle",
+        "anchor_word": "omnidirectional",
+        "semantic_role": "breakthrough_shift"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "BERT ARCHITECTURE",
+        "sub": "Sentences glow with random words replaced by a highlighted [MASK]",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_1_BERT_comparisons.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_1_BERT_comparisons.png",
+          "arxiv_id": "1810.04805",
+          "title": "BERT ARCHITECTURE",
+          "sub": "Sentences glow with random words replaced by a highlighted [MASK]",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Bert Comparisons",
+          "preferred_renderer": "vector"
+        }
+      },
+      "thriller_role": "eureka_mechanism",
+      "act": 3,
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_1_BERT_comparisons.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_1_BERT_comparisons.png",
+        "arxiv_id": "1810.04805",
+        "title": "BERT ARCHITECTURE",
+        "sub": "Sentences glow with random words replaced by a highlighted [MASK]",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Bert Comparisons",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 14.83,
+      "end": 23.66,
+      "duration": 8.83,
+      "word_timings": [
+        {
+          "word": "BERT",
+          "clean_word": "bert",
+          "phonemes": "b\u02c8\u025c\u02d0t",
+          "start": 14.833,
+          "end": 15.168,
+          "duration": 0.335,
+          "frame_ahead_trigger": 15.093
+        },
+        {
+          "word": "demolished",
+          "clean_word": "demolished",
+          "phonemes": "d\u1d7bm\u02c8\u0251\u02d0l\u026a\u0283t",
+          "start": 15.168,
+          "end": 15.653,
+          "duration": 0.485,
+          "frame_ahead_trigger": 15.428
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 15.653,
+          "end": 15.868,
+          "duration": 0.215,
+          "frame_ahead_trigger": 15.913
+        },
+        {
+          "word": "bottleneck",
+          "clean_word": "bottleneck",
+          "phonemes": "b\u02c8\u0251\u02d0t\u0259ln\u02cc\u025bk",
+          "start": 15.868,
+          "end": 16.608,
+          "duration": 0.74,
+          "frame_ahead_trigger": 16.128
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 16.608,
+          "end": 17.023,
+          "duration": 0.415,
+          "frame_ahead_trigger": 16.868
+        },
+        {
+          "word": "Masked",
+          "clean_word": "masked",
+          "phonemes": "m\u02c8\u00e6skt",
+          "start": 17.023,
+          "end": 17.423,
+          "duration": 0.4,
+          "frame_ahead_trigger": 17.283
+        },
+        {
+          "word": "Language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 17.423,
+          "end": 17.823,
+          "duration": 0.4,
+          "frame_ahead_trigger": 17.683
+        },
+        {
+          "word": "Modeling.",
+          "clean_word": "modeling",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l\u026a\u014b",
+          "start": 17.823,
+          "end": 18.393,
+          "duration": 0.57,
+          "frame_ahead_trigger": 18.083
+        },
+        {
+          "word": "Instead",
+          "clean_word": "instead",
+          "phonemes": "\u026anst\u02c8\u025bd",
+          "start": 18.393,
+          "end": 18.793,
+          "duration": 0.4,
+          "frame_ahead_trigger": 18.653
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 18.793,
+          "end": 18.988,
+          "duration": 0.195,
+          "frame_ahead_trigger": 19.053
+        },
+        {
+          "word": "sequential",
+          "clean_word": "sequential",
+          "phonemes": "si\u02d0kw\u02c8\u025bn\u0283\u0259l",
+          "start": 18.988,
+          "end": 19.533,
+          "duration": 0.545,
+          "frame_ahead_trigger": 19.248
+        },
+        {
+          "word": "guessing.",
+          "clean_word": "guessing",
+          "phonemes": "\u0261\u02c8\u025bs\u026a\u014b",
+          "start": 19.533,
+          "end": 19.891,
+          "duration": 0.358,
+          "frame_ahead_trigger": 19.793
+        },
+        {
+          "word": "It",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 19.891,
+          "end": 20.007,
+          "duration": 0.116,
+          "frame_ahead_trigger": 20.151
+        },
+        {
+          "word": "turns",
+          "clean_word": "turns",
+          "phonemes": "t\u02c8\u025c\u02d0nz",
+          "start": 20.007,
+          "end": 20.338,
+          "duration": 0.331,
+          "frame_ahead_trigger": 20.267
+        },
+        {
+          "word": "pre-training",
+          "clean_word": "pretraining",
+          "phonemes": "p\u0279\u026at\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 20.338,
+          "end": 20.968,
+          "duration": 0.63,
+          "frame_ahead_trigger": 20.598
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 20.968,
+          "end": 21.318,
+          "duration": 0.35,
+          "frame_ahead_trigger": 21.228
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 21.318,
+          "end": 21.478,
+          "duration": 0.16,
+          "frame_ahead_trigger": 21.578
+        },
+        {
+          "word": "omnidirectional",
+          "clean_word": "omnidirectional",
+          "phonemes": "\u02cc\u0251\u02d0mn\u026ad\u1d7b\u0279\u02c8\u025bk\u0283\u0259n\u0259l",
+          "start": 21.478,
+          "end": 22.338,
+          "duration": 0.86,
+          "frame_ahead_trigger": 21.738
+        },
+        {
+          "word": "fill-in-the-blank",
+          "clean_word": "fillintheblank",
+          "phonemes": "f\u02c8\u026al\u026an\u03b8\u02cc\u025bbl\u00e6\u014bk",
+          "start": 22.338,
+          "end": 23.243,
+          "duration": 0.905,
+          "frame_ahead_trigger": 22.598
+        },
+        {
+          "word": "puzzle.",
+          "clean_word": "puzzle",
+          "phonemes": "p\u02c8\u028cz\u0259l",
+          "start": 23.243,
+          "end": 23.553,
+          "duration": 0.31,
+          "frame_ahead_trigger": 23.503
+        }
+      ],
+      "audio_duration": 8.83,
+      "slot_duration": 8.98
+    },
+    {
+      "beat_id": 4,
+      "text": "By masking fifteen percent of input tokens. The transformer encoder conditions on both left and right context simultaneously across all layers.",
+      "visual_focus": "Detailed multi-layer transformer stack firing bidirectional attention weights that cross freely without causal masks.",
+      "highlight_words": {
+        "fifteen percent": "#F59E0B",
+        "both left and right context": "#10B981"
+      },
+      "svo_action": {
+        "subject": "Transformer encoder",
+        "action_verb": "fuses",
+        "direct_object": "bilateral token context",
+        "anchor_word": "simultaneously",
+        "semantic_role": "mechanism_execution"
+      },
+      "visual_blueprint": {
+        "layout": "attention_prism_refraction",
+        "title": "DEEP BIDIRECTIONAL ENCODER",
+        "sub": "Unmasked cross-attention across all transformer layers",
+        "accent_color": "#F59E0B",
+        "params": {
+          "token_label": "Full Sequence",
+          "matrix_title": "Attention Map"
+        }
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "attention_prism_refraction",
+        "title": "DEEP BIDIRECTIONAL ENCODER",
+        "sub": "Unmasked cross-attention across all transformer layers",
+        "accent_color": "#F59E0B",
+        "token_label": "Full Sequence",
+        "matrix_title": "Attention Map"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 23.81,
+      "end": 32.09,
+      "duration": 8.28,
+      "word_timings": [
+        {
+          "word": "By",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 23.82,
+          "end": 24.095,
+          "duration": 0.275,
+          "frame_ahead_trigger": 24.23
+        },
+        {
+          "word": "masking",
+          "clean_word": "masking",
+          "phonemes": "m\u02c8\u00e6sk\u026a\u014b",
+          "start": 24.095,
+          "end": 24.505,
+          "duration": 0.41,
+          "frame_ahead_trigger": 24.505
+        },
+        {
+          "word": "fifteen",
+          "clean_word": "fifteen",
+          "phonemes": "f\u02c8\u026afti\u02d0n",
+          "start": 24.505,
+          "end": 24.975,
+          "duration": 0.47,
+          "frame_ahead_trigger": 24.915
+        },
+        {
+          "word": "percent",
+          "clean_word": "percent",
+          "phonemes": "p\u025as\u02c8\u025bnt",
+          "start": 24.975,
+          "end": 25.41,
+          "duration": 0.435,
+          "frame_ahead_trigger": 25.385
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 25.41,
+          "end": 25.47,
+          "duration": 0.06,
+          "frame_ahead_trigger": 25.82
+        },
+        {
+          "word": "input",
+          "clean_word": "input",
+          "phonemes": "\u02c8\u026anp\u028at",
+          "start": 25.47,
+          "end": 25.855,
+          "duration": 0.385,
+          "frame_ahead_trigger": 25.88
+        },
+        {
+          "word": "tokens.",
+          "clean_word": "tokens",
+          "phonemes": "t\u02c8o\u028ak\u0259nz",
+          "start": 25.855,
+          "end": 26.395,
+          "duration": 0.54,
+          "frame_ahead_trigger": 26.265
+        },
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 26.395,
+          "end": 26.413,
+          "duration": 0.018,
+          "frame_ahead_trigger": 26.805
+        },
+        {
+          "word": "transformer",
+          "clean_word": "transformer",
+          "phonemes": "t\u0279\u00e6nsf\u02c8\u0254\u02d0\u0279m\u025a",
+          "start": 26.413,
+          "end": 27.15,
+          "duration": 0.737,
+          "frame_ahead_trigger": 26.823
+        },
+        {
+          "word": "encoder",
+          "clean_word": "encoder",
+          "phonemes": "\u025b\u014bk\u02c8o\u028ad\u025a",
+          "start": 27.15,
+          "end": 27.54,
+          "duration": 0.39,
+          "frame_ahead_trigger": 27.56
+        },
+        {
+          "word": "conditions",
+          "clean_word": "conditions",
+          "phonemes": "k\u0259nd\u02c8\u026a\u0283\u0259nz",
+          "start": 27.54,
+          "end": 28.175,
+          "duration": 0.635,
+          "frame_ahead_trigger": 27.95
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 28.175,
+          "end": 28.385,
+          "duration": 0.21,
+          "frame_ahead_trigger": 28.585
+        },
+        {
+          "word": "both",
+          "clean_word": "both",
+          "phonemes": "b\u02c8o\u028a\u03b8",
+          "start": 28.385,
+          "end": 28.735,
+          "duration": 0.35,
+          "frame_ahead_trigger": 28.795
+        },
+        {
+          "word": "left",
+          "clean_word": "left",
+          "phonemes": "l\u02c8\u025bft",
+          "start": 28.735,
+          "end": 29.0,
+          "duration": 0.265,
+          "frame_ahead_trigger": 29.145
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 29.0,
+          "end": 29.123,
+          "duration": 0.123,
+          "frame_ahead_trigger": 29.41
+        },
+        {
+          "word": "right",
+          "clean_word": "right",
+          "phonemes": "\u0279\u02c8a\u026at",
+          "start": 29.123,
+          "end": 29.3,
+          "duration": 0.177,
+          "frame_ahead_trigger": 29.533
+        },
+        {
+          "word": "context",
+          "clean_word": "context",
+          "phonemes": "k\u02c8\u0251\u02d0nt\u025bkst",
+          "start": 29.3,
+          "end": 30.03,
+          "duration": 0.73,
+          "frame_ahead_trigger": 29.71
+        },
+        {
+          "word": "simultaneously",
+          "clean_word": "simultaneously",
+          "phonemes": "s\u02cca\u026am\u0259lt\u02c8e\u026ani\u0259sli",
+          "start": 30.03,
+          "end": 31.09,
+          "duration": 1.06,
+          "frame_ahead_trigger": 30.44
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 31.09,
+          "end": 31.355,
+          "duration": 0.265,
+          "frame_ahead_trigger": 31.5
+        },
+        {
+          "word": "all",
+          "clean_word": "all",
+          "phonemes": "\u02c8\u0254\u02d0l",
+          "start": 31.355,
+          "end": 31.58,
+          "duration": 0.225,
+          "frame_ahead_trigger": 31.765
+        },
+        {
+          "word": "layers.",
+          "clean_word": "layers",
+          "phonemes": "l\u02c8e\u026a\u025az",
+          "start": 31.58,
+          "end": 32.01,
+          "duration": 0.43,
+          "frame_ahead_trigger": 31.99
+        }
+      ],
+      "audio_duration": 8.28,
+      "slot_duration": 8.43
+    },
+    {
+      "beat_id": 5,
+      "text": "The empirical payoff was historic. BERT demolished eleven major NLP benchmarks. Leaping GLUE accuracy by an unheard-of seven point seven percent.",
+      "visual_focus": "Horizontal bar showdown displaying GLUE score skyrocketing to 80.5% with a distinct delta badge.",
+      "highlight_words": {
+        "demolished eleven major NLP benchmarks": "#38BDF8",
+        "seven point seven percent": "#10B981"
+      },
+      "svo_action": {
+        "subject": "BERT",
+        "action_verb": "elevates",
+        "direct_object": "GLUE benchmark",
+        "anchor_word": "historic",
+        "semantic_role": "metric_triumph"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN2CDEV",
+        "sub": "Horizontal bar showdown displaying GLUE score",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN2CDEV",
+          "sub": "Horizontal bar showdown displaying GLUE score",
+          "metric_name": "\\multicolumn2cDev",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "\\bertlarge (Ens.+TriviaQ",
+              "value": 86.2,
+              "display_val": "86.2",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "\\bertlarge (Ensemble)",
+              "value": 85.8,
+              "display_val": "85.8",
+              "is_hero": false,
+              "color": "#A855F7"
+            },
+            {
+              "name": "\\bertlarge (Sgl.+TriviaQ",
+              "value": 84.2,
+              "display_val": "84.2",
+              "is_hero": false,
+              "color": "#EF4444"
+            },
+            {
+              "name": "\\bertlarge (Single)",
+              "value": 84.1,
+              "display_val": "84.1",
+              "is_hero": false,
+              "color": "#F59E0B"
+            }
+          ],
+          "delta_badge": "\u26a1 +0.5% OVER \\BERTLARGE (ENSE"
+        }
+      },
+      "thriller_role": "empirical_payoff",
+      "act": 4,
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN2CDEV",
+        "sub": "Horizontal bar showdown displaying GLUE score",
+        "metric_name": "\\multicolumn2cDev",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "\\bertlarge (Ens.+TriviaQ",
+            "value": 86.2,
+            "display_val": "86.2",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "\\bertlarge (Ensemble)",
+            "value": 85.8,
+            "display_val": "85.8",
+            "is_hero": false,
+            "color": "#A855F7"
+          },
+          {
+            "name": "\\bertlarge (Sgl.+TriviaQ",
+            "value": 84.2,
+            "display_val": "84.2",
+            "is_hero": false,
+            "color": "#EF4444"
+          },
+          {
+            "name": "\\bertlarge (Single)",
+            "value": 84.1,
+            "display_val": "84.1",
+            "is_hero": false,
+            "color": "#F59E0B"
+          }
+        ],
+        "delta_badge": "\u26a1 +0.5% OVER \\BERTLARGE (ENSE"
+      },
+      "start": 32.24,
+      "end": 41.15,
+      "duration": 8.92,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 32.247,
+          "end": 32.437,
+          "duration": 0.19,
+          "frame_ahead_trigger": 32.807
+        },
+        {
+          "word": "empirical",
+          "clean_word": "empirical",
+          "phonemes": "\u025bmp\u02c8\u026a\u0279\u026ak\u0259l",
+          "start": 32.437,
+          "end": 33.032,
+          "duration": 0.595,
+          "frame_ahead_trigger": 32.997
+        },
+        {
+          "word": "payoff",
+          "clean_word": "payoff",
+          "phonemes": "p\u02c8e\u026a\u0254f",
+          "start": 33.032,
+          "end": 33.287,
+          "duration": 0.255,
+          "frame_ahead_trigger": 33.592
+        },
+        {
+          "word": "was",
+          "clean_word": "was",
+          "phonemes": "w\u028cz",
+          "start": 33.287,
+          "end": 33.492,
+          "duration": 0.205,
+          "frame_ahead_trigger": 33.847
+        },
+        {
+          "word": "historic.",
+          "clean_word": "historic",
+          "phonemes": "h\u026ast\u02c8\u0254\u02d0\u0279\u026ak",
+          "start": 33.492,
+          "end": 34.128,
+          "duration": 0.635,
+          "frame_ahead_trigger": 34.052
+        },
+        {
+          "word": "BERT",
+          "clean_word": "bert",
+          "phonemes": "b\u02c8\u025c\u02d0t",
+          "start": 34.128,
+          "end": 34.412,
+          "duration": 0.285,
+          "frame_ahead_trigger": 34.688
+        },
+        {
+          "word": "demolished",
+          "clean_word": "demolished",
+          "phonemes": "d\u1d7bm\u02c8\u0251\u02d0l\u026a\u0283t",
+          "start": 34.412,
+          "end": 34.982,
+          "duration": 0.57,
+          "frame_ahead_trigger": 34.972
+        },
+        {
+          "word": "eleven",
+          "clean_word": "eleven",
+          "phonemes": "\u1d7bl\u02c8\u025bv\u0259n",
+          "start": 34.982,
+          "end": 35.462,
+          "duration": 0.48,
+          "frame_ahead_trigger": 35.542
+        },
+        {
+          "word": "major",
+          "clean_word": "major",
+          "phonemes": "m\u02c8e\u026ad\u0292\u025a",
+          "start": 35.462,
+          "end": 35.847,
+          "duration": 0.385,
+          "frame_ahead_trigger": 36.022
+        },
+        {
+          "word": "NLP",
+          "clean_word": "nlp",
+          "phonemes": "\u02cc\u025bn\u02cc\u025blp\u02c8i\u02d0",
+          "start": 35.847,
+          "end": 36.587,
+          "duration": 0.74,
+          "frame_ahead_trigger": 36.407
+        },
+        {
+          "word": "benchmarks.",
+          "clean_word": "benchmarks",
+          "phonemes": "b\u02c8\u025bnt\u0283m\u0251\u02d0\u0279ks",
+          "start": 36.587,
+          "end": 37.221,
+          "duration": 0.634,
+          "frame_ahead_trigger": 37.147
+        },
+        {
+          "word": "Leaping",
+          "clean_word": "leaping",
+          "phonemes": "l\u02c8i\u02d0p\u026a\u014b",
+          "start": 37.221,
+          "end": 37.592,
+          "duration": 0.371,
+          "frame_ahead_trigger": 37.781
+        },
+        {
+          "word": "GLUE",
+          "clean_word": "glue",
+          "phonemes": "\u0261l\u02c8u\u02d0",
+          "start": 37.592,
+          "end": 37.997,
+          "duration": 0.405,
+          "frame_ahead_trigger": 38.152
+        },
+        {
+          "word": "accuracy",
+          "clean_word": "accuracy",
+          "phonemes": "\u02c8\u00e6kj\u028a\u0279\u0259si",
+          "start": 37.997,
+          "end": 38.412,
+          "duration": 0.415,
+          "frame_ahead_trigger": 38.557
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 38.412,
+          "end": 38.672,
+          "duration": 0.26,
+          "frame_ahead_trigger": 38.972
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 38.672,
+          "end": 38.837,
+          "duration": 0.165,
+          "frame_ahead_trigger": 39.232
+        },
+        {
+          "word": "unheard-of",
+          "clean_word": "unheardof",
+          "phonemes": "\u028cnh\u02c8\u025c\u02d0d\u0251\u02d0f",
+          "start": 38.837,
+          "end": 39.522,
+          "duration": 0.685,
+          "frame_ahead_trigger": 39.397
+        },
+        {
+          "word": "seven",
+          "clean_word": "seven",
+          "phonemes": "s\u02c8\u025bv\u0259n",
+          "start": 39.522,
+          "end": 39.787,
+          "duration": 0.265,
+          "frame_ahead_trigger": 40.082
+        },
+        {
+          "word": "point",
+          "clean_word": "point",
+          "phonemes": "p\u02c8\u0254\u026ant",
+          "start": 39.787,
+          "end": 40.252,
+          "duration": 0.465,
+          "frame_ahead_trigger": 40.347
+        },
+        {
+          "word": "seven",
+          "clean_word": "seven",
+          "phonemes": "s\u02c8\u025bv\u0259n",
+          "start": 40.252,
+          "end": 40.487,
+          "duration": 0.235,
+          "frame_ahead_trigger": 40.812
+        },
+        {
+          "word": "percent.",
+          "clean_word": "percent",
+          "phonemes": "p\u025as\u02c8\u025bnt",
+          "start": 40.487,
+          "end": 40.982,
+          "duration": 0.495,
+          "frame_ahead_trigger": 41.047
+        }
+      ],
+      "audio_duration": 8.92,
+      "slot_duration": 9.06
+    },
+    {
+      "beat_id": 6,
+      "text": "Unidirectional reading died instantly. Follow machinoAI for daily deep-dives into how frontier AI actually works under the hood.",
+      "visual_focus": "Full network topology radiating outward in clean emerald lines before smoothly looping back to the opening scene.",
+      "highlight_words": {
+        "died instantly": "#EF4444",
+        "machinoAI": "#10B981"
+      },
+      "svo_action": {
+        "subject": "machinoAI",
+        "action_verb": "demystifies",
+        "direct_object": "frontier architectures",
+        "anchor_word": "under the hood",
+        "semantic_role": "outro_loop"
+      },
+      "visual_blueprint": {
+        "layout": "tree_hierarchy",
+        "title": "THE BIDIRECTIONAL ERA",
+        "sub": "Follow @machinoai-in for daily visual AI architecture deep-dives",
+        "accent_color": "#34D399",
+        "params": {
+          "root_label": "Neural Architectures",
+          "optimal_label": "Deep Bidirectional",
+          "pruned_label": "Causal Models"
+        }
+      },
+      "thriller_role": "open_loop_outro",
+      "act": 4,
+      "start": 41.3,
+      "end": 48.86,
+      "duration": 7.55,
+      "word_timings": [
+        {
+          "word": "Unidirectional",
+          "clean_word": "unidirectional",
+          "phonemes": "j\u02ccu\u02d0n\u026ad\u1d7b\u0279\u02c8\u025bk\u0283\u0259n\u0259l",
+          "start": 41.32,
+          "end": 42.255,
+          "duration": 0.935,
+          "frame_ahead_trigger": 42.03
+        },
+        {
+          "word": "reading",
+          "clean_word": "reading",
+          "phonemes": "\u0279\u02c8i\u02d0d\u026a\u014b",
+          "start": 42.255,
+          "end": 42.675,
+          "duration": 0.42,
+          "frame_ahead_trigger": 42.965
+        },
+        {
+          "word": "died",
+          "clean_word": "died",
+          "phonemes": "d\u02c8a\u026ad",
+          "start": 42.675,
+          "end": 42.935,
+          "duration": 0.26,
+          "frame_ahead_trigger": 43.385
+        },
+        {
+          "word": "instantly.",
+          "clean_word": "instantly",
+          "phonemes": "\u02c8\u026anst\u0259ntli",
+          "start": 42.935,
+          "end": 43.523,
+          "duration": 0.588,
+          "frame_ahead_trigger": 43.645
+        },
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 43.523,
+          "end": 43.925,
+          "duration": 0.402,
+          "frame_ahead_trigger": 44.233
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 43.925,
+          "end": 44.822,
+          "duration": 0.897,
+          "frame_ahead_trigger": 44.635
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 44.822,
+          "end": 45.005,
+          "duration": 0.183,
+          "frame_ahead_trigger": 45.532
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 45.005,
+          "end": 45.35,
+          "duration": 0.345,
+          "frame_ahead_trigger": 45.715
+        },
+        {
+          "word": "deep-dives",
+          "clean_word": "deepdives",
+          "phonemes": "d\u02c8i\u02d0pd\u026avz",
+          "start": 45.35,
+          "end": 45.895,
+          "duration": 0.546,
+          "frame_ahead_trigger": 46.06
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 45.895,
+          "end": 46.215,
+          "duration": 0.319,
+          "frame_ahead_trigger": 46.605
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 46.215,
+          "end": 46.32,
+          "duration": 0.105,
+          "frame_ahead_trigger": 46.925
+        },
+        {
+          "word": "frontier",
+          "clean_word": "frontier",
+          "phonemes": "f\u0279\u028cnt\u02c8\u026a\u0279",
+          "start": 46.32,
+          "end": 46.84,
+          "duration": 0.52,
+          "frame_ahead_trigger": 47.03
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 46.84,
+          "end": 47.175,
+          "duration": 0.335,
+          "frame_ahead_trigger": 47.55
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 47.175,
+          "end": 47.735,
+          "duration": 0.56,
+          "frame_ahead_trigger": 47.885
+        },
+        {
+          "word": "works",
+          "clean_word": "works",
+          "phonemes": "w\u02c8\u025c\u02d0ks",
+          "start": 47.735,
+          "end": 48.025,
+          "duration": 0.29,
+          "frame_ahead_trigger": 48.445
+        },
+        {
+          "word": "under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 48.025,
+          "end": 48.44,
+          "duration": 0.415,
+          "frame_ahead_trigger": 48.735
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 48.44,
+          "end": 48.545,
+          "duration": 0.105,
+          "frame_ahead_trigger": 49.15
+        },
+        {
+          "word": "hood.",
+          "clean_word": "hood",
+          "phonemes": "h\u02c8\u028ad",
+          "start": 48.545,
+          "end": 48.72,
+          "duration": 0.175,
+          "frame_ahead_trigger": 49.255
+        }
+      ],
+      "audio_duration": 7.55,
+      "slot_duration": 7.56
+    }
+  ],
+  "math_formulas": [
+    {
+      "beat_id": 1,
+      "latex": "$P(w_i) = P(w_i | w_1, \\dots, w_{i-1})$",
+      "filename": "bert_bidirectional_transformers_beat1_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "w_i",
+          "label": "Token prediction"
+        }
+      ],
+      "svg_filename": "bert_bidirectional_transformers_beat1_formula.svg"
+    },
+    {
+      "beat_id": 2,
+      "latex": "$\\mathcal{O}(N^2) \\text{ where } N \\to \\infty$",
+      "filename": "bert_bidirectional_transformers_beat2_formula.svg",
+      "fontsize": 24,
+      "color": "#EF4444",
+      "term_annotations": [
+        {
+          "term": "N",
+          "label": "Sequence length"
+        }
+      ],
+      "svg_filename": "bert_bidirectional_transformers_beat2_formula.svg"
+    },
+    {
+      "beat_id": 3,
+      "latex": "$\\tilde{x} = \\text{Replace}(x, \\mathcal{M}, \\text{[MASK]})",
+      "filename": "bert_bidirectional_transformers_beat3_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "\\mathcal{M}",
+          "label": "15% Mask indices"
+        }
+      ],
+      "svg_filename": "bert_bidirectional_transformers_beat3_formula.svg"
+    },
+    {
+      "beat_id": 4,
+      "latex": "$\\mathcal{L} = -\\sum \\log P(x_i | \\tilde{x})",
+      "filename": "bert_bidirectional_transformers_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "\\mathcal{L}",
+          "label": "Log-likelihood loss"
+        }
+      ],
+      "svg_filename": "bert_bidirectional_transformers_beat4_formula.svg"
+    },
+    {
+      "beat_id": 5,
+      "latex": "$\\text{GLUE} = 80.5\\%",
+      "filename": "bert_bidirectional_transformers_beat5_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "80.5",
+          "label": "Performance metric"
+        }
+      ],
+      "svg_filename": "bert_bidirectional_transformers_beat5_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "attention_flow",
+    "visual_entities": {
+      "clusters": [
+        {
+          "name": "MASKING",
+          "color": "#34D399",
+          "items": [
+            "[MASK]",
+            "Cloze",
+            "Random"
+          ]
+        }
+      ],
+      "incoming_token": {
+        "label": "Token: [MASK]",
+        "target_cluster": "MASKING",
+        "token": "[MASK]"
+      },
+      "bottleneck_tokens": [
+        {
+          "word": "Future context",
+          "color": "#EF4444"
+        }
+      ]
+    },
+    "model_a": "BERT",
+    "model_a_specs": [
+      "Bidirectional Encoder",
+      "15% Masked objective",
+      "Transformer based"
+    ],
+    "model_b_specs": [],
+    "divide_title": "BERT VS CAUSAL",
+    "model_a_stat": 80.5,
+    "model_a_stat_label": "GLUE SCORE",
+    "efficiency_badge": "\u26a1 80.5% GLUE",
+    "benchmarks": [
+      {
+        "name": "GLUE",
+        "score_a": "80.5%",
+        "score_b": null
+      }
+    ],
+    "scale_metric": "80.5",
+    "scale_label": "GLUE SCORE",
+    "bottleneck_title": "DIRECTIONAL BOTTLENECK",
+    "bottleneck_desc": "Uni-directional limitation",
+    "solution_title": "MASKED LANGUAGE MODELING",
+    "solution_components": "Cloze Task Objective",
+    "mechanism_title": "BIDIRECTIONAL CONDITIONING",
+    "payoff_stat": 80.5,
+    "payoff_label": "GLUE SCORE",
+    "payoff_sub": "Empirical performance boost",
+    "payoff_hero_stat": 80.5,
+    "payoff_hero_label": "BERT",
+    "payoff_delta_badge": "\u26a1 +7.7% Improvement",
+    "challenger": "BERT"
+  },
+  "benchmark_comparison": {
+    "title": "BENCHMARK SHOWDOWN: GLUE SCORE",
+    "metric_name": "GLUE",
+    "unit": "%",
+    "contestants": [
+      {
+        "name": "BERT",
+        "value": 80.5,
+        "display_val": "80.5%",
+        "is_hero": true,
+        "color": "#10B981"
+      }
+    ],
+    "delta_badge": "\u26a1 +7.7%",
+    "radar_axes": [
+      "GLUE",
+      "MultiNLI",
+      "SQuAD"
+    ]
+  },
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 1549
+  },
+  "arxiv_id": "1810.04805",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "BERT_comparisons",
+      "caption": "Bert Comparisons",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/source/BERT_comparisons.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_1_BERT_comparisons.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_1_BERT_comparisons.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "Input_Emebeddings",
+      "caption": "Input Emebeddings",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/source/Input_Emebeddings.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_2_Input_Emebeddings.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_2_Input_Emebeddings.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "BERT_fine_tune",
+      "caption": "Bert Fine Tune",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/source/BERT_fine_tune.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_3_BERT_fine_tune.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_3_BERT_fine_tune.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "BERT_Overall",
+      "caption": "Bert Overall",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/source/BERT_Overall.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_4_BERT_Overall.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_4_BERT_Overall.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    }
+  ],
+  "feynman_certification": {
+    "converged_turn": 3,
+    "final_comprehension_score": 9.0,
+    "final_retention_hook_score": 9.0,
+    "ai_slop_eliminated": true,
+    "listener_verdict": "Approved! Clear real-world developer terms and intuitive physical analogy."
+  },
+  "hook_gating": {
+    "selected_hook": "Early language models read sentences with horse blinders on. Permanently blind to future words.",
+    "verdict": 34,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 40,
+      "ADDRESS": 26,
+      "STAKES": 22,
+      "CURIOSITY": 24,
+      "BREVITY": 100
+    },
+    "weakest_property": "STAKES",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "script_driven_visuals": true,
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 11.3 (target: Grade 9.0)."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "w0WT7dV3kZ8",
+    "shorts_url": "https://youtube.com/shorts/w0WT7dV3kZ8",
+    "studio_url": "https://studio.youtube.com/video/w0WT7dV3kZ8/edit",
+    "title": "BERT Explained #Shorts",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/bert_bidirectional_transformers_poster.png",
+    "custom_thumbnail_set": true
+  }
+}

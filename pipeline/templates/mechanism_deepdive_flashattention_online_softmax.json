@@ -1,453 +1,433 @@
 {
   "id": "flashattention_online_softmax",
-  "title": "FlashAttention: The Online Softmax Breakthrough",
+  "title": "The Online Softmax Breakthrough",
   "category": "mechanism_deepdive",
-  "domain_taxonomy": "neural_attention",
+  "domain_taxonomy": "general_cs",
   "hook_tag": "MECHANISM DEEPDIVE",
   "beats": [
     {
       "beat_id": 1,
-      "text": "Storing the N-by-N attention matrix for long sequences is a quadratic memory nightmare that kills performance.",
-      "visual_focus": "A glowing grid of N-by-N attention weights rapidly filling up VRAM until it hits a bright red wall.",
+      "text": "Your top-tier GPU isn't slow at math. It is just choking on memory traffic.",
+      "visual_focus": "Chalkboard showing a smoking high-end GPU chip waiting idly while a red traffic queue backs up.",
       "highlight_words": {
-        "N-by-N attention matrix": "#EF4444",
-        "quadratic": "#EF4444"
+        "choking on memory": "#EF4444"
       },
       "svo_action": {
-        "subject": "Attention Matrix",
-        "action_verb": "collides",
-        "direct_object": "VRAM Memory Wall",
-        "anchor_word": "kills",
-        "semantic_role": "causal_elimination"
+        "subject": "GPU cores",
+        "action_verb": "idle",
+        "direct_object": "memory bus",
+        "anchor_word": "choking",
+        "semantic_role": "state_transition"
       },
       "visual_blueprint": {
-        "layout": "grid_memory",
-        "title": "QUADRATIC MEMORY BOTTLENECK",
-        "sub": "VRAM overflow on O(N^2) attention calculation",
+        "layout": "attention_prism_refraction",
+        "title": "THE MEMORY WALL",
+        "sub": "Compute engines stall while waiting on data",
         "accent_color": "#EF4444",
         "params": {
-          "grid_title": "N x N Attention Map",
-          "active_cell_label": "HBM Access Violation",
-          "efficiency_label": "High Bandwidth Memory"
+          "token_label": "N-Length Sequence",
+          "matrix_title": "Softmax Attention Grid"
         }
       },
       "thriller_role": "pattern_interrupt_hook",
       "act": 1,
-      "hook_score": 55,
+      "hook_score": 56,
       "hook_band": "WORKABLE",
       "hook_formula": "Unclassified",
       "motif_type": "visual_composition",
       "motif_params": {
-        "layout": "grid_memory",
-        "title": "QUADRATIC MEMORY BOTTLENECK",
-        "sub": "VRAM overflow on O(N^2) attention calculation",
+        "layout": "attention_prism_refraction",
+        "title": "THE MEMORY WALL",
+        "sub": "Compute engines stall while waiting on data",
         "accent_color": "#EF4444",
-        "grid_title": "N x N Attention Map",
-        "active_cell_label": "HBM Access Violation",
-        "efficiency_label": "High Bandwidth Memory"
+        "token_label": "N-Length Sequence",
+        "matrix_title": "Softmax Attention Grid"
       },
       "kinetic_action": "blueprint_transform",
       "start": 0.0,
-      "end": 6.38,
-      "duration": 6.38,
+      "end": 4.27,
+      "duration": 4.27,
       "word_timings": [
         {
-          "word": "Storing",
-          "clean_word": "storing",
-          "phonemes": "st\u02c8\u0254\u02d0\u0279\u026a\u014b",
-          "start": 0.075,
-          "end": 0.505,
-          "duration": 0.43,
-          "frame_ahead_trigger": 0.035
+          "word": "Your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 0.01,
+          "end": 0.115,
+          "duration": 0.105,
+          "frame_ahead_trigger": 0.0
         },
         {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 0.505,
-          "end": 0.71,
-          "duration": 0.205,
-          "frame_ahead_trigger": 0.465
+          "word": "top-tier",
+          "clean_word": "toptier",
+          "phonemes": "t\u02c8\u0251\u02d0pti\u025a",
+          "start": 0.115,
+          "end": 0.64,
+          "duration": 0.525,
+          "frame_ahead_trigger": 0.075
         },
         {
-          "word": "N-by-N",
-          "clean_word": "nbyn",
-          "phonemes": "\u02cc\u025bnb\u02cci\u02d0w\u02c8a\u026a \u02c8\u025bn",
-          "start": 0.71,
-          "end": 1.46,
-          "duration": 0.75,
-          "frame_ahead_trigger": 0.67
+          "word": "GPU",
+          "clean_word": "gpu",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
+          "start": 0.64,
+          "end": 1.365,
+          "duration": 0.725,
+          "frame_ahead_trigger": 0.6
         },
         {
-          "word": "attention",
-          "clean_word": "attention",
-          "phonemes": "\u0250t\u02c8\u025bn\u0283\u0259n",
-          "start": 1.46,
-          "end": 1.96,
-          "duration": 0.5,
-          "frame_ahead_trigger": 1.42
+          "word": "isn't",
+          "clean_word": "isnt",
+          "phonemes": "\u02c8\u026asnt",
+          "start": 1.365,
+          "end": 1.65,
+          "duration": 0.285,
+          "frame_ahead_trigger": 1.325
         },
         {
-          "word": "matrix",
-          "clean_word": "matrix",
-          "phonemes": "m\u02c8e\u026at\u0279\u026aks",
-          "start": 1.96,
-          "end": 2.395,
-          "duration": 0.435,
-          "frame_ahead_trigger": 1.92
+          "word": "slow",
+          "clean_word": "slow",
+          "phonemes": "sl\u02c8o\u028a",
+          "start": 1.65,
+          "end": 1.76,
+          "duration": 0.11,
+          "frame_ahead_trigger": 1.61
         },
         {
-          "word": "for",
-          "clean_word": "for",
-          "phonemes": "f\u0254\u02d0\u0279",
-          "start": 2.395,
-          "end": 2.65,
-          "duration": 0.255,
-          "frame_ahead_trigger": 2.355
+          "word": "at",
+          "clean_word": "at",
+          "phonemes": "\u00e6t",
+          "start": 1.76,
+          "end": 1.973,
+          "duration": 0.213,
+          "frame_ahead_trigger": 1.72
         },
         {
-          "word": "long",
-          "clean_word": "long",
-          "phonemes": "l\u02c8\u0254\u014b",
-          "start": 2.65,
-          "end": 2.88,
-          "duration": 0.23,
-          "frame_ahead_trigger": 2.61
+          "word": "math.",
+          "clean_word": "math",
+          "phonemes": "m\u02c8\u00e6\u03b8",
+          "start": 1.973,
+          "end": 2.191,
+          "duration": 0.218,
+          "frame_ahead_trigger": 1.933
         },
         {
-          "word": "sequences",
-          "clean_word": "sequences",
-          "phonemes": "s\u02c8i\u02d0kw\u0259ns\u1d7bz",
-          "start": 2.88,
-          "end": 3.45,
-          "duration": 0.57,
-          "frame_ahead_trigger": 2.84
+          "word": "It",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 2.191,
+          "end": 2.3,
+          "duration": 0.109,
+          "frame_ahead_trigger": 2.151
         },
         {
           "word": "is",
           "clean_word": "is",
           "phonemes": "\u026az",
-          "start": 3.45,
-          "end": 3.545,
-          "duration": 0.095,
-          "frame_ahead_trigger": 3.41
+          "start": 2.3,
+          "end": 2.43,
+          "duration": 0.13,
+          "frame_ahead_trigger": 2.26
         },
         {
-          "word": "a",
-          "clean_word": "a",
-          "phonemes": "\u02c8e\u026a",
-          "start": 3.545,
-          "end": 3.795,
-          "duration": 0.25,
-          "frame_ahead_trigger": 3.505
+          "word": "just",
+          "clean_word": "just",
+          "phonemes": "d\u0292\u02c8\u028cst",
+          "start": 2.43,
+          "end": 2.805,
+          "duration": 0.375,
+          "frame_ahead_trigger": 2.39
         },
         {
-          "word": "quadratic",
-          "clean_word": "quadratic",
-          "phonemes": "kw\u0251\u02d0d\u0279\u02c8\u00e6\u027e\u026ak",
-          "start": 3.795,
-          "end": 4.395,
-          "duration": 0.6,
-          "frame_ahead_trigger": 3.755
+          "word": "choking",
+          "clean_word": "choking",
+          "phonemes": "t\u0283\u02c8o\u028ak\u026a\u014b",
+          "start": 2.805,
+          "end": 3.18,
+          "duration": 0.375,
+          "frame_ahead_trigger": 2.765
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 3.18,
+          "end": 3.325,
+          "duration": 0.145,
+          "frame_ahead_trigger": 3.14
         },
         {
           "word": "memory",
           "clean_word": "memory",
           "phonemes": "m\u02c8\u025bm\u025a\u0279i",
-          "start": 4.395,
-          "end": 4.835,
-          "duration": 0.44,
-          "frame_ahead_trigger": 4.355
+          "start": 3.325,
+          "end": 3.735,
+          "duration": 0.41,
+          "frame_ahead_trigger": 3.285
         },
         {
-          "word": "nightmare",
-          "clean_word": "nightmare",
-          "phonemes": "n\u02c8a\u026atm\u025b\u0279",
-          "start": 4.835,
-          "end": 5.155,
-          "duration": 0.32,
-          "frame_ahead_trigger": 4.795
-        },
-        {
-          "word": "that",
-          "clean_word": "that",
-          "phonemes": "\u00f0\u02c8\u00e6t",
-          "start": 5.155,
-          "end": 5.415,
-          "duration": 0.26,
-          "frame_ahead_trigger": 5.115
-        },
-        {
-          "word": "kills",
-          "clean_word": "kills",
-          "phonemes": "k\u02c8\u026alz",
-          "start": 5.415,
-          "end": 5.71,
-          "duration": 0.295,
-          "frame_ahead_trigger": 5.375
-        },
-        {
-          "word": "performance.",
-          "clean_word": "performance",
-          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279m\u0259ns",
-          "start": 5.71,
-          "end": 6.305,
-          "duration": 0.595,
-          "frame_ahead_trigger": 5.67
+          "word": "traffic.",
+          "clean_word": "traffic",
+          "phonemes": "t\u0279\u02c8\u00e6f\u026ak",
+          "start": 3.735,
+          "end": 4.1,
+          "duration": 0.365,
+          "frame_ahead_trigger": 3.695
         }
       ],
-      "audio_duration": 6.38,
-      "slot_duration": 6.53
+      "audio_duration": 4.27,
+      "slot_duration": 4.42
     },
     {
       "beat_id": 2,
-      "text": "Standard implementations materialize this massive matrix in HBM, forcing the GPU to idle while waiting on slow bus transfers.",
-      "visual_focus": "A GPU core sitting greyed out with a clock icon while HBM bus lines flash red, symbolizing bottlenecked data movement.",
+      "text": "Standard attention writes a massive matrix to slow memory for every single layer. The compute cores sit completely idle waiting.",
+      "visual_focus": "Huge N-by-N attention matrix overflowing from small SRAM down into slow, congested HBM storage.",
       "highlight_words": {
-        "materialize": "#EF4444",
-        "GPU to idle": "#EF4444"
+        "massive matrix": "#EF4444",
+        "slow memory": "#F59E0B"
       },
       "svo_action": {
-        "subject": "HBM Bus",
-        "action_verb": "throttles",
-        "direct_object": "GPU Compute Units",
-        "anchor_word": "idle",
-        "semantic_role": "state_transition"
+        "subject": "Standard attention",
+        "action_verb": "materializes",
+        "direct_object": "quadratic attention matrix",
+        "anchor_word": "writes",
+        "semantic_role": "bottleneck_manifestation"
       },
       "visual_blueprint": {
-        "layout": "pipeline_stages",
-        "title": "IO-AWARENESS BOTTLENECK",
-        "sub": "GPU cycles wasted on HBM read-write operations",
+        "layout": "grid_memory",
+        "title": "QUADRATIC HBM TRAFFIC",
+        "sub": "Writing intermediate N x N matrices chokes bandwidth",
         "accent_color": "#EF4444",
         "params": {
-          "stage_1_label": "HBM Load",
-          "stage_1_sub": "Read/Write Latency",
-          "stage_2_label": "SRAM Cache",
-          "stage_2_sub": "Compute Stall",
-          "stage_3_label": "Kernel Store",
-          "stage_3_sub": "IO-Wait"
+          "dimensions": "N x N",
+          "transfer_state": "congested"
         }
       },
       "thriller_role": "villain_bottleneck",
       "act": 2,
       "motif_type": "visual_composition",
       "motif_params": {
-        "layout": "pipeline_stages",
-        "title": "IO-AWARENESS BOTTLENECK",
-        "sub": "GPU cycles wasted on HBM read-write operations",
+        "layout": "grid_memory",
+        "title": "QUADRATIC HBM TRAFFIC",
+        "sub": "Writing intermediate N x N matrices chokes bandwidth",
         "accent_color": "#EF4444",
-        "stage_1_label": "HBM Load",
-        "stage_1_sub": "Read/Write Latency",
-        "stage_2_label": "SRAM Cache",
-        "stage_2_sub": "Compute Stall",
-        "stage_3_label": "Kernel Store",
-        "stage_3_sub": "IO-Wait"
+        "dimensions": "N x N",
+        "transfer_state": "congested"
       },
       "kinetic_action": "blueprint_transform",
-      "start": 6.53,
-      "end": 14.4,
-      "duration": 7.87,
+      "start": 4.42,
+      "end": 11.41,
+      "duration": 7.0,
       "word_timings": [
         {
           "word": "Standard",
           "clean_word": "standard",
           "phonemes": "st\u02c8\u00e6nd\u025ad",
-          "start": 6.609,
-          "end": 7.029,
-          "duration": 0.42,
-          "frame_ahead_trigger": 6.719
+          "start": 4.492,
+          "end": 4.857,
+          "duration": 0.365,
+          "frame_ahead_trigger": 4.602
         },
         {
-          "word": "implementations",
-          "clean_word": "implementations",
-          "phonemes": "\u02cc\u026ampl\u026am\u0259nt\u02c8e\u026a\u0283\u0259nz",
-          "start": 7.029,
-          "end": 8.089,
-          "duration": 1.06,
-          "frame_ahead_trigger": 7.139
+          "word": "attention",
+          "clean_word": "attention",
+          "phonemes": "\u0250t\u02c8\u025bn\u0283\u0259n",
+          "start": 4.857,
+          "end": 5.412,
+          "duration": 0.555,
+          "frame_ahead_trigger": 4.967
         },
         {
-          "word": "materialize",
-          "clean_word": "materialize",
-          "phonemes": "m\u0259t\u02c8\u026a\u0279i\u0259l\u02cca\u026az",
-          "start": 8.089,
-          "end": 8.679,
-          "duration": 0.59,
-          "frame_ahead_trigger": 8.199
+          "word": "writes",
+          "clean_word": "writes",
+          "phonemes": "\u0279\u02c8a\u026ats",
+          "start": 5.412,
+          "end": 5.692,
+          "duration": 0.28,
+          "frame_ahead_trigger": 5.522
         },
         {
-          "word": "this",
-          "clean_word": "this",
-          "phonemes": "\u00f0\u02c8\u026as",
-          "start": 8.679,
-          "end": 8.909,
-          "duration": 0.23,
-          "frame_ahead_trigger": 8.789
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 5.692,
+          "end": 5.907,
+          "duration": 0.215,
+          "frame_ahead_trigger": 5.802
         },
         {
           "word": "massive",
           "clean_word": "massive",
           "phonemes": "m\u02c8\u00e6s\u026av",
-          "start": 8.909,
-          "end": 9.274,
-          "duration": 0.365,
-          "frame_ahead_trigger": 9.019
+          "start": 5.907,
+          "end": 6.282,
+          "duration": 0.375,
+          "frame_ahead_trigger": 6.017
         },
         {
           "word": "matrix",
           "clean_word": "matrix",
           "phonemes": "m\u02c8e\u026at\u0279\u026aks",
-          "start": 9.274,
-          "end": 9.849,
-          "duration": 0.575,
-          "frame_ahead_trigger": 9.384
-        },
-        {
-          "word": "in",
-          "clean_word": "in",
-          "phonemes": "\u02c8\u026an",
-          "start": 9.849,
-          "end": 9.974,
-          "duration": 0.125,
-          "frame_ahead_trigger": 9.959
-        },
-        {
-          "word": "HBM,",
-          "clean_word": "hbm",
-          "phonemes": "\u02cce\u026at\u0283b\u02cci\u02d0\u02c8\u025bm",
-          "start": 9.974,
-          "end": 10.634,
-          "duration": 0.66,
-          "frame_ahead_trigger": 10.084
-        },
-        {
-          "word": "forcing",
-          "clean_word": "forcing",
-          "phonemes": "f\u02c8\u0254\u02d0\u0279s\u026a\u014b",
-          "start": 10.634,
-          "end": 11.124,
-          "duration": 0.49,
-          "frame_ahead_trigger": 10.744
-        },
-        {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 11.124,
-          "end": 11.184,
-          "duration": 0.06,
-          "frame_ahead_trigger": 11.234
-        },
-        {
-          "word": "GPU",
-          "clean_word": "gpu",
-          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
-          "start": 11.184,
-          "end": 11.949,
-          "duration": 0.765,
-          "frame_ahead_trigger": 11.294
+          "start": 6.282,
+          "end": 6.747,
+          "duration": 0.465,
+          "frame_ahead_trigger": 6.392
         },
         {
           "word": "to",
           "clean_word": "to",
           "phonemes": "tu\u02d0",
-          "start": 11.949,
-          "end": 12.154,
-          "duration": 0.205,
-          "frame_ahead_trigger": 12.059
-        },
-        {
-          "word": "idle",
-          "clean_word": "idle",
-          "phonemes": "\u02c8a\u026ad\u0259l",
-          "start": 12.154,
-          "end": 12.374,
-          "duration": 0.22,
-          "frame_ahead_trigger": 12.264
-        },
-        {
-          "word": "while",
-          "clean_word": "while",
-          "phonemes": "w\u02c8a\u026al",
-          "start": 12.374,
-          "end": 12.769,
-          "duration": 0.395,
-          "frame_ahead_trigger": 12.484
-        },
-        {
-          "word": "waiting",
-          "clean_word": "waiting",
-          "phonemes": "w\u02c8e\u026a\u027e\u026a\u014b",
-          "start": 12.769,
-          "end": 13.069,
-          "duration": 0.3,
-          "frame_ahead_trigger": 12.879
-        },
-        {
-          "word": "on",
-          "clean_word": "on",
-          "phonemes": "\u02c8\u0254n",
-          "start": 13.069,
-          "end": 13.184,
-          "duration": 0.115,
-          "frame_ahead_trigger": 13.179
+          "start": 6.747,
+          "end": 6.942,
+          "duration": 0.195,
+          "frame_ahead_trigger": 6.857
         },
         {
           "word": "slow",
           "clean_word": "slow",
           "phonemes": "sl\u02c8o\u028a",
-          "start": 13.184,
-          "end": 13.554,
-          "duration": 0.37,
-          "frame_ahead_trigger": 13.294
+          "start": 6.942,
+          "end": 7.179,
+          "duration": 0.238,
+          "frame_ahead_trigger": 7.052
         },
         {
-          "word": "bus",
-          "clean_word": "bus",
-          "phonemes": "b\u02c8\u028cs",
-          "start": 13.554,
-          "end": 13.649,
-          "duration": 0.095,
-          "frame_ahead_trigger": 13.664
+          "word": "memory",
+          "clean_word": "memory",
+          "phonemes": "m\u02c8\u025bm\u025a\u0279i",
+          "start": 7.179,
+          "end": 7.527,
+          "duration": 0.347,
+          "frame_ahead_trigger": 7.289
         },
         {
-          "word": "transfers.",
-          "clean_word": "transfers",
-          "phonemes": "t\u0279\u02c8\u00e6nsf\u025c\u02d0z",
-          "start": 13.649,
-          "end": 14.324,
-          "duration": 0.675,
-          "frame_ahead_trigger": 13.759
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 7.527,
+          "end": 7.807,
+          "duration": 0.28,
+          "frame_ahead_trigger": 7.637
+        },
+        {
+          "word": "every",
+          "clean_word": "every",
+          "phonemes": "\u02c8\u025bv\u0279i",
+          "start": 7.807,
+          "end": 8.022,
+          "duration": 0.215,
+          "frame_ahead_trigger": 7.917
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 8.022,
+          "end": 8.467,
+          "duration": 0.445,
+          "frame_ahead_trigger": 8.132
+        },
+        {
+          "word": "layer.",
+          "clean_word": "layer",
+          "phonemes": "l\u02c8e\u026a\u025a",
+          "start": 8.467,
+          "end": 8.747,
+          "duration": 0.28,
+          "frame_ahead_trigger": 8.577
+        },
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 8.747,
+          "end": 8.922,
+          "duration": 0.175,
+          "frame_ahead_trigger": 8.857
+        },
+        {
+          "word": "compute",
+          "clean_word": "compute",
+          "phonemes": "k\u0259mpj\u02c8u\u02d0t",
+          "start": 8.922,
+          "end": 9.347,
+          "duration": 0.425,
+          "frame_ahead_trigger": 9.032
+        },
+        {
+          "word": "cores",
+          "clean_word": "cores",
+          "phonemes": "k\u02c8\u0254\u02d0\u0279z",
+          "start": 9.347,
+          "end": 9.682,
+          "duration": 0.335,
+          "frame_ahead_trigger": 9.457
+        },
+        {
+          "word": "sit",
+          "clean_word": "sit",
+          "phonemes": "s\u02c8\u026at",
+          "start": 9.682,
+          "end": 9.967,
+          "duration": 0.285,
+          "frame_ahead_trigger": 9.792
+        },
+        {
+          "word": "completely",
+          "clean_word": "completely",
+          "phonemes": "k\u0259mpl\u02c8i\u02d0tli",
+          "start": 9.967,
+          "end": 10.557,
+          "duration": 0.59,
+          "frame_ahead_trigger": 10.077
+        },
+        {
+          "word": "idle",
+          "clean_word": "idle",
+          "phonemes": "\u02c8a\u026ad\u0259l",
+          "start": 10.557,
+          "end": 10.922,
+          "duration": 0.365,
+          "frame_ahead_trigger": 10.667
+        },
+        {
+          "word": "waiting.",
+          "clean_word": "waiting",
+          "phonemes": "w\u02c8e\u026a\u027e\u026a\u014b",
+          "start": 10.922,
+          "end": 11.267,
+          "duration": 0.345,
+          "frame_ahead_trigger": 11.032
         }
       ],
-      "audio_duration": 7.87,
-      "slot_duration": 8.02
+      "audio_duration": 7.0,
+      "slot_duration": 7.14
     },
     {
       "beat_id": 3,
-      "text": "FlashAttention pivots by tiling the operation, loading small blocks of KV into on-chip SRAM to avoid full matrix writes.",
-      "visual_focus": "Large matrix being sliced into small, active blocks that slide into a fast, vibrant SRAM green zone.",
+      "text": "FlashAttention fixes this with IO-aware tiling. It slices queries and keys into micro-blocks that fit inside blazing-fast on-chip SRAM.",
+      "visual_focus": "The giant attention matrix splits neatly into glowing compact tiles, loading directly into fast on-chip cache.",
       "highlight_words": {
-        "tiling": "#34D399",
-        "on-chip SRAM": "#34D399"
+        "IO-aware tiling": "#10B981",
+        "on-chip SRAM": "#38BDF8"
       },
       "svo_action": {
-        "subject": "FlashAttention Kernel",
+        "subject": "FlashAttention",
         "action_verb": "tiles",
-        "direct_object": "Attention Block",
-        "anchor_word": "tiling",
-        "semantic_role": "agent_action"
+        "direct_object": "sequence tokens",
+        "anchor_word": "micro-blocks",
+        "semantic_role": "architectural_pivot"
       },
       "visual_blueprint": {
         "layout": "paper_figure",
-        "title": "FLASHATTENTION ARCHITECTURE",
-        "sub": "Large matrix being sliced into small, active blocks that slide in",
+        "title": "THE ONLINE SOFTMAX ARCHITECTURE",
+        "sub": "The giant attention matrix splits neatly into glowing compact til",
         "params": {
           "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_1_attention_benchmarks.svg",
           "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_1_attention_benchmarks.png",
           "arxiv_id": "2205.14135",
-          "title": "FLASHATTENTION ARCHITECTURE",
-          "sub": "Large matrix being sliced into small, active blocks that slide in",
+          "title": "THE ONLINE SOFTMAX ARCHITECTURE",
+          "sub": "The giant attention matrix splits neatly into glowing compact til",
           "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
           "caption": "Attention Benchmarks",
           "preferred_renderer": "vector"
@@ -460,468 +440,454 @@
         "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_1_attention_benchmarks.svg",
         "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_1_attention_benchmarks.png",
         "arxiv_id": "2205.14135",
-        "title": "FLASHATTENTION ARCHITECTURE",
-        "sub": "Large matrix being sliced into small, active blocks that slide in",
+        "title": "THE ONLINE SOFTMAX ARCHITECTURE",
+        "sub": "The giant attention matrix splits neatly into glowing compact til",
         "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
         "caption": "Attention Benchmarks",
         "preferred_renderer": "vector"
       },
       "kinetic_action": "figure_scan",
-      "start": 14.55,
-      "end": 21.93,
-      "duration": 7.38,
+      "start": 11.56,
+      "end": 19.63,
+      "duration": 8.06,
       "word_timings": [
         {
           "word": "FlashAttention",
           "clean_word": "flashattention",
           "phonemes": "fl\u02c8\u00e6\u0283 \u0250t\u02c8\u025bn\u0283\u0259n",
-          "start": 14.576,
-          "end": 15.471,
-          "duration": 0.895,
-          "frame_ahead_trigger": 14.836
+          "start": 11.584,
+          "end": 12.414,
+          "duration": 0.83,
+          "frame_ahead_trigger": 11.844
         },
         {
-          "word": "pivots",
-          "clean_word": "pivots",
-          "phonemes": "p\u02c8\u026av\u0259ts",
-          "start": 15.471,
-          "end": 15.886,
+          "word": "fixes",
+          "clean_word": "fixes",
+          "phonemes": "f\u02c8\u026aks\u1d7bz",
+          "start": 12.414,
+          "end": 12.829,
           "duration": 0.415,
-          "frame_ahead_trigger": 15.731
+          "frame_ahead_trigger": 12.674
         },
         {
-          "word": "by",
-          "clean_word": "by",
-          "phonemes": "b\u02c8a\u026a",
-          "start": 15.886,
-          "end": 16.126,
-          "duration": 0.24,
-          "frame_ahead_trigger": 16.146
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 12.829,
+          "end": 13.004,
+          "duration": 0.175,
+          "frame_ahead_trigger": 13.089
         },
         {
-          "word": "tiling",
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 13.004,
+          "end": 13.334,
+          "duration": 0.33,
+          "frame_ahead_trigger": 13.264
+        },
+        {
+          "word": "IO-aware",
+          "clean_word": "ioaware",
+          "phonemes": "a\u026a \u02c8o\u028aw\u025b\u0279",
+          "start": 13.334,
+          "end": 13.804,
+          "duration": 0.47,
+          "frame_ahead_trigger": 13.594
+        },
+        {
+          "word": "tiling.",
           "clean_word": "tiling",
           "phonemes": "t\u02c8a\u026al\u026a\u014b",
-          "start": 16.126,
-          "end": 16.491,
-          "duration": 0.365,
-          "frame_ahead_trigger": 16.386
+          "start": 13.804,
+          "end": 14.224,
+          "duration": 0.42,
+          "frame_ahead_trigger": 14.064
         },
         {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 16.491,
-          "end": 16.572,
-          "duration": 0.081,
-          "frame_ahead_trigger": 16.751
+          "word": "It",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 14.224,
+          "end": 14.344,
+          "duration": 0.12,
+          "frame_ahead_trigger": 14.484
         },
         {
-          "word": "operation,",
-          "clean_word": "operation",
-          "phonemes": "\u02cc\u0251\u02d0p\u025a\u0279\u02c8e\u026a\u0283\u0259n",
-          "start": 16.572,
-          "end": 17.276,
-          "duration": 0.705,
-          "frame_ahead_trigger": 16.832
+          "word": "slices",
+          "clean_word": "slices",
+          "phonemes": "sl\u02c8a\u026as\u1d7bz",
+          "start": 14.344,
+          "end": 14.884,
+          "duration": 0.54,
+          "frame_ahead_trigger": 14.604
         },
         {
-          "word": "loading",
-          "clean_word": "loading",
-          "phonemes": "l\u02c8o\u028ad\u026a\u014b",
-          "start": 17.276,
-          "end": 17.701,
-          "duration": 0.424,
-          "frame_ahead_trigger": 17.536
+          "word": "queries",
+          "clean_word": "queries",
+          "phonemes": "kw\u02c8i\u0259\u0279\u026az",
+          "start": 14.884,
+          "end": 15.264,
+          "duration": 0.38,
+          "frame_ahead_trigger": 15.144
         },
         {
-          "word": "small",
-          "clean_word": "small",
-          "phonemes": "sm\u02c8\u0254\u02d0l",
-          "start": 17.701,
-          "end": 18.131,
-          "duration": 0.43,
-          "frame_ahead_trigger": 17.961
-        },
-        {
-          "word": "blocks",
-          "clean_word": "blocks",
-          "phonemes": "bl\u02c8\u0251\u02d0ks",
-          "start": 18.131,
-          "end": 18.391,
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 15.264,
+          "end": 15.524,
           "duration": 0.26,
-          "frame_ahead_trigger": 18.391
+          "frame_ahead_trigger": 15.524
         },
         {
-          "word": "of",
-          "clean_word": "of",
-          "phonemes": "\u028cv",
-          "start": 18.391,
-          "end": 18.566,
-          "duration": 0.175,
-          "frame_ahead_trigger": 18.651
-        },
-        {
-          "word": "KV",
-          "clean_word": "kv",
-          "phonemes": "k\u02cce\u026av\u02c8i\u02d0",
-          "start": 18.566,
-          "end": 19.016,
-          "duration": 0.45,
-          "frame_ahead_trigger": 18.826
+          "word": "keys",
+          "clean_word": "keys",
+          "phonemes": "k\u02c8i\u02d0z",
+          "start": 15.524,
+          "end": 15.784,
+          "duration": 0.26,
+          "frame_ahead_trigger": 15.784
         },
         {
           "word": "into",
           "clean_word": "into",
           "phonemes": "\u02cc\u026ant\u028a",
-          "start": 19.016,
-          "end": 19.261,
-          "duration": 0.245,
-          "frame_ahead_trigger": 19.276
+          "start": 15.784,
+          "end": 16.074,
+          "duration": 0.29,
+          "frame_ahead_trigger": 16.044
+        },
+        {
+          "word": "micro-blocks",
+          "clean_word": "microblocks",
+          "phonemes": "m\u02c8a\u026ak\u0279o\u028abl\u02cc\u0251\u02d0ks",
+          "start": 16.074,
+          "end": 16.964,
+          "duration": 0.89,
+          "frame_ahead_trigger": 16.334
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 16.964,
+          "end": 17.229,
+          "duration": 0.265,
+          "frame_ahead_trigger": 17.224
+        },
+        {
+          "word": "fit",
+          "clean_word": "fit",
+          "phonemes": "f\u02c8\u026at",
+          "start": 17.229,
+          "end": 17.484,
+          "duration": 0.255,
+          "frame_ahead_trigger": 17.489
+        },
+        {
+          "word": "inside",
+          "clean_word": "inside",
+          "phonemes": "\u026ans\u02c8a\u026ad",
+          "start": 17.484,
+          "end": 17.844,
+          "duration": 0.36,
+          "frame_ahead_trigger": 17.744
+        },
+        {
+          "word": "blazing-fast",
+          "clean_word": "blazingfast",
+          "phonemes": "bl\u02c8\u00e6z\u026a\u014bf\u02cc\u00e6st",
+          "start": 17.844,
+          "end": 18.624,
+          "duration": 0.78,
+          "frame_ahead_trigger": 18.104
         },
         {
           "word": "on-chip",
           "clean_word": "onchip",
           "phonemes": "\u02c8\u0251\u02d0nt\u0283\u026ap",
-          "start": 19.261,
-          "end": 19.841,
-          "duration": 0.58,
-          "frame_ahead_trigger": 19.521
+          "start": 18.624,
+          "end": 19.034,
+          "duration": 0.41,
+          "frame_ahead_trigger": 18.884
         },
         {
-          "word": "SRAM",
+          "word": "SRAM.",
           "clean_word": "sram",
           "phonemes": "\u02c8\u025bs\u0279\u02c8\u00e6m",
-          "start": 19.841,
-          "end": 20.251,
-          "duration": 0.41,
-          "frame_ahead_trigger": 20.101
-        },
-        {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 20.251,
-          "end": 20.501,
-          "duration": 0.25,
-          "frame_ahead_trigger": 20.511
-        },
-        {
-          "word": "avoid",
-          "clean_word": "avoid",
-          "phonemes": "\u0250v\u02c8\u0254\u026ad",
-          "start": 20.501,
-          "end": 20.74,
-          "duration": 0.24,
-          "frame_ahead_trigger": 20.761
-        },
-        {
-          "word": "full",
-          "clean_word": "full",
-          "phonemes": "f\u02c8\u028al",
-          "start": 20.74,
-          "end": 21.021,
-          "duration": 0.28,
-          "frame_ahead_trigger": 21.0
-        },
-        {
-          "word": "matrix",
-          "clean_word": "matrix",
-          "phonemes": "m\u02c8e\u026at\u0279\u026aks",
-          "start": 21.021,
-          "end": 21.481,
-          "duration": 0.46,
-          "frame_ahead_trigger": 21.281
-        },
-        {
-          "word": "writes.",
-          "clean_word": "writes",
-          "phonemes": "\u0279\u02c8a\u026ats",
-          "start": 21.481,
-          "end": 21.856,
-          "duration": 0.375,
-          "frame_ahead_trigger": 21.741
+          "start": 19.034,
+          "end": 19.504,
+          "duration": 0.47,
+          "frame_ahead_trigger": 19.294
         }
       ],
-      "audio_duration": 7.38,
-      "slot_duration": 7.53
+      "audio_duration": 8.06,
+      "slot_duration": 8.22
     },
     {
       "beat_id": 4,
-      "text": "The magic lies in recomputing the online softmax constant incrementally, ensuring normalization remains exact without saving the full intermediate states.",
-      "visual_focus": "A rolling normalization scalar accumulating across blocks while maintaining an exact global sum without the N-by-N memory footprint.",
+      "text": "Using online probability ranking. It calculates running statistics on the fly. It computes exact attention without ever saving that giant matrix.",
+      "visual_focus": "Mathematical scaling factors updating smoothly in a running tally without writing large arrays to HBM.",
       "highlight_words": {
-        "online softmax": "#F59E0B",
-        "incrementally": "#F59E0B"
+        "online softmax": "#38BDF8",
+        "exact attention": "#10B981"
       },
       "svo_action": {
-        "subject": "Online Normalizer",
+        "subject": "Online algorithm",
         "action_verb": "updates",
-        "direct_object": "Softmax Accumulator",
-        "anchor_word": "incrementally",
-        "semantic_role": "state_transition"
+        "direct_object": "normalization statistics",
+        "anchor_word": "on the fly",
+        "semantic_role": "algorithmic_execution"
       },
       "visual_blueprint": {
-        "layout": "chalkboard_code_block",
-        "title": "KERNEL CODE: FLASHATTENTION: TH",
-        "sub": "A rolling normalization scalar accumulating across blocks while m",
+        "layout": "barrier_separation",
+        "title": "ONLINE SOFTMAX RESCALING",
+        "sub": "Incrementally updating scaling factors without HBM round-trips",
+        "accent_color": "#F59E0B",
         "params": {
-          "title": "KERNEL CODE: FLASHATTENTION: TH",
-          "sub": "A rolling normalization scalar accumulating across blocks while m",
-          "filename": "flash_kernel.cu",
-          "language": "cpp",
-          "lines": [
-            "// FlashAttention Online Softmax",
-            "for (int i = 0; i < N/Tc; ++i) {",
-            "load_to_sram(Q_block, K_block);",
-            "compute_attention_tile();",
-            "update_online_normalizer();",
-            "}"
-          ],
-          "highlight_lines": [
-            4,
-            5
-          ],
-          "trace_register": "\u26a1 FUSED HARDWARE KERNEL EXECUTION",
-          "delta_badge": "Exact softmax normalization via incremental updates"
+          "stream_a_label": "Tile Input",
+          "stream_b_label": "Running Statistics",
+          "barrier_label": "Incremental Step",
+          "barrier_sub": "Softmax Refactoring"
         }
       },
       "thriller_role": "technical_secret_sauce",
       "act": 3,
-      "motif_type": "chalkboard_code_block",
-      "kinetic_action": "pulse",
+      "motif_type": "visual_composition",
       "motif_params": {
-        "title": "KERNEL CODE: FLASHATTENTION: TH",
-        "sub": "A rolling normalization scalar accumulating across blocks while m",
-        "filename": "flash_kernel.cu",
-        "language": "cpp",
-        "lines": [
-          "// FlashAttention Online Softmax",
-          "for (int i = 0; i < N/Tc; ++i) {",
-          "load_to_sram(Q_block, K_block);",
-          "compute_attention_tile();",
-          "update_online_normalizer();",
-          "}"
-        ],
-        "highlight_lines": [
-          4,
-          5
-        ],
-        "trace_register": "\u26a1 FUSED HARDWARE KERNEL EXECUTION",
-        "delta_badge": "Exact softmax normalization via incremental updates"
+        "layout": "barrier_separation",
+        "title": "ONLINE SOFTMAX RESCALING",
+        "sub": "Incrementally updating scaling factors without HBM round-trips",
+        "accent_color": "#F59E0B",
+        "stream_a_label": "Tile Input",
+        "stream_b_label": "Running Statistics",
+        "barrier_label": "Incremental Step",
+        "barrier_sub": "Softmax Refactoring"
       },
-      "start": 22.08,
-      "end": 31.19,
-      "duration": 9.11,
+      "kinetic_action": "blueprint_transform",
+      "start": 19.78,
+      "end": 28.29,
+      "duration": 8.51,
       "word_timings": [
         {
-          "word": "The",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 22.082,
-          "end": 22.257,
-          "duration": 0.175,
-          "frame_ahead_trigger": 22.492
-        },
-        {
-          "word": "magic",
-          "clean_word": "magic",
-          "phonemes": "m\u02c8\u00e6d\u0292\u026ak",
-          "start": 22.257,
-          "end": 22.606,
-          "duration": 0.349,
-          "frame_ahead_trigger": 22.667
-        },
-        {
-          "word": "lies",
-          "clean_word": "lies",
-          "phonemes": "l\u02c8a\u026az",
-          "start": 22.606,
-          "end": 22.882,
-          "duration": 0.276,
-          "frame_ahead_trigger": 23.016
-        },
-        {
-          "word": "in",
-          "clean_word": "in",
-          "phonemes": "\u02c8\u026an",
-          "start": 22.882,
-          "end": 23.102,
-          "duration": 0.22,
-          "frame_ahead_trigger": 23.292
-        },
-        {
-          "word": "recomputing",
-          "clean_word": "recomputing",
-          "phonemes": "\u0279\u02cci\u02d0k\u0259mpj\u02c8u\u02d0\u027e\u026a\u014b",
-          "start": 23.102,
-          "end": 23.957,
-          "duration": 0.855,
-          "frame_ahead_trigger": 23.512
-        },
-        {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 23.957,
-          "end": 24.063,
-          "duration": 0.106,
-          "frame_ahead_trigger": 24.367
+          "word": "Using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 19.798,
+          "end": 20.303,
+          "duration": 0.505,
+          "frame_ahead_trigger": 20.208
         },
         {
           "word": "online",
           "clean_word": "online",
           "phonemes": "\u02c8\u0251\u02d0nla\u026an",
-          "start": 24.063,
-          "end": 24.592,
-          "duration": 0.529,
-          "frame_ahead_trigger": 24.473
+          "start": 20.303,
+          "end": 20.658,
+          "duration": 0.355,
+          "frame_ahead_trigger": 20.713
         },
         {
-          "word": "softmax",
-          "clean_word": "softmax",
-          "phonemes": "s\u02c8\u0254ftm\u00e6ks",
-          "start": 24.592,
-          "end": 25.052,
-          "duration": 0.46,
-          "frame_ahead_trigger": 25.002
+          "word": "probability",
+          "clean_word": "probability",
+          "phonemes": "p\u0279\u02cc\u0251\u02d0b\u0259b\u02c8\u026al\u1d7b\u027ei",
+          "start": 20.658,
+          "end": 21.503,
+          "duration": 0.845,
+          "frame_ahead_trigger": 21.068
         },
         {
-          "word": "constant",
-          "clean_word": "constant",
-          "phonemes": "k\u02c8\u0251\u02d0nst\u0259nt",
-          "start": 25.052,
-          "end": 25.632,
-          "duration": 0.58,
-          "frame_ahead_trigger": 25.462
+          "word": "ranking.",
+          "clean_word": "ranking",
+          "phonemes": "\u0279\u02c8\u00e6\u014bk\u026a\u014b",
+          "start": 21.503,
+          "end": 21.903,
+          "duration": 0.4,
+          "frame_ahead_trigger": 21.913
         },
         {
-          "word": "incrementally,",
-          "clean_word": "incrementally",
-          "phonemes": "\u02cc\u026a\u014bk\u0279\u026am\u02c8\u025bnt\u0259li",
-          "start": 25.632,
-          "end": 26.451,
-          "duration": 0.819,
-          "frame_ahead_trigger": 26.042
+          "word": "It",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 21.903,
+          "end": 22.033,
+          "duration": 0.13,
+          "frame_ahead_trigger": 22.313
         },
         {
-          "word": "ensuring",
-          "clean_word": "ensuring",
-          "phonemes": "\u025bn\u0283\u02c8\u028a\u0279\u0279\u026a\u014b",
-          "start": 26.451,
-          "end": 26.952,
-          "duration": 0.501,
-          "frame_ahead_trigger": 26.861
+          "word": "calculates",
+          "clean_word": "calculates",
+          "phonemes": "k\u02c8\u00e6lkj\u028al\u02cce\u026ats",
+          "start": 22.033,
+          "end": 22.803,
+          "duration": 0.77,
+          "frame_ahead_trigger": 22.443
         },
         {
-          "word": "normalization",
-          "clean_word": "normalization",
-          "phonemes": "n\u02cc\u0254\u02d0\u0279m\u0259l\u1d7bz\u02c8e\u026a\u0283\u0259n",
-          "start": 26.952,
-          "end": 27.932,
-          "duration": 0.98,
-          "frame_ahead_trigger": 27.362
+          "word": "running",
+          "clean_word": "running",
+          "phonemes": "\u0279\u02c8\u028cn\u026a\u014b",
+          "start": 22.803,
+          "end": 23.098,
+          "duration": 0.295,
+          "frame_ahead_trigger": 23.213
         },
         {
-          "word": "remains",
-          "clean_word": "remains",
-          "phonemes": "\u0279\u1d7bm\u02c8e\u026anz",
-          "start": 27.932,
-          "end": 28.357,
-          "duration": 0.425,
-          "frame_ahead_trigger": 28.342
+          "word": "statistics",
+          "clean_word": "statistics",
+          "phonemes": "st\u0250t\u02c8\u026ast\u026aks",
+          "start": 23.098,
+          "end": 23.658,
+          "duration": 0.56,
+          "frame_ahead_trigger": 23.508
         },
         {
-          "word": "exact",
-          "clean_word": "exact",
-          "phonemes": "\u025b\u0261z\u02c8\u00e6kt",
-          "start": 28.357,
-          "end": 28.782,
-          "duration": 0.425,
-          "frame_ahead_trigger": 28.767
-        },
-        {
-          "word": "without",
-          "clean_word": "without",
-          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
-          "start": 28.782,
-          "end": 29.262,
-          "duration": 0.48,
-          "frame_ahead_trigger": 29.192
-        },
-        {
-          "word": "saving",
-          "clean_word": "saving",
-          "phonemes": "s\u02c8e\u026av\u026a\u014b",
-          "start": 29.262,
-          "end": 29.582,
-          "duration": 0.32,
-          "frame_ahead_trigger": 29.672
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 23.658,
+          "end": 23.973,
+          "duration": 0.315,
+          "frame_ahead_trigger": 24.068
         },
         {
           "word": "the",
           "clean_word": "the",
           "phonemes": "\u00f0\u0259",
-          "start": 29.582,
-          "end": 29.712,
-          "duration": 0.13,
-          "frame_ahead_trigger": 29.992
+          "start": 23.973,
+          "end": 24.066,
+          "duration": 0.093,
+          "frame_ahead_trigger": 24.383
         },
         {
-          "word": "full",
-          "clean_word": "full",
-          "phonemes": "f\u02c8\u028al",
-          "start": 29.712,
-          "end": 29.947,
-          "duration": 0.235,
-          "frame_ahead_trigger": 30.122
+          "word": "fly.",
+          "clean_word": "fly",
+          "phonemes": "fl\u02c8a\u026a",
+          "start": 24.066,
+          "end": 24.359,
+          "duration": 0.292,
+          "frame_ahead_trigger": 24.476
         },
         {
-          "word": "intermediate",
-          "clean_word": "intermediate",
-          "phonemes": "\u02cc\u026ant\u025am\u02c8i\u02d0di\u0259t",
-          "start": 29.947,
-          "end": 30.757,
-          "duration": 0.81,
-          "frame_ahead_trigger": 30.357
+          "word": "It",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 24.359,
+          "end": 24.476,
+          "duration": 0.117,
+          "frame_ahead_trigger": 24.769
         },
         {
-          "word": "states.",
-          "clean_word": "states",
-          "phonemes": "st\u02c8e\u026ats",
-          "start": 30.757,
-          "end": 31.112,
-          "duration": 0.355,
-          "frame_ahead_trigger": 31.167
+          "word": "computes",
+          "clean_word": "computes",
+          "phonemes": "k\u0259mpj\u02c8u\u02d0ts",
+          "start": 24.476,
+          "end": 25.078,
+          "duration": 0.602,
+          "frame_ahead_trigger": 24.886
+        },
+        {
+          "word": "exact",
+          "clean_word": "exact",
+          "phonemes": "\u025b\u0261z\u02c8\u00e6kt",
+          "start": 25.078,
+          "end": 25.408,
+          "duration": 0.33,
+          "frame_ahead_trigger": 25.488
+        },
+        {
+          "word": "attention",
+          "clean_word": "attention",
+          "phonemes": "\u0250t\u02c8\u025bn\u0283\u0259n",
+          "start": 25.408,
+          "end": 26.033,
+          "duration": 0.625,
+          "frame_ahead_trigger": 25.818
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 26.033,
+          "end": 26.328,
+          "duration": 0.295,
+          "frame_ahead_trigger": 26.443
+        },
+        {
+          "word": "ever",
+          "clean_word": "ever",
+          "phonemes": "\u02c8\u025bv\u025a",
+          "start": 26.328,
+          "end": 26.623,
+          "duration": 0.295,
+          "frame_ahead_trigger": 26.738
+        },
+        {
+          "word": "saving",
+          "clean_word": "saving",
+          "phonemes": "s\u02c8e\u026av\u026a\u014b",
+          "start": 26.623,
+          "end": 27.003,
+          "duration": 0.38,
+          "frame_ahead_trigger": 27.033
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 27.003,
+          "end": 27.148,
+          "duration": 0.145,
+          "frame_ahead_trigger": 27.413
+        },
+        {
+          "word": "giant",
+          "clean_word": "giant",
+          "phonemes": "d\u0292\u02c8a\u026a\u0259nt",
+          "start": 27.148,
+          "end": 27.713,
+          "duration": 0.565,
+          "frame_ahead_trigger": 27.558
+        },
+        {
+          "word": "matrix.",
+          "clean_word": "matrix",
+          "phonemes": "m\u02c8e\u026at\u0279\u026aks",
+          "start": 27.713,
+          "end": 28.218,
+          "duration": 0.505,
+          "frame_ahead_trigger": 28.123
         }
       ],
-      "audio_duration": 9.11,
-      "slot_duration": 9.26
+      "audio_duration": 8.51,
+      "slot_duration": 8.66
     },
     {
       "beat_id": 5,
-      "text": "This IO-awareness achieves a 3x speedup on GPT-2 training while finally enabling massive context windows for high-fidelity reasoning models.",
-      "visual_focus": "A bar chart comparing training throughput between FlashAttention and standard baselines with a massive speed delta.",
+      "text": "The result? GPT-2 trains three times faster. Slashing memory consumption and maintaining one hundred percent mathematical precision.",
+      "visual_focus": "Speed bar comparing baseline attention to FlashAttention surging past it to a 3.0x multiplier.",
       "highlight_words": {
-        "3x speedup": "#34D399",
-        "massive context": "#34D399"
+        "three times faster": "#10B981",
+        "mathematical precision": "#38BDF8"
       },
       "svo_action": {
         "subject": "FlashAttention",
-        "action_verb": "outperforms",
-        "direct_object": "Standard Attention",
-        "anchor_word": "speedup",
-        "semantic_role": "metric_evaluation"
+        "action_verb": "accelerates",
+        "direct_object": "transformer training",
+        "anchor_word": "three times",
+        "semantic_role": "empirical_victory"
       },
       "visual_blueprint": {
         "layout": "horizontal_race_bars",
-        "title": "BENCHMARK SHOWDOWN: THROUGHPUT",
-        "sub": "A bar chart comparing training throughput between",
+        "title": "BENCHMARK SHOWDOWN: SPEEDUP",
+        "sub": "Speed bar comparing baseline attention to",
         "params": {
-          "title": "BENCHMARK SHOWDOWN: THROUGHPUT",
-          "sub": "A bar chart comparing training throughput between",
+          "title": "BENCHMARK SHOWDOWN: SPEEDUP",
+          "sub": "Speed bar comparing baseline attention to",
           "metric_name": "Wall-Clock Speedup",
-          "unit": "x Factor",
+          "unit": "x",
           "contestants": [
             {
               "name": "FlashAttention",
@@ -935,10 +901,10 @@
               "value": 1.0,
               "display_val": "1.0x",
               "is_hero": false,
-              "color": "#38BDF8"
+              "color": "#EF4444"
             }
           ],
-          "delta_badge": "\u26a1 3x EFFICIENCY GAIN"
+          "delta_badge": "\u26a1 3x"
         }
       },
       "thriller_role": "empirical_payoff",
@@ -946,10 +912,10 @@
       "motif_type": "horizontal_race_bars",
       "kinetic_action": "bar_fill",
       "motif_params": {
-        "title": "BENCHMARK SHOWDOWN: THROUGHPUT",
-        "sub": "A bar chart comparing training throughput between",
+        "title": "BENCHMARK SHOWDOWN: SPEEDUP",
+        "sub": "Speed bar comparing baseline attention to",
         "metric_name": "Wall-Clock Speedup",
-        "unit": "x Factor",
+        "unit": "x",
         "contestants": [
           {
             "name": "FlashAttention",
@@ -963,365 +929,366 @@
             "value": 1.0,
             "display_val": "1.0x",
             "is_hero": false,
-            "color": "#38BDF8"
+            "color": "#EF4444"
           }
         ],
-        "delta_badge": "\u26a1 3x EFFICIENCY GAIN"
+        "delta_badge": "\u26a1 3x"
       },
-      "start": 31.34,
-      "end": 40.0,
-      "duration": 8.66,
+      "start": 28.44,
+      "end": 36.31,
+      "duration": 7.87,
       "word_timings": [
         {
-          "word": "This",
-          "clean_word": "this",
-          "phonemes": "\u00f0\u02c8\u026as",
-          "start": 31.356,
-          "end": 31.641,
-          "duration": 0.285,
-          "frame_ahead_trigger": 31.916
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 28.455,
+          "end": 28.635,
+          "duration": 0.18,
+          "frame_ahead_trigger": 29.015
         },
         {
-          "word": "IO-awareness",
-          "clean_word": "ioawareness",
-          "phonemes": "a\u026a \u02c8o\u028aw\u025b\u0279n\u0259s",
-          "start": 31.641,
-          "end": 32.226,
-          "duration": 0.585,
-          "frame_ahead_trigger": 32.201
-        },
-        {
-          "word": "achieves",
-          "clean_word": "achieves",
-          "phonemes": "\u0250t\u0283\u02c8i\u02d0vz",
-          "start": 32.226,
-          "end": 32.711,
-          "duration": 0.485,
-          "frame_ahead_trigger": 32.786
-        },
-        {
-          "word": "a",
-          "clean_word": "a",
-          "phonemes": "\u02c8e\u026a",
-          "start": 32.711,
-          "end": 32.876,
-          "duration": 0.165,
-          "frame_ahead_trigger": 33.271
-        },
-        {
-          "word": "3x",
-          "clean_word": "3x",
-          "phonemes": "\u03b8\u0279\u02c8i\u02d0 \u02c8\u025bks",
-          "start": 32.876,
-          "end": 33.461,
-          "duration": 0.585,
-          "frame_ahead_trigger": 33.436
-        },
-        {
-          "word": "speedup",
-          "clean_word": "speedup",
-          "phonemes": "sp\u02c8i\u02d0d\u028cp",
-          "start": 33.461,
-          "end": 33.736,
-          "duration": 0.275,
-          "frame_ahead_trigger": 34.021
-        },
-        {
-          "word": "on",
-          "clean_word": "on",
-          "phonemes": "\u02c8\u0254n",
-          "start": 33.736,
-          "end": 33.976,
-          "duration": 0.24,
-          "frame_ahead_trigger": 34.296
+          "word": "result?",
+          "clean_word": "result",
+          "phonemes": "\u0279\u026az\u02c8\u028clt",
+          "start": 28.635,
+          "end": 28.985,
+          "duration": 0.35,
+          "frame_ahead_trigger": 29.195
         },
         {
           "word": "GPT-2",
           "clean_word": "gpt2",
           "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0t\u02c8i\u02d0 t\u02c8u\u02d0",
-          "start": 33.976,
-          "end": 34.916,
-          "duration": 0.94,
-          "frame_ahead_trigger": 34.536
+          "start": 28.985,
+          "end": 30.1,
+          "duration": 1.115,
+          "frame_ahead_trigger": 29.545
         },
         {
-          "word": "training",
-          "clean_word": "training",
-          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
-          "start": 34.916,
-          "end": 35.467,
-          "duration": 0.551,
-          "frame_ahead_trigger": 35.476
+          "word": "trains",
+          "clean_word": "trains",
+          "phonemes": "t\u0279\u02c8e\u026anz",
+          "start": 30.1,
+          "end": 30.495,
+          "duration": 0.395,
+          "frame_ahead_trigger": 30.66
         },
         {
-          "word": "while",
-          "clean_word": "while",
-          "phonemes": "w\u02c8a\u026al",
-          "start": 35.467,
-          "end": 35.841,
-          "duration": 0.374,
-          "frame_ahead_trigger": 36.027
+          "word": "three",
+          "clean_word": "three",
+          "phonemes": "\u03b8\u0279\u02c8i\u02d0",
+          "start": 30.495,
+          "end": 30.7,
+          "duration": 0.205,
+          "frame_ahead_trigger": 31.055
         },
         {
-          "word": "finally",
-          "clean_word": "finally",
-          "phonemes": "f\u02c8a\u026an\u0259li",
-          "start": 35.841,
-          "end": 36.161,
-          "duration": 0.32,
-          "frame_ahead_trigger": 36.401
+          "word": "times",
+          "clean_word": "times",
+          "phonemes": "t\u02c8a\u026amz",
+          "start": 30.7,
+          "end": 31.1,
+          "duration": 0.4,
+          "frame_ahead_trigger": 31.26
         },
         {
-          "word": "enabling",
-          "clean_word": "enabling",
-          "phonemes": "\u025bn\u02c8e\u026abl\u026a\u014b",
-          "start": 36.161,
-          "end": 36.696,
-          "duration": 0.535,
-          "frame_ahead_trigger": 36.721
+          "word": "faster.",
+          "clean_word": "faster",
+          "phonemes": "f\u02c8\u00e6st\u025a",
+          "start": 31.1,
+          "end": 31.405,
+          "duration": 0.305,
+          "frame_ahead_trigger": 31.66
         },
         {
-          "word": "massive",
-          "clean_word": "massive",
-          "phonemes": "m\u02c8\u00e6s\u026av",
-          "start": 36.696,
-          "end": 36.981,
+          "word": "Slashing",
+          "clean_word": "slashing",
+          "phonemes": "sl\u02c8\u00e6\u0283\u026a\u014b",
+          "start": 31.405,
+          "end": 31.98,
+          "duration": 0.575,
+          "frame_ahead_trigger": 31.965
+        },
+        {
+          "word": "memory",
+          "clean_word": "memory",
+          "phonemes": "m\u02c8\u025bm\u025a\u0279i",
+          "start": 31.98,
+          "end": 32.265,
           "duration": 0.285,
-          "frame_ahead_trigger": 37.256
+          "frame_ahead_trigger": 32.54
         },
         {
-          "word": "context",
-          "clean_word": "context",
-          "phonemes": "k\u02c8\u0251\u02d0nt\u025bkst",
-          "start": 36.981,
-          "end": 37.626,
-          "duration": 0.645,
-          "frame_ahead_trigger": 37.541
+          "word": "consumption",
+          "clean_word": "consumption",
+          "phonemes": "k\u0259ns\u02c8\u028cmp\u0283\u0259n",
+          "start": 32.265,
+          "end": 32.995,
+          "duration": 0.73,
+          "frame_ahead_trigger": 32.825
         },
         {
-          "word": "windows",
-          "clean_word": "windows",
-          "phonemes": "w\u02c8\u026ando\u028az",
-          "start": 37.626,
-          "end": 37.991,
-          "duration": 0.365,
-          "frame_ahead_trigger": 38.186
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 32.995,
+          "end": 33.108,
+          "duration": 0.113,
+          "frame_ahead_trigger": 33.555
         },
         {
-          "word": "for",
-          "clean_word": "for",
-          "phonemes": "f\u0254\u02d0\u0279",
-          "start": 37.991,
-          "end": 38.306,
-          "duration": 0.315,
-          "frame_ahead_trigger": 38.551
+          "word": "maintaining",
+          "clean_word": "maintaining",
+          "phonemes": "me\u026ant\u02c8e\u026an\u026a\u014b",
+          "start": 33.108,
+          "end": 33.76,
+          "duration": 0.652,
+          "frame_ahead_trigger": 33.668
         },
         {
-          "word": "high-fidelity",
-          "clean_word": "highfidelity",
-          "phonemes": "h\u02cca\u026af\u1d7bd\u02c8\u025bl\u1d7b\u027ei",
-          "start": 38.306,
-          "end": 38.996,
-          "duration": 0.69,
-          "frame_ahead_trigger": 38.866
+          "word": "one",
+          "clean_word": "one",
+          "phonemes": "w\u02cc\u028cn",
+          "start": 33.76,
+          "end": 33.98,
+          "duration": 0.22,
+          "frame_ahead_trigger": 34.32
         },
         {
-          "word": "reasoning",
-          "clean_word": "reasoning",
-          "phonemes": "\u0279\u02c8i\u02d0z\u0259n\u026a\u014b",
-          "start": 38.996,
-          "end": 39.481,
-          "duration": 0.485,
-          "frame_ahead_trigger": 39.556
+          "word": "hundred",
+          "clean_word": "hundred",
+          "phonemes": "h\u02c8\u028cnd\u0279\u026ad",
+          "start": 33.98,
+          "end": 34.555,
+          "duration": 0.575,
+          "frame_ahead_trigger": 34.54
         },
         {
-          "word": "models.",
-          "clean_word": "models",
-          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
-          "start": 39.481,
-          "end": 39.911,
-          "duration": 0.43,
-          "frame_ahead_trigger": 40.041
+          "word": "percent",
+          "clean_word": "percent",
+          "phonemes": "p\u025as\u02c8\u025bnt",
+          "start": 34.555,
+          "end": 34.86,
+          "duration": 0.305,
+          "frame_ahead_trigger": 35.115
+        },
+        {
+          "word": "mathematical",
+          "clean_word": "mathematical",
+          "phonemes": "m\u02cc\u00e6\u03b8\u026am\u02c8\u00e6\u027e\u026ak\u0259l",
+          "start": 34.86,
+          "end": 35.6,
+          "duration": 0.74,
+          "frame_ahead_trigger": 35.42
+        },
+        {
+          "word": "precision.",
+          "clean_word": "precision",
+          "phonemes": "p\u0279\u026as\u02c8\u026a\u0292\u0259n",
+          "start": 35.6,
+          "end": 36.17,
+          "duration": 0.57,
+          "frame_ahead_trigger": 36.16
         }
       ],
-      "audio_duration": 8.66,
-      "slot_duration": 8.81
+      "audio_duration": 7.87,
+      "slot_duration": 8.02
     },
     {
       "beat_id": 6,
-      "text": "Follow machinoAI for daily technical deep-dives into how the world's most performant architectures actually scale.",
-      "visual_focus": "Looping schematic of the FlashAttention kernel transitioning back to the high-level system architecture.",
+      "text": "Hardware-aware algorithms turned the attention bottleneck upside down. Follow machinoAI for daily breakdowns of modern AI architectures.",
+      "visual_focus": "Sleek machinoAI logo with memory bandwidth flow transitioning cleanly back into the opening GPU hook.",
       "highlight_words": {
-        "machinoAI": "#34D399"
+        "Hardware-aware": "#10B981",
+        "machinoAI": "#38BDF8"
       },
       "svo_action": {
-        "subject": "Viewer",
-        "action_verb": "loops",
-        "direct_object": "Architecture Engine",
-        "anchor_word": "machinoAI",
-        "semantic_role": "agent_action"
+        "subject": "Hardware design",
+        "action_verb": "transforms",
+        "direct_object": "model throughput",
+        "anchor_word": "upside down",
+        "semantic_role": "closing_loop"
       },
       "visual_blueprint": {
         "layout": "tree_hierarchy",
-        "title": "FRONTIER ARCHITECTURE LOOP",
-        "sub": "Exploring foundational AI scaling mechanics",
-        "accent_color": "#38BDF8",
+        "title": "machinoAI",
+        "sub": "Deconstructing frontier AI architectures",
+        "accent_color": "#34D399",
         "params": {
-          "root_label": "FlashAttention",
-          "optimal_label": "Next-Gen Models",
-          "pruned_label": "Quadratic Memory"
+          "root_label": "machinoAI",
+          "optimal_label": "Deep Dive",
+          "pruned_label": "Noise"
         }
       },
       "thriller_role": "open_loop_outro",
       "act": 4,
-      "start": 40.15,
-      "end": 46.87,
-      "duration": 6.72,
+      "start": 36.46,
+      "end": 44.85,
+      "duration": 8.38,
       "word_timings": [
         {
-          "word": "Follow",
-          "clean_word": "follow",
-          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
-          "start": 40.168,
-          "end": 40.568,
-          "duration": 0.4,
-          "frame_ahead_trigger": 40.878
+          "word": "Hardware-aware",
+          "clean_word": "hardwareaware",
+          "phonemes": "h\u02c8\u0251\u02d0\u0279dw\u025b\u0279\u02cc\u00e6w\u025b\u0279",
+          "start": 36.472,
+          "end": 37.352,
+          "duration": 0.88,
+          "frame_ahead_trigger": 37.182
         },
         {
-          "word": "machinoAI",
-          "clean_word": "machinoai",
-          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
-          "start": 40.568,
-          "end": 41.472,
-          "duration": 0.905,
-          "frame_ahead_trigger": 41.278
-        },
-        {
-          "word": "for",
-          "clean_word": "for",
-          "phonemes": "f\u0254\u02d0\u0279",
-          "start": 41.472,
-          "end": 41.648,
-          "duration": 0.175,
-          "frame_ahead_trigger": 42.182
-        },
-        {
-          "word": "daily",
-          "clean_word": "daily",
-          "phonemes": "d\u02c8e\u026ali",
-          "start": 41.648,
-          "end": 41.993,
-          "duration": 0.345,
-          "frame_ahead_trigger": 42.358
-        },
-        {
-          "word": "technical",
-          "clean_word": "technical",
-          "phonemes": "t\u02c8\u025bkn\u026ak\u0259l",
-          "start": 41.993,
-          "end": 42.638,
+          "word": "algorithms",
+          "clean_word": "algorithms",
+          "phonemes": "\u02c8\u00e6l\u0261\u025a\u0279\u02cc\u026a\u03b8\u0259mz",
+          "start": 37.352,
+          "end": 37.997,
           "duration": 0.645,
-          "frame_ahead_trigger": 42.703
+          "frame_ahead_trigger": 38.062
         },
         {
-          "word": "deep-dives",
-          "clean_word": "deepdives",
-          "phonemes": "d\u02c8i\u02d0pd\u026avz",
-          "start": 42.638,
-          "end": 43.158,
-          "duration": 0.52,
-          "frame_ahead_trigger": 43.348
-        },
-        {
-          "word": "into",
-          "clean_word": "into",
-          "phonemes": "\u02cc\u026ant\u028a",
-          "start": 43.158,
-          "end": 43.344,
-          "duration": 0.187,
-          "frame_ahead_trigger": 43.868
-        },
-        {
-          "word": "how",
-          "clean_word": "how",
-          "phonemes": "h\u02c8a\u028a",
-          "start": 43.344,
-          "end": 43.588,
-          "duration": 0.243,
-          "frame_ahead_trigger": 44.054
+          "word": "turned",
+          "clean_word": "turned",
+          "phonemes": "t\u02c8\u025c\u02d0nd",
+          "start": 37.997,
+          "end": 38.357,
+          "duration": 0.36,
+          "frame_ahead_trigger": 38.707
         },
         {
           "word": "the",
           "clean_word": "the",
           "phonemes": "\u00f0\u0259",
-          "start": 43.588,
-          "end": 43.688,
-          "duration": 0.1,
-          "frame_ahead_trigger": 44.298
+          "start": 38.357,
+          "end": 38.472,
+          "duration": 0.115,
+          "frame_ahead_trigger": 39.067
         },
         {
-          "word": "world's",
-          "clean_word": "worlds",
-          "phonemes": "w\u02c8\u025c\u02d0ldz",
-          "start": 43.688,
-          "end": 44.083,
-          "duration": 0.395,
-          "frame_ahead_trigger": 44.398
+          "word": "attention",
+          "clean_word": "attention",
+          "phonemes": "\u0250t\u02c8\u025bn\u0283\u0259n",
+          "start": 38.472,
+          "end": 39.052,
+          "duration": 0.58,
+          "frame_ahead_trigger": 39.182
         },
         {
-          "word": "most",
-          "clean_word": "most",
-          "phonemes": "m\u02c8o\u028ast",
-          "start": 44.083,
-          "end": 44.418,
+          "word": "bottleneck",
+          "clean_word": "bottleneck",
+          "phonemes": "b\u02c8\u0251\u02d0t\u0259ln\u02cc\u025bk",
+          "start": 39.052,
+          "end": 39.597,
+          "duration": 0.545,
+          "frame_ahead_trigger": 39.762
+        },
+        {
+          "word": "upside",
+          "clean_word": "upside",
+          "phonemes": "\u02c8\u028cpsa\u026ad",
+          "start": 39.597,
+          "end": 40.081,
+          "duration": 0.484,
+          "frame_ahead_trigger": 40.307
+        },
+        {
+          "word": "down.",
+          "clean_word": "down",
+          "phonemes": "d\u02c8a\u028an",
+          "start": 40.081,
+          "end": 40.381,
+          "duration": 0.301,
+          "frame_ahead_trigger": 40.791
+        },
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 40.381,
+          "end": 40.817,
+          "duration": 0.436,
+          "frame_ahead_trigger": 41.091
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 40.817,
+          "end": 41.765,
+          "duration": 0.948,
+          "frame_ahead_trigger": 41.527
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 41.765,
+          "end": 42.072,
+          "duration": 0.307,
+          "frame_ahead_trigger": 42.475
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 42.072,
+          "end": 42.407,
           "duration": 0.335,
-          "frame_ahead_trigger": 44.793
+          "frame_ahead_trigger": 42.782
         },
         {
-          "word": "performant",
-          "clean_word": "performant",
-          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279m\u0259nt",
-          "start": 44.418,
-          "end": 45.018,
-          "duration": 0.6,
-          "frame_ahead_trigger": 45.128
+          "word": "breakdowns",
+          "clean_word": "breakdowns",
+          "phonemes": "b\u0279\u02c8e\u026akda\u028anz",
+          "start": 42.407,
+          "end": 43.087,
+          "duration": 0.68,
+          "frame_ahead_trigger": 43.117
         },
         {
-          "word": "architectures",
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 43.087,
+          "end": 43.148,
+          "duration": 0.061,
+          "frame_ahead_trigger": 43.797
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 43.148,
+          "end": 43.527,
+          "duration": 0.379,
+          "frame_ahead_trigger": 43.858
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 43.527,
+          "end": 43.887,
+          "duration": 0.36,
+          "frame_ahead_trigger": 44.237
+        },
+        {
+          "word": "architectures.",
           "clean_word": "architectures",
           "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025az",
-          "start": 45.018,
-          "end": 45.933,
-          "duration": 0.915,
-          "frame_ahead_trigger": 45.728
-        },
-        {
-          "word": "actually",
-          "clean_word": "actually",
-          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
-          "start": 45.933,
-          "end": 46.373,
-          "duration": 0.44,
-          "frame_ahead_trigger": 46.643
-        },
-        {
-          "word": "scale.",
-          "clean_word": "scale",
-          "phonemes": "sk\u02c8e\u026al",
-          "start": 46.373,
-          "end": 46.748,
-          "duration": 0.375,
-          "frame_ahead_trigger": 47.083
+          "start": 43.887,
+          "end": 44.772,
+          "duration": 0.885,
+          "frame_ahead_trigger": 44.597
         }
       ],
-      "audio_duration": 6.72,
-      "slot_duration": 6.72
+      "audio_duration": 8.38,
+      "slot_duration": 8.39
     }
   ],
   "math_formulas": [
     {
       "beat_id": 1,
-      "latex": "$\\text{Mem} = \\mathcal{O}(N^2)$",
+      "latex": "$M = N^2$",
       "filename": "flashattention_online_softmax_beat1_formula.svg",
       "fontsize": 24,
       "color": "#38BDF8",
@@ -1329,62 +1296,66 @@
         {
           "term": "N",
           "label": "Sequence Length"
+        },
+        {
+          "term": "M",
+          "label": "Memory Complexity"
         }
       ],
       "svg_filename": "flashattention_online_softmax_beat1_formula.svg"
     },
     {
       "beat_id": 2,
-      "latex": "$\\text{IO} = \\mathcal{O}(N^2 \\cdot d)$",
+      "latex": "$\\mathcal{O}(N^2)$",
       "filename": "flashattention_online_softmax_beat2_formula.svg",
       "fontsize": 24,
       "color": "#EF4444",
       "term_annotations": [
         {
-          "term": "d",
-          "label": "Head Dimension"
+          "term": "O(N^2)",
+          "label": "Quadratic Memory Bottleneck"
         }
       ],
       "svg_filename": "flashattention_online_softmax_beat2_formula.svg"
     },
     {
       "beat_id": 3,
-      "latex": "$\\mathbf{O}_{i} = \\text{Softmax}(\\mathbf{Q}_i \\mathbf{K}_j^T) \\mathbf{V}_j$",
+      "latex": "$T_i = \\text{Tile}(Q, K, V)$",
       "filename": "flashattention_online_softmax_beat3_formula.svg",
       "fontsize": 24,
       "color": "#34D399",
       "term_annotations": [
         {
-          "term": "\\mathbf{O}_i",
-          "label": "Output Tile"
+          "term": "T_i",
+          "label": "SRAM Cache Tile"
         }
       ],
       "svg_filename": "flashattention_online_softmax_beat3_formula.svg"
     },
     {
       "beat_id": 4,
-      "latex": "$m = \\max(m_i, m_j), \\quad l = e^{m_i-m}l_i + e^{m_j-m}l_j$",
+      "latex": "$\\text{softmax}(x) = \\frac{\\exp(x_i - m)}{\\sum \\exp(x_j - m)}$",
       "filename": "flashattention_online_softmax_beat4_formula.svg",
       "fontsize": 24,
       "color": "#F59E0B",
       "term_annotations": [
         {
-          "term": "l",
-          "label": "Softmax Denominator"
+          "term": "m",
+          "label": "Running Max"
         }
       ],
       "svg_filename": "flashattention_online_softmax_beat4_formula.svg"
     },
     {
       "beat_id": 5,
-      "latex": "$\\text{Speedup} = \\frac{T_{\\text{standard}}}{T_{\\text{Flash}}} \\approx 3.0$",
+      "latex": "$\\text{Speedup} = \\frac{T_{\\text{standard}}}{T_{\\text{flash}}} = 3.0$",
       "filename": "flashattention_online_softmax_beat5_formula.svg",
       "fontsize": 24,
       "color": "#34D399",
       "term_annotations": [
         {
-          "term": "T",
-          "label": "Training Time"
+          "term": "3.0",
+          "label": "GPT-2 Speedup Factor"
         }
       ],
       "svg_filename": "flashattention_online_softmax_beat5_formula.svg"
@@ -1432,106 +1403,80 @@
     "visual_entities": {
       "clusters": [
         {
-          "name": "Memory",
+          "name": "HBM",
           "color": "#EF4444",
           "items": [
-            "HBM",
-            "SRAM",
-            "Cache"
+            "High Latency",
+            "N^2 Storage"
           ]
         },
         {
-          "name": "Compute",
-          "color": "#38BDF8",
-          "items": [
-            "SM",
-            "TensorCores",
-            "CUDA"
-          ]
-        },
-        {
-          "name": "Logic",
+          "name": "SRAM",
           "color": "#34D399",
           "items": [
-            "Softmax",
-            "Tiling",
-            "Kernel"
+            "Low Latency",
+            "Tiled Cache"
           ]
         }
       ],
       "incoming_token": {
-        "label": "KV Cache Block",
-        "target_cluster": "Memory",
-        "token": "Block_i"
+        "label": "Token Stream",
+        "target_cluster": "SRAM",
+        "token": "Q/K/V Tiles"
       },
       "bottleneck_tokens": [
         {
           "word": "N^2 Matrix",
           "color": "#EF4444"
-        },
-        {
-          "word": "Bus Stall",
-          "color": "#F59E0B"
         }
       ]
     },
     "model_a": "FlashAttention",
     "model_a_specs": [
-      "IO-Awareness",
-      "Tiled Execution",
-      "Exact Softmax"
+      "IO-Aware",
+      "Exact Attention",
+      "Tiling"
     ],
     "model_b": "Standard Attention",
     "model_b_specs": [
       "Quadratic Complexity",
-      "VRAM Bound",
-      "Materialized States"
+      "Memory-Bound"
     ],
-    "divide_title": "IO-AWARENESS ARCHITECTURE DIVIDE",
-    "model_a_stat": "3x",
-    "model_a_stat_label": "Speedup (GPT-2)",
-    "model_b_stat": "1x",
-    "model_b_stat_label": "Baseline",
-    "efficiency_badge": "\u26a1 3x SPEEDUP",
+    "divide_title": "EXACT ATTENTION SPEEDUP",
+    "model_a_stat": "3.0",
+    "model_a_stat_label": "GPT-2 SPEEDUP",
+    "model_b_stat": "1.0",
+    "model_b_stat_label": "BASELINE",
+    "efficiency_badge": "\u26a1 3x Speedup",
     "benchmarks": [
       {
-        "name": "GPT-2 Training",
-        "score_a": "3x",
-        "score_b": "1x"
-      },
-      {
-        "name": "Long Arena",
-        "score_a": "2.4x",
-        "score_b": "1x"
-      },
-      {
-        "name": "BERT-Large",
-        "score_a": "15%",
-        "score_b": "Baseline"
+        "name": "GPT-2 (1K)",
+        "score_a": "3.0x",
+        "score_b": "1.0x"
       }
     ],
-    "scale_metric": "16k",
-    "scale_label": "Context Window (Path-X)",
-    "bottleneck_title": "QUADRATIC MEMORY WALL",
-    "bottleneck_desc": "O(N^2) HBM Access Overload",
+    "scale_metric": "3.0",
+    "scale_label": "SPEEDUP FACTOR",
+    "bottleneck_title": "QUADRATIC MEMORY BOTTLENECK",
+    "bottleneck_desc": "HBM access limit",
     "solution_title": "IO-AWARE TILING",
-    "solution_components": "SRAM Cache Optimization",
-    "mechanism_title": "INCREMENTAL ONLINE SOFTMAX",
-    "payoff_stat": "3x",
-    "payoff_label": "TRAINING SPEEDUP",
-    "payoff_sub": "Outperforming standard quadratic baselines",
+    "solution_components": "SRAM cache buffers",
+    "mechanism_title": "ONLINE SOFTMAX RE-SCALING",
+    "payoff_stat": "3.0",
+    "payoff_label": "GPT-2 SPEEDUP",
+    "payoff_sub": "Exact attention via tiling",
     "payoff_hero_stat": 3.0,
     "payoff_hero_label": "FlashAttention",
     "payoff_base_stat": 1.0,
-    "payoff_base_label": "Standard Attention",
-    "payoff_delta_badge": "\u26a1 3x WALL-CLOCK EFFICIENCY",
+    "payoff_base_label": "Standard",
+    "payoff_delta_badge": "\u26a1 3x",
     "challenger": "FlashAttention",
-    "incumbent": "Standard PyTorch Attention"
+    "incumbent": "StandardAttention"
   },
   "benchmark_comparison": {
-    "title": "BENCHMARK SHOWDOWN: THROUGHPUT",
+    "title": "BENCHMARK SHOWDOWN: SPEEDUP",
     "metric_name": "Wall-Clock Speedup",
-    "unit": "x Factor",
+    "unit": "x",
     "contestants": [
       {
         "name": "FlashAttention",
@@ -1545,35 +1490,22 @@
         "value": 1.0,
         "display_val": "1.0x",
         "is_hero": false,
-        "color": "#38BDF8"
+        "color": "#EF4444"
       }
     ],
-    "delta_badge": "\u26a1 3x EFFICIENCY GAIN",
+    "delta_badge": "\u26a1 3x",
     "radar_axes": [
-      "Throughput",
-      "VRAM Efficiency",
+      "Speedup",
       "Accuracy",
-      "Context Length",
-      "Cost Efficiency"
+      "Memory"
     ]
   },
-  "code_snippet": {
-    "filename": "flash_kernel.cu",
-    "language": "cpp",
-    "lines": [
-      "// FlashAttention Online Softmax",
-      "for (int i = 0; i < N/Tc; ++i) {",
-      "load_to_sram(Q_block, K_block);",
-      "compute_attention_tile();",
-      "update_online_normalizer();",
-      "}"
-    ],
-    "highlight_lines": [
-      4,
-      5
-    ],
-    "trace_register": "\u26a1 FUSED HARDWARE KERNEL EXECUTION",
-    "explanation": "Exact softmax normalization via incremental updates"
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 2197
   },
   "arxiv_id": "2205.14135",
   "paper_figures": [
@@ -1591,82 +1523,117 @@
     },
     {
       "figure_id": "fig_2",
-      "stem": "flashattn_speedup_a100_d128",
-      "caption": "Flashattn Speedup A100 D128",
+      "stem": "flashattn_speedup",
+      "caption": "Flashattn Speedup",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/flashattn_speedup_a100_d128.jpg",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/flashattn_speedup.jpg",
       "svg_path": null,
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_2_flashattn_speedup_a100_d128.png",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_2_flashattn_speedup.png",
       "original_type": "jpg",
       "type": "raster_image",
       "score": 125
     },
     {
       "figure_id": "fig_3",
-      "stem": "flashattn_speedup_t4",
-      "caption": "Flashattn Speedup T4",
+      "stem": "flashattn_speedup_3090",
+      "caption": "Flashattn Speedup 3090",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/flashattn_speedup_t4.jpg",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/flashattn_speedup_3090.jpg",
       "svg_path": null,
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_3_flashattn_speedup_t4.png",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_3_flashattn_speedup_3090.png",
       "original_type": "jpg",
       "type": "raster_image",
       "score": 125
     },
     {
       "figure_id": "fig_4",
-      "stem": "flashattn_speedup_3090",
-      "caption": "Flashattn Speedup 3090",
+      "stem": "flashattn_speedup_a100_d128",
+      "caption": "Flashattn Speedup A100 D128",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/flashattn_speedup_3090.jpg",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/flashattn_speedup_a100_d128.jpg",
       "svg_path": null,
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_4_flashattn_speedup_3090.png",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_4_flashattn_speedup_a100_d128.png",
       "original_type": "jpg",
       "type": "raster_image",
       "score": 125
     },
     {
       "figure_id": "fig_5",
-      "stem": "flashattn_speedup_t4_fwd",
-      "caption": "Flashattn Speedup T4 Fwd",
+      "stem": "flashattn_speedup_t4",
+      "caption": "Flashattn Speedup T4",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/flashattn_speedup_t4_fwd.jpg",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/flashattn_speedup_t4.jpg",
       "svg_path": null,
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_5_flashattn_speedup_t4_fwd.png",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_5_flashattn_speedup_t4.png",
       "original_type": "jpg",
       "type": "raster_image",
       "score": 125
     }
   ],
+  "feynman_certification": {
+    "converged_turn": 1,
+    "final_comprehension_score": 8.7,
+    "final_retention_hook_score": 8.9,
+    "ai_slop_eliminated": true,
+    "listener_verdict": "The hook immediately got me\u2014telling me my GPU isn't slow at math, it's just memory bound, is super relatable for any dev who's played with CUDA or PyTorch. Beats 2 and 3 cleanly explain memory wall and SRAM tiling without dumbing it down into baby talk. But in Beat 4, 'Using online probability ranking' felt like an awkward sentence fragment and a weird euphemism. Your title literally says 'Online Softmax'\u2014just say online softmax and explain that it tracks running sums and maxes!"
+  },
   "hook_gating": {
-    "selected_hook": "Storing the N-by-N attention matrix for long sequences is a quadratic memory nightmare that kills performance.",
-    "verdict": 55,
+    "selected_hook": "Your top-tier GPU isn't slow at math. It is just choking on memory traffic.",
+    "verdict": 56,
     "band": "WORKABLE",
     "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 41,
+      "ADDRESS": 76,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
     "kept_bespoke": true,
     "candidates_evaluated": 1
   },
   "entity_registry": [
     {
-      "entity_id": "attention_grid",
-      "entity_type": "attention_grid",
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
       "z_index": 10,
       "initial_position": [
         0.0,
-        0.4,
+        0.0,
         0.0
       ],
       "initial_scale": 1.0,
       "initial_opacity": 1.0,
-      "parameters": {}
+      "parameters": {
+        "model_a_name": "FlashAttention",
+        "model_a_score": "3.0",
+        "model_b_name": "Standard Attention",
+        "model_b_score": "1.0",
+        "delta_label": "\u26a1 3x Speedup"
+      }
     }
   ],
   "script_driven_visuals": true,
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script contains 1 heavy jargon term(s): sram."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
   "youtube_upload": {
-    "video_id": "jwNYLjxu3Qk",
-    "shorts_url": "https://youtube.com/shorts/jwNYLjxu3Qk",
-    "studio_url": "https://studio.youtube.com/video/jwNYLjxu3Qk/edit",
-    "title": "FlashAttention-3: How GPUs Hit 1.2 PFLOPS #Shorts",
+    "video_id": "yxlwbyJsRQM",
+    "shorts_url": "https://youtube.com/shorts/yxlwbyJsRQM",
+    "studio_url": "https://studio.youtube.com/video/yxlwbyJsRQM/edit",
+    "title": "The Online Softmax Breakthrough Explained #Shorts",
     "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/flashattention_online_softmax_poster.png",
     "custom_thumbnail_set": true
   }

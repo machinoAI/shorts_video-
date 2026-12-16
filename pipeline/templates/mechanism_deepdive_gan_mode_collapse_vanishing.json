@@ -1,0 +1,1663 @@
+{
+  "id": "gan_mode_collapse_vanishing",
+  "title": "Why Early GANs Treaded a Tightrope: Mode Collapse & Vanishing Gradients",
+  "category": "mechanism_deepdive",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "ADVERSARIAL COLLAPSE",
+  "beats": [
+    {
+      "beat_id": 1,
+      "text": "Pitting two rival neural networks against each other sounds genius\u2014until one becomes too dominant and completely paralyzes training.",
+      "visual_focus": "Split boxing ring showing two neural nets, one towering over the other and cutting its energy line",
+      "highlight_words": {
+        "completely paralyzes": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Rival discriminator",
+        "action_verb": "paralyzes",
+        "direct_object": "generator training",
+        "anchor_word": "paralyzes",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "THE ADVERSARIAL PARADOX",
+        "sub": "Generator vs Discriminator Imbalance",
+        "accent_color": "#38BDF8",
+        "params": {
+          "label": "Active Component"
+        }
+      },
+      "thriller_role": "pattern_interrupt_hook",
+      "act": 1,
+      "hook_score": 36,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "horizontal_race_bars",
+        "title": "THE ADVERSARIAL PARADOX",
+        "sub": "Generator vs Discriminator Imbalance",
+        "accent_color": "#38BDF8",
+        "label": "Active Component"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 7.4,
+      "duration": 7.4,
+      "word_timings": [
+        {
+          "word": "Pitting",
+          "clean_word": "pitting",
+          "phonemes": "p\u02c8\u026a\u027e\u026a\u014b",
+          "start": 0.03,
+          "end": 0.335,
+          "duration": 0.305,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "two",
+          "clean_word": "two",
+          "phonemes": "t\u02c8u\u02d0",
+          "start": 0.335,
+          "end": 0.54,
+          "duration": 0.205,
+          "frame_ahead_trigger": 0.295
+        },
+        {
+          "word": "rival",
+          "clean_word": "rival",
+          "phonemes": "\u0279\u02c8a\u026av\u0259l",
+          "start": 0.54,
+          "end": 0.9,
+          "duration": 0.36,
+          "frame_ahead_trigger": 0.5
+        },
+        {
+          "word": "neural",
+          "clean_word": "neural",
+          "phonemes": "n\u02c8\u028a\u0279\u0279\u0259l",
+          "start": 0.9,
+          "end": 1.275,
+          "duration": 0.375,
+          "frame_ahead_trigger": 0.86
+        },
+        {
+          "word": "networks",
+          "clean_word": "networks",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0ks",
+          "start": 1.275,
+          "end": 1.895,
+          "duration": 0.62,
+          "frame_ahead_trigger": 1.235
+        },
+        {
+          "word": "against",
+          "clean_word": "against",
+          "phonemes": "\u0250\u0261\u02c8\u025bnst",
+          "start": 1.895,
+          "end": 2.255,
+          "duration": 0.36,
+          "frame_ahead_trigger": 1.855
+        },
+        {
+          "word": "each",
+          "clean_word": "each",
+          "phonemes": "\u02c8i\u02d0t\u0283",
+          "start": 2.255,
+          "end": 2.57,
+          "duration": 0.315,
+          "frame_ahead_trigger": 2.215
+        },
+        {
+          "word": "other",
+          "clean_word": "other",
+          "phonemes": "\u02c8\u028c\u00f0\u025a",
+          "start": 2.57,
+          "end": 2.65,
+          "duration": 0.08,
+          "frame_ahead_trigger": 2.53
+        },
+        {
+          "word": "sounds",
+          "clean_word": "sounds",
+          "phonemes": "s\u02c8a\u028andz",
+          "start": 2.65,
+          "end": 3.144,
+          "duration": 0.494,
+          "frame_ahead_trigger": 2.61
+        },
+        {
+          "word": "genius\u2014until",
+          "clean_word": "geniusuntil",
+          "phonemes": "d\u0292\u02c8i\u02d0n\u026a\u0259s\u02cc\u028cnt\u0259l",
+          "start": 3.144,
+          "end": 3.995,
+          "duration": 0.851,
+          "frame_ahead_trigger": 3.104
+        },
+        {
+          "word": "one",
+          "clean_word": "one",
+          "phonemes": "w\u02cc\u028cn",
+          "start": 3.995,
+          "end": 4.125,
+          "duration": 0.13,
+          "frame_ahead_trigger": 3.955
+        },
+        {
+          "word": "becomes",
+          "clean_word": "becomes",
+          "phonemes": "b\u026ak\u02c8\u028cmz",
+          "start": 4.125,
+          "end": 4.645,
+          "duration": 0.52,
+          "frame_ahead_trigger": 4.085
+        },
+        {
+          "word": "too",
+          "clean_word": "too",
+          "phonemes": "t\u02c8u\u02d0",
+          "start": 4.645,
+          "end": 4.9,
+          "duration": 0.255,
+          "frame_ahead_trigger": 4.605
+        },
+        {
+          "word": "dominant",
+          "clean_word": "dominant",
+          "phonemes": "d\u02c8\u0251\u02d0m\u026an\u0259nt",
+          "start": 4.9,
+          "end": 5.369,
+          "duration": 0.469,
+          "frame_ahead_trigger": 4.86
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 5.369,
+          "end": 5.555,
+          "duration": 0.186,
+          "frame_ahead_trigger": 5.329
+        },
+        {
+          "word": "completely",
+          "clean_word": "completely",
+          "phonemes": "k\u0259mpl\u02c8i\u02d0tli",
+          "start": 5.555,
+          "end": 6.075,
+          "duration": 0.52,
+          "frame_ahead_trigger": 5.515
+        },
+        {
+          "word": "paralyzes",
+          "clean_word": "paralyzes",
+          "phonemes": "p\u02c8\u00e6\u0279\u0259l\u02cca\u026az\u1d7bz",
+          "start": 6.075,
+          "end": 6.74,
+          "duration": 0.665,
+          "frame_ahead_trigger": 6.035
+        },
+        {
+          "word": "training.",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 6.74,
+          "end": 7.26,
+          "duration": 0.52,
+          "frame_ahead_trigger": 6.7
+        }
+      ],
+      "audio_duration": 7.4,
+      "slot_duration": 7.55
+    },
+    {
+      "beat_id": 2,
+      "text": "When the discriminator learns too quickly, gradients vanish into a flatline, trapping the generator in mode collapse\u2014forced to print the exact same sample forever.",
+      "visual_focus": "Gradient curve dropping to a horizontal zero flatline as generator repeatedly outputs an identical fuzzy digit",
+      "highlight_words": {
+        "mode collapse": "#EF4444",
+        "vanish into a flatline": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Vanishing gradients",
+        "action_verb": "traps",
+        "direct_object": "generator distribution",
+        "anchor_word": "collapse",
+        "semantic_role": "bottleneck_manifestation"
+      },
+      "visual_blueprint": {
+        "layout": "vector_flow_field",
+        "title": "VANISHING FEEDBACK LOOP",
+        "sub": "Zero Gradient Flatline & Collapsed Modes",
+        "accent_color": "#38BDF8",
+        "params": {
+          "param_key_1": "metric_a",
+          "param_key_2": "metric_b"
+        }
+      },
+      "thriller_role": "villain_bottleneck",
+      "act": 2,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "vector_flow_field",
+        "title": "VANISHING FEEDBACK LOOP",
+        "sub": "Zero Gradient Flatline & Collapsed Modes",
+        "accent_color": "#38BDF8",
+        "param_key_1": "metric_a",
+        "param_key_2": "metric_b"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 7.55,
+      "end": 16.19,
+      "duration": 8.64,
+      "word_timings": [
+        {
+          "word": "When",
+          "clean_word": "when",
+          "phonemes": "w\u02cc\u025bn",
+          "start": 7.558,
+          "end": 7.808,
+          "duration": 0.25,
+          "frame_ahead_trigger": 7.668
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 7.808,
+          "end": 7.888,
+          "duration": 0.08,
+          "frame_ahead_trigger": 7.918
+        },
+        {
+          "word": "discriminator",
+          "clean_word": "discriminator",
+          "phonemes": "d\u026ask\u0279\u02c8\u026am\u1d7bn\u02cce\u026a\u027e\u025a",
+          "start": 7.888,
+          "end": 8.628,
+          "duration": 0.74,
+          "frame_ahead_trigger": 7.998
+        },
+        {
+          "word": "learns",
+          "clean_word": "learns",
+          "phonemes": "l\u02c8\u025c\u02d0nz",
+          "start": 8.628,
+          "end": 9.023,
+          "duration": 0.395,
+          "frame_ahead_trigger": 8.738
+        },
+        {
+          "word": "too",
+          "clean_word": "too",
+          "phonemes": "t\u02c8u\u02d0",
+          "start": 9.023,
+          "end": 9.283,
+          "duration": 0.26,
+          "frame_ahead_trigger": 9.133
+        },
+        {
+          "word": "quickly,",
+          "clean_word": "quickly",
+          "phonemes": "kw\u02c8\u026akli",
+          "start": 9.283,
+          "end": 9.598,
+          "duration": 0.315,
+          "frame_ahead_trigger": 9.393
+        },
+        {
+          "word": "gradients",
+          "clean_word": "gradients",
+          "phonemes": "\u0261\u0279\u02c8e\u026adi\u0259nts",
+          "start": 9.598,
+          "end": 10.348,
+          "duration": 0.75,
+          "frame_ahead_trigger": 9.708
+        },
+        {
+          "word": "vanish",
+          "clean_word": "vanish",
+          "phonemes": "v\u02c8\u00e6n\u026a\u0283",
+          "start": 10.348,
+          "end": 10.603,
+          "duration": 0.255,
+          "frame_ahead_trigger": 10.458
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 10.603,
+          "end": 10.988,
+          "duration": 0.385,
+          "frame_ahead_trigger": 10.713
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 10.988,
+          "end": 11.064,
+          "duration": 0.076,
+          "frame_ahead_trigger": 11.098
+        },
+        {
+          "word": "flatline,",
+          "clean_word": "flatline",
+          "phonemes": "fl\u02c8\u00e6tla\u026an",
+          "start": 11.064,
+          "end": 11.678,
+          "duration": 0.614,
+          "frame_ahead_trigger": 11.174
+        },
+        {
+          "word": "trapping",
+          "clean_word": "trapping",
+          "phonemes": "t\u0279\u02c8\u00e6p\u026a\u014b",
+          "start": 11.678,
+          "end": 11.923,
+          "duration": 0.245,
+          "frame_ahead_trigger": 11.788
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 11.923,
+          "end": 12.083,
+          "duration": 0.16,
+          "frame_ahead_trigger": 12.033
+        },
+        {
+          "word": "generator",
+          "clean_word": "generator",
+          "phonemes": "d\u0292\u02c8\u025bn\u025a\u0279\u02cce\u026a\u027e\u025a",
+          "start": 12.083,
+          "end": 12.808,
+          "duration": 0.725,
+          "frame_ahead_trigger": 12.193
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 12.808,
+          "end": 12.958,
+          "duration": 0.15,
+          "frame_ahead_trigger": 12.918
+        },
+        {
+          "word": "mode",
+          "clean_word": "mode",
+          "phonemes": "m\u02c8o\u028ad",
+          "start": 12.958,
+          "end": 13.203,
+          "duration": 0.245,
+          "frame_ahead_trigger": 13.068
+        },
+        {
+          "word": "collapse\u2014forced",
+          "clean_word": "collapseforced",
+          "phonemes": "k\u0259l\u02c8\u00e6ps\u026af\u02cc\u0254\u02d0\u0279st",
+          "start": 13.203,
+          "end": 14.043,
+          "duration": 0.84,
+          "frame_ahead_trigger": 13.313
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 14.043,
+          "end": 14.163,
+          "duration": 0.12,
+          "frame_ahead_trigger": 14.153
+        },
+        {
+          "word": "print",
+          "clean_word": "print",
+          "phonemes": "p\u0279\u02c8\u026ant",
+          "start": 14.163,
+          "end": 14.538,
+          "duration": 0.375,
+          "frame_ahead_trigger": 14.273
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 14.538,
+          "end": 14.626,
+          "duration": 0.088,
+          "frame_ahead_trigger": 14.648
+        },
+        {
+          "word": "exact",
+          "clean_word": "exact",
+          "phonemes": "\u025b\u0261z\u02c8\u00e6kt",
+          "start": 14.626,
+          "end": 15.015,
+          "duration": 0.39,
+          "frame_ahead_trigger": 14.736
+        },
+        {
+          "word": "same",
+          "clean_word": "same",
+          "phonemes": "s\u02c8e\u026am",
+          "start": 15.015,
+          "end": 15.253,
+          "duration": 0.237,
+          "frame_ahead_trigger": 15.125
+        },
+        {
+          "word": "sample",
+          "clean_word": "sample",
+          "phonemes": "s\u02c8\u00e6mp\u0259l",
+          "start": 15.253,
+          "end": 15.728,
+          "duration": 0.475,
+          "frame_ahead_trigger": 15.363
+        },
+        {
+          "word": "forever.",
+          "clean_word": "forever",
+          "phonemes": "f\u025a\u0279\u02c8\u025bv\u025a",
+          "start": 15.728,
+          "end": 16.073,
+          "duration": 0.345,
+          "frame_ahead_trigger": 15.838
+        }
+      ],
+      "audio_duration": 8.64,
+      "slot_duration": 8.79
+    },
+    {
+      "beat_id": 3,
+      "text": "The breakthrough was framing generative modeling as a zero-sum minimax game, reformulating the generator's objective so learning gradients remain steep and informative.",
+      "visual_focus": "Minimax value function equation highlighting inverted log probability keeping slope steep",
+      "highlight_words": {
+        "minimax game": "#10B981",
+        "gradients remain steep": "#3B82F6"
+      },
+      "svo_action": {
+        "subject": "Minimax formulation",
+        "action_verb": "restores",
+        "direct_object": "gradient velocity",
+        "anchor_word": "minimax",
+        "semantic_role": "algorithmic_pivot"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "WHY EARLY GANS TRE ARCHITECTURE",
+        "sub": "Minimax value function equation highlighting inverted log probabi",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_1_fig1.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_1_fig1.png",
+          "arxiv_id": "1406.2661",
+          "title": "WHY EARLY GANS TRE ARCHITECTURE",
+          "sub": "Minimax value function equation highlighting inverted log probabi",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Fig1",
+          "preferred_renderer": "vector"
+        }
+      },
+      "thriller_role": "eureka_pivot",
+      "act": 3,
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_1_fig1.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_1_fig1.png",
+        "arxiv_id": "1406.2661",
+        "title": "WHY EARLY GANS TRE ARCHITECTURE",
+        "sub": "Minimax value function equation highlighting inverted log probabi",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Fig1",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 16.34,
+      "end": 25.88,
+      "duration": 9.54,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 16.353,
+          "end": 16.438,
+          "duration": 0.085,
+          "frame_ahead_trigger": 16.613
+        },
+        {
+          "word": "breakthrough",
+          "clean_word": "breakthrough",
+          "phonemes": "b\u0279\u02c8e\u026ak\u03b8\u0279u\u02d0",
+          "start": 16.438,
+          "end": 17.068,
+          "duration": 0.63,
+          "frame_ahead_trigger": 16.698
+        },
+        {
+          "word": "was",
+          "clean_word": "was",
+          "phonemes": "w\u028cz",
+          "start": 17.068,
+          "end": 17.273,
+          "duration": 0.205,
+          "frame_ahead_trigger": 17.328
+        },
+        {
+          "word": "framing",
+          "clean_word": "framing",
+          "phonemes": "f\u0279\u02c8e\u026am\u026a\u014b",
+          "start": 17.273,
+          "end": 17.648,
+          "duration": 0.375,
+          "frame_ahead_trigger": 17.533
+        },
+        {
+          "word": "generative",
+          "clean_word": "generative",
+          "phonemes": "d\u0292\u02c8\u025bn\u025a\u0279\u0259t\u02cc\u026av",
+          "start": 17.648,
+          "end": 18.238,
+          "duration": 0.59,
+          "frame_ahead_trigger": 17.908
+        },
+        {
+          "word": "modeling",
+          "clean_word": "modeling",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l\u026a\u014b",
+          "start": 18.238,
+          "end": 18.848,
+          "duration": 0.61,
+          "frame_ahead_trigger": 18.498
+        },
+        {
+          "word": "as",
+          "clean_word": "as",
+          "phonemes": "\u00e6z",
+          "start": 18.848,
+          "end": 18.916,
+          "duration": 0.068,
+          "frame_ahead_trigger": 19.108
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 18.916,
+          "end": 19.043,
+          "duration": 0.127,
+          "frame_ahead_trigger": 19.176
+        },
+        {
+          "word": "zero-sum",
+          "clean_word": "zerosum",
+          "phonemes": "z\u02c8i\u0259\u0279\u0251\u02d0s\u0259m",
+          "start": 19.043,
+          "end": 19.638,
+          "duration": 0.595,
+          "frame_ahead_trigger": 19.303
+        },
+        {
+          "word": "minimax",
+          "clean_word": "minimax",
+          "phonemes": "m\u02c8\u026an\u026am\u02cc\u00e6ks",
+          "start": 19.638,
+          "end": 20.208,
+          "duration": 0.57,
+          "frame_ahead_trigger": 19.898
+        },
+        {
+          "word": "game,",
+          "clean_word": "game",
+          "phonemes": "\u0261\u02c8e\u026am",
+          "start": 20.208,
+          "end": 20.476,
+          "duration": 0.268,
+          "frame_ahead_trigger": 20.468
+        },
+        {
+          "word": "reformulating",
+          "clean_word": "reformulating",
+          "phonemes": "\u0279\u1d7bf\u02c8\u0254\u02d0\u0279mj\u028al\u02cce\u026a\u027e\u026a\u014b",
+          "start": 20.476,
+          "end": 21.398,
+          "duration": 0.922,
+          "frame_ahead_trigger": 20.736
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 21.398,
+          "end": 21.523,
+          "duration": 0.125,
+          "frame_ahead_trigger": 21.658
+        },
+        {
+          "word": "generator's",
+          "clean_word": "generators",
+          "phonemes": "d\u0292\u02c8\u025bn\u025a\u0279\u02cce\u026a\u027e\u025az",
+          "start": 21.523,
+          "end": 22.243,
+          "duration": 0.72,
+          "frame_ahead_trigger": 21.783
+        },
+        {
+          "word": "objective",
+          "clean_word": "objective",
+          "phonemes": "\u0251\u02d0bd\u0292\u02c8\u025bkt\u026av",
+          "start": 22.243,
+          "end": 22.963,
+          "duration": 0.72,
+          "frame_ahead_trigger": 22.503
+        },
+        {
+          "word": "so",
+          "clean_word": "so",
+          "phonemes": "s\u02c8o\u028a",
+          "start": 22.963,
+          "end": 23.198,
+          "duration": 0.235,
+          "frame_ahead_trigger": 23.223
+        },
+        {
+          "word": "learning",
+          "clean_word": "learning",
+          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
+          "start": 23.198,
+          "end": 23.528,
+          "duration": 0.33,
+          "frame_ahead_trigger": 23.458
+        },
+        {
+          "word": "gradients",
+          "clean_word": "gradients",
+          "phonemes": "\u0261\u0279\u02c8e\u026adi\u0259nts",
+          "start": 23.528,
+          "end": 24.078,
+          "duration": 0.55,
+          "frame_ahead_trigger": 23.788
+        },
+        {
+          "word": "remain",
+          "clean_word": "remain",
+          "phonemes": "\u0279\u1d7bm\u02c8e\u026an",
+          "start": 24.078,
+          "end": 24.433,
+          "duration": 0.355,
+          "frame_ahead_trigger": 24.338
+        },
+        {
+          "word": "steep",
+          "clean_word": "steep",
+          "phonemes": "st\u02c8i\u02d0p",
+          "start": 24.433,
+          "end": 24.821,
+          "duration": 0.389,
+          "frame_ahead_trigger": 24.693
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 24.821,
+          "end": 24.968,
+          "duration": 0.146,
+          "frame_ahead_trigger": 25.081
+        },
+        {
+          "word": "informative.",
+          "clean_word": "informative",
+          "phonemes": "\u026anf\u02c8\u0254\u02d0\u0279m\u0259t\u02cc\u026av",
+          "start": 24.968,
+          "end": 25.713,
+          "duration": 0.745,
+          "frame_ahead_trigger": 25.228
+        }
+      ],
+      "audio_duration": 9.54,
+      "slot_duration": 9.69
+    },
+    {
+      "beat_id": 4,
+      "text": "Standard gradient descent balances both multilayer perceptrons in lockstep, mathematically driving the discriminator toward an optimal fifty-fifty coin-flip state across all samples.",
+      "visual_focus": "Probability gauge sliding from 1.0 down to a locked green 0.5 equilibrium point",
+      "highlight_words": {
+        "fifty-fifty coin-flip": "#10B981",
+        "optimal": "#3B82F6"
+      },
+      "svo_action": {
+        "subject": "Gradient descent",
+        "action_verb": "drives",
+        "direct_object": "discriminator to D=0.5",
+        "anchor_word": "lockstep",
+        "semantic_role": "mechanism_execution"
+      },
+      "visual_blueprint": {
+        "layout": "grid_memory",
+        "title": "GLOBAL EQUILIBRIUM",
+        "sub": "D*(x) = 1/2 Everywhere",
+        "accent_color": "#38BDF8",
+        "params": {
+          "param_key_1": "metric_a",
+          "param_key_2": "metric_b"
+        }
+      },
+      "thriller_role": "technical_deep_dive",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "grid_memory",
+        "title": "GLOBAL EQUILIBRIUM",
+        "sub": "D*(x) = 1/2 Everywhere",
+        "accent_color": "#38BDF8",
+        "param_key_1": "metric_a",
+        "param_key_2": "metric_b"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 26.03,
+      "end": 36.31,
+      "duration": 10.28,
+      "word_timings": [
+        {
+          "word": "Standard",
+          "clean_word": "standard",
+          "phonemes": "st\u02c8\u00e6nd\u025ad",
+          "start": 26.039,
+          "end": 26.419,
+          "duration": 0.38,
+          "frame_ahead_trigger": 26.449
+        },
+        {
+          "word": "gradient",
+          "clean_word": "gradient",
+          "phonemes": "\u0261\u0279\u02c8e\u026adi\u0259nt",
+          "start": 26.419,
+          "end": 27.009,
+          "duration": 0.59,
+          "frame_ahead_trigger": 26.829
+        },
+        {
+          "word": "descent",
+          "clean_word": "descent",
+          "phonemes": "d\u1d7bs\u02c8\u025bnt",
+          "start": 27.009,
+          "end": 27.549,
+          "duration": 0.54,
+          "frame_ahead_trigger": 27.419
+        },
+        {
+          "word": "balances",
+          "clean_word": "balances",
+          "phonemes": "b\u02c8\u00e6l\u0259ns\u1d7bz",
+          "start": 27.549,
+          "end": 28.074,
+          "duration": 0.525,
+          "frame_ahead_trigger": 27.959
+        },
+        {
+          "word": "both",
+          "clean_word": "both",
+          "phonemes": "b\u02c8o\u028a\u03b8",
+          "start": 28.074,
+          "end": 28.299,
+          "duration": 0.225,
+          "frame_ahead_trigger": 28.484
+        },
+        {
+          "word": "multilayer",
+          "clean_word": "multilayer",
+          "phonemes": "m\u02c8\u028cltil\u02cce\u026a\u025a",
+          "start": 28.299,
+          "end": 28.849,
+          "duration": 0.55,
+          "frame_ahead_trigger": 28.709
+        },
+        {
+          "word": "perceptrons",
+          "clean_word": "perceptrons",
+          "phonemes": "p\u025as\u02c8\u025bpt\u0279\u0251\u02d0nz",
+          "start": 28.849,
+          "end": 29.61,
+          "duration": 0.761,
+          "frame_ahead_trigger": 29.259
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 29.61,
+          "end": 29.769,
+          "duration": 0.159,
+          "frame_ahead_trigger": 30.02
+        },
+        {
+          "word": "lockstep,",
+          "clean_word": "lockstep",
+          "phonemes": "l\u02c8\u0251\u02d0kst\u025bp",
+          "start": 29.769,
+          "end": 30.301,
+          "duration": 0.532,
+          "frame_ahead_trigger": 30.179
+        },
+        {
+          "word": "mathematically",
+          "clean_word": "mathematically",
+          "phonemes": "m\u02cc\u00e6\u03b8\u026am\u02c8\u00e6\u027e\u026akli",
+          "start": 30.301,
+          "end": 31.029,
+          "duration": 0.728,
+          "frame_ahead_trigger": 30.711
+        },
+        {
+          "word": "driving",
+          "clean_word": "driving",
+          "phonemes": "d\u0279\u02c8a\u026av\u026a\u014b",
+          "start": 31.029,
+          "end": 31.489,
+          "duration": 0.46,
+          "frame_ahead_trigger": 31.439
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 31.489,
+          "end": 31.609,
+          "duration": 0.12,
+          "frame_ahead_trigger": 31.899
+        },
+        {
+          "word": "discriminator",
+          "clean_word": "discriminator",
+          "phonemes": "d\u026ask\u0279\u02c8\u026am\u1d7bn\u02cce\u026a\u027e\u025a",
+          "start": 31.609,
+          "end": 32.559,
+          "duration": 0.95,
+          "frame_ahead_trigger": 32.019
+        },
+        {
+          "word": "toward",
+          "clean_word": "toward",
+          "phonemes": "t\u0259w\u02c8\u0254\u02d0\u0279d",
+          "start": 32.559,
+          "end": 32.959,
+          "duration": 0.4,
+          "frame_ahead_trigger": 32.969
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 32.959,
+          "end": 33.129,
+          "duration": 0.17,
+          "frame_ahead_trigger": 33.369
+        },
+        {
+          "word": "optimal",
+          "clean_word": "optimal",
+          "phonemes": "\u02c8\u0251\u02d0pt\u026am\u0259l",
+          "start": 33.129,
+          "end": 33.649,
+          "duration": 0.52,
+          "frame_ahead_trigger": 33.539
+        },
+        {
+          "word": "fifty-fifty",
+          "clean_word": "fiftyfifty",
+          "phonemes": "f\u02c8\u026aft\u026af\u02cc\u026afti",
+          "start": 33.649,
+          "end": 34.275,
+          "duration": 0.627,
+          "frame_ahead_trigger": 34.059
+        },
+        {
+          "word": "coin-flip",
+          "clean_word": "coinflip",
+          "phonemes": "k\u02c8\u0254\u026anfl\u026ap",
+          "start": 34.275,
+          "end": 34.749,
+          "duration": 0.473,
+          "frame_ahead_trigger": 34.685
+        },
+        {
+          "word": "state",
+          "clean_word": "state",
+          "phonemes": "st\u02c8e\u026at",
+          "start": 34.749,
+          "end": 35.139,
+          "duration": 0.391,
+          "frame_ahead_trigger": 35.159
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 35.139,
+          "end": 35.542,
+          "duration": 0.403,
+          "frame_ahead_trigger": 35.549
+        },
+        {
+          "word": "all",
+          "clean_word": "all",
+          "phonemes": "\u02c8\u0254\u02d0l",
+          "start": 35.542,
+          "end": 35.759,
+          "duration": 0.216,
+          "frame_ahead_trigger": 35.952
+        },
+        {
+          "word": "samples.",
+          "clean_word": "samples",
+          "phonemes": "s\u02c8\u00e6mp\u0259lz",
+          "start": 35.759,
+          "end": 36.234,
+          "duration": 0.475,
+          "frame_ahead_trigger": 36.169
+        }
+      ],
+      "audio_duration": 10.28,
+      "slot_duration": 10.43
+    },
+    {
+      "beat_id": 5,
+      "text": "By completely ditching sluggish Markov chains and iterative inference loops, this framework proved adversarial equilibrium can synthesize complex visual distributions directly.",
+      "visual_focus": "Crossed-out complex Markov graph contrasted with a clean, single-pass forward propagation arrow",
+      "highlight_words": {
+        "ditching sluggish Markov chains": "#10B981"
+      },
+      "svo_action": {
+        "subject": "Adversarial framework",
+        "action_verb": "replaces",
+        "direct_object": "iterative Markov sampling",
+        "anchor_word": "equilibrium",
+        "semantic_role": "empirical_triumph"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "SAMPLING EFFICIENCY",
+        "sub": "Single Forward Pass vs Iterative Inference",
+        "accent_color": "#38BDF8",
+        "params": {
+          "param_key_1": "metric_a",
+          "param_key_2": "metric_b"
+        }
+      },
+      "thriller_role": "empirical_payoff",
+      "act": 4,
+      "start": 36.46,
+      "end": 46.38,
+      "duration": 9.92,
+      "word_timings": [
+        {
+          "word": "By",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 36.466,
+          "end": 36.746,
+          "duration": 0.28,
+          "frame_ahead_trigger": 37.026
+        },
+        {
+          "word": "completely",
+          "clean_word": "completely",
+          "phonemes": "k\u0259mpl\u02c8i\u02d0tli",
+          "start": 36.746,
+          "end": 37.261,
+          "duration": 0.515,
+          "frame_ahead_trigger": 37.306
+        },
+        {
+          "word": "ditching",
+          "clean_word": "ditching",
+          "phonemes": "d\u02c8\u026at\u0283\u026a\u014b",
+          "start": 37.261,
+          "end": 37.731,
+          "duration": 0.47,
+          "frame_ahead_trigger": 37.821
+        },
+        {
+          "word": "sluggish",
+          "clean_word": "sluggish",
+          "phonemes": "sl\u02c8\u028c\u0261\u026a\u0283",
+          "start": 37.731,
+          "end": 38.096,
+          "duration": 0.365,
+          "frame_ahead_trigger": 38.291
+        },
+        {
+          "word": "Markov",
+          "clean_word": "markov",
+          "phonemes": "m\u02c8\u0251\u02d0\u0279k\u0251\u02d0v",
+          "start": 38.096,
+          "end": 38.446,
+          "duration": 0.35,
+          "frame_ahead_trigger": 38.656
+        },
+        {
+          "word": "chains",
+          "clean_word": "chains",
+          "phonemes": "t\u0283\u02c8e\u026anz",
+          "start": 38.446,
+          "end": 38.916,
+          "duration": 0.47,
+          "frame_ahead_trigger": 39.006
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 38.916,
+          "end": 39.141,
+          "duration": 0.225,
+          "frame_ahead_trigger": 39.476
+        },
+        {
+          "word": "iterative",
+          "clean_word": "iterative",
+          "phonemes": "\u02c8\u026a\u027e\u025a\u0279\u0259t\u02cc\u026av",
+          "start": 39.141,
+          "end": 39.631,
+          "duration": 0.49,
+          "frame_ahead_trigger": 39.701
+        },
+        {
+          "word": "inference",
+          "clean_word": "inference",
+          "phonemes": "\u02c8\u026anf\u025a\u0279\u0259ns",
+          "start": 39.631,
+          "end": 40.155,
+          "duration": 0.524,
+          "frame_ahead_trigger": 40.191
+        },
+        {
+          "word": "loops,",
+          "clean_word": "loops",
+          "phonemes": "l\u02c8u\u02d0ps",
+          "start": 40.155,
+          "end": 40.521,
+          "duration": 0.366,
+          "frame_ahead_trigger": 40.715
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 40.521,
+          "end": 40.766,
+          "duration": 0.245,
+          "frame_ahead_trigger": 41.081
+        },
+        {
+          "word": "framework",
+          "clean_word": "framework",
+          "phonemes": "f\u0279\u02c8e\u026amw\u025c\u02d0k",
+          "start": 40.766,
+          "end": 41.221,
+          "duration": 0.455,
+          "frame_ahead_trigger": 41.326
+        },
+        {
+          "word": "proved",
+          "clean_word": "proved",
+          "phonemes": "p\u0279\u02c8u\u02d0vd",
+          "start": 41.221,
+          "end": 41.601,
+          "duration": 0.38,
+          "frame_ahead_trigger": 41.781
+        },
+        {
+          "word": "adversarial",
+          "clean_word": "adversarial",
+          "phonemes": "\u02cc\u00e6dv\u025as\u02c8\u025b\u0279\u026a\u0259l",
+          "start": 41.601,
+          "end": 42.396,
+          "duration": 0.795,
+          "frame_ahead_trigger": 42.161
+        },
+        {
+          "word": "equilibrium",
+          "clean_word": "equilibrium",
+          "phonemes": "\u02cci\u02d0kw\u026al\u02c8\u026ab\u0279i\u0259m",
+          "start": 42.396,
+          "end": 43.073,
+          "duration": 0.677,
+          "frame_ahead_trigger": 42.956
+        },
+        {
+          "word": "can",
+          "clean_word": "can",
+          "phonemes": "k\u02c8\u00e6n",
+          "start": 43.073,
+          "end": 43.341,
+          "duration": 0.268,
+          "frame_ahead_trigger": 43.633
+        },
+        {
+          "word": "synthesize",
+          "clean_word": "synthesize",
+          "phonemes": "s\u02c8\u026an\u03b8\u0259s\u02cca\u026az",
+          "start": 43.341,
+          "end": 43.946,
+          "duration": 0.605,
+          "frame_ahead_trigger": 43.901
+        },
+        {
+          "word": "complex",
+          "clean_word": "complex",
+          "phonemes": "k\u02c8\u0251\u02d0mpl\u025bks",
+          "start": 43.946,
+          "end": 44.381,
+          "duration": 0.435,
+          "frame_ahead_trigger": 44.506
+        },
+        {
+          "word": "visual",
+          "clean_word": "visual",
+          "phonemes": "v\u02c8\u026a\u0292u\u02d0\u0259l",
+          "start": 44.381,
+          "end": 44.836,
+          "duration": 0.455,
+          "frame_ahead_trigger": 44.941
+        },
+        {
+          "word": "distributions",
+          "clean_word": "distributions",
+          "phonemes": "d\u02cc\u026ast\u0279\u026abj\u02c8u\u02d0\u0283\u0259nz",
+          "start": 44.836,
+          "end": 45.781,
+          "duration": 0.945,
+          "frame_ahead_trigger": 45.396
+        },
+        {
+          "word": "directly.",
+          "clean_word": "directly",
+          "phonemes": "d\u1d7b\u0279\u02c8\u025bktli",
+          "start": 45.781,
+          "end": 46.266,
+          "duration": 0.485,
+          "frame_ahead_trigger": 46.341
+        }
+      ],
+      "audio_duration": 9.92,
+      "slot_duration": 10.07
+    },
+    {
+      "beat_id": 6,
+      "text": "Two rival networks pushed to perfect balance launched modern generative vision. Follow machinoAI for daily deep-dives into foundational machine learning architectures.",
+      "visual_focus": "Two mirrored neural networks locking into synchronized resonance pulsing outward",
+      "highlight_words": {
+        "machinoAI": "#3B82F6",
+        "perfect balance": "#10B981"
+      },
+      "svo_action": {
+        "subject": "Adversarial balance",
+        "action_verb": "anchors",
+        "direct_object": "generative frontier",
+        "anchor_word": "balance",
+        "semantic_role": "loop_closure"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "THE FOUNDATION OF SYNTHETIC VISION",
+        "sub": "Adversarial Equilibrium",
+        "accent_color": "#38BDF8",
+        "params": {
+          "param_key_1": "metric_a",
+          "param_key_2": "metric_b"
+        }
+      },
+      "thriller_role": "paradigm_shift_loop",
+      "act": 4,
+      "start": 46.53,
+      "end": 56.0,
+      "duration": 9.47,
+      "word_timings": [
+        {
+          "word": "Two",
+          "clean_word": "two",
+          "phonemes": "t\u02c8u\u02d0",
+          "start": 46.531,
+          "end": 46.726,
+          "duration": 0.195,
+          "frame_ahead_trigger": 47.241
+        },
+        {
+          "word": "rival",
+          "clean_word": "rival",
+          "phonemes": "\u0279\u02c8a\u026av\u0259l",
+          "start": 46.726,
+          "end": 47.091,
+          "duration": 0.365,
+          "frame_ahead_trigger": 47.436
+        },
+        {
+          "word": "networks",
+          "clean_word": "networks",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0ks",
+          "start": 47.091,
+          "end": 47.596,
+          "duration": 0.505,
+          "frame_ahead_trigger": 47.801
+        },
+        {
+          "word": "pushed",
+          "clean_word": "pushed",
+          "phonemes": "p\u02c8\u028a\u0283t",
+          "start": 47.596,
+          "end": 47.961,
+          "duration": 0.365,
+          "frame_ahead_trigger": 48.306
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 47.961,
+          "end": 48.111,
+          "duration": 0.15,
+          "frame_ahead_trigger": 48.671
+        },
+        {
+          "word": "perfect",
+          "clean_word": "perfect",
+          "phonemes": "p\u02c8\u025c\u02d0f\u025bkt",
+          "start": 48.111,
+          "end": 48.586,
+          "duration": 0.475,
+          "frame_ahead_trigger": 48.821
+        },
+        {
+          "word": "balance",
+          "clean_word": "balance",
+          "phonemes": "b\u02c8\u00e6l\u0259ns",
+          "start": 48.586,
+          "end": 49.006,
+          "duration": 0.42,
+          "frame_ahead_trigger": 49.296
+        },
+        {
+          "word": "launched",
+          "clean_word": "launched",
+          "phonemes": "l\u02c8\u0251\u02d0nt\u0283t",
+          "start": 49.006,
+          "end": 49.421,
+          "duration": 0.415,
+          "frame_ahead_trigger": 49.716
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 49.421,
+          "end": 49.891,
+          "duration": 0.47,
+          "frame_ahead_trigger": 50.131
+        },
+        {
+          "word": "generative",
+          "clean_word": "generative",
+          "phonemes": "d\u0292\u02c8\u025bn\u025a\u0279\u0259t\u02cc\u026av",
+          "start": 49.891,
+          "end": 50.546,
+          "duration": 0.654,
+          "frame_ahead_trigger": 50.601
+        },
+        {
+          "word": "vision.",
+          "clean_word": "vision",
+          "phonemes": "v\u02c8\u026a\u0292\u0259n",
+          "start": 50.546,
+          "end": 50.981,
+          "duration": 0.436,
+          "frame_ahead_trigger": 51.256
+        },
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 50.981,
+          "end": 51.256,
+          "duration": 0.275,
+          "frame_ahead_trigger": 51.691
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 51.256,
+          "end": 52.209,
+          "duration": 0.952,
+          "frame_ahead_trigger": 51.966
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 52.209,
+          "end": 52.421,
+          "duration": 0.213,
+          "frame_ahead_trigger": 52.919
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 52.421,
+          "end": 52.771,
+          "duration": 0.35,
+          "frame_ahead_trigger": 53.131
+        },
+        {
+          "word": "deep-dives",
+          "clean_word": "deepdives",
+          "phonemes": "d\u02c8i\u02d0pd\u026avz",
+          "start": 52.771,
+          "end": 53.298,
+          "duration": 0.527,
+          "frame_ahead_trigger": 53.481
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 53.298,
+          "end": 53.601,
+          "duration": 0.303,
+          "frame_ahead_trigger": 54.008
+        },
+        {
+          "word": "foundational",
+          "clean_word": "foundational",
+          "phonemes": "fa\u028and\u02c8e\u026a\u0283\u0259n\u0259l",
+          "start": 53.601,
+          "end": 54.326,
+          "duration": 0.725,
+          "frame_ahead_trigger": 54.311
+        },
+        {
+          "word": "machine",
+          "clean_word": "machine",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0n",
+          "start": 54.326,
+          "end": 54.646,
+          "duration": 0.32,
+          "frame_ahead_trigger": 55.036
+        },
+        {
+          "word": "learning",
+          "clean_word": "learning",
+          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
+          "start": 54.646,
+          "end": 55.176,
+          "duration": 0.53,
+          "frame_ahead_trigger": 55.356
+        },
+        {
+          "word": "architectures.",
+          "clean_word": "architectures",
+          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025az",
+          "start": 55.176,
+          "end": 55.936,
+          "duration": 0.76,
+          "frame_ahead_trigger": 55.886
+        }
+      ],
+      "audio_duration": 9.47,
+      "slot_duration": 9.47
+    }
+  ],
+  "math_formulas": [
+    {
+      "beat_id": 1,
+      "latex": "$\\mathcal{O}(N) \\ll \\mathcal{O}(N^2)$",
+      "filename": "gan_mode_collapse_vanishing_beat1_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "gan_mode_collapse_vanishing_beat1_formula.svg"
+    },
+    {
+      "beat_id": 2,
+      "latex": "$\\mathbf{L}_{\\mathrm{bottleneck}} = \\sum_{i=1}^M \\alpha_i \\mathbf{v}_i$",
+      "filename": "gan_mode_collapse_vanishing_beat2_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "gan_mode_collapse_vanishing_beat2_formula.svg"
+    },
+    {
+      "beat_id": 3,
+      "latex": "$\\mathbf{y} = \\mathrm{LayerNorm}(\\mathbf{W}_p \\mathbf{x} + \\mathbf{b})$",
+      "filename": "gan_mode_collapse_vanishing_beat3_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "gan_mode_collapse_vanishing_beat3_formula.svg"
+    },
+    {
+      "beat_id": 4,
+      "latex": "$\\mathrm{TopK}(\\sigma(\\mathbf{W}_g \\mathbf{x})) = \\mathbf{e}^*$",
+      "filename": "gan_mode_collapse_vanishing_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "gan_mode_collapse_vanishing_beat4_formula.svg"
+    },
+    {
+      "beat_id": 5,
+      "latex": "$\\mathrm{Speedup} = T_{\\mathrm{base}} / T_{\\mathrm{new}}$",
+      "filename": "gan_mode_collapse_vanishing_beat5_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "gan_mode_collapse_vanishing_beat5_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 15.0,
+      "sound_type": "laser",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 25.0,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "hardware_memory_hierarchy"
+  },
+  "script_provider": "groq",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 1431
+  },
+  "arxiv_id": "1406.2661",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "fig1",
+      "caption": "Fig1",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/source/fig1.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_1_fig1.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_1_fig1.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "fig4",
+      "caption": "Fig4",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/source/fig4.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_2_fig4.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_2_fig4.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "fig2",
+      "caption": "Fig2",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/source/fig2.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_3_fig2.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_3_fig2.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "fig3",
+      "caption": "Fig3",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/source/fig3.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_4_fig3.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_4_fig3.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "failure",
+      "caption": "Failure",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/source/failure.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_5_failure.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1406.2661/chalkboard_figures/fig_5_failure.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    }
+  ],
+  "feynman_certification": {
+    "converged_turn": 1,
+    "final_comprehension_score": 8.9,
+    "final_retention_hook_score": 9.1,
+    "ai_slop_eliminated": true,
+    "listener_verdict": "Dude, this hook actually slapped. 'Until one instantly breaks the entire game' immediately made me want to stick around. I also really appreciated that you used real terms like 'mode collapse', 'gradients', and 'fifty-fifty coin flip' instead of dumb baby-talk metaphors. The line about ditching sluggish Markov chains was a nice nod to why GANs actually took over older sampling methods without getting bogged down in math."
+  },
+  "thriller_metadata": {
+    "engine_version": "7.0",
+    "narrative_style": "intellectual_thriller",
+    "villain_entity": "Vanishing Gradients & Mode Collapse",
+    "physical_analogy": "A ruthless detective arresting an apprentice counterfeiter before they can even learn to draw",
+    "eureka_mechanism": "Minimax Adversarial Game with Inverted Generator Objective",
+    "paradigm_shift": "Direct distribution estimation via gradient descent without Markov chains"
+  },
+  "hook_gating": {
+    "selected_hook": "Pitting two rival neural networks against each other sounds genius\u2014until one becomes too dominant and completely paralyzes training.",
+    "verdict": 36,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 34,
+      "ADDRESS": 26,
+      "STAKES": 22,
+      "CURIOSITY": 41,
+      "BREVITY": 100
+    },
+    "weakest_property": "STAKES",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "Contender A",
+        "model_a_score": "95%",
+        "model_b_name": "Baseline",
+        "model_b_score": "45%",
+        "delta_label": "+50% Efficiency"
+      }
+    }
+  ],
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script contains 1 heavy jargon term(s): markov, reading level is Grade 17.6 (target: Grade 9.0), overall score 4.5/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "C7SEw8UK3Eo",
+    "shorts_url": "https://youtube.com/shorts/C7SEw8UK3Eo",
+    "studio_url": "https://studio.youtube.com/video/C7SEw8UK3Eo/edit",
+    "title": "Why Early GANs Treaded a Tightrope #Shorts",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/gan_mode_collapse_vanishing_poster.png",
+    "custom_thumbnail_set": true
+  }
+}

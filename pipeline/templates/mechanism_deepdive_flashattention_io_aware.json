@@ -1,0 +1,1602 @@
+{
+  "id": "flashattention_io_aware",
+  "title": "FlashAttention: IO-Aware Tiling",
+  "category": "mechanism_deepdive",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "HARDWARE ARCHITECTURE REENGINEERED",
+  "beats": [
+    {
+      "beat_id": 1,
+      "text": "Standard transformer attention is a memory-hog, where quadratic complexity forces the GPU to constantly swap data.",
+      "visual_focus": "A dense quadratic matrix grid struggling to fit into limited memory space.",
+      "highlight_words": {
+        "quadratic complexity": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Attention mechanism",
+        "action_verb": "swaps",
+        "direct_object": "data blocks",
+        "anchor_word": "swap",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "grid_memory",
+        "title": "QUADRATIC MEMORY BOTTLENECK",
+        "sub": "Memory consumption scales square to sequence length",
+        "accent_color": "#EF4444",
+        "params": {
+          "grid_title": "Attention Matrix Complexity",
+          "active_cell_label": "HBM Accesses",
+          "efficiency_label": "High Bandwidth Memory (HBM)"
+        }
+      },
+      "thriller_role": "pattern_interrupt_hook",
+      "act": 1,
+      "hook_score": 55,
+      "hook_band": "WORKABLE",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "grid_memory",
+        "title": "QUADRATIC MEMORY BOTTLENECK",
+        "sub": "Memory consumption scales square to sequence length",
+        "accent_color": "#EF4444",
+        "grid_title": "Attention Matrix Complexity",
+        "active_cell_label": "HBM Accesses",
+        "efficiency_label": "High Bandwidth Memory (HBM)"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 6.89,
+      "duration": 6.89,
+      "word_timings": [
+        {
+          "word": "Standard",
+          "clean_word": "standard",
+          "phonemes": "st\u02c8\u00e6nd\u025ad",
+          "start": 0.075,
+          "end": 0.44,
+          "duration": 0.365,
+          "frame_ahead_trigger": 0.035
+        },
+        {
+          "word": "transformer",
+          "clean_word": "transformer",
+          "phonemes": "t\u0279\u00e6nsf\u02c8\u0254\u02d0\u0279m\u025a",
+          "start": 0.44,
+          "end": 1.095,
+          "duration": 0.655,
+          "frame_ahead_trigger": 0.4
+        },
+        {
+          "word": "attention",
+          "clean_word": "attention",
+          "phonemes": "\u0250t\u02c8\u025bn\u0283\u0259n",
+          "start": 1.095,
+          "end": 1.64,
+          "duration": 0.545,
+          "frame_ahead_trigger": 1.055
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 1.64,
+          "end": 1.745,
+          "duration": 0.105,
+          "frame_ahead_trigger": 1.6
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 1.745,
+          "end": 1.84,
+          "duration": 0.095,
+          "frame_ahead_trigger": 1.705
+        },
+        {
+          "word": "memory-hog,",
+          "clean_word": "memoryhog",
+          "phonemes": "m\u02c8\u025bm\u0254\u02d0\u0279\u02cc\u026ah\u0251\u02d0\u0261",
+          "start": 1.84,
+          "end": 2.579,
+          "duration": 0.739,
+          "frame_ahead_trigger": 1.8
+        },
+        {
+          "word": "where",
+          "clean_word": "where",
+          "phonemes": "w\u02c8\u025b\u0279",
+          "start": 2.579,
+          "end": 2.797,
+          "duration": 0.218,
+          "frame_ahead_trigger": 2.539
+        },
+        {
+          "word": "quadratic",
+          "clean_word": "quadratic",
+          "phonemes": "kw\u0251\u02d0d\u0279\u02c8\u00e6\u027e\u026ak",
+          "start": 2.797,
+          "end": 3.295,
+          "duration": 0.498,
+          "frame_ahead_trigger": 2.757
+        },
+        {
+          "word": "complexity",
+          "clean_word": "complexity",
+          "phonemes": "k\u0259mpl\u02c8\u025bks\u1d7b\u027ei",
+          "start": 3.295,
+          "end": 4.04,
+          "duration": 0.745,
+          "frame_ahead_trigger": 3.255
+        },
+        {
+          "word": "forces",
+          "clean_word": "forces",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279s\u1d7bz",
+          "start": 4.04,
+          "end": 4.455,
+          "duration": 0.415,
+          "frame_ahead_trigger": 4.0
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 4.455,
+          "end": 4.655,
+          "duration": 0.2,
+          "frame_ahead_trigger": 4.415
+        },
+        {
+          "word": "GPU",
+          "clean_word": "gpu",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
+          "start": 4.655,
+          "end": 5.195,
+          "duration": 0.54,
+          "frame_ahead_trigger": 4.615
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 5.195,
+          "end": 5.435,
+          "duration": 0.24,
+          "frame_ahead_trigger": 5.155
+        },
+        {
+          "word": "constantly",
+          "clean_word": "constantly",
+          "phonemes": "k\u02c8\u0251\u02d0nst\u0259ntli",
+          "start": 5.435,
+          "end": 6.06,
+          "duration": 0.625,
+          "frame_ahead_trigger": 5.395
+        },
+        {
+          "word": "swap",
+          "clean_word": "swap",
+          "phonemes": "sw\u02c8\u0251\u02d0p",
+          "start": 6.06,
+          "end": 6.485,
+          "duration": 0.425,
+          "frame_ahead_trigger": 6.02
+        },
+        {
+          "word": "data.",
+          "clean_word": "data",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259",
+          "start": 6.485,
+          "end": 6.77,
+          "duration": 0.285,
+          "frame_ahead_trigger": 6.445
+        }
+      ],
+      "audio_duration": 6.89,
+      "slot_duration": 7.04
+    },
+    {
+      "beat_id": 2,
+      "text": "The villain is slow HBM, acting like a congested highway while the GPU core sits starving for input data.",
+      "visual_focus": "A bottleneck illustration showing data traffic jam between GPU and HBM.",
+      "highlight_words": {
+        "slow HBM": "#EF4444",
+        "starving": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "HBM",
+        "action_verb": "constricts",
+        "direct_object": "data throughput",
+        "anchor_word": "congested",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "pipeline_stages",
+        "title": "THE IO BOTTLENECK",
+        "sub": "Bottleneck between HBM and compute units",
+        "accent_color": "#EF4444",
+        "params": {
+          "stage_1_label": "HBM",
+          "stage_1_sub": "High Bandwidth Memory",
+          "stage_2_label": "IO Bottleneck",
+          "stage_2_sub": "Sequential Reads/Writes",
+          "stage_3_label": "Compute",
+          "stage_3_sub": "SRAM Execution"
+        }
+      },
+      "thriller_role": "villain_bottleneck",
+      "act": 2,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "pipeline_stages",
+        "title": "THE IO BOTTLENECK",
+        "sub": "Bottleneck between HBM and compute units",
+        "accent_color": "#EF4444",
+        "stage_1_label": "HBM",
+        "stage_1_sub": "High Bandwidth Memory",
+        "stage_2_label": "IO Bottleneck",
+        "stage_2_sub": "Sequential Reads/Writes",
+        "stage_3_label": "Compute",
+        "stage_3_sub": "SRAM Execution"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 7.04,
+      "end": 13.44,
+      "duration": 6.4,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 7.051,
+          "end": 7.121,
+          "duration": 0.07,
+          "frame_ahead_trigger": 7.161
+        },
+        {
+          "word": "villain",
+          "clean_word": "villain",
+          "phonemes": "v\u02c8\u026al\u0259n",
+          "start": 7.121,
+          "end": 7.456,
+          "duration": 0.335,
+          "frame_ahead_trigger": 7.231
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 7.456,
+          "end": 7.591,
+          "duration": 0.135,
+          "frame_ahead_trigger": 7.566
+        },
+        {
+          "word": "slow",
+          "clean_word": "slow",
+          "phonemes": "sl\u02c8o\u028a",
+          "start": 7.591,
+          "end": 7.926,
+          "duration": 0.335,
+          "frame_ahead_trigger": 7.701
+        },
+        {
+          "word": "HBM,",
+          "clean_word": "hbm",
+          "phonemes": "\u02cce\u026at\u0283b\u02cci\u02d0\u02c8\u025bm",
+          "start": 7.926,
+          "end": 8.532,
+          "duration": 0.606,
+          "frame_ahead_trigger": 8.036
+        },
+        {
+          "word": "acting",
+          "clean_word": "acting",
+          "phonemes": "\u02c8\u00e6kt\u026a\u014b",
+          "start": 8.532,
+          "end": 8.861,
+          "duration": 0.329,
+          "frame_ahead_trigger": 8.642
+        },
+        {
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "l\u02c8a\u026ak",
+          "start": 8.861,
+          "end": 9.041,
+          "duration": 0.179,
+          "frame_ahead_trigger": 8.971
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 9.041,
+          "end": 9.341,
+          "duration": 0.3,
+          "frame_ahead_trigger": 9.151
+        },
+        {
+          "word": "congested",
+          "clean_word": "congested",
+          "phonemes": "k\u0259nd\u0292\u02c8\u025bst\u1d7bd",
+          "start": 9.341,
+          "end": 9.801,
+          "duration": 0.46,
+          "frame_ahead_trigger": 9.451
+        },
+        {
+          "word": "highway",
+          "clean_word": "highway",
+          "phonemes": "h\u02c8a\u026awe\u026a",
+          "start": 9.801,
+          "end": 10.181,
+          "duration": 0.38,
+          "frame_ahead_trigger": 9.911
+        },
+        {
+          "word": "while",
+          "clean_word": "while",
+          "phonemes": "w\u02c8a\u026al",
+          "start": 10.181,
+          "end": 10.562,
+          "duration": 0.382,
+          "frame_ahead_trigger": 10.291
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 10.562,
+          "end": 10.686,
+          "duration": 0.123,
+          "frame_ahead_trigger": 10.672
+        },
+        {
+          "word": "GPU",
+          "clean_word": "gpu",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
+          "start": 10.686,
+          "end": 11.306,
+          "duration": 0.62,
+          "frame_ahead_trigger": 10.796
+        },
+        {
+          "word": "core",
+          "clean_word": "core",
+          "phonemes": "k\u02c8\u0254\u02d0\u0279",
+          "start": 11.306,
+          "end": 11.66,
+          "duration": 0.354,
+          "frame_ahead_trigger": 11.416
+        },
+        {
+          "word": "sits",
+          "clean_word": "sits",
+          "phonemes": "s\u02c8\u026ats",
+          "start": 11.66,
+          "end": 11.891,
+          "duration": 0.231,
+          "frame_ahead_trigger": 11.77
+        },
+        {
+          "word": "starving",
+          "clean_word": "starving",
+          "phonemes": "st\u02c8\u0251\u02d0\u0279v\u026a\u014b",
+          "start": 11.891,
+          "end": 12.381,
+          "duration": 0.49,
+          "frame_ahead_trigger": 12.001
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 12.381,
+          "end": 12.696,
+          "duration": 0.315,
+          "frame_ahead_trigger": 12.491
+        },
+        {
+          "word": "input",
+          "clean_word": "input",
+          "phonemes": "\u02c8\u026anp\u028at",
+          "start": 12.696,
+          "end": 13.021,
+          "duration": 0.325,
+          "frame_ahead_trigger": 12.806
+        },
+        {
+          "word": "data.",
+          "clean_word": "data",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259",
+          "start": 13.021,
+          "end": 13.306,
+          "duration": 0.285,
+          "frame_ahead_trigger": 13.131
+        }
+      ],
+      "audio_duration": 6.4,
+      "slot_duration": 6.55
+    },
+    {
+      "beat_id": 3,
+      "text": "FlashAttention pivots by using IO-aware tiling, carving the large attention matrix into smaller blocks for the fast SRAM.",
+      "visual_focus": "Breaking down a large matrix into sub-tiles for localized compute.",
+      "highlight_words": {
+        "IO-aware tiling": "#34D399"
+      },
+      "svo_action": {
+        "subject": "FlashAttention",
+        "action_verb": "projects",
+        "direct_object": "matrix blocks",
+        "anchor_word": "blocks",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "FLASHATTENTION ARCHITECTURE",
+        "sub": "Breaking down a large matrix into sub-tiles for localized compute",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_1_attention_benchmarks.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_1_attention_benchmarks.png",
+          "arxiv_id": "2205.14135",
+          "title": "FLASHATTENTION ARCHITECTURE",
+          "sub": "Breaking down a large matrix into sub-tiles for localized compute",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Attention Benchmarks",
+          "preferred_renderer": "vector"
+        }
+      },
+      "thriller_role": "eureka_mechanism",
+      "act": 3,
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_1_attention_benchmarks.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_1_attention_benchmarks.png",
+        "arxiv_id": "2205.14135",
+        "title": "FLASHATTENTION ARCHITECTURE",
+        "sub": "Breaking down a large matrix into sub-tiles for localized compute",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Attention Benchmarks",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 13.59,
+      "end": 20.61,
+      "duration": 7.02,
+      "word_timings": [
+        {
+          "word": "FlashAttention",
+          "clean_word": "flashattention",
+          "phonemes": "fl\u02c8\u00e6\u0283 \u0250t\u02c8\u025bn\u0283\u0259n",
+          "start": 13.616,
+          "end": 14.486,
+          "duration": 0.87,
+          "frame_ahead_trigger": 13.876
+        },
+        {
+          "word": "pivots",
+          "clean_word": "pivots",
+          "phonemes": "p\u02c8\u026av\u0259ts",
+          "start": 14.486,
+          "end": 14.891,
+          "duration": 0.405,
+          "frame_ahead_trigger": 14.746
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 14.891,
+          "end": 15.041,
+          "duration": 0.15,
+          "frame_ahead_trigger": 15.151
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 15.041,
+          "end": 15.416,
+          "duration": 0.375,
+          "frame_ahead_trigger": 15.301
+        },
+        {
+          "word": "IO-aware",
+          "clean_word": "ioaware",
+          "phonemes": "a\u026a \u02c8o\u028aw\u025b\u0279",
+          "start": 15.416,
+          "end": 15.871,
+          "duration": 0.455,
+          "frame_ahead_trigger": 15.676
+        },
+        {
+          "word": "tiling,",
+          "clean_word": "tiling",
+          "phonemes": "t\u02c8a\u026al\u026a\u014b",
+          "start": 15.871,
+          "end": 16.383,
+          "duration": 0.512,
+          "frame_ahead_trigger": 16.131
+        },
+        {
+          "word": "carving",
+          "clean_word": "carving",
+          "phonemes": "k\u02c8\u0251\u02d0\u0279v\u026a\u014b",
+          "start": 16.383,
+          "end": 16.821,
+          "duration": 0.438,
+          "frame_ahead_trigger": 16.643
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 16.821,
+          "end": 16.991,
+          "duration": 0.17,
+          "frame_ahead_trigger": 17.081
+        },
+        {
+          "word": "large",
+          "clean_word": "large",
+          "phonemes": "l\u02c8\u0251\u02d0\u0279d\u0292",
+          "start": 16.991,
+          "end": 17.346,
+          "duration": 0.355,
+          "frame_ahead_trigger": 17.251
+        },
+        {
+          "word": "attention",
+          "clean_word": "attention",
+          "phonemes": "\u0250t\u02c8\u025bn\u0283\u0259n",
+          "start": 17.346,
+          "end": 17.796,
+          "duration": 0.45,
+          "frame_ahead_trigger": 17.606
+        },
+        {
+          "word": "matrix",
+          "clean_word": "matrix",
+          "phonemes": "m\u02c8e\u026at\u0279\u026aks",
+          "start": 17.796,
+          "end": 18.266,
+          "duration": 0.47,
+          "frame_ahead_trigger": 18.056
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 18.266,
+          "end": 18.646,
+          "duration": 0.38,
+          "frame_ahead_trigger": 18.526
+        },
+        {
+          "word": "smaller",
+          "clean_word": "smaller",
+          "phonemes": "sm\u02c8\u0254\u02d0l\u025a",
+          "start": 18.646,
+          "end": 18.981,
+          "duration": 0.335,
+          "frame_ahead_trigger": 18.906
+        },
+        {
+          "word": "blocks",
+          "clean_word": "blocks",
+          "phonemes": "bl\u02c8\u0251\u02d0ks",
+          "start": 18.981,
+          "end": 19.411,
+          "duration": 0.43,
+          "frame_ahead_trigger": 19.241
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 19.411,
+          "end": 19.656,
+          "duration": 0.245,
+          "frame_ahead_trigger": 19.671
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 19.656,
+          "end": 19.886,
+          "duration": 0.23,
+          "frame_ahead_trigger": 19.916
+        },
+        {
+          "word": "fast",
+          "clean_word": "fast",
+          "phonemes": "f\u02c8\u00e6st",
+          "start": 19.886,
+          "end": 20.146,
+          "duration": 0.26,
+          "frame_ahead_trigger": 20.146
+        },
+        {
+          "word": "SRAM.",
+          "clean_word": "sram",
+          "phonemes": "\u02c8\u025bs\u0279\u02c8\u00e6m",
+          "start": 20.146,
+          "end": 20.476,
+          "duration": 0.33,
+          "frame_ahead_trigger": 20.406
+        }
+      ],
+      "audio_duration": 7.02,
+      "slot_duration": 7.17
+    },
+    {
+      "beat_id": 4,
+      "text": "By keeping the computation inside SRAM tiles, we avoid spilling intermediate values back to the memory-draining HBM storage.",
+      "visual_focus": "Data flow staying within the SRAM boundary, bypassing the HBM external memory.",
+      "highlight_words": {
+        "SRAM": "#F59E0B",
+        "HBM": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "SRAM cache",
+        "action_verb": "retains",
+        "direct_object": "intermediate values",
+        "anchor_word": "retains",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "barrier_separation",
+        "title": "SRAM COMPUTE ISOLATION",
+        "sub": "Maintaining computation within ultra-fast memory",
+        "accent_color": "#F59E0B",
+        "params": {
+          "stream_a_label": "Compute Stream",
+          "stream_b_label": "Memory Spilling",
+          "barrier_label": "SRAM Cache",
+          "barrier_sub": "Compute Bound Zone"
+        }
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "barrier_separation",
+        "title": "SRAM COMPUTE ISOLATION",
+        "sub": "Maintaining computation within ultra-fast memory",
+        "accent_color": "#F59E0B",
+        "stream_a_label": "Compute Stream",
+        "stream_b_label": "Memory Spilling",
+        "barrier_label": "SRAM Cache",
+        "barrier_sub": "Compute Bound Zone"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 20.76,
+      "end": 28.35,
+      "duration": 7.59,
+      "word_timings": [
+        {
+          "word": "By",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 20.769,
+          "end": 21.034,
+          "duration": 0.265,
+          "frame_ahead_trigger": 21.179
+        },
+        {
+          "word": "keeping",
+          "clean_word": "keeping",
+          "phonemes": "k\u02c8i\u02d0p\u026a\u014b",
+          "start": 21.034,
+          "end": 21.484,
+          "duration": 0.45,
+          "frame_ahead_trigger": 21.444
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 21.484,
+          "end": 21.507,
+          "duration": 0.023,
+          "frame_ahead_trigger": 21.894
+        },
+        {
+          "word": "computation",
+          "clean_word": "computation",
+          "phonemes": "k\u02cc\u0251\u02d0mpju\u02d0t\u02c8e\u026a\u0283\u0259n",
+          "start": 21.507,
+          "end": 22.344,
+          "duration": 0.837,
+          "frame_ahead_trigger": 21.917
+        },
+        {
+          "word": "inside",
+          "clean_word": "inside",
+          "phonemes": "\u026ans\u02c8a\u026ad",
+          "start": 22.344,
+          "end": 22.812,
+          "duration": 0.468,
+          "frame_ahead_trigger": 22.754
+        },
+        {
+          "word": "SRAM",
+          "clean_word": "sram",
+          "phonemes": "\u02c8\u025bs\u0279\u02c8\u00e6m",
+          "start": 22.812,
+          "end": 23.209,
+          "duration": 0.397,
+          "frame_ahead_trigger": 23.222
+        },
+        {
+          "word": "tiles,",
+          "clean_word": "tiles",
+          "phonemes": "t\u02c8a\u026alz",
+          "start": 23.209,
+          "end": 23.55,
+          "duration": 0.34,
+          "frame_ahead_trigger": 23.619
+        },
+        {
+          "word": "we",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 23.55,
+          "end": 23.754,
+          "duration": 0.205,
+          "frame_ahead_trigger": 23.96
+        },
+        {
+          "word": "avoid",
+          "clean_word": "avoid",
+          "phonemes": "\u0250v\u02c8\u0254\u026ad",
+          "start": 23.754,
+          "end": 24.049,
+          "duration": 0.295,
+          "frame_ahead_trigger": 24.164
+        },
+        {
+          "word": "spilling",
+          "clean_word": "spilling",
+          "phonemes": "sp\u02c8\u026al\u026a\u014b",
+          "start": 24.049,
+          "end": 24.489,
+          "duration": 0.44,
+          "frame_ahead_trigger": 24.459
+        },
+        {
+          "word": "intermediate",
+          "clean_word": "intermediate",
+          "phonemes": "\u02cc\u026ant\u025am\u02c8i\u02d0di\u0259t",
+          "start": 24.489,
+          "end": 25.244,
+          "duration": 0.755,
+          "frame_ahead_trigger": 24.899
+        },
+        {
+          "word": "values",
+          "clean_word": "values",
+          "phonemes": "v\u02c8\u00e6lju\u02d0z",
+          "start": 25.244,
+          "end": 25.549,
+          "duration": 0.305,
+          "frame_ahead_trigger": 25.654
+        },
+        {
+          "word": "back",
+          "clean_word": "back",
+          "phonemes": "b\u02c8\u00e6k",
+          "start": 25.549,
+          "end": 25.789,
+          "duration": 0.24,
+          "frame_ahead_trigger": 25.959
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 25.789,
+          "end": 26.029,
+          "duration": 0.24,
+          "frame_ahead_trigger": 26.199
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 26.029,
+          "end": 26.139,
+          "duration": 0.11,
+          "frame_ahead_trigger": 26.439
+        },
+        {
+          "word": "memory-draining",
+          "clean_word": "memorydraining",
+          "phonemes": "m\u02c8\u025bm\u0254\u02d0\u0279\u02cc\u026ad\u0279e\u026an\u026a\u014b",
+          "start": 26.139,
+          "end": 27.009,
+          "duration": 0.87,
+          "frame_ahead_trigger": 26.549
+        },
+        {
+          "word": "HBM",
+          "clean_word": "hbm",
+          "phonemes": "\u02cce\u026at\u0283b\u02cci\u02d0\u02c8\u025bm",
+          "start": 27.009,
+          "end": 27.789,
+          "duration": 0.78,
+          "frame_ahead_trigger": 27.419
+        },
+        {
+          "word": "storage.",
+          "clean_word": "storage",
+          "phonemes": "st\u02c8\u0254\u02d0\u0279\u026ad\u0292",
+          "start": 27.789,
+          "end": 28.259,
+          "duration": 0.47,
+          "frame_ahead_trigger": 28.199
+        }
+      ],
+      "audio_duration": 7.59,
+      "slot_duration": 7.74
+    },
+    {
+      "beat_id": 5,
+      "text": "This design yields a 3x speedup on GPT-2 and enables long context capabilities like the 64k Path-256 challenge.",
+      "visual_focus": "Performance bar graph comparing the speedup.",
+      "highlight_words": {
+        "3x": "#34D399"
+      },
+      "svo_action": {
+        "subject": "FlashAttention",
+        "action_verb": "accelerates",
+        "direct_object": "training throughput",
+        "anchor_word": "speedup",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: TRAINING SPEEDUP",
+        "sub": "Performance bar graph comparing the speedup.",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: TRAINING SPEEDUP",
+          "sub": "Performance bar graph comparing the speedup.",
+          "metric_name": "Speedup",
+          "unit": "x",
+          "contestants": [
+            {
+              "name": "FlashAttention",
+              "value": 3.0,
+              "display_val": "3x",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "Standard",
+              "value": 1.0,
+              "display_val": "1x",
+              "is_hero": false,
+              "color": "#EF4444"
+            }
+          ],
+          "delta_badge": "3x"
+        }
+      },
+      "thriller_role": "empirical_payoff",
+      "act": 4,
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: TRAINING SPEEDUP",
+        "sub": "Performance bar graph comparing the speedup.",
+        "metric_name": "Speedup",
+        "unit": "x",
+        "contestants": [
+          {
+            "name": "FlashAttention",
+            "value": 3.0,
+            "display_val": "3x",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "Standard",
+            "value": 1.0,
+            "display_val": "1x",
+            "is_hero": false,
+            "color": "#EF4444"
+          }
+        ],
+        "delta_badge": "3x"
+      },
+      "start": 28.5,
+      "end": 37.23,
+      "duration": 8.73,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 28.519,
+          "end": 28.669,
+          "duration": 0.15,
+          "frame_ahead_trigger": 29.079
+        },
+        {
+          "word": "design",
+          "clean_word": "design",
+          "phonemes": "d\u026az\u02c8a\u026an",
+          "start": 28.669,
+          "end": 29.044,
+          "duration": 0.375,
+          "frame_ahead_trigger": 29.229
+        },
+        {
+          "word": "yields",
+          "clean_word": "yields",
+          "phonemes": "j\u02c8i\u02d0ldz",
+          "start": 29.044,
+          "end": 29.504,
+          "duration": 0.46,
+          "frame_ahead_trigger": 29.604
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 29.504,
+          "end": 29.623,
+          "duration": 0.119,
+          "frame_ahead_trigger": 30.064
+        },
+        {
+          "word": "3x",
+          "clean_word": "3x",
+          "phonemes": "\u03b8\u0279\u02c8i\u02d0 \u02c8\u025bks",
+          "start": 29.623,
+          "end": 30.174,
+          "duration": 0.551,
+          "frame_ahead_trigger": 30.183
+        },
+        {
+          "word": "speedup",
+          "clean_word": "speedup",
+          "phonemes": "sp\u02c8i\u02d0d\u028cp",
+          "start": 30.174,
+          "end": 30.589,
+          "duration": 0.415,
+          "frame_ahead_trigger": 30.734
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 30.589,
+          "end": 30.814,
+          "duration": 0.225,
+          "frame_ahead_trigger": 31.149
+        },
+        {
+          "word": "GPT-2",
+          "clean_word": "gpt2",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0t\u02c8i\u02d0 t\u02c8u\u02d0",
+          "start": 30.814,
+          "end": 31.673,
+          "duration": 0.859,
+          "frame_ahead_trigger": 31.374
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 31.673,
+          "end": 31.884,
+          "duration": 0.211,
+          "frame_ahead_trigger": 32.233
+        },
+        {
+          "word": "enables",
+          "clean_word": "enables",
+          "phonemes": "\u025bn\u02c8e\u026ab\u0259lz",
+          "start": 31.884,
+          "end": 32.229,
+          "duration": 0.345,
+          "frame_ahead_trigger": 32.444
+        },
+        {
+          "word": "long",
+          "clean_word": "long",
+          "phonemes": "l\u02c8\u0254\u014b",
+          "start": 32.229,
+          "end": 32.399,
+          "duration": 0.17,
+          "frame_ahead_trigger": 32.789
+        },
+        {
+          "word": "context",
+          "clean_word": "context",
+          "phonemes": "k\u02c8\u0251\u02d0nt\u025bkst",
+          "start": 32.399,
+          "end": 33.054,
+          "duration": 0.655,
+          "frame_ahead_trigger": 32.959
+        },
+        {
+          "word": "capabilities",
+          "clean_word": "capabilities",
+          "phonemes": "k\u02cce\u026ap\u0259b\u02c8\u026al\u1d7b\u027eiz",
+          "start": 33.054,
+          "end": 33.789,
+          "duration": 0.735,
+          "frame_ahead_trigger": 33.614
+        },
+        {
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "l\u02c8a\u026ak",
+          "start": 33.789,
+          "end": 33.974,
+          "duration": 0.185,
+          "frame_ahead_trigger": 34.349
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 33.974,
+          "end": 34.154,
+          "duration": 0.18,
+          "frame_ahead_trigger": 34.534
+        },
+        {
+          "word": "64k",
+          "clean_word": "64k",
+          "phonemes": "s\u02c8\u026aksti f\u02c8\u0254\u02d0\u0279 k\u02c8e\u026a",
+          "start": 34.154,
+          "end": 35.089,
+          "duration": 0.935,
+          "frame_ahead_trigger": 34.714
+        },
+        {
+          "word": "Path-256",
+          "clean_word": "path256",
+          "phonemes": "p\u02c8\u00e6\u03b8 t\u02c8u\u02d0h\u02c8\u028cnd\u0279\u026ad f\u02c8\u026afti s\u02c8\u026aks",
+          "start": 35.089,
+          "end": 36.654,
+          "duration": 1.565,
+          "frame_ahead_trigger": 35.649
+        },
+        {
+          "word": "challenge.",
+          "clean_word": "challenge",
+          "phonemes": "t\u0283\u02c8\u00e6l\u026and\u0292",
+          "start": 36.654,
+          "end": 37.139,
+          "duration": 0.485,
+          "frame_ahead_trigger": 37.214
+        }
+      ],
+      "audio_duration": 8.73,
+      "slot_duration": 8.88
+    },
+    {
+      "beat_id": 6,
+      "text": "Follow machinoAI for daily deep-dives into the hardware-aware structures driving the modern AI frontier.",
+      "visual_focus": "Channel branding transition loop.",
+      "highlight_words": {
+        "machinoAI": "#34D399"
+      },
+      "svo_action": {
+        "subject": "MachinoAI",
+        "action_verb": "unpacks",
+        "direct_object": "AI frontiers",
+        "anchor_word": "deep-dives",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "tree_hierarchy",
+        "title": "SUBSCRIBE FOR MORE",
+        "sub": "Deep-dives into frontier architectures",
+        "accent_color": "#34D399",
+        "params": {
+          "root_label": "Frontier AI",
+          "optimal_label": "FlashAttention",
+          "pruned_label": "Slow Baselines"
+        }
+      },
+      "thriller_role": "open_loop_outro",
+      "act": 4,
+      "start": 37.38,
+      "end": 43.67,
+      "duration": 6.29,
+      "word_timings": [
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 37.394,
+          "end": 37.789,
+          "duration": 0.395,
+          "frame_ahead_trigger": 38.104
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 37.789,
+          "end": 38.789,
+          "duration": 1.0,
+          "frame_ahead_trigger": 38.499
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 38.789,
+          "end": 38.969,
+          "duration": 0.18,
+          "frame_ahead_trigger": 39.499
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 38.969,
+          "end": 39.334,
+          "duration": 0.365,
+          "frame_ahead_trigger": 39.679
+        },
+        {
+          "word": "deep-dives",
+          "clean_word": "deepdives",
+          "phonemes": "d\u02c8i\u02d0pd\u026avz",
+          "start": 39.334,
+          "end": 39.964,
+          "duration": 0.63,
+          "frame_ahead_trigger": 40.044
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 39.964,
+          "end": 40.134,
+          "duration": 0.17,
+          "frame_ahead_trigger": 40.674
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 40.134,
+          "end": 40.244,
+          "duration": 0.11,
+          "frame_ahead_trigger": 40.844
+        },
+        {
+          "word": "hardware-aware",
+          "clean_word": "hardwareaware",
+          "phonemes": "h\u02c8\u0251\u02d0\u0279dw\u025b\u0279\u02cc\u00e6w\u025b\u0279",
+          "start": 40.244,
+          "end": 41.169,
+          "duration": 0.925,
+          "frame_ahead_trigger": 40.954
+        },
+        {
+          "word": "structures",
+          "clean_word": "structures",
+          "phonemes": "st\u0279\u02c8\u028ckt\u0283\u025az",
+          "start": 41.169,
+          "end": 41.708,
+          "duration": 0.538,
+          "frame_ahead_trigger": 41.879
+        },
+        {
+          "word": "driving",
+          "clean_word": "driving",
+          "phonemes": "d\u0279\u02c8a\u026av\u026a\u014b",
+          "start": 41.708,
+          "end": 42.229,
+          "duration": 0.522,
+          "frame_ahead_trigger": 42.418
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 42.229,
+          "end": 42.359,
+          "duration": 0.13,
+          "frame_ahead_trigger": 42.939
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 42.359,
+          "end": 42.774,
+          "duration": 0.415,
+          "frame_ahead_trigger": 43.069
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 42.774,
+          "end": 43.144,
+          "duration": 0.37,
+          "frame_ahead_trigger": 43.484
+        },
+        {
+          "word": "frontier.",
+          "clean_word": "frontier",
+          "phonemes": "f\u0279\u028cnt\u02c8\u026a\u0279",
+          "start": 43.144,
+          "end": 43.539,
+          "duration": 0.395,
+          "frame_ahead_trigger": 43.854
+        }
+      ],
+      "audio_duration": 6.29,
+      "slot_duration": 6.29
+    }
+  ],
+  "math_formulas": [
+    {
+      "beat_id": 1,
+      "latex": "$O(N^2) = \\mathrm{Time/Memory}$",
+      "filename": "flashattention_io_aware_beat1_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "N",
+          "label": "Sequence Length"
+        },
+        {
+          "term": "O(N^2)",
+          "label": "Quadratic Complexity"
+        }
+      ],
+      "svg_filename": "flashattention_io_aware_beat1_formula.svg"
+    },
+    {
+      "beat_id": 2,
+      "latex": "$T_{\\mathrm{HBM}} \\gg T_{\\mathrm{SRAM}}$",
+      "filename": "flashattention_io_aware_beat2_formula.svg",
+      "fontsize": 24,
+      "color": "#EF4444",
+      "term_annotations": [
+        {
+          "term": "T",
+          "label": "Memory Access Latency"
+        }
+      ],
+      "svg_filename": "flashattention_io_aware_beat2_formula.svg"
+    },
+    {
+      "beat_id": 3,
+      "latex": "$W \\to \\{B_1, B_2, \\dots, B_n\\}$",
+      "filename": "flashattention_io_aware_beat3_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "B",
+          "label": "Tiled Matrix Block"
+        }
+      ],
+      "svg_filename": "flashattention_io_aware_beat3_formula.svg"
+    },
+    {
+      "beat_id": 4,
+      "latex": "$\\mathcal{I} = \\mathrm{IO}(B_i, \\mathrm{SRAM})$",
+      "filename": "flashattention_io_aware_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "IO",
+          "label": "Memory Reads and Writes"
+        }
+      ],
+      "svg_filename": "flashattention_io_aware_beat4_formula.svg"
+    },
+    {
+      "beat_id": 5,
+      "latex": "$\\mathrm{Speedup} = \\frac{T_{\\mathrm{Standard}}}{T_{\\mathrm{Flash}}}$",
+      "filename": "flashattention_io_aware_beat5_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "T",
+          "label": "Training Time"
+        }
+      ],
+      "svg_filename": "flashattention_io_aware_beat5_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "hardware_memory_hierarchy",
+    "visual_entities": {
+      "clusters": [
+        {
+          "name": "Memory",
+          "color": "#38BDF8",
+          "items": [
+            "HBM",
+            "SRAM"
+          ]
+        },
+        {
+          "name": "Compute",
+          "color": "#10B981",
+          "items": [
+            "GPU Core",
+            "Tiling"
+          ]
+        },
+        {
+          "name": "Complexity",
+          "color": "#F59E0B",
+          "items": [
+            "Quadratic",
+            "Bottleneck"
+          ]
+        }
+      ],
+      "incoming_token": {
+        "label": "Token: \"Sequence\"",
+        "target_cluster": "Compute",
+        "token": "\"Sequence\""
+      },
+      "bottleneck_tokens": [
+        {
+          "word": "HBM Spilling",
+          "color": "#EF4444"
+        },
+        {
+          "word": "SRAM Compute",
+          "color": "#F59E0B"
+        }
+      ]
+    },
+    "model_a": "FlashAttention",
+    "model_a_specs": [
+      "IO-aware tiling",
+      "Exact attention",
+      "SRAM optimization"
+    ],
+    "model_b": "Standard Attention",
+    "model_b_specs": [
+      "Quadratic complexity",
+      "HBM memory-bound",
+      "Baseline"
+    ],
+    "divide_title": "FLASHATTENTION VS STANDARD",
+    "model_a_stat": "3",
+    "model_a_stat_label": "GPT-2 SPEEDUP",
+    "model_b_stat": "1",
+    "model_b_stat_label": "BASELINE",
+    "efficiency_badge": "3x SPEEDUP",
+    "benchmarks": [
+      {
+        "name": "GPT-2 Training",
+        "score_a": "3x",
+        "score_b": "1x"
+      }
+    ],
+    "scale_metric": "64k",
+    "scale_label": "PATH-256 CONTEXT",
+    "bottleneck_title": "IO MEMORY BOTTLENECK",
+    "bottleneck_desc": "HBM data spilling latency",
+    "solution_title": "IO-AWARE TILING",
+    "solution_components": "SRAM Cache Blocks",
+    "mechanism_title": "EXACT ATTENTION VIA SRAM",
+    "payoff_stat": "3",
+    "payoff_label": "3X SPEEDUP",
+    "payoff_sub": "End-to-end wall-clock training speedup on GPT-2",
+    "payoff_hero_stat": 3,
+    "payoff_hero_label": "FlashAttention",
+    "payoff_base_stat": 1,
+    "payoff_base_label": "Standard Attention",
+    "payoff_delta_badge": "3x",
+    "challenger": "FlashAttention",
+    "incumbent": "Standard Attention"
+  },
+  "benchmark_comparison": {
+    "title": "BENCHMARK SHOWDOWN: TRAINING SPEEDUP",
+    "metric_name": "Speedup",
+    "unit": "x",
+    "contestants": [
+      {
+        "name": "FlashAttention",
+        "value": 3,
+        "display_val": "3x",
+        "is_hero": true,
+        "color": "#10B981"
+      },
+      {
+        "name": "Standard",
+        "value": 1,
+        "display_val": "1x",
+        "is_hero": false,
+        "color": "#EF4444"
+      }
+    ],
+    "delta_badge": "3x",
+    "radar_axes": [
+      "Training Speed",
+      "Context Length",
+      "Perplexity"
+    ]
+  },
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 2193
+  },
+  "arxiv_id": "2205.14135",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "attention_benchmarks",
+      "caption": "Attention Benchmarks",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/attention_benchmarks.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_1_attention_benchmarks.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_1_attention_benchmarks.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "flashattn_speedup",
+      "caption": "Flashattn Speedup",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/flashattn_speedup.jpg",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_2_flashattn_speedup.png",
+      "original_type": "jpg",
+      "type": "raster_image",
+      "score": 125
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "flashattn_speedup_3090",
+      "caption": "Flashattn Speedup 3090",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/flashattn_speedup_3090.jpg",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_3_flashattn_speedup_3090.png",
+      "original_type": "jpg",
+      "type": "raster_image",
+      "score": 125
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "flashattn_speedup_a100_d128",
+      "caption": "Flashattn Speedup A100 D128",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/flashattn_speedup_a100_d128.jpg",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_4_flashattn_speedup_a100_d128.png",
+      "original_type": "jpg",
+      "type": "raster_image",
+      "score": 125
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "flashattn_speedup_t4",
+      "caption": "Flashattn Speedup T4",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/source/figs/flashattn_speedup_t4.jpg",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2205.14135/chalkboard_figures/fig_5_flashattn_speedup_t4.png",
+      "original_type": "jpg",
+      "type": "raster_image",
+      "score": 125
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Standard transformer attention is a memory-hog, where quadratic complexity forces the GPU to constantly swap data.",
+    "verdict": 55,
+    "band": "WORKABLE",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 40,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "script_driven_visuals": true,
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script contains 2 heavy jargon term(s): hbm, sram, reading level is Grade 12.3 (target: Grade 9.0), overall score 5.9/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "8OiM9LIxp7A",
+    "shorts_url": "https://youtube.com/shorts/8OiM9LIxp7A",
+    "studio_url": "https://studio.youtube.com/video/8OiM9LIxp7A/edit",
+    "title": "FlashAttention-3: How GPUs Hit 1.2 PFLOPS #Shorts",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/flashattention_io_aware_poster.png",
+    "custom_thumbnail_set": true
+  }
+}

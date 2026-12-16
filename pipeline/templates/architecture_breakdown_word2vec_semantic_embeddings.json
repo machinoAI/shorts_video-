@@ -1,0 +1,1580 @@
+{
+  "id": "word2vec_semantic_embeddings",
+  "title": "THE CURSE OF DISCRETE TOKENS",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "ARCHITECTURE BREAKDOWN",
+  "beats": [
+    {
+      "beat_id": 1,
+      "text": "Early language models had zero common sense. They treated every single word like an isolated stranger.",
+      "visual_focus": "A vast black canvas with isolated, disconnected glowing text nodes floating randomly with zero connecting edges.",
+      "highlight_words": {
+        "isolated stranger": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Early models",
+        "action_verb": "isolated",
+        "direct_object": "vocabulary words",
+        "anchor_word": "stranger",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "grid_memory",
+        "title": "DISCRETE TOKEN ISOLATION",
+        "sub": "Words treated as completely independent discrete indices",
+        "accent_color": "#EF4444",
+        "params": {
+          "grid_title": "SPARSE VECTOR SPACE",
+          "active_cell_label": "One-Hot Index",
+          "efficiency_label": "Zero Semantic Overlap"
+        }
+      },
+      "thriller_role": "pattern_interrupt_hook",
+      "act": 1,
+      "hook_score": 52,
+      "hook_band": "WORKABLE",
+      "hook_formula": "The Impossible Claim",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "grid_memory",
+        "title": "DISCRETE TOKEN ISOLATION",
+        "sub": "Words treated as completely independent discrete indices",
+        "accent_color": "#EF4444",
+        "grid_title": "SPARSE VECTOR SPACE",
+        "active_cell_label": "One-Hot Index",
+        "efficiency_label": "Zero Semantic Overlap"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.82,
+      "duration": 5.82,
+      "word_timings": [
+        {
+          "word": "Early",
+          "clean_word": "early",
+          "phonemes": "\u02c8\u025c\u02d0li",
+          "start": 0.015,
+          "end": 0.26,
+          "duration": 0.245,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 0.26,
+          "end": 0.81,
+          "duration": 0.55,
+          "frame_ahead_trigger": 0.22
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 0.81,
+          "end": 1.16,
+          "duration": 0.35,
+          "frame_ahead_trigger": 0.77
+        },
+        {
+          "word": "had",
+          "clean_word": "had",
+          "phonemes": "h\u02cc\u00e6d",
+          "start": 1.16,
+          "end": 1.435,
+          "duration": 0.275,
+          "frame_ahead_trigger": 1.12
+        },
+        {
+          "word": "zero",
+          "clean_word": "zero",
+          "phonemes": "z\u02c8i\u0259\u0279o\u028a",
+          "start": 1.435,
+          "end": 1.815,
+          "duration": 0.38,
+          "frame_ahead_trigger": 1.395
+        },
+        {
+          "word": "common",
+          "clean_word": "common",
+          "phonemes": "k\u02c8\u0251\u02d0m\u0259n",
+          "start": 1.815,
+          "end": 2.26,
+          "duration": 0.445,
+          "frame_ahead_trigger": 1.775
+        },
+        {
+          "word": "sense.",
+          "clean_word": "sense",
+          "phonemes": "s\u02c8\u025bns",
+          "start": 2.26,
+          "end": 2.521,
+          "duration": 0.261,
+          "frame_ahead_trigger": 2.22
+        },
+        {
+          "word": "They",
+          "clean_word": "they",
+          "phonemes": "\u00f0e\u026a",
+          "start": 2.521,
+          "end": 2.785,
+          "duration": 0.264,
+          "frame_ahead_trigger": 2.481
+        },
+        {
+          "word": "treated",
+          "clean_word": "treated",
+          "phonemes": "t\u0279\u02c8i\u02d0\u027e\u1d7bd",
+          "start": 2.785,
+          "end": 3.075,
+          "duration": 0.29,
+          "frame_ahead_trigger": 2.745
+        },
+        {
+          "word": "every",
+          "clean_word": "every",
+          "phonemes": "\u02c8\u025bv\u0279i",
+          "start": 3.075,
+          "end": 3.36,
+          "duration": 0.285,
+          "frame_ahead_trigger": 3.035
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 3.36,
+          "end": 3.73,
+          "duration": 0.37,
+          "frame_ahead_trigger": 3.32
+        },
+        {
+          "word": "word",
+          "clean_word": "word",
+          "phonemes": "w\u02c8\u025c\u02d0d",
+          "start": 3.73,
+          "end": 4.08,
+          "duration": 0.35,
+          "frame_ahead_trigger": 3.69
+        },
+        {
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "l\u02c8a\u026ak",
+          "start": 4.08,
+          "end": 4.4,
+          "duration": 0.32,
+          "frame_ahead_trigger": 4.04
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 4.4,
+          "end": 4.47,
+          "duration": 0.07,
+          "frame_ahead_trigger": 4.36
+        },
+        {
+          "word": "isolated",
+          "clean_word": "isolated",
+          "phonemes": "\u02c8a\u026as\u0259l\u02cce\u026a\u027e\u1d7bd",
+          "start": 4.47,
+          "end": 5.14,
+          "duration": 0.67,
+          "frame_ahead_trigger": 4.43
+        },
+        {
+          "word": "stranger.",
+          "clean_word": "stranger",
+          "phonemes": "st\u0279\u02c8e\u026and\u0292\u025a",
+          "start": 5.14,
+          "end": 5.695,
+          "duration": 0.555,
+          "frame_ahead_trigger": 5.1
+        }
+      ],
+      "audio_duration": 5.82,
+      "slot_duration": 5.97
+    },
+    {
+      "beat_id": 2,
+      "text": "One-hot encodings forced models to navigate massive sparse vectors of empty zeros. 'Cat' and 'dog' shared no mathematical connection whatsoever.",
+      "visual_focus": "Gigantic 50,000-dimensional orthogonal vectors with zeros everywhere except one lonely green 1; cosine distance is flat zero.",
+      "highlight_words": {
+        "sparse vectors": "#EF4444",
+        "no mathematical connection": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "One-hot encodings",
+        "action_verb": "severed",
+        "direct_object": "semantic relationships",
+        "anchor_word": "sparse",
+        "semantic_role": "obstacle_encountered"
+      },
+      "visual_blueprint": {
+        "layout": "barrier_separation",
+        "title": "ORTHOGONAL SPARSITY",
+        "sub": "Cosine similarity = 0 between semantically adjacent concepts",
+        "accent_color": "#EF4444",
+        "params": {
+          "stream_a_label": "One-Hot Input",
+          "stream_b_label": "Continuous Embedding",
+          "barrier_label": "Zero-Sum Logic",
+          "barrier_sub": "No Semantic Proximity"
+        }
+      },
+      "thriller_role": "villain_bottleneck",
+      "act": 2,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "barrier_separation",
+        "title": "ORTHOGONAL SPARSITY",
+        "sub": "Cosine similarity = 0 between semantically adjacent concepts",
+        "accent_color": "#EF4444",
+        "stream_a_label": "One-Hot Input",
+        "stream_b_label": "Continuous Embedding",
+        "barrier_label": "Zero-Sum Logic",
+        "barrier_sub": "No Semantic Proximity"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 5.97,
+      "end": 14.49,
+      "duration": 8.51,
+      "word_timings": [
+        {
+          "word": "One-hot",
+          "clean_word": "onehot",
+          "phonemes": "w\u02c8\u028cnh\u0251\u02d0t",
+          "start": 5.979,
+          "end": 6.439,
+          "duration": 0.46,
+          "frame_ahead_trigger": 6.089
+        },
+        {
+          "word": "encodings",
+          "clean_word": "encodings",
+          "phonemes": "\u025b\u014bk\u02c8o\u028ad\u026a\u014bz",
+          "start": 6.439,
+          "end": 7.069,
+          "duration": 0.63,
+          "frame_ahead_trigger": 6.549
+        },
+        {
+          "word": "forced",
+          "clean_word": "forced",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279st",
+          "start": 7.069,
+          "end": 7.479,
+          "duration": 0.41,
+          "frame_ahead_trigger": 7.179
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 7.479,
+          "end": 8.124,
+          "duration": 0.645,
+          "frame_ahead_trigger": 7.589
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 8.124,
+          "end": 8.239,
+          "duration": 0.115,
+          "frame_ahead_trigger": 8.234
+        },
+        {
+          "word": "navigate",
+          "clean_word": "navigate",
+          "phonemes": "n\u02c8\u00e6v\u026a\u0261\u02cce\u026at",
+          "start": 8.239,
+          "end": 8.859,
+          "duration": 0.62,
+          "frame_ahead_trigger": 8.349
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 8.859,
+          "end": 9.234,
+          "duration": 0.375,
+          "frame_ahead_trigger": 8.969
+        },
+        {
+          "word": "sparse",
+          "clean_word": "sparse",
+          "phonemes": "sp\u02c8\u0251\u02d0\u0279s",
+          "start": 9.234,
+          "end": 9.684,
+          "duration": 0.45,
+          "frame_ahead_trigger": 9.344
+        },
+        {
+          "word": "vectors",
+          "clean_word": "vectors",
+          "phonemes": "v\u02c8\u025bkt\u025az",
+          "start": 9.684,
+          "end": 10.019,
+          "duration": 0.335,
+          "frame_ahead_trigger": 9.794
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 10.019,
+          "end": 10.174,
+          "duration": 0.155,
+          "frame_ahead_trigger": 10.129
+        },
+        {
+          "word": "empty",
+          "clean_word": "empty",
+          "phonemes": "\u02c8\u025bmpti",
+          "start": 10.174,
+          "end": 10.594,
+          "duration": 0.42,
+          "frame_ahead_trigger": 10.284
+        },
+        {
+          "word": "zeros.",
+          "clean_word": "zeros",
+          "phonemes": "z\u02c8i\u0259\u0279o\u028az",
+          "start": 10.594,
+          "end": 11.139,
+          "duration": 0.545,
+          "frame_ahead_trigger": 10.704
+        },
+        {
+          "word": "'Cat'",
+          "clean_word": "cat",
+          "phonemes": "k\u02c8\u00e6t",
+          "start": 11.139,
+          "end": 11.349,
+          "duration": 0.21,
+          "frame_ahead_trigger": 11.249
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 11.349,
+          "end": 11.504,
+          "duration": 0.155,
+          "frame_ahead_trigger": 11.459
+        },
+        {
+          "word": "'dog'",
+          "clean_word": "dog",
+          "phonemes": "d\u02c8\u0251\u02d0\u0261",
+          "start": 11.504,
+          "end": 11.771,
+          "duration": 0.267,
+          "frame_ahead_trigger": 11.614
+        },
+        {
+          "word": "shared",
+          "clean_word": "shared",
+          "phonemes": "\u0283\u02c8\u025b\u0279d",
+          "start": 11.771,
+          "end": 12.154,
+          "duration": 0.383,
+          "frame_ahead_trigger": 11.881
+        },
+        {
+          "word": "no",
+          "clean_word": "no",
+          "phonemes": "n\u02c8o\u028a",
+          "start": 12.154,
+          "end": 12.274,
+          "duration": 0.12,
+          "frame_ahead_trigger": 12.264
+        },
+        {
+          "word": "mathematical",
+          "clean_word": "mathematical",
+          "phonemes": "m\u02cc\u00e6\u03b8\u026am\u02c8\u00e6\u027e\u026ak\u0259l",
+          "start": 12.274,
+          "end": 13.089,
+          "duration": 0.815,
+          "frame_ahead_trigger": 12.384
+        },
+        {
+          "word": "connection",
+          "clean_word": "connection",
+          "phonemes": "k\u0259n\u02c8\u025bk\u0283\u0259n",
+          "start": 13.089,
+          "end": 13.769,
+          "duration": 0.68,
+          "frame_ahead_trigger": 13.199
+        },
+        {
+          "word": "whatsoever.",
+          "clean_word": "whatsoever",
+          "phonemes": "w\u028cts\u02cco\u028a\u02c8\u025bv\u025a",
+          "start": 13.769,
+          "end": 14.359,
+          "duration": 0.59,
+          "frame_ahead_trigger": 13.879
+        }
+      ],
+      "audio_duration": 8.51,
+      "slot_duration": 8.67
+    },
+    {
+      "beat_id": 3,
+      "text": "The breakthrough? Word2Vec collapsed discrete tokens into a continuous geometric vector space. Words became coordinates on a shared semantic map.",
+      "visual_focus": "The massive sparse dimension suddenly compresses down into a dense 3D continuous manifold where words smoothly gravitate toward semantic neighbors.",
+      "highlight_words": {
+        "continuous geometric vector space": "#10B981",
+        "shared semantic map": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Word2Vec",
+        "action_verb": "collapsed",
+        "direct_object": "sparse tokens",
+        "anchor_word": "coordinates",
+        "semantic_role": "breakthrough_discovered"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "THE CURSE OF DISCR ARCHITECTURE",
+        "sub": "The massive sparse dimension suddenly compresses down into a dens",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/chalkboard_figures/fig_1_efficient-models.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/chalkboard_figures/fig_1_efficient-models.png",
+          "arxiv_id": "1301.3781",
+          "title": "THE CURSE OF DISCR ARCHITECTURE",
+          "sub": "The massive sparse dimension suddenly compresses down into a dens",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Efficient-Models",
+          "preferred_renderer": "vector"
+        }
+      },
+      "thriller_role": "eureka_mechanism",
+      "act": 3,
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/chalkboard_figures/fig_1_efficient-models.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/chalkboard_figures/fig_1_efficient-models.png",
+        "arxiv_id": "1301.3781",
+        "title": "THE CURSE OF DISCR ARCHITECTURE",
+        "sub": "The massive sparse dimension suddenly compresses down into a dens",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Efficient-Models",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 14.64,
+      "end": 23.15,
+      "duration": 8.51,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 14.646,
+          "end": 14.726,
+          "duration": 0.08,
+          "frame_ahead_trigger": 14.906
+        },
+        {
+          "word": "breakthrough?",
+          "clean_word": "breakthrough",
+          "phonemes": "b\u0279\u02c8e\u026ak\u03b8\u0279u\u02d0",
+          "start": 14.726,
+          "end": 15.396,
+          "duration": 0.67,
+          "frame_ahead_trigger": 14.986
+        },
+        {
+          "word": "Word2Vec",
+          "clean_word": "word2vec",
+          "phonemes": "w\u02c8\u025c\u02d0d t\u02c8u\u02d0 v\u02c8\u025bk",
+          "start": 15.396,
+          "end": 16.211,
+          "duration": 0.815,
+          "frame_ahead_trigger": 15.656
+        },
+        {
+          "word": "collapsed",
+          "clean_word": "collapsed",
+          "phonemes": "k\u0259l\u02c8\u00e6pst",
+          "start": 16.211,
+          "end": 16.661,
+          "duration": 0.45,
+          "frame_ahead_trigger": 16.471
+        },
+        {
+          "word": "discrete",
+          "clean_word": "discrete",
+          "phonemes": "d\u026ask\u0279\u02c8i\u02d0t",
+          "start": 16.661,
+          "end": 17.091,
+          "duration": 0.43,
+          "frame_ahead_trigger": 16.921
+        },
+        {
+          "word": "tokens",
+          "clean_word": "tokens",
+          "phonemes": "t\u02c8o\u028ak\u0259nz",
+          "start": 17.091,
+          "end": 17.581,
+          "duration": 0.49,
+          "frame_ahead_trigger": 17.351
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 17.581,
+          "end": 17.886,
+          "duration": 0.305,
+          "frame_ahead_trigger": 17.841
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 17.886,
+          "end": 18.036,
+          "duration": 0.15,
+          "frame_ahead_trigger": 18.146
+        },
+        {
+          "word": "continuous",
+          "clean_word": "continuous",
+          "phonemes": "k\u0259nt\u02c8\u026anju\u02d0\u0259s",
+          "start": 18.036,
+          "end": 18.676,
+          "duration": 0.64,
+          "frame_ahead_trigger": 18.296
+        },
+        {
+          "word": "geometric",
+          "clean_word": "geometric",
+          "phonemes": "d\u0292\u02cci\u02d0o\u028am\u02c8\u025bt\u0279\u026ak",
+          "start": 18.676,
+          "end": 19.521,
+          "duration": 0.845,
+          "frame_ahead_trigger": 18.936
+        },
+        {
+          "word": "vector",
+          "clean_word": "vector",
+          "phonemes": "v\u02c8\u025bkt\u025a",
+          "start": 19.521,
+          "end": 19.811,
+          "duration": 0.29,
+          "frame_ahead_trigger": 19.781
+        },
+        {
+          "word": "space.",
+          "clean_word": "space",
+          "phonemes": "sp\u02c8e\u026as",
+          "start": 19.811,
+          "end": 20.215,
+          "duration": 0.404,
+          "frame_ahead_trigger": 20.071
+        },
+        {
+          "word": "Words",
+          "clean_word": "words",
+          "phonemes": "w\u02c8\u025c\u02d0dz",
+          "start": 20.215,
+          "end": 20.576,
+          "duration": 0.361,
+          "frame_ahead_trigger": 20.475
+        },
+        {
+          "word": "became",
+          "clean_word": "became",
+          "phonemes": "b\u026ak\u02c8e\u026am",
+          "start": 20.576,
+          "end": 20.896,
+          "duration": 0.32,
+          "frame_ahead_trigger": 20.836
+        },
+        {
+          "word": "coordinates",
+          "clean_word": "coordinates",
+          "phonemes": "ko\u028a\u02c8\u0254\u02d0\u0279d\u1d7bn\u0259ts",
+          "start": 20.896,
+          "end": 21.646,
+          "duration": 0.75,
+          "frame_ahead_trigger": 21.156
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 21.646,
+          "end": 21.881,
+          "duration": 0.235,
+          "frame_ahead_trigger": 21.906
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 21.881,
+          "end": 21.986,
+          "duration": 0.105,
+          "frame_ahead_trigger": 22.141
+        },
+        {
+          "word": "shared",
+          "clean_word": "shared",
+          "phonemes": "\u0283\u02c8\u025b\u0279d",
+          "start": 21.986,
+          "end": 22.286,
+          "duration": 0.3,
+          "frame_ahead_trigger": 22.246
+        },
+        {
+          "word": "semantic",
+          "clean_word": "semantic",
+          "phonemes": "s\u0259m\u02c8\u00e6nt\u026ak",
+          "start": 22.286,
+          "end": 22.806,
+          "duration": 0.52,
+          "frame_ahead_trigger": 22.546
+        },
+        {
+          "word": "map.",
+          "clean_word": "map",
+          "phonemes": "m\u02c8\u00e6p",
+          "start": 22.806,
+          "end": 23.056,
+          "duration": 0.25,
+          "frame_ahead_trigger": 23.066
+        }
+      ],
+      "audio_duration": 8.51,
+      "slot_duration": 8.66
+    },
+    {
+      "beat_id": 4,
+      "text": "By using simple sliding window projections. Words appearing in similar contexts naturally cluster together. Encoding relationships directly as directional vectors.",
+      "visual_focus": "A sliding context window moving along a sentence; vector arrows between 'paris' and 'france' align in parallel to 'rome' and 'italy'.",
+      "highlight_words": {
+        "sliding window projections": "#38BDF8",
+        "directional vectors": "#10B981"
+      },
+      "svo_action": {
+        "subject": "Sliding windows",
+        "action_verb": "cluster",
+        "direct_object": "contextual concepts",
+        "anchor_word": "directional",
+        "semantic_role": "mechanism_execution"
+      },
+      "visual_blueprint": {
+        "layout": "optimization_landscape",
+        "title": "CONTEXTUAL VECTOR CLUSTERING",
+        "sub": "Co-occurrence statistics mapped into parallel trajectory vectors",
+        "accent_color": "#F59E0B",
+        "params": {
+          "landscape_title": "SEMANTIC LOSS SURFACE",
+          "optima_label": "Cosine Similarity Maxima"
+        }
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "optimization_landscape",
+        "title": "CONTEXTUAL VECTOR CLUSTERING",
+        "sub": "Co-occurrence statistics mapped into parallel trajectory vectors",
+        "accent_color": "#F59E0B",
+        "landscape_title": "SEMANTIC LOSS SURFACE",
+        "optima_label": "Cosine Similarity Maxima"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 23.3,
+      "end": 32.66,
+      "duration": 9.37,
+      "word_timings": [
+        {
+          "word": "By",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 23.308,
+          "end": 23.573,
+          "duration": 0.265,
+          "frame_ahead_trigger": 23.718
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 23.573,
+          "end": 23.933,
+          "duration": 0.36,
+          "frame_ahead_trigger": 23.983
+        },
+        {
+          "word": "simple",
+          "clean_word": "simple",
+          "phonemes": "s\u02c8\u026amp\u0259l",
+          "start": 23.933,
+          "end": 24.398,
+          "duration": 0.465,
+          "frame_ahead_trigger": 24.343
+        },
+        {
+          "word": "sliding",
+          "clean_word": "sliding",
+          "phonemes": "sl\u02c8a\u026ad\u026a\u014b",
+          "start": 24.398,
+          "end": 24.888,
+          "duration": 0.49,
+          "frame_ahead_trigger": 24.808
+        },
+        {
+          "word": "window",
+          "clean_word": "window",
+          "phonemes": "w\u02c8\u026ando\u028a",
+          "start": 24.888,
+          "end": 25.228,
+          "duration": 0.34,
+          "frame_ahead_trigger": 25.298
+        },
+        {
+          "word": "projections.",
+          "clean_word": "projections",
+          "phonemes": "p\u0279\u0259d\u0292\u02c8\u025bk\u0283\u0259nz",
+          "start": 25.228,
+          "end": 25.943,
+          "duration": 0.715,
+          "frame_ahead_trigger": 25.638
+        },
+        {
+          "word": "Words",
+          "clean_word": "words",
+          "phonemes": "w\u02c8\u025c\u02d0dz",
+          "start": 25.943,
+          "end": 26.398,
+          "duration": 0.455,
+          "frame_ahead_trigger": 26.353
+        },
+        {
+          "word": "appearing",
+          "clean_word": "appearing",
+          "phonemes": "\u0250p\u02c8\u026a\u0279\u026a\u014b",
+          "start": 26.398,
+          "end": 26.868,
+          "duration": 0.47,
+          "frame_ahead_trigger": 26.808
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 26.868,
+          "end": 26.948,
+          "duration": 0.08,
+          "frame_ahead_trigger": 27.278
+        },
+        {
+          "word": "similar",
+          "clean_word": "similar",
+          "phonemes": "s\u02c8\u026am\u026al\u025a",
+          "start": 26.948,
+          "end": 27.375,
+          "duration": 0.427,
+          "frame_ahead_trigger": 27.358
+        },
+        {
+          "word": "contexts",
+          "clean_word": "contexts",
+          "phonemes": "k\u02c8\u0251\u02d0nt\u025bksts",
+          "start": 27.375,
+          "end": 27.918,
+          "duration": 0.543,
+          "frame_ahead_trigger": 27.785
+        },
+        {
+          "word": "naturally",
+          "clean_word": "naturally",
+          "phonemes": "n\u02c8\u00e6t\u0283\u025a\u0279\u0259li",
+          "start": 27.918,
+          "end": 28.628,
+          "duration": 0.71,
+          "frame_ahead_trigger": 28.328
+        },
+        {
+          "word": "cluster",
+          "clean_word": "cluster",
+          "phonemes": "kl\u02c8\u028cst\u025a",
+          "start": 28.628,
+          "end": 29.098,
+          "duration": 0.47,
+          "frame_ahead_trigger": 29.038
+        },
+        {
+          "word": "together.",
+          "clean_word": "together",
+          "phonemes": "t\u0259\u0261\u02c8\u025b\u00f0\u025a",
+          "start": 29.098,
+          "end": 29.468,
+          "duration": 0.37,
+          "frame_ahead_trigger": 29.508
+        },
+        {
+          "word": "Encoding",
+          "clean_word": "encoding",
+          "phonemes": "\u025b\u014bk\u02c8o\u028ad\u026a\u014b",
+          "start": 29.468,
+          "end": 30.028,
+          "duration": 0.56,
+          "frame_ahead_trigger": 29.878
+        },
+        {
+          "word": "relationships",
+          "clean_word": "relationships",
+          "phonemes": "\u0279\u1d7bl\u02c8e\u026a\u0283\u0259n\u0283\u02cc\u026aps",
+          "start": 30.028,
+          "end": 30.873,
+          "duration": 0.845,
+          "frame_ahead_trigger": 30.438
+        },
+        {
+          "word": "directly",
+          "clean_word": "directly",
+          "phonemes": "d\u1d7b\u0279\u02c8\u025bktli",
+          "start": 30.873,
+          "end": 31.363,
+          "duration": 0.49,
+          "frame_ahead_trigger": 31.283
+        },
+        {
+          "word": "as",
+          "clean_word": "as",
+          "phonemes": "\u00e6z",
+          "start": 31.363,
+          "end": 31.563,
+          "duration": 0.2,
+          "frame_ahead_trigger": 31.773
+        },
+        {
+          "word": "directional",
+          "clean_word": "directional",
+          "phonemes": "d\u1d7b\u0279\u02c8\u025bk\u0283\u0259n\u0259l",
+          "start": 31.563,
+          "end": 32.118,
+          "duration": 0.555,
+          "frame_ahead_trigger": 31.973
+        },
+        {
+          "word": "vectors.",
+          "clean_word": "vectors",
+          "phonemes": "v\u02c8\u025bkt\u025az",
+          "start": 32.118,
+          "end": 32.578,
+          "duration": 0.46,
+          "frame_ahead_trigger": 32.528
+        }
+      ],
+      "audio_duration": 9.37,
+      "slot_duration": 9.51
+    },
+    {
+      "beat_id": 5,
+      "text": "It trained on 1.6 billion words in under a day. Word relationships into pure arithmetic. King minus man plus woman equals queen.",
+      "visual_focus": "Dynamic vector arithmetic visualization: Vector(King) - Vector(Man) + Vector(Woman) dynamically snaps directly onto Vector(Queen).",
+      "highlight_words": {
+        "1.6 billion words in under a day": "#10B981",
+        "king minus man plus woman equals queen": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Vector arithmetic",
+        "action_verb": "computed",
+        "direct_object": "semantic analogies",
+        "anchor_word": "arithmetic",
+        "semantic_role": "validation_confirmed"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "ALGEBRAIC SEMANTICS",
+        "sub": "King - Man + Woman = Queen (Syntactic & Semantic Word Analogies)",
+        "accent_color": "#34D399",
+        "params": {
+          "metric_name": "Time to Train",
+          "unit": "Days"
+        }
+      },
+      "thriller_role": "empirical_payoff",
+      "act": 4,
+      "start": 32.81,
+      "end": 40.88,
+      "duration": 8.06,
+      "word_timings": [
+        {
+          "word": "It",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 32.813,
+          "end": 32.958,
+          "duration": 0.145,
+          "frame_ahead_trigger": 33.373
+        },
+        {
+          "word": "trained",
+          "clean_word": "trained",
+          "phonemes": "t\u0279\u02c8e\u026and",
+          "start": 32.958,
+          "end": 33.328,
+          "duration": 0.37,
+          "frame_ahead_trigger": 33.518
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 33.328,
+          "end": 33.593,
+          "duration": 0.265,
+          "frame_ahead_trigger": 33.888
+        },
+        {
+          "word": "1.6",
+          "clean_word": "16",
+          "phonemes": "s\u02c8\u026aksti\u02d0n",
+          "start": 33.593,
+          "end": 34.053,
+          "duration": 0.46,
+          "frame_ahead_trigger": 34.153
+        },
+        {
+          "word": "billion",
+          "clean_word": "billion",
+          "phonemes": "b\u02c8\u026ali\u0259n",
+          "start": 34.053,
+          "end": 34.563,
+          "duration": 0.51,
+          "frame_ahead_trigger": 34.613
+        },
+        {
+          "word": "words",
+          "clean_word": "words",
+          "phonemes": "w\u02c8\u025c\u02d0dz",
+          "start": 34.563,
+          "end": 34.833,
+          "duration": 0.27,
+          "frame_ahead_trigger": 35.123
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 34.833,
+          "end": 35.113,
+          "duration": 0.28,
+          "frame_ahead_trigger": 35.393
+        },
+        {
+          "word": "under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 35.113,
+          "end": 35.392,
+          "duration": 0.279,
+          "frame_ahead_trigger": 35.673
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 35.392,
+          "end": 35.576,
+          "duration": 0.184,
+          "frame_ahead_trigger": 35.952
+        },
+        {
+          "word": "day.",
+          "clean_word": "day",
+          "phonemes": "d\u02c8e\u026a",
+          "start": 35.576,
+          "end": 35.822,
+          "duration": 0.246,
+          "frame_ahead_trigger": 36.136
+        },
+        {
+          "word": "Word",
+          "clean_word": "word",
+          "phonemes": "w\u02c8\u025c\u02d0d",
+          "start": 35.822,
+          "end": 36.123,
+          "duration": 0.302,
+          "frame_ahead_trigger": 36.382
+        },
+        {
+          "word": "relationships",
+          "clean_word": "relationships",
+          "phonemes": "\u0279\u1d7bl\u02c8e\u026a\u0283\u0259n\u0283\u02cc\u026aps",
+          "start": 36.123,
+          "end": 36.913,
+          "duration": 0.79,
+          "frame_ahead_trigger": 36.683
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 36.913,
+          "end": 37.298,
+          "duration": 0.385,
+          "frame_ahead_trigger": 37.473
+        },
+        {
+          "word": "pure",
+          "clean_word": "pure",
+          "phonemes": "pj\u02c8\u028a\u0279",
+          "start": 37.298,
+          "end": 37.568,
+          "duration": 0.27,
+          "frame_ahead_trigger": 37.858
+        },
+        {
+          "word": "arithmetic.",
+          "clean_word": "arithmetic",
+          "phonemes": "\u025a\u0279\u02c8\u026a\u03b8m\u0259t\u02cc\u026ak",
+          "start": 37.568,
+          "end": 38.278,
+          "duration": 0.709,
+          "frame_ahead_trigger": 38.128
+        },
+        {
+          "word": "King",
+          "clean_word": "king",
+          "phonemes": "k\u02c8\u026a\u014b",
+          "start": 38.278,
+          "end": 38.588,
+          "duration": 0.311,
+          "frame_ahead_trigger": 38.838
+        },
+        {
+          "word": "minus",
+          "clean_word": "minus",
+          "phonemes": "m\u02c8a\u026an\u0259s",
+          "start": 38.588,
+          "end": 38.973,
+          "duration": 0.385,
+          "frame_ahead_trigger": 39.148
+        },
+        {
+          "word": "man",
+          "clean_word": "man",
+          "phonemes": "m\u02c8\u00e6n",
+          "start": 38.973,
+          "end": 39.198,
+          "duration": 0.225,
+          "frame_ahead_trigger": 39.533
+        },
+        {
+          "word": "plus",
+          "clean_word": "plus",
+          "phonemes": "pl\u02c8\u028cs",
+          "start": 39.198,
+          "end": 39.568,
+          "duration": 0.37,
+          "frame_ahead_trigger": 39.758
+        },
+        {
+          "word": "woman",
+          "clean_word": "woman",
+          "phonemes": "w\u02c8\u028am\u0259n",
+          "start": 39.568,
+          "end": 39.793,
+          "duration": 0.225,
+          "frame_ahead_trigger": 40.128
+        },
+        {
+          "word": "equals",
+          "clean_word": "equals",
+          "phonemes": "\u02c8i\u02d0kw\u0259lz",
+          "start": 39.793,
+          "end": 40.388,
+          "duration": 0.595,
+          "frame_ahead_trigger": 40.353
+        },
+        {
+          "word": "queen.",
+          "clean_word": "queen",
+          "phonemes": "kw\u02c8i\u02d0n",
+          "start": 40.388,
+          "end": 40.733,
+          "duration": 0.345,
+          "frame_ahead_trigger": 40.948
+        }
+      ],
+      "audio_duration": 8.06,
+      "slot_duration": 8.22
+    },
+    {
+      "beat_id": 6,
+      "text": "Follow machinoAI for daily deep-dives into how foundational neural architectures actually compute under the hood.",
+      "visual_focus": "The camera sweeps across a glowing constellation of millions of interconnected word vectors before dissolving smoothly into the machinoAI emblem.",
+      "highlight_words": {
+        "foundational neural architectures": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "machinoAI",
+        "action_verb": "decodes",
+        "direct_object": "neural representations",
+        "anchor_word": "architectures",
+        "semantic_role": "loop_continuation"
+      },
+      "visual_blueprint": {
+        "layout": "layer_stack",
+        "title": "THE CONTINUOUS EMBEDDING REVOLUTION",
+        "sub": "How vector spaces unlocked modern transformer representations",
+        "accent_color": "#34D399",
+        "params": {
+          "bottom_layer": "Discrete Tokens",
+          "mid_layer": "Semantic Geometry",
+          "top_layer": "Continuous Latents"
+        }
+      },
+      "thriller_role": "open_loop_outro",
+      "act": 4,
+      "start": 41.03,
+      "end": 47.81,
+      "duration": 6.78,
+      "word_timings": [
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 41.042,
+          "end": 41.447,
+          "duration": 0.405,
+          "frame_ahead_trigger": 41.752
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 41.447,
+          "end": 42.367,
+          "duration": 0.92,
+          "frame_ahead_trigger": 42.157
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 42.367,
+          "end": 42.657,
+          "duration": 0.29,
+          "frame_ahead_trigger": 43.077
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 42.657,
+          "end": 42.987,
+          "duration": 0.33,
+          "frame_ahead_trigger": 43.367
+        },
+        {
+          "word": "deep-dives",
+          "clean_word": "deepdives",
+          "phonemes": "d\u02c8i\u02d0pd\u026avz",
+          "start": 42.987,
+          "end": 43.532,
+          "duration": 0.545,
+          "frame_ahead_trigger": 43.697
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 43.532,
+          "end": 43.75,
+          "duration": 0.218,
+          "frame_ahead_trigger": 44.242
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 43.75,
+          "end": 43.987,
+          "duration": 0.237,
+          "frame_ahead_trigger": 44.46
+        },
+        {
+          "word": "foundational",
+          "clean_word": "foundational",
+          "phonemes": "fa\u028and\u02c8e\u026a\u0283\u0259n\u0259l",
+          "start": 43.987,
+          "end": 44.777,
+          "duration": 0.79,
+          "frame_ahead_trigger": 44.697
+        },
+        {
+          "word": "neural",
+          "clean_word": "neural",
+          "phonemes": "n\u02c8\u028a\u0279\u0279\u0259l",
+          "start": 44.777,
+          "end": 45.017,
+          "duration": 0.24,
+          "frame_ahead_trigger": 45.487
+        },
+        {
+          "word": "architectures",
+          "clean_word": "architectures",
+          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025az",
+          "start": 45.017,
+          "end": 45.892,
+          "duration": 0.875,
+          "frame_ahead_trigger": 45.727
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 45.892,
+          "end": 46.502,
+          "duration": 0.61,
+          "frame_ahead_trigger": 46.602
+        },
+        {
+          "word": "compute",
+          "clean_word": "compute",
+          "phonemes": "k\u0259mpj\u02c8u\u02d0t",
+          "start": 46.502,
+          "end": 47.012,
+          "duration": 0.51,
+          "frame_ahead_trigger": 47.212
+        },
+        {
+          "word": "under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 47.012,
+          "end": 47.362,
+          "duration": 0.35,
+          "frame_ahead_trigger": 47.722
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 47.362,
+          "end": 47.467,
+          "duration": 0.105,
+          "frame_ahead_trigger": 48.072
+        },
+        {
+          "word": "hood.",
+          "clean_word": "hood",
+          "phonemes": "h\u02c8\u028ad",
+          "start": 47.467,
+          "end": 47.667,
+          "duration": 0.2,
+          "frame_ahead_trigger": 48.177
+        }
+      ],
+      "audio_duration": 6.78,
+      "slot_duration": 6.78
+    }
+  ],
+  "math_formulas": [
+    {
+      "beat_id": 1,
+      "latex": "$d_{\\mathrm{vocab}} = 50{,}000$",
+      "filename": "word2vec_semantic_embeddings_beat1_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "d_{\\mathrm{vocab}}",
+          "label": "Sparse dimensionality"
+        }
+      ],
+      "svg_filename": "word2vec_semantic_embeddings_beat1_formula.svg"
+    },
+    {
+      "beat_id": 2,
+      "latex": "$\\mathbf{x}_i \\cdot \\mathbf{x}_j = \\delta_{ij}$",
+      "filename": "word2vec_semantic_embeddings_beat2_formula.svg",
+      "fontsize": 24,
+      "color": "#EF4444",
+      "term_annotations": [
+        {
+          "term": "\\delta_{ij}",
+          "label": "Kronecker Delta (Orthogonality)"
+        }
+      ],
+      "svg_filename": "word2vec_semantic_embeddings_beat2_formula.svg"
+    },
+    {
+      "beat_id": 3,
+      "latex": "$\\mathbf{v} \\in \\mathbb{R}^d, \\ d \\ll 50{,}000$",
+      "filename": "word2vec_semantic_embeddings_beat3_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "v",
+          "label": "Dense continuous vector"
+        }
+      ],
+      "svg_filename": "word2vec_semantic_embeddings_beat3_formula.svg"
+    },
+    {
+      "beat_id": 4,
+      "latex": "$\\cos(\\theta) = \\frac{\\mathbf{v}_A \\cdot \\mathbf{v}_B}{\\|\\mathbf{v}_A\\| \\|\\mathbf{v}_B\\|}$",
+      "filename": "word2vec_semantic_embeddings_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "\\cos(\\theta)",
+          "label": "Semantic Similarity"
+        }
+      ],
+      "svg_filename": "word2vec_semantic_embeddings_beat4_formula.svg"
+    },
+    {
+      "beat_id": 5,
+      "latex": "$N_{\\mathrm{data}} = 1.6 \\times 10^9 \\mathrm{\\ words}$",
+      "filename": "word2vec_semantic_embeddings_beat5_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "N_{\\mathrm{data}}",
+          "label": "Training corpus size"
+        }
+      ],
+      "svg_filename": "word2vec_semantic_embeddings_beat5_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "semantic_clusters",
+    "visual_entities": {
+      "clusters": [
+        {
+          "name": "ANIMAL",
+          "color": "#38BDF8",
+          "items": [
+            "dog",
+            "cat",
+            "pet"
+          ]
+        },
+        {
+          "name": "ROYALTY",
+          "color": "#10B981",
+          "items": [
+            "king",
+            "queen",
+            "monarch"
+          ]
+        },
+        {
+          "name": "GEOGRAPHY",
+          "color": "#F59E0B",
+          "items": [
+            "paris",
+            "london",
+            "city"
+          ]
+        }
+      ],
+      "incoming_token": {
+        "label": "Token: \"canine\"",
+        "target_cluster": "ANIMAL",
+        "token": "\"canine\""
+      },
+      "bottleneck_tokens": [
+        {
+          "word": "Token '50k_id'",
+          "color": "#EF4444"
+        },
+        {
+          "word": "Token '49k_id'",
+          "color": "#F59E0B"
+        }
+      ]
+    },
+    "model_a": "Word2Vec",
+    "model_a_specs": [
+      "Continuous vectors",
+      "1.6B word training",
+      "State-of-the-art similarity"
+    ],
+    "model_b": "Discrete neural networks",
+    "model_b_specs": [
+      "One-hot encoding",
+      "High computational cost",
+      "Orthogonal representations"
+    ],
+    "divide_title": "DISCRETE VS CONTINUOUS REPRESENTATION",
+    "model_a_stat": 1.6,
+    "model_a_stat_label": "BILLION WORDS",
+    "efficiency_badge": "\u26a1 1 DAY TRAINING",
+    "benchmarks": [
+      {
+        "name": "Word similarity task",
+        "score_a": "State-of-the-art",
+        "score_b": "Baseline"
+      }
+    ],
+    "scale_metric": "1.6 billion",
+    "scale_label": "TRAINING DATASET WORDS",
+    "bottleneck_title": "MONOLITHIC DISCRETE BOTTLENECK",
+    "bottleneck_desc": "One-hot encodings fail to capture relationship between similar semantic tokens.",
+    "solution_title": "DENSE EMBEDDING PROJECTION",
+    "solution_components": "Continuous vector space",
+    "mechanism_title": "CONTEXTUAL WEIGHT ALIGNMENT",
+    "payoff_stat": 1,
+    "payoff_label": "DAY TRAINING TIME",
+    "payoff_sub": "1.6 billion words processed in under a day.",
+    "payoff_hero_stat": 1,
+    "payoff_hero_label": "Word2Vec",
+    "challenger": "Word2Vec",
+    "incumbent": "Old Neural Nets"
+  },
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.contestants",
+      "beats[5].visual_blueprint.params.delta_badge",
+      "benchmark_comparison",
+      "metadata.payoff_base_stat",
+      "metadata.payoff_delta_badge"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 1093
+  },
+  "arxiv_id": "1301.3781",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "efficient-models",
+      "caption": "Efficient-Models",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/source/efficient-models.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/chalkboard_figures/fig_1_efficient-models.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/chalkboard_figures/fig_1_efficient-models.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    }
+  ],
+  "feynman_certification": {
+    "converged_turn": 1,
+    "final_comprehension_score": 8.8,
+    "final_retention_hook_score": 8.7,
+    "ai_slop_eliminated": true,
+    "listener_verdict": "This was super clean and hooked me right away. Starting with 'early language models had zero common sense' and explaining why one-hot encoding fails without using corny baby-talk metaphors was great. The 'King minus man plus woman equals queen' line always hits. Beat 4 tripped up the flow slightly with an incomplete sentence fragment ('By using simple sliding window projections.'), but the overall breakdown was punchy and genuinely taught me the core intuition."
+  },
+  "hook_gating": {
+    "selected_hook": "Early language models had zero common sense. They treated every single word like an isolated stranger.",
+    "verdict": 52,
+    "band": "WORKABLE",
+    "formula": "The Impossible Claim",
+    "properties": {
+      "SPECIFICITY": 35,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "Word2Vec",
+        "model_a_score": 1.6,
+        "model_b_name": "Discrete neural networks",
+        "model_b_score": "45%",
+        "delta_label": "\u26a1 1 DAY TRAINING"
+      }
+    }
+  ],
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 11.1 (target: Grade 9.0)."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "Xxx5txgdFV4",
+    "shorts_url": "https://youtube.com/shorts/Xxx5txgdFV4",
+    "studio_url": "https://studio.youtube.com/video/Xxx5txgdFV4/edit",
+    "title": "THE CURSE OF DISCRETE TOKENS Explained #Shorts",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/word2vec_semantic_embeddings_poster.png",
+    "custom_thumbnail_set": true
+  }
+}

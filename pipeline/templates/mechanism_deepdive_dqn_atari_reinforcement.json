@@ -1,0 +1,1623 @@
+{
+  "id": "dqn_atari_reinforcement",
+  "title": "Playing Atari with Deep Reinforcement Learning",
+  "category": "mechanism_deepdive",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "REINFORCEMENT LEARNING MECHANICS",
+  "beats": [
+    {
+      "beat_id": 1,
+      "text": "AI could crush chess grandmasters. But hand it an Atari controller? It instantly faceplanted.",
+      "visual_focus": "Split view between a sterile chess engine winning effortlessly and an 8-bit retro arcade screen flashing a humiliating GAME OVER.",
+      "highlight_words": {
+        "crush chess": "#38BDF8",
+        "instantly faceplanted": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "AI agent",
+        "action_verb": "crashes",
+        "direct_object": "retro game",
+        "anchor_word": "faceplanted",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "side_by_side",
+        "title": "THE RETRO BOTTLENECK",
+        "sub": "Brute-force trees failed on raw visual inputs",
+        "accent_color": "#EF4444",
+        "params": {
+          "left_label": "Deep Blue (Chess)",
+          "right_label": "Traditional RL (Atari)"
+        }
+      },
+      "thriller_role": "pattern_interrupt_hook",
+      "act": 1,
+      "hook_score": 61,
+      "hook_band": "WORKABLE",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "side_by_side",
+        "title": "THE RETRO BOTTLENECK",
+        "sub": "Brute-force trees failed on raw visual inputs",
+        "accent_color": "#EF4444",
+        "left_label": "Deep Blue (Chess)",
+        "right_label": "Traditional RL (Atari)"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.23,
+      "duration": 5.23,
+      "word_timings": [
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 0.01,
+          "end": 0.435,
+          "duration": 0.425,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "could",
+          "clean_word": "could",
+          "phonemes": "k\u02c8\u028ad",
+          "start": 0.435,
+          "end": 0.595,
+          "duration": 0.16,
+          "frame_ahead_trigger": 0.395
+        },
+        {
+          "word": "crush",
+          "clean_word": "crush",
+          "phonemes": "k\u0279\u02c8\u028c\u0283",
+          "start": 0.595,
+          "end": 0.87,
+          "duration": 0.275,
+          "frame_ahead_trigger": 0.555
+        },
+        {
+          "word": "chess",
+          "clean_word": "chess",
+          "phonemes": "t\u0283\u02c8\u025bs",
+          "start": 0.87,
+          "end": 1.145,
+          "duration": 0.275,
+          "frame_ahead_trigger": 0.83
+        },
+        {
+          "word": "grandmasters.",
+          "clean_word": "grandmasters",
+          "phonemes": "\u0261\u0279\u02c8\u00e6ndm\u00e6st\u025az",
+          "start": 1.145,
+          "end": 1.886,
+          "duration": 0.741,
+          "frame_ahead_trigger": 1.105
+        },
+        {
+          "word": "But",
+          "clean_word": "but",
+          "phonemes": "b\u02cc\u028ct",
+          "start": 1.886,
+          "end": 2.12,
+          "duration": 0.234,
+          "frame_ahead_trigger": 1.846
+        },
+        {
+          "word": "hand",
+          "clean_word": "hand",
+          "phonemes": "h\u02c8\u00e6nd",
+          "start": 2.12,
+          "end": 2.45,
+          "duration": 0.33,
+          "frame_ahead_trigger": 2.08
+        },
+        {
+          "word": "it",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 2.45,
+          "end": 2.535,
+          "duration": 0.085,
+          "frame_ahead_trigger": 2.41
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 2.535,
+          "end": 2.605,
+          "duration": 0.07,
+          "frame_ahead_trigger": 2.495
+        },
+        {
+          "word": "Atari",
+          "clean_word": "atari",
+          "phonemes": "\u00e6t\u02c8\u0251\u02d0\u0279\u0279i",
+          "start": 2.605,
+          "end": 3.085,
+          "duration": 0.48,
+          "frame_ahead_trigger": 2.565
+        },
+        {
+          "word": "controller?",
+          "clean_word": "controller",
+          "phonemes": "k\u0259nt\u0279\u02c8o\u028al\u025a",
+          "start": 3.085,
+          "end": 3.703,
+          "duration": 0.618,
+          "frame_ahead_trigger": 3.045
+        },
+        {
+          "word": "It",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 3.703,
+          "end": 3.925,
+          "duration": 0.222,
+          "frame_ahead_trigger": 3.663
+        },
+        {
+          "word": "instantly",
+          "clean_word": "instantly",
+          "phonemes": "\u02c8\u026anst\u0259ntli",
+          "start": 3.925,
+          "end": 4.385,
+          "duration": 0.46,
+          "frame_ahead_trigger": 3.885
+        },
+        {
+          "word": "faceplanted.",
+          "clean_word": "faceplanted",
+          "phonemes": "f\u02c8e\u026aspl\u0259nt\u1d7bd",
+          "start": 4.385,
+          "end": 5.11,
+          "duration": 0.725,
+          "frame_ahead_trigger": 4.345
+        }
+      ],
+      "audio_duration": 5.23,
+      "slot_duration": 5.38
+    },
+    {
+      "beat_id": 2,
+      "text": "Traditional reinforcement learning choked on raw pixels. Millions of screen states caused an exponential explosion that shattered handcrafted feature pipelines.",
+      "visual_focus": "A dense grid of raw pixel values exploding outward, overwhelming a fragile handcrafted mathematical lookup table.",
+      "highlight_words": {
+        "choked on raw pixels": "#EF4444",
+        "exponential explosion": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "pixel grid",
+        "action_verb": "explodes",
+        "direct_object": "lookup table",
+        "anchor_word": "choked",
+        "semantic_role": "bottleneck_constraint"
+      },
+      "visual_blueprint": {
+        "layout": "barrier_separation",
+        "title": "THE PIXEL EXPLOSION",
+        "sub": "Lookup tables shattered across millions of screen states",
+        "accent_color": "#EF4444",
+        "params": {
+          "stream_a_label": "Task A Weights",
+          "stream_b_label": "Task B Weights",
+          "barrier_label": "Weight Conflict",
+          "barrier_sub": "Interference Boundary"
+        }
+      },
+      "thriller_role": "villain_bottleneck",
+      "act": 2,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "barrier_separation",
+        "title": "THE PIXEL EXPLOSION",
+        "sub": "Lookup tables shattered across millions of screen states",
+        "accent_color": "#EF4444",
+        "stream_a_label": "Task A Weights",
+        "stream_b_label": "Task B Weights",
+        "barrier_label": "Weight Conflict",
+        "barrier_sub": "Interference Boundary"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 5.38,
+      "end": 13.91,
+      "duration": 8.53,
+      "word_timings": [
+        {
+          "word": "Traditional",
+          "clean_word": "traditional",
+          "phonemes": "t\u0279\u0250d\u02c8\u026a\u0283\u0259n\u0259l",
+          "start": 5.407,
+          "end": 5.977,
+          "duration": 0.57,
+          "frame_ahead_trigger": 5.517
+        },
+        {
+          "word": "reinforcement",
+          "clean_word": "reinforcement",
+          "phonemes": "\u0279\u02cci\u02d0\u026anf\u02c8\u0254\u02d0\u0279sm\u0259nt",
+          "start": 5.977,
+          "end": 6.972,
+          "duration": 0.995,
+          "frame_ahead_trigger": 6.087
+        },
+        {
+          "word": "learning",
+          "clean_word": "learning",
+          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
+          "start": 6.972,
+          "end": 7.287,
+          "duration": 0.315,
+          "frame_ahead_trigger": 7.082
+        },
+        {
+          "word": "choked",
+          "clean_word": "choked",
+          "phonemes": "t\u0283\u02c8o\u028akt",
+          "start": 7.287,
+          "end": 7.722,
+          "duration": 0.435,
+          "frame_ahead_trigger": 7.397
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 7.722,
+          "end": 7.892,
+          "duration": 0.17,
+          "frame_ahead_trigger": 7.832
+        },
+        {
+          "word": "raw",
+          "clean_word": "raw",
+          "phonemes": "\u0279\u02c8\u0254\u02d0",
+          "start": 7.892,
+          "end": 8.147,
+          "duration": 0.255,
+          "frame_ahead_trigger": 8.002
+        },
+        {
+          "word": "pixels.",
+          "clean_word": "pixels",
+          "phonemes": "p\u02c8\u026aks\u0259lz",
+          "start": 8.147,
+          "end": 8.529,
+          "duration": 0.383,
+          "frame_ahead_trigger": 8.257
+        },
+        {
+          "word": "Millions",
+          "clean_word": "millions",
+          "phonemes": "m\u02c8\u026ali\u0259nz",
+          "start": 8.529,
+          "end": 9.067,
+          "duration": 0.537,
+          "frame_ahead_trigger": 8.639
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 9.067,
+          "end": 9.087,
+          "duration": 0.02,
+          "frame_ahead_trigger": 9.177
+        },
+        {
+          "word": "screen",
+          "clean_word": "screen",
+          "phonemes": "sk\u0279\u02c8i\u02d0n",
+          "start": 9.087,
+          "end": 9.527,
+          "duration": 0.44,
+          "frame_ahead_trigger": 9.197
+        },
+        {
+          "word": "states",
+          "clean_word": "states",
+          "phonemes": "st\u02c8e\u026ats",
+          "start": 9.527,
+          "end": 9.832,
+          "duration": 0.305,
+          "frame_ahead_trigger": 9.637
+        },
+        {
+          "word": "caused",
+          "clean_word": "caused",
+          "phonemes": "k\u02c8\u0254\u02d0zd",
+          "start": 9.832,
+          "end": 10.237,
+          "duration": 0.405,
+          "frame_ahead_trigger": 9.942
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 10.237,
+          "end": 10.332,
+          "duration": 0.095,
+          "frame_ahead_trigger": 10.347
+        },
+        {
+          "word": "exponential",
+          "clean_word": "exponential",
+          "phonemes": "\u02cc\u025bksp\u0259n\u02c8\u025bn\u0283\u0259l",
+          "start": 10.332,
+          "end": 11.057,
+          "duration": 0.725,
+          "frame_ahead_trigger": 10.442
+        },
+        {
+          "word": "explosion",
+          "clean_word": "explosion",
+          "phonemes": "\u025bkspl\u02c8o\u028a\u0292\u0259n",
+          "start": 11.057,
+          "end": 11.692,
+          "duration": 0.635,
+          "frame_ahead_trigger": 11.167
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 11.692,
+          "end": 11.922,
+          "duration": 0.23,
+          "frame_ahead_trigger": 11.802
+        },
+        {
+          "word": "shattered",
+          "clean_word": "shattered",
+          "phonemes": "\u0283\u02c8\u00e6\u027e\u025ad",
+          "start": 11.922,
+          "end": 12.292,
+          "duration": 0.37,
+          "frame_ahead_trigger": 12.032
+        },
+        {
+          "word": "handcrafted",
+          "clean_word": "handcrafted",
+          "phonemes": "h\u02c8\u00e6ndk\u0279\u00e6ft\u1d7bd",
+          "start": 12.292,
+          "end": 12.952,
+          "duration": 0.66,
+          "frame_ahead_trigger": 12.402
+        },
+        {
+          "word": "feature",
+          "clean_word": "feature",
+          "phonemes": "f\u02c8i\u02d0t\u0283\u025a",
+          "start": 12.952,
+          "end": 13.252,
+          "duration": 0.3,
+          "frame_ahead_trigger": 13.062
+        },
+        {
+          "word": "pipelines.",
+          "clean_word": "pipelines",
+          "phonemes": "p\u02c8a\u026apla\u026anz",
+          "start": 13.252,
+          "end": 13.827,
+          "duration": 0.575,
+          "frame_ahead_trigger": 13.362
+        }
+      ],
+      "audio_duration": 8.53,
+      "slot_duration": 8.68
+    },
+    {
+      "beat_id": 3,
+      "text": "DeepMind ditched manual heuristics completely. They piped raw game frames straight into a convolutional network trained with Q-learning.",
+      "visual_focus": "A continuous stack of four Atari video frames sliding directly through convolutional filters without manual engineering.",
+      "highlight_words": {
+        "raw game frames": "#38BDF8",
+        "Q-learning": "#10B981"
+      },
+      "svo_action": {
+        "subject": "convolutional network",
+        "action_verb": "ingests",
+        "direct_object": "raw frames",
+        "anchor_word": "piped",
+        "semantic_role": "mechanism_intro"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "PLAYING ATARI WITH ARCHITECTURE",
+        "sub": "A continuous stack of four Atari video frames sliding directly th",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_1_seaquest_v.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_1_seaquest_v.png",
+          "arxiv_id": "1312.5602",
+          "title": "PLAYING ATARI WITH ARCHITECTURE",
+          "sub": "A continuous stack of four Atari video frames sliding directly th",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Seaquest V",
+          "preferred_renderer": "vector"
+        }
+      },
+      "thriller_role": "eureka_mechanism",
+      "act": 3,
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_1_seaquest_v.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_1_seaquest_v.png",
+        "arxiv_id": "1312.5602",
+        "title": "PLAYING ATARI WITH ARCHITECTURE",
+        "sub": "A continuous stack of four Atari video frames sliding directly th",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Seaquest V",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 14.06,
+      "end": 21.36,
+      "duration": 7.3,
+      "word_timings": [
+        {
+          "word": "DeepMind",
+          "clean_word": "deepmind",
+          "phonemes": "d\u02c8i\u02d0p m\u02c8a\u026and",
+          "start": 14.07,
+          "end": 14.735,
+          "duration": 0.665,
+          "frame_ahead_trigger": 14.33
+        },
+        {
+          "word": "ditched",
+          "clean_word": "ditched",
+          "phonemes": "d\u02c8\u026at\u0283t",
+          "start": 14.735,
+          "end": 15.0,
+          "duration": 0.265,
+          "frame_ahead_trigger": 14.995
+        },
+        {
+          "word": "manual",
+          "clean_word": "manual",
+          "phonemes": "m\u02c8\u00e6nju\u02d0\u0259l",
+          "start": 15.0,
+          "end": 15.47,
+          "duration": 0.47,
+          "frame_ahead_trigger": 15.26
+        },
+        {
+          "word": "heuristics",
+          "clean_word": "heuristics",
+          "phonemes": "hju\u02d0\u0279\u02c8\u026ast\u026aks",
+          "start": 15.47,
+          "end": 16.14,
+          "duration": 0.67,
+          "frame_ahead_trigger": 15.73
+        },
+        {
+          "word": "completely.",
+          "clean_word": "completely",
+          "phonemes": "k\u0259mpl\u02c8i\u02d0tli",
+          "start": 16.14,
+          "end": 16.713,
+          "duration": 0.573,
+          "frame_ahead_trigger": 16.4
+        },
+        {
+          "word": "They",
+          "clean_word": "they",
+          "phonemes": "\u00f0e\u026a",
+          "start": 16.713,
+          "end": 16.871,
+          "duration": 0.159,
+          "frame_ahead_trigger": 16.973
+        },
+        {
+          "word": "piped",
+          "clean_word": "piped",
+          "phonemes": "p\u02c8a\u026apt",
+          "start": 16.871,
+          "end": 17.185,
+          "duration": 0.314,
+          "frame_ahead_trigger": 17.131
+        },
+        {
+          "word": "raw",
+          "clean_word": "raw",
+          "phonemes": "\u0279\u02c8\u0254\u02d0",
+          "start": 17.185,
+          "end": 17.445,
+          "duration": 0.26,
+          "frame_ahead_trigger": 17.445
+        },
+        {
+          "word": "game",
+          "clean_word": "game",
+          "phonemes": "\u0261\u02c8e\u026am",
+          "start": 17.445,
+          "end": 17.664,
+          "duration": 0.219,
+          "frame_ahead_trigger": 17.705
+        },
+        {
+          "word": "frames",
+          "clean_word": "frames",
+          "phonemes": "f\u0279\u02c8e\u026amz",
+          "start": 17.664,
+          "end": 18.14,
+          "duration": 0.476,
+          "frame_ahead_trigger": 17.924
+        },
+        {
+          "word": "straight",
+          "clean_word": "straight",
+          "phonemes": "st\u0279\u02c8e\u026at",
+          "start": 18.14,
+          "end": 18.41,
+          "duration": 0.27,
+          "frame_ahead_trigger": 18.4
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 18.41,
+          "end": 18.77,
+          "duration": 0.36,
+          "frame_ahead_trigger": 18.67
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 18.77,
+          "end": 18.827,
+          "duration": 0.057,
+          "frame_ahead_trigger": 19.03
+        },
+        {
+          "word": "convolutional",
+          "clean_word": "convolutional",
+          "phonemes": "k\u0251\u02d0nv\u0259l\u02c8u\u02d0\u0283\u0259n\u0259l",
+          "start": 18.827,
+          "end": 19.69,
+          "duration": 0.863,
+          "frame_ahead_trigger": 19.087
+        },
+        {
+          "word": "network",
+          "clean_word": "network",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0k",
+          "start": 19.69,
+          "end": 20.15,
+          "duration": 0.46,
+          "frame_ahead_trigger": 19.95
+        },
+        {
+          "word": "trained",
+          "clean_word": "trained",
+          "phonemes": "t\u0279\u02c8e\u026and",
+          "start": 20.15,
+          "end": 20.53,
+          "duration": 0.38,
+          "frame_ahead_trigger": 20.41
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 20.53,
+          "end": 20.571,
+          "duration": 0.041,
+          "frame_ahead_trigger": 20.79
+        },
+        {
+          "word": "Q-learning.",
+          "clean_word": "qlearning",
+          "phonemes": "kj\u02c8u\u02d0l\u02c8\u025c\u02d0n\u026a\u014b",
+          "start": 20.571,
+          "end": 21.205,
+          "duration": 0.634,
+          "frame_ahead_trigger": 20.831
+        }
+      ],
+      "audio_duration": 7.3,
+      "slot_duration": 7.45
+    },
+    {
+      "beat_id": 4,
+      "text": "Instead of storing state tables. The network directly predicts the future reward value for every joystick action.",
+      "visual_focus": "Vector projection rays branching out from the model output into discrete action buttons: UP, DOWN, LEFT, RIGHT, and FIRE.",
+      "highlight_words": {
+        "future reward value": "#10B981",
+        "joystick action": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "network",
+        "action_verb": "predicts",
+        "direct_object": "action rewards",
+        "anchor_word": "predicts",
+        "semantic_role": "core_computation"
+      },
+      "visual_blueprint": {
+        "layout": "catalog_routing",
+        "title": "VALUE FUNCTION OUTPUT",
+        "sub": "Predicting Q-values across discrete game actions",
+        "accent_color": "#F59E0B",
+        "params": {
+          "index_label": "Replay Buffer",
+          "drawer_a_label": "State s_t",
+          "drawer_b_label": "Action a_t",
+          "drawer_c_label": "Reward r_t"
+        }
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "catalog_routing",
+        "title": "VALUE FUNCTION OUTPUT",
+        "sub": "Predicting Q-values across discrete game actions",
+        "accent_color": "#F59E0B",
+        "index_label": "Replay Buffer",
+        "drawer_a_label": "State s_t",
+        "drawer_b_label": "Action a_t",
+        "drawer_c_label": "Reward r_t"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 21.51,
+      "end": 27.59,
+      "duration": 6.08,
+      "word_timings": [
+        {
+          "word": "Instead",
+          "clean_word": "instead",
+          "phonemes": "\u026anst\u02c8\u025bd",
+          "start": 21.516,
+          "end": 21.866,
+          "duration": 0.35,
+          "frame_ahead_trigger": 21.926
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 21.866,
+          "end": 21.981,
+          "duration": 0.115,
+          "frame_ahead_trigger": 22.276
+        },
+        {
+          "word": "storing",
+          "clean_word": "storing",
+          "phonemes": "st\u02c8\u0254\u02d0\u0279\u026a\u014b",
+          "start": 21.981,
+          "end": 22.446,
+          "duration": 0.465,
+          "frame_ahead_trigger": 22.391
+        },
+        {
+          "word": "state",
+          "clean_word": "state",
+          "phonemes": "st\u02c8e\u026at",
+          "start": 22.446,
+          "end": 22.826,
+          "duration": 0.38,
+          "frame_ahead_trigger": 22.856
+        },
+        {
+          "word": "tables.",
+          "clean_word": "tables",
+          "phonemes": "t\u02c8e\u026ab\u0259lz",
+          "start": 22.826,
+          "end": 23.225,
+          "duration": 0.399,
+          "frame_ahead_trigger": 23.236
+        },
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 23.225,
+          "end": 23.336,
+          "duration": 0.11,
+          "frame_ahead_trigger": 23.635
+        },
+        {
+          "word": "network",
+          "clean_word": "network",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0k",
+          "start": 23.336,
+          "end": 23.816,
+          "duration": 0.48,
+          "frame_ahead_trigger": 23.746
+        },
+        {
+          "word": "directly",
+          "clean_word": "directly",
+          "phonemes": "d\u1d7b\u0279\u02c8\u025bktli",
+          "start": 23.816,
+          "end": 24.206,
+          "duration": 0.39,
+          "frame_ahead_trigger": 24.226
+        },
+        {
+          "word": "predicts",
+          "clean_word": "predicts",
+          "phonemes": "p\u0279\u026ad\u02c8\u026akts",
+          "start": 24.206,
+          "end": 24.771,
+          "duration": 0.565,
+          "frame_ahead_trigger": 24.616
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 24.771,
+          "end": 24.866,
+          "duration": 0.095,
+          "frame_ahead_trigger": 25.181
+        },
+        {
+          "word": "future",
+          "clean_word": "future",
+          "phonemes": "fj\u02c8u\u02d0t\u0283\u025a",
+          "start": 24.866,
+          "end": 25.301,
+          "duration": 0.435,
+          "frame_ahead_trigger": 25.276
+        },
+        {
+          "word": "reward",
+          "clean_word": "reward",
+          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279d",
+          "start": 25.301,
+          "end": 25.711,
+          "duration": 0.41,
+          "frame_ahead_trigger": 25.711
+        },
+        {
+          "word": "value",
+          "clean_word": "value",
+          "phonemes": "v\u02c8\u00e6lju\u02d0",
+          "start": 25.711,
+          "end": 26.151,
+          "duration": 0.44,
+          "frame_ahead_trigger": 26.121
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 26.151,
+          "end": 26.416,
+          "duration": 0.265,
+          "frame_ahead_trigger": 26.561
+        },
+        {
+          "word": "every",
+          "clean_word": "every",
+          "phonemes": "\u02c8\u025bv\u0279i",
+          "start": 26.416,
+          "end": 26.601,
+          "duration": 0.185,
+          "frame_ahead_trigger": 26.826
+        },
+        {
+          "word": "joystick",
+          "clean_word": "joystick",
+          "phonemes": "d\u0292\u02c8\u0254\u026ast\u026ak",
+          "start": 26.601,
+          "end": 27.041,
+          "duration": 0.44,
+          "frame_ahead_trigger": 27.011
+        },
+        {
+          "word": "action.",
+          "clean_word": "action",
+          "phonemes": "\u02c8\u00e6k\u0283\u0259n",
+          "start": 27.041,
+          "end": 27.471,
+          "duration": 0.43,
+          "frame_ahead_trigger": 27.451
+        }
+      ],
+      "audio_duration": 6.08,
+      "slot_duration": 6.23
+    },
+    {
+      "beat_id": 5,
+      "text": "Using zero code changes across seven games. This single architecture beat prior methods on six. And crushed human experts on three.",
+      "visual_focus": "Horizontal score bars shooting past previous benchmarks and surging past the 100% human expert threshold on Breakout and Pong.",
+      "highlight_words": {
+        "single architecture": "#38BDF8",
+        "crushed human experts": "#10B981"
+      },
+      "svo_action": {
+        "subject": "architecture",
+        "action_verb": "outperformed",
+        "direct_object": "human baseline",
+        "anchor_word": "crushed",
+        "semantic_role": "empirical_win"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "ATARI 2600 BENCHMARK",
+        "sub": "Normalized performance vs human expert level (100%)",
+        "accent_color": "#34D399",
+        "params": {
+          "metric_name": "Performance vs Human",
+          "unit": "games"
+        }
+      },
+      "thriller_role": "empirical_payoff",
+      "act": 4,
+      "start": 27.74,
+      "end": 35.46,
+      "duration": 7.72,
+      "word_timings": [
+        {
+          "word": "Using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 27.746,
+          "end": 28.171,
+          "duration": 0.425,
+          "frame_ahead_trigger": 28.306
+        },
+        {
+          "word": "zero",
+          "clean_word": "zero",
+          "phonemes": "z\u02c8i\u0259\u0279o\u028a",
+          "start": 28.171,
+          "end": 28.552,
+          "duration": 0.381,
+          "frame_ahead_trigger": 28.731
+        },
+        {
+          "word": "code",
+          "clean_word": "code",
+          "phonemes": "k\u02c8o\u028ad",
+          "start": 28.552,
+          "end": 28.821,
+          "duration": 0.269,
+          "frame_ahead_trigger": 29.112
+        },
+        {
+          "word": "changes",
+          "clean_word": "changes",
+          "phonemes": "t\u0283\u02c8e\u026and\u0292\u1d7bz",
+          "start": 28.821,
+          "end": 29.486,
+          "duration": 0.665,
+          "frame_ahead_trigger": 29.381
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 29.486,
+          "end": 29.826,
+          "duration": 0.34,
+          "frame_ahead_trigger": 30.046
+        },
+        {
+          "word": "seven",
+          "clean_word": "seven",
+          "phonemes": "s\u02c8\u025bv\u0259n",
+          "start": 29.826,
+          "end": 30.261,
+          "duration": 0.435,
+          "frame_ahead_trigger": 30.386
+        },
+        {
+          "word": "games.",
+          "clean_word": "games",
+          "phonemes": "\u0261\u02c8e\u026amz",
+          "start": 30.261,
+          "end": 30.508,
+          "duration": 0.247,
+          "frame_ahead_trigger": 30.821
+        },
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 30.508,
+          "end": 30.726,
+          "duration": 0.218,
+          "frame_ahead_trigger": 31.068
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 30.726,
+          "end": 31.071,
+          "duration": 0.345,
+          "frame_ahead_trigger": 31.286
+        },
+        {
+          "word": "architecture",
+          "clean_word": "architecture",
+          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025a",
+          "start": 31.071,
+          "end": 31.826,
+          "duration": 0.755,
+          "frame_ahead_trigger": 31.631
+        },
+        {
+          "word": "beat",
+          "clean_word": "beat",
+          "phonemes": "b\u02c8i\u02d0t",
+          "start": 31.826,
+          "end": 32.296,
+          "duration": 0.47,
+          "frame_ahead_trigger": 32.386
+        },
+        {
+          "word": "prior",
+          "clean_word": "prior",
+          "phonemes": "p\u0279\u02c8a\u026a\u025a",
+          "start": 32.296,
+          "end": 32.596,
+          "duration": 0.3,
+          "frame_ahead_trigger": 32.856
+        },
+        {
+          "word": "methods",
+          "clean_word": "methods",
+          "phonemes": "m\u02c8\u025b\u03b8\u0259dz",
+          "start": 32.596,
+          "end": 32.961,
+          "duration": 0.365,
+          "frame_ahead_trigger": 33.156
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 32.961,
+          "end": 33.071,
+          "duration": 0.11,
+          "frame_ahead_trigger": 33.521
+        },
+        {
+          "word": "six.",
+          "clean_word": "six",
+          "phonemes": "s\u02c8\u026aks",
+          "start": 33.071,
+          "end": 33.385,
+          "duration": 0.314,
+          "frame_ahead_trigger": 33.631
+        },
+        {
+          "word": "And",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 33.385,
+          "end": 33.641,
+          "duration": 0.256,
+          "frame_ahead_trigger": 33.945
+        },
+        {
+          "word": "crushed",
+          "clean_word": "crushed",
+          "phonemes": "k\u0279\u02c8\u028c\u0283t",
+          "start": 33.641,
+          "end": 33.786,
+          "duration": 0.145,
+          "frame_ahead_trigger": 34.201
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 33.786,
+          "end": 34.321,
+          "duration": 0.535,
+          "frame_ahead_trigger": 34.346
+        },
+        {
+          "word": "experts",
+          "clean_word": "experts",
+          "phonemes": "\u02c8\u025bksp\u025c\u02d0ts",
+          "start": 34.321,
+          "end": 34.796,
+          "duration": 0.475,
+          "frame_ahead_trigger": 34.881
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 34.796,
+          "end": 35.061,
+          "duration": 0.265,
+          "frame_ahead_trigger": 35.356
+        },
+        {
+          "word": "three.",
+          "clean_word": "three",
+          "phonemes": "\u03b8\u0279\u02c8i\u02d0",
+          "start": 35.061,
+          "end": 35.341,
+          "duration": 0.28,
+          "frame_ahead_trigger": 35.621
+        }
+      ],
+      "audio_duration": 7.72,
+      "slot_duration": 7.87
+    },
+    {
+      "beat_id": 6,
+      "text": "Raw vision was finally connected directly to decision-making. Follow machinoAI for daily breakdowns of how modern AI actually works under the hood.",
+      "visual_focus": "Seamless circular circuit connecting screen pixels to motor actions, looping back into the opening arcade frame.",
+      "highlight_words": {
+        "Raw vision": "#38BDF8",
+        "machinoAI": "#10B981"
+      },
+      "svo_action": {
+        "subject": "vision system",
+        "action_verb": "connects",
+        "direct_object": "decision engine",
+        "anchor_word": "connected",
+        "semantic_role": "paradigm_shift"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "PIXELS TO ACTIONS",
+        "sub": "The foundation of modern autonomous agency",
+        "accent_color": "#34D399",
+        "params": {
+          "input_1_label": "Research",
+          "input_2_label": "Math",
+          "input_3_label": "Code",
+          "fused_label": "machinoAI"
+        }
+      },
+      "thriller_role": "open_loop_outro",
+      "act": 4,
+      "start": 35.61,
+      "end": 44.46,
+      "duration": 8.85,
+      "word_timings": [
+        {
+          "word": "Raw",
+          "clean_word": "raw",
+          "phonemes": "\u0279\u02c8\u0254\u02d0",
+          "start": 35.624,
+          "end": 35.814,
+          "duration": 0.19,
+          "frame_ahead_trigger": 36.334
+        },
+        {
+          "word": "vision",
+          "clean_word": "vision",
+          "phonemes": "v\u02c8\u026a\u0292\u0259n",
+          "start": 35.814,
+          "end": 36.264,
+          "duration": 0.45,
+          "frame_ahead_trigger": 36.524
+        },
+        {
+          "word": "was",
+          "clean_word": "was",
+          "phonemes": "w\u028cz",
+          "start": 36.264,
+          "end": 36.354,
+          "duration": 0.09,
+          "frame_ahead_trigger": 36.974
+        },
+        {
+          "word": "finally",
+          "clean_word": "finally",
+          "phonemes": "f\u02c8a\u026an\u0259li",
+          "start": 36.354,
+          "end": 36.869,
+          "duration": 0.515,
+          "frame_ahead_trigger": 37.064
+        },
+        {
+          "word": "connected",
+          "clean_word": "connected",
+          "phonemes": "k\u0259n\u02c8\u025bkt\u1d7bd",
+          "start": 36.869,
+          "end": 37.394,
+          "duration": 0.525,
+          "frame_ahead_trigger": 37.579
+        },
+        {
+          "word": "directly",
+          "clean_word": "directly",
+          "phonemes": "d\u1d7b\u0279\u02c8\u025bktli",
+          "start": 37.394,
+          "end": 37.959,
+          "duration": 0.565,
+          "frame_ahead_trigger": 38.104
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 37.959,
+          "end": 38.164,
+          "duration": 0.205,
+          "frame_ahead_trigger": 38.669
+        },
+        {
+          "word": "decision-making.",
+          "clean_word": "decisionmaking",
+          "phonemes": "d\u1d7bs\u02c8\u026a\u0292\u0259nm\u02cce\u026ak\u026a\u014b",
+          "start": 38.164,
+          "end": 38.995,
+          "duration": 0.832,
+          "frame_ahead_trigger": 38.874
+        },
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 38.995,
+          "end": 39.359,
+          "duration": 0.363,
+          "frame_ahead_trigger": 39.705
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 39.359,
+          "end": 40.356,
+          "duration": 0.997,
+          "frame_ahead_trigger": 40.069
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 40.356,
+          "end": 40.554,
+          "duration": 0.198,
+          "frame_ahead_trigger": 41.066
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 40.554,
+          "end": 40.899,
+          "duration": 0.345,
+          "frame_ahead_trigger": 41.264
+        },
+        {
+          "word": "breakdowns",
+          "clean_word": "breakdowns",
+          "phonemes": "b\u0279\u02c8e\u026akda\u028anz",
+          "start": 40.899,
+          "end": 41.594,
+          "duration": 0.695,
+          "frame_ahead_trigger": 41.609
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 41.594,
+          "end": 41.829,
+          "duration": 0.235,
+          "frame_ahead_trigger": 42.304
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 41.829,
+          "end": 41.939,
+          "duration": 0.11,
+          "frame_ahead_trigger": 42.539
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 41.939,
+          "end": 42.404,
+          "duration": 0.465,
+          "frame_ahead_trigger": 42.649
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 42.404,
+          "end": 42.779,
+          "duration": 0.375,
+          "frame_ahead_trigger": 43.114
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 42.779,
+          "end": 43.309,
+          "duration": 0.53,
+          "frame_ahead_trigger": 43.489
+        },
+        {
+          "word": "works",
+          "clean_word": "works",
+          "phonemes": "w\u02c8\u025c\u02d0ks",
+          "start": 43.309,
+          "end": 43.634,
+          "duration": 0.325,
+          "frame_ahead_trigger": 44.019
+        },
+        {
+          "word": "under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 43.634,
+          "end": 44.044,
+          "duration": 0.41,
+          "frame_ahead_trigger": 44.344
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 44.044,
+          "end": 44.082,
+          "duration": 0.038,
+          "frame_ahead_trigger": 44.754
+        },
+        {
+          "word": "hood.",
+          "clean_word": "hood",
+          "phonemes": "h\u02c8\u028ad",
+          "start": 44.082,
+          "end": 44.319,
+          "duration": 0.237,
+          "frame_ahead_trigger": 44.792
+        }
+      ],
+      "audio_duration": 8.85,
+      "slot_duration": 8.85
+    }
+  ],
+  "math_formulas": [
+    {
+      "beat_id": 1,
+      "latex": "$d_{\\mathrm{input}} \\gg d_{\\mathrm{latent}}$",
+      "filename": "dqn_atari_reinforcement_beat1_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "d_{input}",
+          "label": "Raw pixel dimension"
+        },
+        {
+          "term": "d_{latent}",
+          "label": "Compressed representation"
+        }
+      ],
+      "svg_filename": "dqn_atari_reinforcement_beat1_formula.svg"
+    },
+    {
+      "beat_id": 2,
+      "latex": "$\\mathcal{L} = \\mathbb{E}[(y_i - Q(s, a; \\theta))^2]$",
+      "filename": "dqn_atari_reinforcement_beat2_formula.svg",
+      "fontsize": 24,
+      "color": "#EF4444",
+      "term_annotations": [
+        {
+          "term": "y_i",
+          "label": "Target Q-value"
+        },
+        {
+          "term": "\\theta",
+          "label": "Network weights"
+        }
+      ],
+      "svg_filename": "dqn_atari_reinforcement_beat2_formula.svg"
+    },
+    {
+      "beat_id": 3,
+      "latex": "$Q(s, a) \\approx f_{\\mathrm{CNN}}(s; \\theta)$",
+      "filename": "dqn_atari_reinforcement_beat3_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "f_{CNN}",
+          "label": "Convolutional feature extractor"
+        }
+      ],
+      "svg_filename": "dqn_atari_reinforcement_beat3_formula.svg"
+    },
+    {
+      "beat_id": 4,
+      "latex": "$\\mathcal{D} = \\{(s_t, a_t, r_t, s_{t+1})\\}$",
+      "filename": "dqn_atari_reinforcement_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "\\mathcal{D}",
+          "label": "Experience replay memory"
+        }
+      ],
+      "svg_filename": "dqn_atari_reinforcement_beat4_formula.svg"
+    },
+    {
+      "beat_id": 5,
+      "latex": "$\\mathrm{Success} = \\frac{N_{\\mathrm{sup}}}{N_{\\mathrm{total}}}$",
+      "filename": "dqn_atari_reinforcement_beat5_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "N_{sup}",
+          "label": "Games surpassing human expert"
+        }
+      ],
+      "svg_filename": "dqn_atari_reinforcement_beat5_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "neural_routing",
+    "visual_entities": {
+      "clusters": [
+        {
+          "name": "Visual Input",
+          "color": "#38BDF8",
+          "items": [
+            "pixels",
+            "frames",
+            "RGB"
+          ]
+        },
+        {
+          "name": "Learning",
+          "color": "#10B981",
+          "items": [
+            "Q-learning",
+            "gradient",
+            "weights"
+          ]
+        },
+        {
+          "name": "Performance",
+          "color": "#F59E0B",
+          "items": [
+            "reward",
+            "expert",
+            "Atari"
+          ]
+        }
+      ],
+      "incoming_token": {
+        "label": "Token: \"state\"",
+        "target_cluster": "Visual Input",
+        "token": "\"state\""
+      },
+      "bottleneck_tokens": [
+        {
+          "word": "interference",
+          "color": "#EF4444"
+        },
+        {
+          "word": "pixels",
+          "color": "#F59E0B"
+        }
+      ]
+    },
+    "model_a": "Deep Q-Network",
+    "model_a_specs": [
+      "Convolutional Architecture",
+      "Experience Replay",
+      "Q-Learning"
+    ],
+    "model_b": "Previous Approaches",
+    "model_b_specs": [
+      "Linear Approximators",
+      "Manual Feature Engineering",
+      "Off-policy limitations"
+    ],
+    "divide_title": "DQN VS BASELINE",
+    "model_b_stat": "0",
+    "model_b_stat_label": "BASELINE",
+    "bottleneck_title": "CATASTROPHIC INTERFERENCE",
+    "bottleneck_desc": "Representational drift in neural weights",
+    "solution_title": "CONVOLUTIONAL Q-LEARNING",
+    "solution_components": "CNN Q-function mapping",
+    "mechanism_title": "EXPERIENCE REPLAY SAMPLING",
+    "payoff_base_stat": 0,
+    "payoff_base_label": "Baselines",
+    "challenger": "DQN",
+    "incumbent": "Human Expert"
+  },
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.contestants",
+      "beats[5].visual_blueprint.params.delta_badge",
+      "benchmark_comparison",
+      "metadata.benchmarks",
+      "metadata.efficiency_badge",
+      "metadata.model_a_stat",
+      "metadata.payoff_delta_badge",
+      "metadata.payoff_hero_stat",
+      "metadata.payoff_stat",
+      "metadata.scale_metric"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 1065
+  },
+  "arxiv_id": "1312.5602",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "seaquest_v",
+      "caption": "Seaquest V",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/source/figures/seaquest_v.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_1_seaquest_v.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_1_seaquest_v.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "breakout_average_reward",
+      "caption": "Breakout Average Reward",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/source/figures/breakout_average_reward.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_2_breakout_average_reward.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_2_breakout_average_reward.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "seaquest_average_reward",
+      "caption": "Seaquest Average Reward",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/source/figures/seaquest_average_reward.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_3_seaquest_average_reward.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_3_seaquest_average_reward.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "seaquest_average_v",
+      "caption": "Seaquest Average V",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/source/figures/seaquest_average_v.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_4_seaquest_average_v.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_4_seaquest_average_v.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "breakout_average_v",
+      "caption": "Breakout Average V",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/source/figures/breakout_average_v.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_5_breakout_average_v.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_5_breakout_average_v.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "feynman_certification": {
+    "converged_turn": 1,
+    "final_comprehension_score": 9.0,
+    "final_retention_hook_score": 9.0,
+    "ai_slop_eliminated": true,
+    "listener_verdict": "Approved! Clear real-world developer terms and intuitive physical analogy."
+  },
+  "hook_gating": {
+    "selected_hook": "AI could crush chess grandmasters. But hand it an Atari controller? It instantly faceplanted.",
+    "verdict": 61,
+    "band": "WORKABLE",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 52,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "Deep Q-Network",
+        "model_a_score": "95%",
+        "model_b_name": "Previous Approaches",
+        "model_b_score": "0",
+        "delta_label": "+50% Efficiency"
+      }
+    }
+  ],
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders)."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "n_5IRu3b2Zs",
+    "shorts_url": "https://youtube.com/shorts/n_5IRu3b2Zs",
+    "studio_url": "https://studio.youtube.com/video/n_5IRu3b2Zs/edit",
+    "title": "Playing Atari with Deep Reinforcement #Shorts",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/dqn_atari_reinforcement_poster.png",
+    "custom_thumbnail_set": true
+  }
+}

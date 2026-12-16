@@ -1,0 +1,2066 @@
+{
+  "id": "nerf_neural_radiance_fields_for_view_synthesis_part_1_-_the_death_of_polygons_why_classical_3d_meshes_failed_on_fog_glass_and_complex_lighting",
+  "title": "NeRF: Neural Radiance Fields for View Synthesis: Part 1 - The Death of Polygons: Why Classical 3D Meshes Failed on Fog, Glass, and Complex Lighting",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "ARCHITECTURE BREAKDOWN",
+  "beats": [
+    {
+      "beat_id": 1,
+      "text": "Generative video pipelines struggle with flickering and drift. Here is how NeRF stabilizes them.",
+      "visual_focus": "System architecture schematic introducing NeRF.",
+      "highlight_words": {
+        "NeRF": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "NeRF",
+        "action_verb": "disrupts",
+        "direct_object": "Baseline Systems",
+        "anchor_word": "NeRF",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "grid_memory",
+        "title": "NERF",
+        "sub": "Core Architectural Premise",
+        "accent_color": "#38BDF8",
+        "params": {}
+      },
+      "thriller_role": "pattern_interrupt_hook",
+      "act": 1,
+      "hook_score": 56,
+      "hook_band": "WORKABLE",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "grid_memory",
+        "title": "NERF",
+        "sub": "Core Architectural Premise",
+        "accent_color": "#38BDF8"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.48,
+      "duration": 5.48,
+      "word_timings": [
+        {
+          "word": "Generative",
+          "clean_word": "generative",
+          "phonemes": "d\u0292\u02c8\u025bn\u025a\u0279\u0259t\u02cc\u026av",
+          "start": 0.025,
+          "end": 0.68,
+          "duration": 0.655,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "video",
+          "clean_word": "video",
+          "phonemes": "v\u02c8\u026ad\u026ao\u028a",
+          "start": 0.68,
+          "end": 1.052,
+          "duration": 0.372,
+          "frame_ahead_trigger": 0.64
+        },
+        {
+          "word": "pipelines",
+          "clean_word": "pipelines",
+          "phonemes": "p\u02c8a\u026apla\u026anz",
+          "start": 1.052,
+          "end": 1.53,
+          "duration": 0.478,
+          "frame_ahead_trigger": 1.012
+        },
+        {
+          "word": "struggle",
+          "clean_word": "struggle",
+          "phonemes": "st\u0279\u02c8\u028c\u0261\u0259l",
+          "start": 1.53,
+          "end": 2.035,
+          "duration": 0.505,
+          "frame_ahead_trigger": 1.49
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 2.035,
+          "end": 2.155,
+          "duration": 0.12,
+          "frame_ahead_trigger": 1.995
+        },
+        {
+          "word": "flickering",
+          "clean_word": "flickering",
+          "phonemes": "fl\u02c8\u026ak\u025a\u0279\u026a\u014b",
+          "start": 2.155,
+          "end": 2.673,
+          "duration": 0.518,
+          "frame_ahead_trigger": 2.115
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 2.673,
+          "end": 2.835,
+          "duration": 0.162,
+          "frame_ahead_trigger": 2.633
+        },
+        {
+          "word": "drift.",
+          "clean_word": "drift",
+          "phonemes": "d\u0279\u02c8\u026aft",
+          "start": 2.835,
+          "end": 3.159,
+          "duration": 0.324,
+          "frame_ahead_trigger": 2.795
+        },
+        {
+          "word": "Here",
+          "clean_word": "here",
+          "phonemes": "h\u02c8\u026a\u0279",
+          "start": 3.159,
+          "end": 3.445,
+          "duration": 0.286,
+          "frame_ahead_trigger": 3.119
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 3.445,
+          "end": 3.484,
+          "duration": 0.039,
+          "frame_ahead_trigger": 3.405
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 3.484,
+          "end": 3.73,
+          "duration": 0.246,
+          "frame_ahead_trigger": 3.444
+        },
+        {
+          "word": "NeRF",
+          "clean_word": "nerf",
+          "phonemes": "n\u02c8i\u02d0 \u02cc\u0251\u02d0\u0279\u0279\u02c8\u025bf",
+          "start": 3.73,
+          "end": 4.425,
+          "duration": 0.695,
+          "frame_ahead_trigger": 3.69
+        },
+        {
+          "word": "stabilizes",
+          "clean_word": "stabilizes",
+          "phonemes": "st\u02c8e\u026ab\u026al\u02cca\u026az\u1d7bz",
+          "start": 4.425,
+          "end": 5.225,
+          "duration": 0.8,
+          "frame_ahead_trigger": 4.385
+        },
+        {
+          "word": "them.",
+          "clean_word": "them",
+          "phonemes": "\u00f0\u02cc\u025bm",
+          "start": 5.225,
+          "end": 5.375,
+          "duration": 0.15,
+          "frame_ahead_trigger": 5.185
+        }
+      ],
+      "audio_duration": 5.48,
+      "slot_duration": 5.63
+    },
+    {
+      "beat_id": 2,
+      "text": "The core challenge? Our algorithm represents a scene using a fully-connected (non-convolutional) deep network, whose input is a single continuous 5D coordinate (spatial location (x,y,z) and viewing direction (theta, phi)) and whose output is the volume density and view-dependent emitted radiance at that spatial location.",
+      "visual_focus": "Bottleneck diagram illustrating resource contention and latency walls.",
+      "highlight_words": {
+        "challenge": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "System Bottleneck",
+        "action_verb": "throttles",
+        "direct_object": "Throughput",
+        "anchor_word": "challenge",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "vector_flow_field",
+        "title": "BOTTLENECK ANALYSIS",
+        "sub": "Resource & Latency Pressure",
+        "accent_color": "#EF4444",
+        "params": {}
+      },
+      "thriller_role": "villain_bottleneck",
+      "act": 2,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "vector_flow_field",
+        "title": "BOTTLENECK ANALYSIS",
+        "sub": "Resource & Latency Pressure",
+        "accent_color": "#EF4444"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 5.63,
+      "end": 24.06,
+      "duration": 18.43,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 5.653,
+          "end": 5.77,
+          "duration": 0.117,
+          "frame_ahead_trigger": 5.763
+        },
+        {
+          "word": "core",
+          "clean_word": "core",
+          "phonemes": "k\u02c8\u0254\u02d0\u0279",
+          "start": 5.77,
+          "end": 5.983,
+          "duration": 0.213,
+          "frame_ahead_trigger": 5.88
+        },
+        {
+          "word": "challenge?",
+          "clean_word": "challenge",
+          "phonemes": "t\u0283\u02c8\u00e6l\u026and\u0292",
+          "start": 5.983,
+          "end": 6.589,
+          "duration": 0.606,
+          "frame_ahead_trigger": 6.093
+        },
+        {
+          "word": "Our",
+          "clean_word": "our",
+          "phonemes": "\u02cca\u028a\u025a",
+          "start": 6.589,
+          "end": 6.798,
+          "duration": 0.209,
+          "frame_ahead_trigger": 6.699
+        },
+        {
+          "word": "algorithm",
+          "clean_word": "algorithm",
+          "phonemes": "\u02c8\u00e6l\u0261\u025a\u0279\u02cc\u026a\u03b8\u0259m",
+          "start": 6.798,
+          "end": 7.398,
+          "duration": 0.6,
+          "frame_ahead_trigger": 6.908
+        },
+        {
+          "word": "represents",
+          "clean_word": "represents",
+          "phonemes": "\u0279\u02cc\u025bp\u0279\u1d7bz\u02c8\u025bnts",
+          "start": 7.398,
+          "end": 8.223,
+          "duration": 0.825,
+          "frame_ahead_trigger": 7.508
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 8.223,
+          "end": 8.413,
+          "duration": 0.19,
+          "frame_ahead_trigger": 8.333
+        },
+        {
+          "word": "scene",
+          "clean_word": "scene",
+          "phonemes": "s\u02c8i\u02d0n",
+          "start": 8.413,
+          "end": 8.668,
+          "duration": 0.255,
+          "frame_ahead_trigger": 8.523
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 8.668,
+          "end": 8.998,
+          "duration": 0.33,
+          "frame_ahead_trigger": 8.778
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 8.998,
+          "end": 9.158,
+          "duration": 0.16,
+          "frame_ahead_trigger": 9.108
+        },
+        {
+          "word": "fully-connected",
+          "clean_word": "fullyconnected",
+          "phonemes": "f\u02c8\u028al\u026ak\u02cc\u0251\u02d0n\u025bkt\u1d7bd",
+          "start": 9.158,
+          "end": 10.153,
+          "duration": 0.995,
+          "frame_ahead_trigger": 9.268
+        },
+        {
+          "word": "(non-convolutional)",
+          "clean_word": "nonconvolutional",
+          "phonemes": "n\u02cc\u0251\u02d0\u014bk\u0251\u02d0nv\u0259l\u02c8u\u02d0\u0283\u0259n\u0259l",
+          "start": 10.153,
+          "end": 11.27,
+          "duration": 1.117,
+          "frame_ahead_trigger": 10.263
+        },
+        {
+          "word": "deep",
+          "clean_word": "deep",
+          "phonemes": "d\u02c8i\u02d0p",
+          "start": 11.27,
+          "end": 11.563,
+          "duration": 0.293,
+          "frame_ahead_trigger": 11.38
+        },
+        {
+          "word": "network,",
+          "clean_word": "network",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0k",
+          "start": 11.563,
+          "end": 12.028,
+          "duration": 0.465,
+          "frame_ahead_trigger": 11.673
+        },
+        {
+          "word": "whose",
+          "clean_word": "whose",
+          "phonemes": "h\u02ccu\u02d0z",
+          "start": 12.028,
+          "end": 12.293,
+          "duration": 0.265,
+          "frame_ahead_trigger": 12.138
+        },
+        {
+          "word": "input",
+          "clean_word": "input",
+          "phonemes": "\u02c8\u026anp\u028at",
+          "start": 12.293,
+          "end": 12.678,
+          "duration": 0.385,
+          "frame_ahead_trigger": 12.403
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 12.678,
+          "end": 12.818,
+          "duration": 0.14,
+          "frame_ahead_trigger": 12.788
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 12.818,
+          "end": 12.993,
+          "duration": 0.175,
+          "frame_ahead_trigger": 12.928
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 12.993,
+          "end": 13.453,
+          "duration": 0.46,
+          "frame_ahead_trigger": 13.103
+        },
+        {
+          "word": "continuous",
+          "clean_word": "continuous",
+          "phonemes": "k\u0259nt\u02c8\u026anju\u02d0\u0259s",
+          "start": 13.453,
+          "end": 14.078,
+          "duration": 0.625,
+          "frame_ahead_trigger": 13.563
+        },
+        {
+          "word": "5D",
+          "clean_word": "5d",
+          "phonemes": "f\u02c8a\u026av d\u02c8i\u02d0",
+          "start": 14.078,
+          "end": 14.653,
+          "duration": 0.575,
+          "frame_ahead_trigger": 14.188
+        },
+        {
+          "word": "coordinate",
+          "clean_word": "coordinate",
+          "phonemes": "ko\u028a\u02c8\u0254\u02d0\u0279d\u1d7bn\u0259t",
+          "start": 14.653,
+          "end": 15.363,
+          "duration": 0.71,
+          "frame_ahead_trigger": 14.763
+        },
+        {
+          "word": "(spatial",
+          "clean_word": "spatial",
+          "phonemes": "sp\u02c8e\u026a\u0283\u0259l",
+          "start": 15.363,
+          "end": 15.718,
+          "duration": 0.355,
+          "frame_ahead_trigger": 15.473
+        },
+        {
+          "word": "location",
+          "clean_word": "location",
+          "phonemes": "lo\u028ak\u02c8e\u026a\u0283\u0259n",
+          "start": 15.718,
+          "end": 16.363,
+          "duration": 0.645,
+          "frame_ahead_trigger": 15.828
+        },
+        {
+          "word": "(x,y,z)",
+          "clean_word": "xyz",
+          "phonemes": "z\u02c8a\u026az",
+          "start": 16.363,
+          "end": 16.711,
+          "duration": 0.348,
+          "frame_ahead_trigger": 16.473
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 16.711,
+          "end": 16.853,
+          "duration": 0.142,
+          "frame_ahead_trigger": 16.821
+        },
+        {
+          "word": "viewing",
+          "clean_word": "viewing",
+          "phonemes": "vj\u02c8u\u02d0\u026a\u014b",
+          "start": 16.853,
+          "end": 17.296,
+          "duration": 0.443,
+          "frame_ahead_trigger": 16.963
+        },
+        {
+          "word": "direction",
+          "clean_word": "direction",
+          "phonemes": "d\u1d7b\u0279\u02c8\u025bk\u0283\u0259n",
+          "start": 17.296,
+          "end": 17.883,
+          "duration": 0.587,
+          "frame_ahead_trigger": 17.406
+        },
+        {
+          "word": "(theta,",
+          "clean_word": "theta",
+          "phonemes": "\u03b8\u02c8e\u026a\u027e\u0259",
+          "start": 17.883,
+          "end": 18.268,
+          "duration": 0.385,
+          "frame_ahead_trigger": 17.993
+        },
+        {
+          "word": "phi))",
+          "clean_word": "phi",
+          "phonemes": "f\u02c8a\u026a",
+          "start": 18.268,
+          "end": 18.408,
+          "duration": 0.14,
+          "frame_ahead_trigger": 18.378
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 18.408,
+          "end": 18.583,
+          "duration": 0.176,
+          "frame_ahead_trigger": 18.518
+        },
+        {
+          "word": "whose",
+          "clean_word": "whose",
+          "phonemes": "h\u02ccu\u02d0z",
+          "start": 18.583,
+          "end": 18.876,
+          "duration": 0.293,
+          "frame_ahead_trigger": 18.693
+        },
+        {
+          "word": "output",
+          "clean_word": "output",
+          "phonemes": "\u02c8a\u028atp\u028at",
+          "start": 18.876,
+          "end": 19.283,
+          "duration": 0.407,
+          "frame_ahead_trigger": 18.986
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 19.283,
+          "end": 19.443,
+          "duration": 0.16,
+          "frame_ahead_trigger": 19.393
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 19.443,
+          "end": 19.518,
+          "duration": 0.075,
+          "frame_ahead_trigger": 19.553
+        },
+        {
+          "word": "volume",
+          "clean_word": "volume",
+          "phonemes": "v\u02c8\u0251\u02d0lju\u02d0m",
+          "start": 19.518,
+          "end": 20.043,
+          "duration": 0.525,
+          "frame_ahead_trigger": 19.628
+        },
+        {
+          "word": "density",
+          "clean_word": "density",
+          "phonemes": "d\u02c8\u025bns\u1d7b\u027ei",
+          "start": 20.043,
+          "end": 20.558,
+          "duration": 0.515,
+          "frame_ahead_trigger": 20.153
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 20.558,
+          "end": 20.653,
+          "duration": 0.095,
+          "frame_ahead_trigger": 20.668
+        },
+        {
+          "word": "view-dependent",
+          "clean_word": "viewdependent",
+          "phonemes": "vj\u02c8u\u02d0d\u026ap\u02cc\u025bnd\u0259nt",
+          "start": 20.653,
+          "end": 21.508,
+          "duration": 0.855,
+          "frame_ahead_trigger": 20.763
+        },
+        {
+          "word": "emitted",
+          "clean_word": "emitted",
+          "phonemes": "\u026am\u02c8\u026a\u027e\u1d7bd",
+          "start": 21.508,
+          "end": 22.013,
+          "duration": 0.505,
+          "frame_ahead_trigger": 21.618
+        },
+        {
+          "word": "radiance",
+          "clean_word": "radiance",
+          "phonemes": "\u0279\u02c8e\u026adi\u0259ns",
+          "start": 22.013,
+          "end": 22.608,
+          "duration": 0.595,
+          "frame_ahead_trigger": 22.123
+        },
+        {
+          "word": "at",
+          "clean_word": "at",
+          "phonemes": "\u00e6t",
+          "start": 22.608,
+          "end": 22.62,
+          "duration": 0.013,
+          "frame_ahead_trigger": 22.718
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 22.62,
+          "end": 22.773,
+          "duration": 0.152,
+          "frame_ahead_trigger": 22.73
+        },
+        {
+          "word": "spatial",
+          "clean_word": "spatial",
+          "phonemes": "sp\u02c8e\u026a\u0283\u0259l",
+          "start": 22.773,
+          "end": 23.403,
+          "duration": 0.63,
+          "frame_ahead_trigger": 22.883
+        },
+        {
+          "word": "location.",
+          "clean_word": "location",
+          "phonemes": "lo\u028ak\u02c8e\u026a\u0283\u0259n",
+          "start": 23.403,
+          "end": 23.908,
+          "duration": 0.505,
+          "frame_ahead_trigger": 23.513
+        }
+      ],
+      "audio_duration": 18.43,
+      "slot_duration": 18.58
+    },
+    {
+      "beat_id": 3,
+      "text": "Enter NeRF: we synthesize views by querying 5D coordinates along camera rays and use classic volume rendering techniques to project the output colors and densities into an image.",
+      "visual_focus": "Split-screen contrasting traditional approaches with NeRF.",
+      "highlight_words": {
+        "NeRF": "#34D399"
+      },
+      "svo_action": {
+        "subject": "NeRF",
+        "action_verb": "restructures",
+        "direct_object": "Pipeline Flow",
+        "anchor_word": "NeRF",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "NERF ARCHITECTURE",
+        "sub": "Split-screen contrasting traditional approaches with NeRF.",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_1_pipeline_v2_small.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_1_pipeline_v2_small.png",
+          "arxiv_id": "2003.08934",
+          "title": "NERF ARCHITECTURE",
+          "sub": "Split-screen contrasting traditional approaches with NeRF.",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Pipeline V2 Small",
+          "preferred_renderer": "vector"
+        }
+      },
+      "thriller_role": "eureka_mechanism",
+      "act": 3,
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_1_pipeline_v2_small.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_1_pipeline_v2_small.png",
+        "arxiv_id": "2003.08934",
+        "title": "NERF ARCHITECTURE",
+        "sub": "Split-screen contrasting traditional approaches with NeRF.",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Pipeline V2 Small",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 24.21,
+      "end": 34.97,
+      "duration": 10.75,
+      "word_timings": [
+        {
+          "word": "Enter",
+          "clean_word": "enter",
+          "phonemes": "\u02c8\u025bnt\u025a",
+          "start": 24.225,
+          "end": 24.445,
+          "duration": 0.22,
+          "frame_ahead_trigger": 24.485
+        },
+        {
+          "word": "NeRF:",
+          "clean_word": "nerf",
+          "phonemes": "n\u02c8i\u02d0 \u02cc\u0251\u02d0\u0279\u0279\u02c8\u025bf",
+          "start": 24.445,
+          "end": 25.261,
+          "duration": 0.816,
+          "frame_ahead_trigger": 24.705
+        },
+        {
+          "word": "we",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 25.261,
+          "end": 25.434,
+          "duration": 0.173,
+          "frame_ahead_trigger": 25.521
+        },
+        {
+          "word": "synthesize",
+          "clean_word": "synthesize",
+          "phonemes": "s\u02c8\u026an\u03b8\u0259s\u02cca\u026az",
+          "start": 25.434,
+          "end": 26.025,
+          "duration": 0.591,
+          "frame_ahead_trigger": 25.694
+        },
+        {
+          "word": "views",
+          "clean_word": "views",
+          "phonemes": "vj\u02c8u\u02d0z",
+          "start": 26.025,
+          "end": 26.31,
+          "duration": 0.285,
+          "frame_ahead_trigger": 26.285
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 26.31,
+          "end": 26.69,
+          "duration": 0.38,
+          "frame_ahead_trigger": 26.57
+        },
+        {
+          "word": "querying",
+          "clean_word": "querying",
+          "phonemes": "kw\u02c8i\u0259\u0279\u026a\u026a\u014b",
+          "start": 26.69,
+          "end": 27.13,
+          "duration": 0.44,
+          "frame_ahead_trigger": 26.95
+        },
+        {
+          "word": "5D",
+          "clean_word": "5d",
+          "phonemes": "f\u02c8a\u026av d\u02c8i\u02d0",
+          "start": 27.13,
+          "end": 27.765,
+          "duration": 0.635,
+          "frame_ahead_trigger": 27.39
+        },
+        {
+          "word": "coordinates",
+          "clean_word": "coordinates",
+          "phonemes": "ko\u028a\u02c8\u0254\u02d0\u0279d\u1d7bn\u0259ts",
+          "start": 27.765,
+          "end": 28.485,
+          "duration": 0.72,
+          "frame_ahead_trigger": 28.025
+        },
+        {
+          "word": "along",
+          "clean_word": "along",
+          "phonemes": "\u0250l\u02c8\u0254\u014b",
+          "start": 28.485,
+          "end": 28.773,
+          "duration": 0.288,
+          "frame_ahead_trigger": 28.745
+        },
+        {
+          "word": "camera",
+          "clean_word": "camera",
+          "phonemes": "k\u02c8\u00e6m\u0279\u0259",
+          "start": 28.773,
+          "end": 29.14,
+          "duration": 0.367,
+          "frame_ahead_trigger": 29.033
+        },
+        {
+          "word": "rays",
+          "clean_word": "rays",
+          "phonemes": "\u0279\u02c8e\u026az",
+          "start": 29.14,
+          "end": 29.315,
+          "duration": 0.175,
+          "frame_ahead_trigger": 29.4
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 29.315,
+          "end": 29.595,
+          "duration": 0.28,
+          "frame_ahead_trigger": 29.575
+        },
+        {
+          "word": "use",
+          "clean_word": "use",
+          "phonemes": "j\u02c8u\u02d0s",
+          "start": 29.595,
+          "end": 29.866,
+          "duration": 0.272,
+          "frame_ahead_trigger": 29.855
+        },
+        {
+          "word": "classic",
+          "clean_word": "classic",
+          "phonemes": "kl\u02c8\u00e6s\u026ak",
+          "start": 29.866,
+          "end": 30.275,
+          "duration": 0.408,
+          "frame_ahead_trigger": 30.126
+        },
+        {
+          "word": "volume",
+          "clean_word": "volume",
+          "phonemes": "v\u02c8\u0251\u02d0lju\u02d0m",
+          "start": 30.275,
+          "end": 30.725,
+          "duration": 0.45,
+          "frame_ahead_trigger": 30.535
+        },
+        {
+          "word": "rendering",
+          "clean_word": "rendering",
+          "phonemes": "\u0279\u02c8\u025bnd\u025a\u0279\u026a\u014b",
+          "start": 30.725,
+          "end": 31.205,
+          "duration": 0.48,
+          "frame_ahead_trigger": 30.985
+        },
+        {
+          "word": "techniques",
+          "clean_word": "techniques",
+          "phonemes": "t\u025bkn\u02c8i\u02d0ks",
+          "start": 31.205,
+          "end": 31.825,
+          "duration": 0.62,
+          "frame_ahead_trigger": 31.465
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 31.825,
+          "end": 32.035,
+          "duration": 0.21,
+          "frame_ahead_trigger": 32.085
+        },
+        {
+          "word": "project",
+          "clean_word": "project",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0d\u0292\u025bkt",
+          "start": 32.035,
+          "end": 32.65,
+          "duration": 0.615,
+          "frame_ahead_trigger": 32.295
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 32.65,
+          "end": 32.687,
+          "duration": 0.037,
+          "frame_ahead_trigger": 32.91
+        },
+        {
+          "word": "output",
+          "clean_word": "output",
+          "phonemes": "\u02c8a\u028atp\u028at",
+          "start": 32.687,
+          "end": 33.195,
+          "duration": 0.508,
+          "frame_ahead_trigger": 32.947
+        },
+        {
+          "word": "colors",
+          "clean_word": "colors",
+          "phonemes": "k\u02c8\u028cl\u025az",
+          "start": 33.195,
+          "end": 33.37,
+          "duration": 0.175,
+          "frame_ahead_trigger": 33.455
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 33.37,
+          "end": 33.635,
+          "duration": 0.265,
+          "frame_ahead_trigger": 33.63
+        },
+        {
+          "word": "densities",
+          "clean_word": "densities",
+          "phonemes": "d\u02c8\u025bns\u1d7b\u027eiz",
+          "start": 33.635,
+          "end": 34.16,
+          "duration": 0.525,
+          "frame_ahead_trigger": 33.895
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 34.16,
+          "end": 34.475,
+          "duration": 0.315,
+          "frame_ahead_trigger": 34.42
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 34.475,
+          "end": 34.529,
+          "duration": 0.055,
+          "frame_ahead_trigger": 34.735
+        },
+        {
+          "word": "image.",
+          "clean_word": "image",
+          "phonemes": "\u02c8\u026am\u026ad\u0292",
+          "start": 34.529,
+          "end": 34.875,
+          "duration": 0.345,
+          "frame_ahead_trigger": 34.789
+        }
+      ],
+      "audio_duration": 10.75,
+      "slot_duration": 10.91
+    },
+    {
+      "beat_id": 4,
+      "text": "Under the hood, because volume rendering is naturally differentiable, the only input required to optimize our representation is a set of images with known camera poses.",
+      "visual_focus": "Low-level execution diagram detailing algorithmic coordination.",
+      "highlight_words": {
+        "Under the hood": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Execution Engine",
+        "action_verb": "coordinates",
+        "direct_object": "Workload Stream",
+        "anchor_word": "hood",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "chalkboard_code_block",
+        "title": "EXECUTION MECHANICS",
+        "sub": "Algorithmic Coordination",
+        "accent_color": "#38BDF8",
+        "params": {}
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "chalkboard_code_block",
+        "title": "EXECUTION MECHANICS",
+        "sub": "Algorithmic Coordination",
+        "accent_color": "#38BDF8"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 35.12,
+      "end": 44.87,
+      "duration": 9.75,
+      "word_timings": [
+        {
+          "word": "Under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 35.122,
+          "end": 35.452,
+          "duration": 0.33,
+          "frame_ahead_trigger": 35.532
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 35.452,
+          "end": 35.545,
+          "duration": 0.093,
+          "frame_ahead_trigger": 35.862
+        },
+        {
+          "word": "hood,",
+          "clean_word": "hood",
+          "phonemes": "h\u02c8\u028ad",
+          "start": 35.545,
+          "end": 35.786,
+          "duration": 0.242,
+          "frame_ahead_trigger": 35.955
+        },
+        {
+          "word": "because",
+          "clean_word": "because",
+          "phonemes": "b\u026ak\u02c8\u028cz",
+          "start": 35.786,
+          "end": 36.037,
+          "duration": 0.251,
+          "frame_ahead_trigger": 36.196
+        },
+        {
+          "word": "volume",
+          "clean_word": "volume",
+          "phonemes": "v\u02c8\u0251\u02d0lju\u02d0m",
+          "start": 36.037,
+          "end": 36.687,
+          "duration": 0.65,
+          "frame_ahead_trigger": 36.447
+        },
+        {
+          "word": "rendering",
+          "clean_word": "rendering",
+          "phonemes": "\u0279\u02c8\u025bnd\u025a\u0279\u026a\u014b",
+          "start": 36.687,
+          "end": 37.162,
+          "duration": 0.475,
+          "frame_ahead_trigger": 37.097
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 37.162,
+          "end": 37.312,
+          "duration": 0.15,
+          "frame_ahead_trigger": 37.572
+        },
+        {
+          "word": "naturally",
+          "clean_word": "naturally",
+          "phonemes": "n\u02c8\u00e6t\u0283\u025a\u0279\u0259li",
+          "start": 37.312,
+          "end": 37.967,
+          "duration": 0.655,
+          "frame_ahead_trigger": 37.722
+        },
+        {
+          "word": "differentiable,",
+          "clean_word": "differentiable",
+          "phonemes": "d\u02c8\u026af\u025a\u0279\u02cc\u025bn\u0283\u026a\u0259b\u0259l",
+          "start": 37.967,
+          "end": 38.932,
+          "duration": 0.965,
+          "frame_ahead_trigger": 38.377
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 38.932,
+          "end": 38.988,
+          "duration": 0.056,
+          "frame_ahead_trigger": 39.342
+        },
+        {
+          "word": "only",
+          "clean_word": "only",
+          "phonemes": "\u02c8o\u028anli",
+          "start": 38.988,
+          "end": 39.397,
+          "duration": 0.409,
+          "frame_ahead_trigger": 39.398
+        },
+        {
+          "word": "input",
+          "clean_word": "input",
+          "phonemes": "\u02c8\u026anp\u028at",
+          "start": 39.397,
+          "end": 39.742,
+          "duration": 0.345,
+          "frame_ahead_trigger": 39.807
+        },
+        {
+          "word": "required",
+          "clean_word": "required",
+          "phonemes": "\u0279\u1d7bkw\u02c8a\u026a\u025ad",
+          "start": 39.742,
+          "end": 40.267,
+          "duration": 0.525,
+          "frame_ahead_trigger": 40.152
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 40.267,
+          "end": 40.412,
+          "duration": 0.145,
+          "frame_ahead_trigger": 40.677
+        },
+        {
+          "word": "optimize",
+          "clean_word": "optimize",
+          "phonemes": "\u02c8\u0251\u02d0pt\u026am\u02cca\u026az",
+          "start": 40.412,
+          "end": 41.137,
+          "duration": 0.725,
+          "frame_ahead_trigger": 40.822
+        },
+        {
+          "word": "our",
+          "clean_word": "our",
+          "phonemes": "\u02cca\u028a\u025a",
+          "start": 41.137,
+          "end": 41.277,
+          "duration": 0.14,
+          "frame_ahead_trigger": 41.547
+        },
+        {
+          "word": "representation",
+          "clean_word": "representation",
+          "phonemes": "\u0279\u02cc\u025bp\u0279\u1d7bz\u02c8\u025bnt\u02c8e\u026a\u0283\u0259n",
+          "start": 41.277,
+          "end": 42.372,
+          "duration": 1.095,
+          "frame_ahead_trigger": 41.687
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 42.372,
+          "end": 42.462,
+          "duration": 0.09,
+          "frame_ahead_trigger": 42.782
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 42.462,
+          "end": 42.632,
+          "duration": 0.17,
+          "frame_ahead_trigger": 42.872
+        },
+        {
+          "word": "set",
+          "clean_word": "set",
+          "phonemes": "s\u02c8\u025bt",
+          "start": 42.632,
+          "end": 42.982,
+          "duration": 0.35,
+          "frame_ahead_trigger": 43.042
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 42.982,
+          "end": 43.035,
+          "duration": 0.053,
+          "frame_ahead_trigger": 43.392
+        },
+        {
+          "word": "images",
+          "clean_word": "images",
+          "phonemes": "\u02c8\u026am\u026ad\u0292\u1d7bz",
+          "start": 43.035,
+          "end": 43.537,
+          "duration": 0.502,
+          "frame_ahead_trigger": 43.445
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 43.537,
+          "end": 43.699,
+          "duration": 0.163,
+          "frame_ahead_trigger": 43.947
+        },
+        {
+          "word": "known",
+          "clean_word": "known",
+          "phonemes": "n\u02c8o\u028an",
+          "start": 43.699,
+          "end": 43.927,
+          "duration": 0.227,
+          "frame_ahead_trigger": 44.109
+        },
+        {
+          "word": "camera",
+          "clean_word": "camera",
+          "phonemes": "k\u02c8\u00e6m\u0279\u0259",
+          "start": 43.927,
+          "end": 44.247,
+          "duration": 0.32,
+          "frame_ahead_trigger": 44.337
+        },
+        {
+          "word": "poses.",
+          "clean_word": "poses",
+          "phonemes": "p\u02c8o\u028az\u1d7bz",
+          "start": 44.247,
+          "end": 44.787,
+          "duration": 0.54,
+          "frame_ahead_trigger": 44.657
+        }
+      ],
+      "audio_duration": 9.75,
+      "slot_duration": 9.9
+    },
+    {
+      "beat_id": 5,
+      "text": "The result? We describe how to effectively optimize neural radiance fields to render photorealistic novel views of scenes with complicated geometry and appearance, and demonstrate results that outperform prior work on neural rendering and view synthesis.",
+      "visual_focus": "Benchmark bar chart showing empirical speedups and efficiency gains.",
+      "highlight_words": {
+        "empirical gains": "#34D399"
+      },
+      "svo_action": {
+        "subject": "NeRF",
+        "action_verb": "delivers",
+        "direct_object": "SOTA Performance",
+        "anchor_word": "gains",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: \\#IM.",
+        "sub": "Benchmark bar chart showing empirical speedups and",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: \\#IM.",
+          "sub": "Benchmark bar chart showing empirical speedups and",
+          "metric_name": "\\#Im.",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "1)",
+              "value": 100.0,
+              "display_val": "100.0",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "2)",
+              "value": 100.0,
+              "display_val": "100.0",
+              "is_hero": false,
+              "color": "#38BDF8"
+            },
+            {
+              "name": "3)",
+              "value": 100.0,
+              "display_val": "100.0",
+              "is_hero": false,
+              "color": "#F59E0B"
+            },
+            {
+              "name": "4)",
+              "value": 100.0,
+              "display_val": "100.0",
+              "is_hero": false,
+              "color": "#A855F7"
+            }
+          ],
+          "delta_badge": "\u26a1 +0.0% OVER 2)"
+        }
+      },
+      "thriller_role": "empirical_payoff",
+      "act": 4,
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: \\#IM.",
+        "sub": "Benchmark bar chart showing empirical speedups and",
+        "metric_name": "\\#Im.",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "1)",
+            "value": 100.0,
+            "display_val": "100.0",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "2)",
+            "value": 100.0,
+            "display_val": "100.0",
+            "is_hero": false,
+            "color": "#38BDF8"
+          },
+          {
+            "name": "3)",
+            "value": 100.0,
+            "display_val": "100.0",
+            "is_hero": false,
+            "color": "#F59E0B"
+          },
+          {
+            "name": "4)",
+            "value": 100.0,
+            "display_val": "100.0",
+            "is_hero": false,
+            "color": "#A855F7"
+          }
+        ],
+        "delta_badge": "\u26a1 +0.0% OVER 2)"
+      },
+      "start": 45.02,
+      "end": 59.46,
+      "duration": 14.44,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 45.016,
+          "end": 45.206,
+          "duration": 0.19,
+          "frame_ahead_trigger": 45.576
+        },
+        {
+          "word": "result?",
+          "clean_word": "result",
+          "phonemes": "\u0279\u026az\u02c8\u028clt",
+          "start": 45.206,
+          "end": 45.54,
+          "duration": 0.334,
+          "frame_ahead_trigger": 45.766
+        },
+        {
+          "word": "We",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 45.54,
+          "end": 45.714,
+          "duration": 0.175,
+          "frame_ahead_trigger": 46.1
+        },
+        {
+          "word": "describe",
+          "clean_word": "describe",
+          "phonemes": "d\u1d7bsk\u0279\u02c8a\u026ab",
+          "start": 45.714,
+          "end": 46.171,
+          "duration": 0.457,
+          "frame_ahead_trigger": 46.274
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 46.171,
+          "end": 46.426,
+          "duration": 0.255,
+          "frame_ahead_trigger": 46.731
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 46.426,
+          "end": 46.656,
+          "duration": 0.23,
+          "frame_ahead_trigger": 46.986
+        },
+        {
+          "word": "effectively",
+          "clean_word": "effectively",
+          "phonemes": "\u026af\u02c8\u025bkt\u026avli",
+          "start": 46.656,
+          "end": 47.301,
+          "duration": 0.645,
+          "frame_ahead_trigger": 47.216
+        },
+        {
+          "word": "optimize",
+          "clean_word": "optimize",
+          "phonemes": "\u02c8\u0251\u02d0pt\u026am\u02cca\u026az",
+          "start": 47.301,
+          "end": 47.876,
+          "duration": 0.575,
+          "frame_ahead_trigger": 47.861
+        },
+        {
+          "word": "neural",
+          "clean_word": "neural",
+          "phonemes": "n\u02c8\u028a\u0279\u0279\u0259l",
+          "start": 47.876,
+          "end": 48.306,
+          "duration": 0.43,
+          "frame_ahead_trigger": 48.436
+        },
+        {
+          "word": "radiance",
+          "clean_word": "radiance",
+          "phonemes": "\u0279\u02c8e\u026adi\u0259ns",
+          "start": 48.306,
+          "end": 48.806,
+          "duration": 0.5,
+          "frame_ahead_trigger": 48.866
+        },
+        {
+          "word": "fields",
+          "clean_word": "fields",
+          "phonemes": "f\u02c8i\u02d0ldz",
+          "start": 48.806,
+          "end": 49.246,
+          "duration": 0.44,
+          "frame_ahead_trigger": 49.366
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 49.246,
+          "end": 49.386,
+          "duration": 0.14,
+          "frame_ahead_trigger": 49.806
+        },
+        {
+          "word": "render",
+          "clean_word": "render",
+          "phonemes": "\u0279\u02c8\u025bnd\u025a",
+          "start": 49.386,
+          "end": 49.736,
+          "duration": 0.35,
+          "frame_ahead_trigger": 49.946
+        },
+        {
+          "word": "photorealistic",
+          "clean_word": "photorealistic",
+          "phonemes": "f\u02cco\u028a\u027eo\u028a\u0279i\u02d0\u0259l\u02c8\u026ast\u026ak",
+          "start": 49.736,
+          "end": 50.821,
+          "duration": 1.085,
+          "frame_ahead_trigger": 50.296
+        },
+        {
+          "word": "novel",
+          "clean_word": "novel",
+          "phonemes": "n\u02c8\u0251\u02d0v\u0259l",
+          "start": 50.821,
+          "end": 51.276,
+          "duration": 0.455,
+          "frame_ahead_trigger": 51.381
+        },
+        {
+          "word": "views",
+          "clean_word": "views",
+          "phonemes": "vj\u02c8u\u02d0z",
+          "start": 51.276,
+          "end": 51.486,
+          "duration": 0.21,
+          "frame_ahead_trigger": 51.836
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 51.486,
+          "end": 51.648,
+          "duration": 0.162,
+          "frame_ahead_trigger": 52.046
+        },
+        {
+          "word": "scenes",
+          "clean_word": "scenes",
+          "phonemes": "s\u02c8i\u02d0nz",
+          "start": 51.648,
+          "end": 52.016,
+          "duration": 0.368,
+          "frame_ahead_trigger": 52.208
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 52.016,
+          "end": 52.171,
+          "duration": 0.155,
+          "frame_ahead_trigger": 52.576
+        },
+        {
+          "word": "complicated",
+          "clean_word": "complicated",
+          "phonemes": "k\u02c8\u0251\u02d0mpl\u1d7bk\u02cce\u026a\u027e\u1d7bd",
+          "start": 52.171,
+          "end": 53.106,
+          "duration": 0.935,
+          "frame_ahead_trigger": 52.731
+        },
+        {
+          "word": "geometry",
+          "clean_word": "geometry",
+          "phonemes": "d\u0292i\u02c8\u0251\u02d0m\u0259t\u0279i",
+          "start": 53.106,
+          "end": 53.686,
+          "duration": 0.58,
+          "frame_ahead_trigger": 53.666
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 53.686,
+          "end": 53.859,
+          "duration": 0.173,
+          "frame_ahead_trigger": 54.246
+        },
+        {
+          "word": "appearance,",
+          "clean_word": "appearance",
+          "phonemes": "\u0250p\u02c8\u026a\u0279\u0259ns",
+          "start": 53.859,
+          "end": 54.325,
+          "duration": 0.465,
+          "frame_ahead_trigger": 54.419
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 54.325,
+          "end": 54.521,
+          "duration": 0.196,
+          "frame_ahead_trigger": 54.885
+        },
+        {
+          "word": "demonstrate",
+          "clean_word": "demonstrate",
+          "phonemes": "d\u02c8\u025bm\u0259nst\u0279\u02cce\u026at",
+          "start": 54.521,
+          "end": 55.231,
+          "duration": 0.71,
+          "frame_ahead_trigger": 55.081
+        },
+        {
+          "word": "results",
+          "clean_word": "results",
+          "phonemes": "\u0279\u026az\u02c8\u028clts",
+          "start": 55.231,
+          "end": 55.746,
+          "duration": 0.515,
+          "frame_ahead_trigger": 55.791
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 55.746,
+          "end": 56.051,
+          "duration": 0.305,
+          "frame_ahead_trigger": 56.306
+        },
+        {
+          "word": "outperform",
+          "clean_word": "outperform",
+          "phonemes": "a\u028atp\u025af\u02c8\u0254\u02d0\u0279m",
+          "start": 56.051,
+          "end": 56.571,
+          "duration": 0.52,
+          "frame_ahead_trigger": 56.611
+        },
+        {
+          "word": "prior",
+          "clean_word": "prior",
+          "phonemes": "p\u0279\u02c8a\u026a\u025a",
+          "start": 56.571,
+          "end": 56.941,
+          "duration": 0.37,
+          "frame_ahead_trigger": 57.131
+        },
+        {
+          "word": "work",
+          "clean_word": "work",
+          "phonemes": "w\u02c8\u025c\u02d0k",
+          "start": 56.941,
+          "end": 57.316,
+          "duration": 0.375,
+          "frame_ahead_trigger": 57.501
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 57.316,
+          "end": 57.408,
+          "duration": 0.092,
+          "frame_ahead_trigger": 57.876
+        },
+        {
+          "word": "neural",
+          "clean_word": "neural",
+          "phonemes": "n\u02c8\u028a\u0279\u0279\u0259l",
+          "start": 57.408,
+          "end": 57.726,
+          "duration": 0.318,
+          "frame_ahead_trigger": 57.968
+        },
+        {
+          "word": "rendering",
+          "clean_word": "rendering",
+          "phonemes": "\u0279\u02c8\u025bnd\u025a\u0279\u026a\u014b",
+          "start": 57.726,
+          "end": 58.446,
+          "duration": 0.72,
+          "frame_ahead_trigger": 58.286
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 58.446,
+          "end": 58.513,
+          "duration": 0.067,
+          "frame_ahead_trigger": 59.006
+        },
+        {
+          "word": "view",
+          "clean_word": "view",
+          "phonemes": "vj\u02c8u\u02d0",
+          "start": 58.513,
+          "end": 58.841,
+          "duration": 0.328,
+          "frame_ahead_trigger": 59.073
+        },
+        {
+          "word": "synthesis.",
+          "clean_word": "synthesis",
+          "phonemes": "s\u02c8\u026an\u03b8\u0259s\u02cc\u026as",
+          "start": 58.841,
+          "end": 59.386,
+          "duration": 0.545,
+          "frame_ahead_trigger": 59.401
+        }
+      ],
+      "audio_duration": 14.44,
+      "slot_duration": 14.59
+    },
+    {
+      "beat_id": 6,
+      "text": "Follow machinoAI for daily deep-dives into how modern AI actually works under the hood.",
+      "visual_focus": "Minimalist chalkboard outro with machinoAI branding.",
+      "highlight_words": {
+        "machinoAI": "#34D399"
+      },
+      "svo_action": {
+        "subject": "machinoAI",
+        "action_verb": "demystifies",
+        "direct_object": "Modern AI",
+        "anchor_word": "machinoAI",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "MACHINOAI",
+        "sub": "Autonomous Architectural Analysis",
+        "accent_color": "#34D399",
+        "params": {
+          "title": "Outro"
+        }
+      },
+      "thriller_role": "open_loop_outro",
+      "act": 4,
+      "start": 59.61,
+      "end": 65.01,
+      "duration": 5.4,
+      "word_timings": [
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 59.609,
+          "end": 60.044,
+          "duration": 0.435,
+          "frame_ahead_trigger": 60.319
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 60.044,
+          "end": 60.919,
+          "duration": 0.875,
+          "frame_ahead_trigger": 60.754
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 60.919,
+          "end": 61.089,
+          "duration": 0.17,
+          "frame_ahead_trigger": 61.629
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 61.089,
+          "end": 61.414,
+          "duration": 0.325,
+          "frame_ahead_trigger": 61.799
+        },
+        {
+          "word": "deep-dives",
+          "clean_word": "deepdives",
+          "phonemes": "d\u02c8i\u02d0pd\u026avz",
+          "start": 61.414,
+          "end": 61.934,
+          "duration": 0.52,
+          "frame_ahead_trigger": 62.124
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 61.934,
+          "end": 62.339,
+          "duration": 0.405,
+          "frame_ahead_trigger": 62.644
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 62.339,
+          "end": 62.544,
+          "duration": 0.205,
+          "frame_ahead_trigger": 63.049
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 62.544,
+          "end": 62.959,
+          "duration": 0.415,
+          "frame_ahead_trigger": 63.254
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 62.959,
+          "end": 63.299,
+          "duration": 0.34,
+          "frame_ahead_trigger": 63.669
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 63.299,
+          "end": 63.854,
+          "duration": 0.555,
+          "frame_ahead_trigger": 64.009
+        },
+        {
+          "word": "works",
+          "clean_word": "works",
+          "phonemes": "w\u02c8\u025c\u02d0ks",
+          "start": 63.854,
+          "end": 64.179,
+          "duration": 0.325,
+          "frame_ahead_trigger": 64.564
+        },
+        {
+          "word": "under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 64.179,
+          "end": 64.589,
+          "duration": 0.41,
+          "frame_ahead_trigger": 64.889
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 64.589,
+          "end": 64.637,
+          "duration": 0.049,
+          "frame_ahead_trigger": 65.299
+        },
+        {
+          "word": "hood.",
+          "clean_word": "hood",
+          "phonemes": "h\u02c8\u028ad",
+          "start": 64.637,
+          "end": 64.869,
+          "duration": 0.231,
+          "frame_ahead_trigger": 65.347
+        }
+      ],
+      "audio_duration": 5.4,
+      "slot_duration": 5.4
+    }
+  ],
+  "math_formulas": [
+    {
+      "beat_id": 1,
+      "latex": "$\\mathcal{O}(N) \\ll \\mathcal{O}(N^2)$",
+      "filename": "nerf_neural_radiance_fields_for_view_synthesis_part_1_-_the_death_of_polygons_why_classical_3d_meshes_failed_on_fog_glass_and_complex_lighting_beat1_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "nerf_neural_radiance_fields_for_view_synthesis_part_1_-_the_death_of_polygons_why_classical_3d_meshes_failed_on_fog_glass_and_complex_lighting_beat1_formula.svg"
+    },
+    {
+      "beat_id": 2,
+      "latex": "$\\mathbf{L}_{\\mathrm{bottleneck}} = \\sum_{i=1}^M \\alpha_i \\mathbf{v}_i$",
+      "filename": "nerf_neural_radiance_fields_for_view_synthesis_part_1_-_the_death_of_polygons_why_classical_3d_meshes_failed_on_fog_glass_and_complex_lighting_beat2_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "nerf_neural_radiance_fields_for_view_synthesis_part_1_-_the_death_of_polygons_why_classical_3d_meshes_failed_on_fog_glass_and_complex_lighting_beat2_formula.svg"
+    },
+    {
+      "beat_id": 3,
+      "latex": "$\\mathbf{y} = \\mathrm{LayerNorm}(\\mathbf{W}_p \\mathbf{x} + \\mathbf{b})$",
+      "filename": "nerf_neural_radiance_fields_for_view_synthesis_part_1_-_the_death_of_polygons_why_classical_3d_meshes_failed_on_fog_glass_and_complex_lighting_beat3_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "nerf_neural_radiance_fields_for_view_synthesis_part_1_-_the_death_of_polygons_why_classical_3d_meshes_failed_on_fog_glass_and_complex_lighting_beat3_formula.svg"
+    },
+    {
+      "beat_id": 4,
+      "latex": "$\\mathrm{TopK}(\\sigma(\\mathbf{W}_g \\mathbf{x})) = \\mathbf{e}^*$",
+      "filename": "nerf_neural_radiance_fields_for_view_synthesis_part_1_-_the_death_of_polygons_why_classical_3d_meshes_failed_on_fog_glass_and_complex_lighting_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "nerf_neural_radiance_fields_for_view_synthesis_part_1_-_the_death_of_polygons_why_classical_3d_meshes_failed_on_fog_glass_and_complex_lighting_beat4_formula.svg"
+    },
+    {
+      "beat_id": 5,
+      "latex": "$\\mathrm{Speedup} = T_{\\mathrm{base}} / T_{\\mathrm{new}}$",
+      "filename": "nerf_neural_radiance_fields_for_view_synthesis_part_1_-_the_death_of_polygons_why_classical_3d_meshes_failed_on_fog_glass_and_complex_lighting_beat5_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "nerf_neural_radiance_fields_for_view_synthesis_part_1_-_the_death_of_polygons_why_classical_3d_meshes_failed_on_fog_glass_and_complex_lighting_beat5_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 15.0,
+      "sound_type": "laser",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 25.0,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "hardware_memory_hierarchy"
+  },
+  "script_provider": "deterministic_fallback",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 1707
+  },
+  "arxiv_id": "2003.08934",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "pipeline_v2_small",
+      "caption": "Pipeline V2 Small",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/source/figs/pipeline_v2_small.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_1_pipeline_v2_small.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_1_pipeline_v2_small.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "viewdirs_small",
+      "caption": "Viewdirs Small",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/source/figs/viewdirs_small.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_2_viewdirs_small.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_2_viewdirs_small.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "teaser_small",
+      "caption": "Teaser Small",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/source/figs/teaser_small.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_3_teaser_small.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_3_teaser_small.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "netdiag",
+      "caption": "Netdiag",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/source/figs/netdiag.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_4_netdiag.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_4_netdiag.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "148_no_vd",
+      "caption": "148 No Vd",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/source/figs/ablations/148_no_vd.jpg",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_5_148_no_vd.png",
+      "original_type": "jpg",
+      "type": "raster_image",
+      "score": 95
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Generative video pipelines struggle with flickering and drift. Here is how NeRF stabilizes them.",
+    "verdict": 56,
+    "band": "WORKABLE",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 41,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": false,
+    "candidates_evaluated": 7,
+    "rejection_reasons": [
+      "length"
+    ],
+    "rankings": [
+      {
+        "hook": "Generative video pipelines struggle with flickering and drift. Here is how NeRF stabilizes them.",
+        "verdict": 56,
+        "band": "WORKABLE",
+        "formula": "Unclassified"
+      },
+      {
+        "hook": "Most visual generative architectures suffer from severe drift, until NeRF restructures generation.",
+        "verdict": 55,
+        "band": "WORKABLE",
+        "formula": "Unclassified"
+      },
+      {
+        "hook": "Why do standard video and 3D models lose temporal coherence until NeRF fixes it?",
+        "verdict": 54,
+        "band": "WORKABLE",
+        "formula": "The Question"
+      },
+      {
+        "hook": "Why is NeRF a major breakthrough? Because because volume rendering is naturally differentiable, the only input required to optimize our representation is a set of images with known camera poses.",
+        "verdict": 53,
+        "band": "WORKABLE",
+        "formula": "The Superlative"
+      },
+      {
+        "hook": "What happens when generative video meets complex motion? NeRF reveals the solution.",
+        "verdict": 52,
+        "band": "WORKABLE",
+        "formula": "The Question"
+      },
+      {
+        "hook": "Why are frontier generative video labs adopting the NeRF architecture?",
+        "verdict": 52,
+        "band": "WORKABLE",
+        "formula": "The Question"
+      },
+      {
+        "hook": "Everyone thought standard methods were enough, until NeRF proved: view synthesis results are best viewed as videos, so we urge readers to view our supplementary video for convincing comparisons.",
+        "verdict": 37,
+        "band": "WEAK",
+        "formula": "Unclassified"
+      }
+    ]
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "Contender A",
+        "model_a_score": "95%",
+        "model_b_name": "Baseline",
+        "model_b_score": "45%",
+        "delta_label": "+50% Efficiency"
+      }
+    }
+  ],
+  "script_driven_visuals": true,
+  "publish_gate": {
+    "decision": "hold",
+    "reasons": [
+      "Script came from the deterministic fallback (all LLM providers failed)."
+    ],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 14.7 (target: Grade 9.0), overall score 5.8/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "private",
+      "cross_post": false,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "MYbqPmZvPSM",
+    "shorts_url": "https://youtube.com/shorts/MYbqPmZvPSM",
+    "studio_url": "https://studio.youtube.com/video/MYbqPmZvPSM/edit",
+    "title": "NeRF Explained #Shorts",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/nerf_neural_radiance_fields_for_view_synthesis_part_1_-_the_death_of_polygons_why_classical_3d_meshes_failed_on_fog_glass_and_complex_lighting_poster.png",
+    "custom_thumbnail_set": true
+  }
+}

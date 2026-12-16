@@ -1,0 +1,1543 @@
+{
+  "id": "alphago_policy_value_networks",
+  "title": "AlphaGo: Policy vs Value Networks",
+  "category": "mechanism_deepdive",
+  "domain_taxonomy": "algorithmic_search",
+  "hook_tag": "SEARCH SPACE PRUNING",
+  "beats": [
+    {
+      "beat_id": 1,
+      "text": "Exhaustive tree searches in Go are mathematically impossible; the board state space exceeds the number of atoms in the universe.",
+      "visual_focus": "A branching tree structure exploding into an infinite number of nodes.",
+      "highlight_words": {
+        "mathematically impossible": "#EF4444",
+        "tree searches": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Exhaustive Search",
+        "action_verb": "collapses",
+        "direct_object": "search space complexity",
+        "anchor_word": "impossible",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "tree_hierarchy",
+        "title": "COMBINATORIAL EXPLOSION",
+        "sub": "Visualization of search branch complexity",
+        "accent_color": "#EF4444",
+        "params": {
+          "root_label": "Go Board State",
+          "optimal_label": "Win",
+          "pruned_label": "Dead Ends"
+        }
+      },
+      "thriller_role": "pattern_interrupt_hook",
+      "act": 1,
+      "hook_score": 55,
+      "hook_band": "WORKABLE",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "tree_hierarchy",
+        "title": "COMBINATORIAL EXPLOSION",
+        "sub": "Visualization of search branch complexity",
+        "accent_color": "#EF4444",
+        "root_label": "Go Board State",
+        "optimal_label": "Win",
+        "pruned_label": "Dead Ends"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 6.85,
+      "duration": 6.85,
+      "word_timings": [
+        {
+          "word": "Exhaustive",
+          "clean_word": "exhaustive",
+          "phonemes": "\u025b\u0261z\u02c8\u0254\u02d0st\u026av",
+          "start": 0.01,
+          "end": 0.525,
+          "duration": 0.515,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "tree",
+          "clean_word": "tree",
+          "phonemes": "t\u0279\u02c8i\u02d0",
+          "start": 0.525,
+          "end": 0.82,
+          "duration": 0.295,
+          "frame_ahead_trigger": 0.485
+        },
+        {
+          "word": "searches",
+          "clean_word": "searches",
+          "phonemes": "s\u02c8\u025c\u02d0t\u0283\u1d7bz",
+          "start": 0.82,
+          "end": 1.375,
+          "duration": 0.555,
+          "frame_ahead_trigger": 0.78
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 1.375,
+          "end": 1.625,
+          "duration": 0.25,
+          "frame_ahead_trigger": 1.335
+        },
+        {
+          "word": "Go",
+          "clean_word": "go",
+          "phonemes": "\u0261\u02c8o\u028a",
+          "start": 1.625,
+          "end": 1.765,
+          "duration": 0.14,
+          "frame_ahead_trigger": 1.585
+        },
+        {
+          "word": "are",
+          "clean_word": "are",
+          "phonemes": "\u0251\u02d0\u0279",
+          "start": 1.765,
+          "end": 1.912,
+          "duration": 0.147,
+          "frame_ahead_trigger": 1.725
+        },
+        {
+          "word": "mathematically",
+          "clean_word": "mathematically",
+          "phonemes": "m\u02cc\u00e6\u03b8\u026am\u02c8\u00e6\u027e\u026akli",
+          "start": 1.912,
+          "end": 2.6,
+          "duration": 0.688,
+          "frame_ahead_trigger": 1.872
+        },
+        {
+          "word": "impossible;",
+          "clean_word": "impossible",
+          "phonemes": "\u026amp\u02c8\u0251\u02d0s\u1d7bb\u0259l",
+          "start": 2.6,
+          "end": 3.296,
+          "duration": 0.696,
+          "frame_ahead_trigger": 2.56
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 3.296,
+          "end": 3.411,
+          "duration": 0.115,
+          "frame_ahead_trigger": 3.256
+        },
+        {
+          "word": "board",
+          "clean_word": "board",
+          "phonemes": "b\u02c8\u0254\u02d0\u0279d",
+          "start": 3.411,
+          "end": 3.705,
+          "duration": 0.294,
+          "frame_ahead_trigger": 3.371
+        },
+        {
+          "word": "state",
+          "clean_word": "state",
+          "phonemes": "st\u02c8e\u026at",
+          "start": 3.705,
+          "end": 4.14,
+          "duration": 0.435,
+          "frame_ahead_trigger": 3.665
+        },
+        {
+          "word": "space",
+          "clean_word": "space",
+          "phonemes": "sp\u02c8e\u026as",
+          "start": 4.14,
+          "end": 4.455,
+          "duration": 0.315,
+          "frame_ahead_trigger": 4.1
+        },
+        {
+          "word": "exceeds",
+          "clean_word": "exceeds",
+          "phonemes": "\u025bks\u02c8i\u02d0dz",
+          "start": 4.455,
+          "end": 4.84,
+          "duration": 0.385,
+          "frame_ahead_trigger": 4.415
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 4.84,
+          "end": 5.026,
+          "duration": 0.186,
+          "frame_ahead_trigger": 4.8
+        },
+        {
+          "word": "number",
+          "clean_word": "number",
+          "phonemes": "n\u02c8\u028cmb\u025a",
+          "start": 5.026,
+          "end": 5.32,
+          "duration": 0.294,
+          "frame_ahead_trigger": 4.986
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 5.32,
+          "end": 5.45,
+          "duration": 0.13,
+          "frame_ahead_trigger": 5.28
+        },
+        {
+          "word": "atoms",
+          "clean_word": "atoms",
+          "phonemes": "\u02c8\u00e6\u027e\u0259mz",
+          "start": 5.45,
+          "end": 5.805,
+          "duration": 0.355,
+          "frame_ahead_trigger": 5.41
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 5.805,
+          "end": 5.98,
+          "duration": 0.175,
+          "frame_ahead_trigger": 5.765
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 5.98,
+          "end": 6.095,
+          "duration": 0.115,
+          "frame_ahead_trigger": 5.94
+        },
+        {
+          "word": "universe.",
+          "clean_word": "universe",
+          "phonemes": "j\u02c8u\u02d0n\u026av\u02cc\u025c\u02d0s",
+          "start": 6.095,
+          "end": 6.755,
+          "duration": 0.66,
+          "frame_ahead_trigger": 6.055
+        }
+      ],
+      "audio_duration": 6.85,
+      "slot_duration": 7.0
+    },
+    {
+      "beat_id": 2,
+      "text": "Brute-force rollouts are the ultimate villain, wasting compute cycles evaluating obviously losing positions that a human would ignore instantly.",
+      "visual_focus": "A massive pile of redundant compute operations being discarded.",
+      "highlight_words": {
+        "Brute-force": "#EF4444",
+        "villain": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Compute Cycles",
+        "action_verb": "stagnates",
+        "direct_object": "redundant rollouts",
+        "anchor_word": "villain",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "barrier_separation",
+        "title": "COMPUTE WASTE",
+        "sub": "Inefficiency of exhaustive simulations",
+        "accent_color": "#EF4444",
+        "params": {
+          "stream_a_label": "Human Intuition",
+          "stream_b_label": "Exhaustive Rollout",
+          "barrier_label": "Efficiency Gap",
+          "barrier_sub": "Latency Bottleneck"
+        }
+      },
+      "thriller_role": "villain_bottleneck",
+      "act": 2,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "barrier_separation",
+        "title": "COMPUTE WASTE",
+        "sub": "Inefficiency of exhaustive simulations",
+        "accent_color": "#EF4444",
+        "stream_a_label": "Human Intuition",
+        "stream_b_label": "Exhaustive Rollout",
+        "barrier_label": "Efficiency Gap",
+        "barrier_sub": "Latency Bottleneck"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 7.0,
+      "end": 14.78,
+      "duration": 7.79,
+      "word_timings": [
+        {
+          "word": "Brute-force",
+          "clean_word": "bruteforce",
+          "phonemes": "b\u0279\u02c8u\u02d0\u027e\u026af\u02cc\u0254\u02d0\u0279s",
+          "start": 7.003,
+          "end": 7.708,
+          "duration": 0.705,
+          "frame_ahead_trigger": 7.113
+        },
+        {
+          "word": "rollouts",
+          "clean_word": "rollouts",
+          "phonemes": "\u0279\u02c8o\u028ala\u028ats",
+          "start": 7.708,
+          "end": 8.168,
+          "duration": 0.46,
+          "frame_ahead_trigger": 7.818
+        },
+        {
+          "word": "are",
+          "clean_word": "are",
+          "phonemes": "\u0251\u02d0\u0279",
+          "start": 8.168,
+          "end": 8.323,
+          "duration": 0.155,
+          "frame_ahead_trigger": 8.278
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 8.323,
+          "end": 8.483,
+          "duration": 0.16,
+          "frame_ahead_trigger": 8.433
+        },
+        {
+          "word": "ultimate",
+          "clean_word": "ultimate",
+          "phonemes": "\u02c8\u028clt\u1d7bm\u0259t",
+          "start": 8.483,
+          "end": 8.887,
+          "duration": 0.404,
+          "frame_ahead_trigger": 8.593
+        },
+        {
+          "word": "villain,",
+          "clean_word": "villain",
+          "phonemes": "v\u02c8\u026al\u0259n",
+          "start": 8.887,
+          "end": 9.21,
+          "duration": 0.323,
+          "frame_ahead_trigger": 8.997
+        },
+        {
+          "word": "wasting",
+          "clean_word": "wasting",
+          "phonemes": "w\u02c8e\u026ast\u026a\u014b",
+          "start": 9.21,
+          "end": 9.623,
+          "duration": 0.413,
+          "frame_ahead_trigger": 9.32
+        },
+        {
+          "word": "compute",
+          "clean_word": "compute",
+          "phonemes": "k\u0259mpj\u02c8u\u02d0t",
+          "start": 9.623,
+          "end": 10.203,
+          "duration": 0.58,
+          "frame_ahead_trigger": 9.733
+        },
+        {
+          "word": "cycles",
+          "clean_word": "cycles",
+          "phonemes": "s\u02c8a\u026ak\u0259lz",
+          "start": 10.203,
+          "end": 10.488,
+          "duration": 0.285,
+          "frame_ahead_trigger": 10.313
+        },
+        {
+          "word": "evaluating",
+          "clean_word": "evaluating",
+          "phonemes": "\u026av\u02c8\u00e6lju\u02d0\u02cce\u026a\u027e\u026a\u014b",
+          "start": 10.488,
+          "end": 11.298,
+          "duration": 0.81,
+          "frame_ahead_trigger": 10.598
+        },
+        {
+          "word": "obviously",
+          "clean_word": "obviously",
+          "phonemes": "\u02c8\u0251\u02d0bvi\u0259sli",
+          "start": 11.298,
+          "end": 11.853,
+          "duration": 0.555,
+          "frame_ahead_trigger": 11.408
+        },
+        {
+          "word": "losing",
+          "clean_word": "losing",
+          "phonemes": "l\u02c8u\u02d0z\u026a\u014b",
+          "start": 11.853,
+          "end": 12.258,
+          "duration": 0.405,
+          "frame_ahead_trigger": 11.963
+        },
+        {
+          "word": "positions",
+          "clean_word": "positions",
+          "phonemes": "p\u0259z\u02c8\u026a\u0283\u0259nz",
+          "start": 12.258,
+          "end": 12.753,
+          "duration": 0.495,
+          "frame_ahead_trigger": 12.368
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 12.753,
+          "end": 12.938,
+          "duration": 0.185,
+          "frame_ahead_trigger": 12.863
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 12.938,
+          "end": 13.108,
+          "duration": 0.17,
+          "frame_ahead_trigger": 13.048
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 13.108,
+          "end": 13.538,
+          "duration": 0.43,
+          "frame_ahead_trigger": 13.218
+        },
+        {
+          "word": "would",
+          "clean_word": "would",
+          "phonemes": "w\u02c8\u028ad",
+          "start": 13.538,
+          "end": 13.693,
+          "duration": 0.155,
+          "frame_ahead_trigger": 13.648
+        },
+        {
+          "word": "ignore",
+          "clean_word": "ignore",
+          "phonemes": "\u026a\u0261n\u02c8\u0254\u02d0\u0279",
+          "start": 13.693,
+          "end": 14.153,
+          "duration": 0.46,
+          "frame_ahead_trigger": 13.803
+        },
+        {
+          "word": "instantly.",
+          "clean_word": "instantly",
+          "phonemes": "\u02c8\u026anst\u0259ntli",
+          "start": 14.153,
+          "end": 14.648,
+          "duration": 0.495,
+          "frame_ahead_trigger": 14.263
+        }
+      ],
+      "audio_duration": 7.79,
+      "slot_duration": 7.93
+    },
+    {
+      "beat_id": 3,
+      "text": "The pivot relies on dual networks: a Policy Network narrowing the move options and a Value Network judging board positions.",
+      "visual_focus": "Two separate neural streams converging into a single decision node.",
+      "highlight_words": {
+        "Policy Network": "#34D399",
+        "Value Network": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Policy Network",
+        "action_verb": "narrows",
+        "direct_object": "search breadth",
+        "anchor_word": "narrowing",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "DUAL NEURAL ARCHITECTURE",
+        "sub": "Policy and Value convergence",
+        "accent_color": "#34D399",
+        "params": {
+          "input_1_label": "Policy Probabilities",
+          "input_2_label": "Position Value",
+          "input_3_label": "Monte Carlo Tree",
+          "fused_label": "Optimal Move"
+        }
+      },
+      "thriller_role": "eureka_mechanism",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "convergence_funnel",
+        "title": "DUAL NEURAL ARCHITECTURE",
+        "sub": "Policy and Value convergence",
+        "accent_color": "#34D399",
+        "input_1_label": "Policy Probabilities",
+        "input_2_label": "Position Value",
+        "input_3_label": "Monte Carlo Tree",
+        "fused_label": "Optimal Move"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 14.93,
+      "end": 21.91,
+      "duration": 6.98,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 14.945,
+          "end": 15.01,
+          "duration": 0.065,
+          "frame_ahead_trigger": 15.205
+        },
+        {
+          "word": "pivot",
+          "clean_word": "pivot",
+          "phonemes": "p\u02c8\u026av\u0259t",
+          "start": 15.01,
+          "end": 15.46,
+          "duration": 0.45,
+          "frame_ahead_trigger": 15.27
+        },
+        {
+          "word": "relies",
+          "clean_word": "relies",
+          "phonemes": "\u0279\u1d7bl\u02c8a\u026az",
+          "start": 15.46,
+          "end": 15.84,
+          "duration": 0.38,
+          "frame_ahead_trigger": 15.72
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 15.84,
+          "end": 16.03,
+          "duration": 0.19,
+          "frame_ahead_trigger": 16.1
+        },
+        {
+          "word": "dual",
+          "clean_word": "dual",
+          "phonemes": "d\u02c8u\u02d0\u0259l",
+          "start": 16.03,
+          "end": 16.295,
+          "duration": 0.265,
+          "frame_ahead_trigger": 16.29
+        },
+        {
+          "word": "networks:",
+          "clean_word": "networks",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0ks",
+          "start": 16.295,
+          "end": 16.855,
+          "duration": 0.561,
+          "frame_ahead_trigger": 16.555
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 16.855,
+          "end": 17.029,
+          "duration": 0.174,
+          "frame_ahead_trigger": 17.115
+        },
+        {
+          "word": "Policy",
+          "clean_word": "policy",
+          "phonemes": "p\u02c8\u0251\u02d0l\u026asi",
+          "start": 17.029,
+          "end": 17.5,
+          "duration": 0.471,
+          "frame_ahead_trigger": 17.289
+        },
+        {
+          "word": "Network",
+          "clean_word": "network",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0k",
+          "start": 17.5,
+          "end": 17.91,
+          "duration": 0.41,
+          "frame_ahead_trigger": 17.76
+        },
+        {
+          "word": "narrowing",
+          "clean_word": "narrowing",
+          "phonemes": "n\u02c8\u00e6\u0279o\u028a\u026a\u014b",
+          "start": 17.91,
+          "end": 18.365,
+          "duration": 0.455,
+          "frame_ahead_trigger": 18.17
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 18.365,
+          "end": 18.61,
+          "duration": 0.245,
+          "frame_ahead_trigger": 18.625
+        },
+        {
+          "word": "move",
+          "clean_word": "move",
+          "phonemes": "m\u02c8u\u02d0v",
+          "start": 18.61,
+          "end": 18.91,
+          "duration": 0.3,
+          "frame_ahead_trigger": 18.87
+        },
+        {
+          "word": "options",
+          "clean_word": "options",
+          "phonemes": "\u02c8\u0251\u02d0p\u0283\u0259nz",
+          "start": 18.91,
+          "end": 19.405,
+          "duration": 0.495,
+          "frame_ahead_trigger": 19.17
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 19.405,
+          "end": 19.461,
+          "duration": 0.056,
+          "frame_ahead_trigger": 19.665
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 19.461,
+          "end": 19.64,
+          "duration": 0.179,
+          "frame_ahead_trigger": 19.721
+        },
+        {
+          "word": "Value",
+          "clean_word": "value",
+          "phonemes": "v\u02c8\u00e6lju\u02d0",
+          "start": 19.64,
+          "end": 20.06,
+          "duration": 0.42,
+          "frame_ahead_trigger": 19.9
+        },
+        {
+          "word": "Network",
+          "clean_word": "network",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0k",
+          "start": 20.06,
+          "end": 20.515,
+          "duration": 0.455,
+          "frame_ahead_trigger": 20.32
+        },
+        {
+          "word": "judging",
+          "clean_word": "judging",
+          "phonemes": "d\u0292\u02c8\u028cd\u0292\u026a\u014b",
+          "start": 20.515,
+          "end": 20.915,
+          "duration": 0.4,
+          "frame_ahead_trigger": 20.775
+        },
+        {
+          "word": "board",
+          "clean_word": "board",
+          "phonemes": "b\u02c8\u0254\u02d0\u0279d",
+          "start": 20.915,
+          "end": 21.375,
+          "duration": 0.46,
+          "frame_ahead_trigger": 21.175
+        },
+        {
+          "word": "positions.",
+          "clean_word": "positions",
+          "phonemes": "p\u0259z\u02c8\u026a\u0283\u0259nz",
+          "start": 21.375,
+          "end": 21.835,
+          "duration": 0.46,
+          "frame_ahead_trigger": 21.635
+        }
+      ],
+      "audio_duration": 6.98,
+      "slot_duration": 7.13
+    },
+    {
+      "beat_id": 4,
+      "text": "Policy networks filter low-probability actions via deep convolutions, while value networks project the board into a single win-loss expectation score.",
+      "visual_focus": "A heatmap transitioning from high-dimensional convolution to a single scalar probability.",
+      "highlight_words": {
+        "deep convolutions": "#F59E0B",
+        "win-loss expectation": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Value Network",
+        "action_verb": "projects",
+        "direct_object": "scalar outcome",
+        "anchor_word": "project",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "neural_activation_wave",
+        "title": "FEATURE PROJECTION",
+        "sub": "From board topology to winning scalar",
+        "accent_color": "#F59E0B",
+        "params": {
+          "input_label": "Go Board State",
+          "hidden_label": "Latent Convolutions",
+          "output_label": "Win Probability"
+        }
+      },
+      "thriller_role": "technical_secret_sauce",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "neural_activation_wave",
+        "title": "FEATURE PROJECTION",
+        "sub": "From board topology to winning scalar",
+        "accent_color": "#F59E0B",
+        "input_label": "Go Board State",
+        "hidden_label": "Latent Convolutions",
+        "output_label": "Win Probability"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 22.06,
+      "end": 30.51,
+      "duration": 8.45,
+      "word_timings": [
+        {
+          "word": "Policy",
+          "clean_word": "policy",
+          "phonemes": "p\u02c8\u0251\u02d0l\u026asi",
+          "start": 22.096,
+          "end": 22.451,
+          "duration": 0.355,
+          "frame_ahead_trigger": 22.506
+        },
+        {
+          "word": "networks",
+          "clean_word": "networks",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0ks",
+          "start": 22.451,
+          "end": 22.971,
+          "duration": 0.52,
+          "frame_ahead_trigger": 22.861
+        },
+        {
+          "word": "filter",
+          "clean_word": "filter",
+          "phonemes": "f\u02c8\u026alt\u025a",
+          "start": 22.971,
+          "end": 23.276,
+          "duration": 0.305,
+          "frame_ahead_trigger": 23.381
+        },
+        {
+          "word": "low-probability",
+          "clean_word": "lowprobability",
+          "phonemes": "l\u02cco\u028ap\u0279\u0259b\u0259b\u02c8\u026al\u1d7b\u027ei",
+          "start": 23.276,
+          "end": 24.236,
+          "duration": 0.96,
+          "frame_ahead_trigger": 23.686
+        },
+        {
+          "word": "actions",
+          "clean_word": "actions",
+          "phonemes": "\u02c8\u00e6k\u0283\u0259nz",
+          "start": 24.236,
+          "end": 24.661,
+          "duration": 0.425,
+          "frame_ahead_trigger": 24.646
+        },
+        {
+          "word": "via",
+          "clean_word": "via",
+          "phonemes": "v\u02c8a\u026a\u0259",
+          "start": 24.661,
+          "end": 24.961,
+          "duration": 0.3,
+          "frame_ahead_trigger": 25.071
+        },
+        {
+          "word": "deep",
+          "clean_word": "deep",
+          "phonemes": "d\u02c8i\u02d0p",
+          "start": 24.961,
+          "end": 25.136,
+          "duration": 0.175,
+          "frame_ahead_trigger": 25.371
+        },
+        {
+          "word": "convolutions,",
+          "clean_word": "convolutions",
+          "phonemes": "k\u0251\u02d0nv\u0259l\u02c8u\u02d0\u0283\u0259nz",
+          "start": 25.136,
+          "end": 25.953,
+          "duration": 0.817,
+          "frame_ahead_trigger": 25.546
+        },
+        {
+          "word": "while",
+          "clean_word": "while",
+          "phonemes": "w\u02c8a\u026al",
+          "start": 25.953,
+          "end": 26.291,
+          "duration": 0.338,
+          "frame_ahead_trigger": 26.363
+        },
+        {
+          "word": "value",
+          "clean_word": "value",
+          "phonemes": "v\u02c8\u00e6lju\u02d0",
+          "start": 26.291,
+          "end": 26.681,
+          "duration": 0.39,
+          "frame_ahead_trigger": 26.701
+        },
+        {
+          "word": "networks",
+          "clean_word": "networks",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0ks",
+          "start": 26.681,
+          "end": 27.161,
+          "duration": 0.48,
+          "frame_ahead_trigger": 27.091
+        },
+        {
+          "word": "project",
+          "clean_word": "project",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0d\u0292\u025bkt",
+          "start": 27.161,
+          "end": 27.731,
+          "duration": 0.57,
+          "frame_ahead_trigger": 27.571
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 27.731,
+          "end": 27.771,
+          "duration": 0.04,
+          "frame_ahead_trigger": 28.141
+        },
+        {
+          "word": "board",
+          "clean_word": "board",
+          "phonemes": "b\u02c8\u0254\u02d0\u0279d",
+          "start": 27.771,
+          "end": 28.106,
+          "duration": 0.335,
+          "frame_ahead_trigger": 28.181
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 28.106,
+          "end": 28.441,
+          "duration": 0.335,
+          "frame_ahead_trigger": 28.516
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 28.441,
+          "end": 28.616,
+          "duration": 0.175,
+          "frame_ahead_trigger": 28.851
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 28.616,
+          "end": 28.871,
+          "duration": 0.255,
+          "frame_ahead_trigger": 29.026
+        },
+        {
+          "word": "win-loss",
+          "clean_word": "winloss",
+          "phonemes": "w\u02c8\u026anl\u0254s",
+          "start": 28.871,
+          "end": 29.271,
+          "duration": 0.4,
+          "frame_ahead_trigger": 29.281
+        },
+        {
+          "word": "expectation",
+          "clean_word": "expectation",
+          "phonemes": "\u025bksp\u026akt\u02c8e\u026a\u0283\u0259n",
+          "start": 29.271,
+          "end": 30.046,
+          "duration": 0.775,
+          "frame_ahead_trigger": 29.681
+        },
+        {
+          "word": "score.",
+          "clean_word": "score",
+          "phonemes": "sk\u02c8\u0254\u02d0\u0279",
+          "start": 30.046,
+          "end": 30.361,
+          "duration": 0.315,
+          "frame_ahead_trigger": 30.456
+        }
+      ],
+      "audio_duration": 8.45,
+      "slot_duration": 8.6
+    },
+    {
+      "beat_id": 5,
+      "text": "This hybrid mechanism replaces naive rollouts with deep learned heuristics, dramatically increasing search efficiency in competitive game environments.",
+      "visual_focus": "A graph showing reduced search depth versus traditional methods.",
+      "highlight_words": {
+        "hybrid mechanism": "#34D399",
+        "efficiency": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Hybrid Mechanism",
+        "action_verb": "replaces",
+        "direct_object": "naive rollouts",
+        "anchor_word": "replaces",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "optimization_landscape",
+        "title": "SEARCH EFFICIENCY GAIN",
+        "sub": "Reduced search depth vs brute force",
+        "accent_color": "#34D399",
+        "params": {
+          "landscape_title": "Search Landscape",
+          "optima_label": "Winning Move"
+        }
+      },
+      "thriller_role": "empirical_payoff",
+      "act": 4,
+      "start": 30.66,
+      "end": 38.96,
+      "duration": 8.3,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 30.664,
+          "end": 30.924,
+          "duration": 0.26,
+          "frame_ahead_trigger": 31.224
+        },
+        {
+          "word": "hybrid",
+          "clean_word": "hybrid",
+          "phonemes": "h\u02c8a\u026ab\u0279\u026ad",
+          "start": 30.924,
+          "end": 31.389,
+          "duration": 0.465,
+          "frame_ahead_trigger": 31.484
+        },
+        {
+          "word": "mechanism",
+          "clean_word": "mechanism",
+          "phonemes": "m\u02c8\u025bk\u0259n\u02cc\u026az\u0259m",
+          "start": 31.389,
+          "end": 31.914,
+          "duration": 0.525,
+          "frame_ahead_trigger": 31.949
+        },
+        {
+          "word": "replaces",
+          "clean_word": "replaces",
+          "phonemes": "\u0279\u1d7bpl\u02c8e\u026as\u1d7bz",
+          "start": 31.914,
+          "end": 32.509,
+          "duration": 0.595,
+          "frame_ahead_trigger": 32.474
+        },
+        {
+          "word": "naive",
+          "clean_word": "naive",
+          "phonemes": "na\u026a\u02c8i\u02d0v",
+          "start": 32.509,
+          "end": 32.994,
+          "duration": 0.485,
+          "frame_ahead_trigger": 33.069
+        },
+        {
+          "word": "rollouts",
+          "clean_word": "rollouts",
+          "phonemes": "\u0279\u02c8o\u028ala\u028ats",
+          "start": 32.994,
+          "end": 33.349,
+          "duration": 0.355,
+          "frame_ahead_trigger": 33.554
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 33.349,
+          "end": 33.559,
+          "duration": 0.21,
+          "frame_ahead_trigger": 33.909
+        },
+        {
+          "word": "deep",
+          "clean_word": "deep",
+          "phonemes": "d\u02c8i\u02d0p",
+          "start": 33.559,
+          "end": 33.891,
+          "duration": 0.332,
+          "frame_ahead_trigger": 34.119
+        },
+        {
+          "word": "learned",
+          "clean_word": "learned",
+          "phonemes": "l\u02c8\u025c\u02d0nd",
+          "start": 33.891,
+          "end": 34.234,
+          "duration": 0.343,
+          "frame_ahead_trigger": 34.451
+        },
+        {
+          "word": "heuristics,",
+          "clean_word": "heuristics",
+          "phonemes": "hju\u02d0\u0279\u02c8\u026ast\u026aks",
+          "start": 34.234,
+          "end": 35.029,
+          "duration": 0.795,
+          "frame_ahead_trigger": 34.794
+        },
+        {
+          "word": "dramatically",
+          "clean_word": "dramatically",
+          "phonemes": "d\u0279\u0259m\u02c8\u00e6\u027e\u026akli",
+          "start": 35.029,
+          "end": 35.469,
+          "duration": 0.44,
+          "frame_ahead_trigger": 35.589
+        },
+        {
+          "word": "increasing",
+          "clean_word": "increasing",
+          "phonemes": "\u026a\u014bk\u0279\u02c8i\u02d0s\u026a\u014b",
+          "start": 35.469,
+          "end": 36.184,
+          "duration": 0.715,
+          "frame_ahead_trigger": 36.029
+        },
+        {
+          "word": "search",
+          "clean_word": "search",
+          "phonemes": "s\u02c8\u025c\u02d0t\u0283",
+          "start": 36.184,
+          "end": 36.419,
+          "duration": 0.235,
+          "frame_ahead_trigger": 36.744
+        },
+        {
+          "word": "efficiency",
+          "clean_word": "efficiency",
+          "phonemes": "\u026af\u02c8\u026a\u0283\u0259nsi",
+          "start": 36.419,
+          "end": 36.939,
+          "duration": 0.52,
+          "frame_ahead_trigger": 36.979
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 36.939,
+          "end": 37.164,
+          "duration": 0.225,
+          "frame_ahead_trigger": 37.499
+        },
+        {
+          "word": "competitive",
+          "clean_word": "competitive",
+          "phonemes": "k\u0259mp\u02c8\u025b\u027e\u1d7bt\u02cc\u026av",
+          "start": 37.164,
+          "end": 37.699,
+          "duration": 0.535,
+          "frame_ahead_trigger": 37.724
+        },
+        {
+          "word": "game",
+          "clean_word": "game",
+          "phonemes": "\u0261\u02c8e\u026am",
+          "start": 37.699,
+          "end": 38.099,
+          "duration": 0.4,
+          "frame_ahead_trigger": 38.259
+        },
+        {
+          "word": "environments.",
+          "clean_word": "environments",
+          "phonemes": "\u025bnv\u02c8a\u026a\u0279\u0259nm\u0259nts",
+          "start": 38.099,
+          "end": 38.874,
+          "duration": 0.775,
+          "frame_ahead_trigger": 38.659
+        }
+      ],
+      "audio_duration": 8.3,
+      "slot_duration": 8.45
+    },
+    {
+      "beat_id": 6,
+      "text": "Follow machinoAI for daily deep-dives into how modern AI actually works under the hood.",
+      "visual_focus": "A fast looping animation of the network architecture pulsing.",
+      "highlight_words": {
+        "machinoAI": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Viewers",
+        "action_verb": "loop",
+        "direct_object": "channel content",
+        "anchor_word": "machinoAI",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "pipeline_stages",
+        "title": "STAY TUNED",
+        "sub": "Next deep-dive incoming",
+        "accent_color": "#38BDF8",
+        "params": {
+          "stage_1_label": "AlphaGo",
+          "stage_1_sub": "Deep Learning",
+          "stage_2_label": "Neural Nets",
+          "stage_2_sub": "Policy/Value",
+          "stage_3_label": "Loop",
+          "stage_3_sub": "Subscribe"
+        }
+      },
+      "thriller_role": "open_loop_outro",
+      "act": 4,
+      "start": 39.11,
+      "end": 44.44,
+      "duration": 5.33,
+      "word_timings": [
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 39.107,
+          "end": 39.542,
+          "duration": 0.435,
+          "frame_ahead_trigger": 39.817
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 39.542,
+          "end": 40.397,
+          "duration": 0.855,
+          "frame_ahead_trigger": 40.252
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 40.397,
+          "end": 40.562,
+          "duration": 0.165,
+          "frame_ahead_trigger": 41.107
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 40.562,
+          "end": 41.097,
+          "duration": 0.535,
+          "frame_ahead_trigger": 41.272
+        },
+        {
+          "word": "deep-dives",
+          "clean_word": "deepdives",
+          "phonemes": "d\u02c8i\u02d0pd\u026avz",
+          "start": 41.097,
+          "end": 41.407,
+          "duration": 0.31,
+          "frame_ahead_trigger": 41.807
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 41.407,
+          "end": 41.812,
+          "duration": 0.405,
+          "frame_ahead_trigger": 42.117
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 41.812,
+          "end": 42.017,
+          "duration": 0.205,
+          "frame_ahead_trigger": 42.522
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 42.017,
+          "end": 42.432,
+          "duration": 0.415,
+          "frame_ahead_trigger": 42.727
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 42.432,
+          "end": 42.772,
+          "duration": 0.34,
+          "frame_ahead_trigger": 43.142
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 42.772,
+          "end": 43.312,
+          "duration": 0.54,
+          "frame_ahead_trigger": 43.482
+        },
+        {
+          "word": "works",
+          "clean_word": "works",
+          "phonemes": "w\u02c8\u025c\u02d0ks",
+          "start": 43.312,
+          "end": 43.627,
+          "duration": 0.315,
+          "frame_ahead_trigger": 44.022
+        },
+        {
+          "word": "under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 43.627,
+          "end": 44.037,
+          "duration": 0.41,
+          "frame_ahead_trigger": 44.337
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 44.037,
+          "end": 44.079,
+          "duration": 0.041,
+          "frame_ahead_trigger": 44.747
+        },
+        {
+          "word": "hood.",
+          "clean_word": "hood",
+          "phonemes": "h\u02c8\u028ad",
+          "start": 44.079,
+          "end": 44.307,
+          "duration": 0.229,
+          "frame_ahead_trigger": 44.789
+        }
+      ],
+      "audio_duration": 5.33,
+      "slot_duration": 5.33
+    }
+  ],
+  "math_formulas": [
+    {
+      "beat_id": 1,
+      "latex": "$N_{states} > 10^{170}$",
+      "filename": "alphago_policy_value_networks_beat1_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "N_{states}",
+          "label": "Board State Complexity"
+        }
+      ],
+      "svg_filename": "alphago_policy_value_networks_beat1_formula.svg"
+    },
+    {
+      "beat_id": 2,
+      "latex": "$\\mathcal{O}(b^d)$",
+      "filename": "alphago_policy_value_networks_beat2_formula.svg",
+      "fontsize": 24,
+      "color": "#EF4444",
+      "term_annotations": [
+        {
+          "term": "b",
+          "label": "Branching Factor"
+        },
+        {
+          "term": "d",
+          "label": "Search Depth"
+        }
+      ],
+      "svg_filename": "alphago_policy_value_networks_beat2_formula.svg"
+    },
+    {
+      "beat_id": 3,
+      "latex": "$p(a|s) \\approx \\mathrm{Softmax}(\\pi(s))$",
+      "filename": "alphago_policy_value_networks_beat3_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "p(a|s)",
+          "label": "Policy Probability"
+        },
+        {
+          "term": "\\pi(s)",
+          "label": "Policy Network Output"
+        }
+      ],
+      "svg_filename": "alphago_policy_value_networks_beat3_formula.svg"
+    },
+    {
+      "beat_id": 4,
+      "latex": "$v(s) = \\mathbb{E}[z | s]$",
+      "filename": "alphago_policy_value_networks_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "v(s)",
+          "label": "Value Estimate"
+        },
+        {
+          "term": "z",
+          "label": "Binary Outcome"
+        }
+      ],
+      "svg_filename": "alphago_policy_value_networks_beat4_formula.svg"
+    },
+    {
+      "beat_id": 5,
+      "latex": "$\\mathrm{Gain} = \\frac{T_{rollout}}{T_{policy}}$",
+      "filename": "alphago_policy_value_networks_beat5_formula.svg",
+      "fontsize": 24,
+      "color": "#34D399",
+      "term_annotations": [
+        {
+          "term": "T",
+          "label": "Search Time Complexity"
+        }
+      ],
+      "svg_filename": "alphago_policy_value_networks_beat5_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "reasoning_tree",
+    "visual_entities": {
+      "clusters": [
+        {
+          "name": "POLICY_NET",
+          "color": "#38BDF8",
+          "items": [
+            "move_prior",
+            "convolutions",
+            "probability"
+          ]
+        },
+        {
+          "name": "VALUE_NET",
+          "color": "#10B981",
+          "items": [
+            "win_rate",
+            "expectation",
+            "evaluation"
+          ]
+        },
+        {
+          "name": "SEARCH",
+          "color": "#F59E0B",
+          "items": [
+            "pruning",
+            "rollouts",
+            "tree"
+          ]
+        }
+      ],
+      "incoming_token": {
+        "label": "Token: \"move\"",
+        "target_cluster": "POLICY_NET",
+        "token": "\"move\""
+      },
+      "bottleneck_tokens": [
+        {
+          "word": "Search Depth",
+          "color": "#EF4444"
+        },
+        {
+          "word": "Rollout",
+          "color": "#F59E0B"
+        }
+      ]
+    },
+    "model_a": "AlphaGo",
+    "model_a_specs": [
+      "Policy Network",
+      "Value Network",
+      "Monte Carlo Tree Search"
+    ],
+    "model_b": "Exhaustive Search",
+    "model_b_specs": [
+      "Naive Rollouts",
+      "Brute-force",
+      "O(b^d)"
+    ],
+    "divide_title": "POLICY VS SEARCH",
+    "bottleneck_title": "BRUTE-FORCE BOTTLENECK",
+    "bottleneck_desc": "Entangled Search Complexity",
+    "solution_title": "POLICY NETWORK PROJECTION",
+    "solution_components": "Monosemantic Move Filtering",
+    "mechanism_title": "STRUCTURED VALUE EVALUATION",
+    "payoff_hero_label": "AlphaGo",
+    "payoff_base_label": "Exhaustive Baseline"
+  },
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "metadata.benchmarks",
+      "metadata.scale_metric"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 649
+  },
+  "arxiv_id": "alphago_nature_2016",
+  "hook_gating": {
+    "selected_hook": "Exhaustive tree searches in Go are mathematically impossible; the board state space exceeds the number of atoms in the universe.",
+    "verdict": 55,
+    "band": "WORKABLE",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 40,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "search_tree",
+      "entity_type": "search_tree",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    },
+    {
+      "entity_id": "branch_bound_laser",
+      "entity_type": "branch_bound",
+      "z_index": 12,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 15.5 (target: Grade 9.0), overall score 6.1/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "M3Cs18qu3nA",
+    "shorts_url": "https://youtube.com/shorts/M3Cs18qu3nA",
+    "studio_url": "https://studio.youtube.com/video/M3Cs18qu3nA/edit",
+    "title": "AlphaGo Explained #Shorts",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/alphago_policy_value_networks_poster.png",
+    "custom_thumbnail_set": true
+  }
+}

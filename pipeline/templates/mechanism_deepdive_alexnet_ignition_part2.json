@@ -1,1313 +1,1453 @@
 {
   "id": "alexnet_ignition_part2",
-  "title": "AlexNet: The Deep Learning Ignition",
+  "title": "AlexNet: The Three Pillars of Modern AI",
   "category": "mechanism_deepdive",
   "domain_taxonomy": "general_cs",
-  "hook_tag": "DEEP LEARNING IGNITION",
+  "hook_tag": "VANISHING GRADIENTS",
   "beats": [
     {
       "beat_id": 1,
-      "text": "Why do GPUs sit idle during LLM inference until AlexNet unlocks 6x throughput?",
-      "visual_focus": "A dying, flat gradient line fading into the x-axis.",
+      "text": "In 2012, computer vision models hit a brick wall because classic activation math crushed every training signal into absolute flatlines.",
+      "visual_focus": "Saturating curve flattening training gradients to zero",
       "highlight_words": {
-        "Sigmoid": "#EF4444",
-        "vanishing": "#EF4444"
+        "brick wall": "#EF4444",
+        "absolute flatlines": "#EF4444"
       },
       "svo_action": {
-        "subject": "Sigmoid Function",
-        "action_verb": "saturates",
-        "direct_object": "Gradient Signal",
-        "anchor_word": "vanishing",
-        "semantic_role": "causal_elimination"
+        "subject": "Classic math",
+        "action_verb": "crushed",
+        "direct_object": "training signals",
+        "anchor_word": "flatlines",
+        "semantic_role": "bottleneck_discovery"
       },
       "visual_blueprint": {
         "layout": "optimization_landscape",
-        "title": "THE SIGMOID VANISHING WALL",
-        "sub": "Saturation of gradients in deep architectures",
+        "title": "GRADIENT COLLAPSE",
+        "sub": "Sigmoid saturation kills learning",
         "accent_color": "#EF4444",
         "params": {
-          "landscape_title": "Gradient Descent Stagnation",
-          "optima_label": "Saturated Region"
+          "landscape_title": "Loss Surface Plateaus",
+          "optima_label": "Global Minimum (Unreachable)"
         }
       },
       "thriller_role": "pattern_interrupt_hook",
       "act": 1,
-      "hook_score": 67,
+      "hook_score": 63,
       "hook_band": "WORKABLE",
-      "hook_formula": "The Question",
+      "hook_formula": "Unclassified",
       "motif_type": "visual_composition",
       "motif_params": {
         "layout": "optimization_landscape",
-        "title": "THE SIGMOID VANISHING WALL",
-        "sub": "Saturation of gradients in deep architectures",
+        "title": "GRADIENT COLLAPSE",
+        "sub": "Sigmoid saturation kills learning",
         "accent_color": "#EF4444",
-        "landscape_title": "Gradient Descent Stagnation",
-        "optima_label": "Saturated Region"
+        "landscape_title": "Loss Surface Plateaus",
+        "optima_label": "Global Minimum (Unreachable)"
       },
       "kinetic_action": "blueprint_transform",
       "start": 0.0,
-      "end": 5.16,
-      "duration": 5.16,
+      "end": 8.0,
+      "duration": 8.0,
       "word_timings": [
         {
-          "word": "Why",
-          "clean_word": "why",
-          "phonemes": "w\u02c8a\u026a",
-          "start": 0.005,
-          "end": 0.18,
-          "duration": 0.175,
+          "word": "In",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 0.01,
+          "end": 0.105,
+          "duration": 0.095,
           "frame_ahead_trigger": 0.0
         },
         {
-          "word": "do",
-          "clean_word": "do",
-          "phonemes": "d\u02c8u\u02d0",
-          "start": 0.18,
-          "end": 0.325,
-          "duration": 0.145,
-          "frame_ahead_trigger": 0.14
+          "word": "2012,",
+          "clean_word": "2012",
+          "phonemes": "t\u02c8u\u02d0 \u03b8\u02c8a\u028az\u0259nd tw\u02c8\u025blv",
+          "start": 0.105,
+          "end": 1.34,
+          "duration": 1.235,
+          "frame_ahead_trigger": 0.065
         },
         {
-          "word": "GPUs",
-          "clean_word": "gpus",
-          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
-          "start": 0.325,
-          "end": 1.075,
-          "duration": 0.75,
-          "frame_ahead_trigger": 0.285
+          "word": "computer",
+          "clean_word": "computer",
+          "phonemes": "k\u0259mpj\u02c8u\u02d0\u027e\u025a",
+          "start": 1.34,
+          "end": 1.78,
+          "duration": 0.44,
+          "frame_ahead_trigger": 1.3
         },
         {
-          "word": "sit",
-          "clean_word": "sit",
-          "phonemes": "s\u02c8\u026at",
-          "start": 1.075,
-          "end": 1.23,
-          "duration": 0.155,
-          "frame_ahead_trigger": 1.035
+          "word": "vision",
+          "clean_word": "vision",
+          "phonemes": "v\u02c8\u026a\u0292\u0259n",
+          "start": 1.78,
+          "end": 2.195,
+          "duration": 0.415,
+          "frame_ahead_trigger": 1.74
         },
         {
-          "word": "idle",
-          "clean_word": "idle",
-          "phonemes": "\u02c8a\u026ad\u0259l",
-          "start": 1.23,
-          "end": 1.695,
-          "duration": 0.465,
-          "frame_ahead_trigger": 1.19
-        },
-        {
-          "word": "during",
-          "clean_word": "during",
-          "phonemes": "d\u02c8\u028a\u0279\u0279\u026a\u014b",
-          "start": 1.695,
-          "end": 2.005,
-          "duration": 0.31,
-          "frame_ahead_trigger": 1.655
-        },
-        {
-          "word": "LLM",
-          "clean_word": "llm",
-          "phonemes": "\u02cc\u025bl\u02cc\u025bl\u02c8\u025bm",
-          "start": 2.005,
-          "end": 2.39,
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 2.195,
+          "end": 2.58,
           "duration": 0.385,
-          "frame_ahead_trigger": 1.965
+          "frame_ahead_trigger": 2.155
         },
         {
-          "word": "inference",
-          "clean_word": "inference",
-          "phonemes": "\u02c8\u026anf\u025a\u0279\u0259ns",
-          "start": 2.39,
-          "end": 2.879,
-          "duration": 0.489,
-          "frame_ahead_trigger": 2.35
+          "word": "hit",
+          "clean_word": "hit",
+          "phonemes": "h\u02c8\u026at",
+          "start": 2.58,
+          "end": 2.74,
+          "duration": 0.16,
+          "frame_ahead_trigger": 2.54
         },
         {
-          "word": "until",
-          "clean_word": "until",
-          "phonemes": "\u028cnt\u02c8\u026al",
-          "start": 2.879,
-          "end": 3.125,
-          "duration": 0.246,
-          "frame_ahead_trigger": 2.839
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 2.74,
+          "end": 2.91,
+          "duration": 0.17,
+          "frame_ahead_trigger": 2.7
         },
         {
-          "word": "AlexNet",
-          "clean_word": "alexnet",
-          "phonemes": "\u02c8\u00e6l\u026aks n\u02c8\u025bt",
-          "start": 3.125,
-          "end": 3.8,
-          "duration": 0.675,
-          "frame_ahead_trigger": 3.085
+          "word": "brick",
+          "clean_word": "brick",
+          "phonemes": "b\u0279\u02c8\u026ak",
+          "start": 2.91,
+          "end": 3.251,
+          "duration": 0.341,
+          "frame_ahead_trigger": 2.87
         },
         {
-          "word": "unlocks",
-          "clean_word": "unlocks",
-          "phonemes": "\u028cnl\u02c8\u0251\u02d0ks",
-          "start": 3.8,
-          "end": 4.15,
-          "duration": 0.35,
-          "frame_ahead_trigger": 3.76
+          "word": "wall",
+          "clean_word": "wall",
+          "phonemes": "w\u02c8\u0254\u02d0l",
+          "start": 3.251,
+          "end": 3.5,
+          "duration": 0.249,
+          "frame_ahead_trigger": 3.211
         },
         {
-          "word": "6x",
-          "clean_word": "6x",
-          "phonemes": "s\u02c8\u026aks \u02c8\u025bks",
-          "start": 4.15,
-          "end": 4.64,
-          "duration": 0.49,
-          "frame_ahead_trigger": 4.11
+          "word": "because",
+          "clean_word": "because",
+          "phonemes": "b\u026ak\u02c8\u028cz",
+          "start": 3.5,
+          "end": 3.885,
+          "duration": 0.385,
+          "frame_ahead_trigger": 3.46
         },
         {
-          "word": "throughput?",
-          "clean_word": "throughput",
-          "phonemes": "\u03b8\u0279\u02c8u\u02d0p\u028at",
-          "start": 4.64,
-          "end": 5.085,
-          "duration": 0.445,
-          "frame_ahead_trigger": 4.6
-        }
-      ],
-      "audio_duration": 5.16,
-      "slot_duration": 5.31
-    },
-    {
-      "beat_id": 2,
-      "text": "The bottleneck? Sigmoid's exponential curve forces every back-propagated error to multiply by fractions, crushing signal across deep, multi-layer stacks.",
-      "visual_focus": "Multiplication chain shrinking values toward zero.",
-      "highlight_words": {
-        "bottleneck": "#EF4444",
-        "exponential": "#EF4444"
-      },
-      "svo_action": {
-        "subject": "Gradient Chain",
-        "action_verb": "collapses",
-        "direct_object": "Synaptic Weights",
-        "anchor_word": "bottleneck",
-        "semantic_role": "state_transition"
-      },
-      "visual_blueprint": {
-        "layout": "layer_stack",
-        "title": "MULTIPLICATIVE GRADIENT COLLAPSE",
-        "sub": "Signal decay across network depth",
-        "accent_color": "#EF4444",
-        "params": {
-          "bottom_layer": "Input Layer",
-          "mid_layer": "Hidden Layers (Decay)",
-          "top_layer": "Output Signal"
-        }
-      },
-      "thriller_role": "villain_bottleneck",
-      "act": 2,
-      "motif_type": "visual_composition",
-      "motif_params": {
-        "layout": "layer_stack",
-        "title": "MULTIPLICATIVE GRADIENT COLLAPSE",
-        "sub": "Signal decay across network depth",
-        "accent_color": "#EF4444",
-        "bottom_layer": "Input Layer",
-        "mid_layer": "Hidden Layers (Decay)",
-        "top_layer": "Output Signal"
-      },
-      "kinetic_action": "blueprint_transform",
-      "start": 5.31,
-      "end": 14.27,
-      "duration": 8.96,
-      "word_timings": [
-        {
-          "word": "The",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 5.323,
-          "end": 5.393,
-          "duration": 0.07,
-          "frame_ahead_trigger": 5.433
+          "word": "classic",
+          "clean_word": "classic",
+          "phonemes": "kl\u02c8\u00e6s\u026ak",
+          "start": 3.885,
+          "end": 4.22,
+          "duration": 0.335,
+          "frame_ahead_trigger": 3.845
         },
         {
-          "word": "bottleneck?",
-          "clean_word": "bottleneck",
-          "phonemes": "b\u02c8\u0251\u02d0t\u0259ln\u02cc\u025bk",
-          "start": 5.393,
-          "end": 6.129,
-          "duration": 0.736,
-          "frame_ahead_trigger": 5.503
+          "word": "activation",
+          "clean_word": "activation",
+          "phonemes": "\u02cc\u00e6kt\u026av\u02c8e\u026a\u0283\u0259n",
+          "start": 4.22,
+          "end": 4.899,
+          "duration": 0.679,
+          "frame_ahead_trigger": 4.18
         },
         {
-          "word": "Sigmoid's",
-          "clean_word": "sigmoids",
-          "phonemes": "s\u02c8\u026a\u0261m\u0254\u026adz",
-          "start": 6.129,
-          "end": 6.643,
-          "duration": 0.514,
-          "frame_ahead_trigger": 6.239
+          "word": "math",
+          "clean_word": "math",
+          "phonemes": "m\u02c8\u00e6\u03b8",
+          "start": 4.899,
+          "end": 5.08,
+          "duration": 0.181,
+          "frame_ahead_trigger": 4.859
         },
         {
-          "word": "exponential",
-          "clean_word": "exponential",
-          "phonemes": "\u02cc\u025bksp\u0259n\u02c8\u025bn\u0283\u0259l",
-          "start": 6.643,
-          "end": 7.493,
-          "duration": 0.85,
-          "frame_ahead_trigger": 6.753
-        },
-        {
-          "word": "curve",
-          "clean_word": "curve",
-          "phonemes": "k\u02c8\u025c\u02d0v",
-          "start": 7.493,
-          "end": 7.893,
-          "duration": 0.4,
-          "frame_ahead_trigger": 7.603
-        },
-        {
-          "word": "forces",
-          "clean_word": "forces",
-          "phonemes": "f\u02c8\u0254\u02d0\u0279s\u1d7bz",
-          "start": 7.893,
-          "end": 8.288,
-          "duration": 0.395,
-          "frame_ahead_trigger": 8.003
+          "word": "crushed",
+          "clean_word": "crushed",
+          "phonemes": "k\u0279\u02c8\u028c\u0283t",
+          "start": 5.08,
+          "end": 5.42,
+          "duration": 0.34,
+          "frame_ahead_trigger": 5.04
         },
         {
           "word": "every",
           "clean_word": "every",
           "phonemes": "\u02c8\u025bv\u0279i",
-          "start": 8.288,
-          "end": 8.593,
-          "duration": 0.305,
-          "frame_ahead_trigger": 8.398
+          "start": 5.42,
+          "end": 5.71,
+          "duration": 0.29,
+          "frame_ahead_trigger": 5.38
         },
         {
-          "word": "back-propagated",
-          "clean_word": "backpropagated",
-          "phonemes": "b\u02c8\u00e6kp\u0279\u0259p\u02cc\u00e6\u0261e\u026a\u027e\u1d7bd",
-          "start": 8.593,
-          "end": 9.6,
-          "duration": 1.008,
-          "frame_ahead_trigger": 8.703
-        },
-        {
-          "word": "error",
-          "clean_word": "error",
-          "phonemes": "\u02c8\u025b\u0279\u025a",
-          "start": 9.6,
-          "end": 9.753,
-          "duration": 0.152,
-          "frame_ahead_trigger": 9.71
-        },
-        {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 9.753,
-          "end": 10.008,
-          "duration": 0.255,
-          "frame_ahead_trigger": 9.863
-        },
-        {
-          "word": "multiply",
-          "clean_word": "multiply",
-          "phonemes": "m\u02cc\u028clt\u026apl\u02c8a\u026a",
-          "start": 10.008,
-          "end": 10.663,
-          "duration": 0.655,
-          "frame_ahead_trigger": 10.118
-        },
-        {
-          "word": "by",
-          "clean_word": "by",
-          "phonemes": "b\u02c8a\u026a",
-          "start": 10.663,
-          "end": 10.858,
-          "duration": 0.195,
-          "frame_ahead_trigger": 10.773
-        },
-        {
-          "word": "fractions,",
-          "clean_word": "fractions",
-          "phonemes": "f\u0279\u02c8\u00e6k\u0283\u0259nz",
-          "start": 10.858,
-          "end": 11.503,
-          "duration": 0.645,
-          "frame_ahead_trigger": 10.968
-        },
-        {
-          "word": "crushing",
-          "clean_word": "crushing",
-          "phonemes": "k\u0279\u02c8\u028c\u0283\u026a\u014b",
-          "start": 11.503,
-          "end": 11.958,
-          "duration": 0.455,
-          "frame_ahead_trigger": 11.613
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 5.71,
+          "end": 6.125,
+          "duration": 0.415,
+          "frame_ahead_trigger": 5.67
         },
         {
           "word": "signal",
           "clean_word": "signal",
           "phonemes": "s\u02c8\u026a\u0261n\u0259l",
-          "start": 11.958,
-          "end": 12.363,
-          "duration": 0.405,
-          "frame_ahead_trigger": 12.068
-        },
-        {
-          "word": "across",
-          "clean_word": "across",
-          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
-          "start": 12.363,
-          "end": 12.824,
-          "duration": 0.461,
-          "frame_ahead_trigger": 12.473
-        },
-        {
-          "word": "deep,",
-          "clean_word": "deep",
-          "phonemes": "d\u02c8i\u02d0p",
-          "start": 12.824,
-          "end": 13.203,
-          "duration": 0.379,
-          "frame_ahead_trigger": 12.934
-        },
-        {
-          "word": "multi-layer",
-          "clean_word": "multilayer",
-          "phonemes": "m\u02c8\u028cltil\u02cce\u026a\u025a",
-          "start": 13.203,
-          "end": 13.828,
-          "duration": 0.625,
-          "frame_ahead_trigger": 13.313
-        },
-        {
-          "word": "stacks.",
-          "clean_word": "stacks",
-          "phonemes": "st\u02c8\u00e6ks",
-          "start": 13.828,
-          "end": 14.188,
-          "duration": 0.36,
-          "frame_ahead_trigger": 13.938
-        }
-      ],
-      "audio_duration": 8.96,
-      "slot_duration": 9.11
-    },
-    {
-      "beat_id": 3,
-      "text": "The ReLU pivot replaces non-linear curves with a piecewise linear switch, firing gradients forward at a constant rate.",
-      "visual_focus": "A sharp, angular activation function turning on inputs at zero.",
-      "highlight_words": {
-        "ReLU": "#34D399",
-        "pivot": "#34D399"
-      },
-      "svo_action": {
-        "subject": "ReLU Gate",
-        "action_verb": "projects",
-        "direct_object": "Linear Activation",
-        "anchor_word": "pivot",
-        "semantic_role": "agent_action"
-      },
-      "visual_blueprint": {
-        "layout": "chalkboard_code_block",
-        "title": "KERNEL CODE: ALEXNET: THE DEEP ",
-        "sub": "A sharp, angular activation function turning on inputs at zero.",
-        "params": {
-          "title": "KERNEL CODE: ALEXNET: THE DEEP ",
-          "sub": "A sharp, angular activation function turning on inputs at zero.",
-          "filename": "relu_op.py",
-          "language": "python",
-          "lines": [
-            "def relu_forward(x):",
-            "# Piecewise linear switch",
-            "return np.maximum(0, x)",
-            "def apply_dropout(x, p=0.5):",
-            "mask = np.random.rand(*x.shape) > p",
-            "return x * mask"
-          ],
-          "highlight_lines": [
-            3,
-            6
-          ],
-          "trace_register": "\u26a1 RECTIFIED SIGNAL FLOW",
-          "delta_badge": "Gradient propagation bypasses vanishing bottleneck"
-        }
-      },
-      "thriller_role": "eureka_mechanism",
-      "act": 3,
-      "motif_type": "chalkboard_code_block",
-      "kinetic_action": "pulse",
-      "motif_params": {
-        "title": "KERNEL CODE: ALEXNET: THE DEEP ",
-        "sub": "A sharp, angular activation function turning on inputs at zero.",
-        "filename": "relu_op.py",
-        "language": "python",
-        "lines": [
-          "def relu_forward(x):",
-          "# Piecewise linear switch",
-          "return np.maximum(0, x)",
-          "def apply_dropout(x, p=0.5):",
-          "mask = np.random.rand(*x.shape) > p",
-          "return x * mask"
-        ],
-        "highlight_lines": [
-          3,
-          6
-        ],
-        "trace_register": "\u26a1 RECTIFIED SIGNAL FLOW",
-        "delta_badge": "Gradient propagation bypasses vanishing bottleneck"
-      },
-      "start": 14.42,
-      "end": 20.97,
-      "duration": 6.55,
-      "word_timings": [
-        {
-          "word": "The",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 14.433,
-          "end": 14.498,
-          "duration": 0.065,
-          "frame_ahead_trigger": 14.693
-        },
-        {
-          "word": "ReLU",
-          "clean_word": "relu",
-          "phonemes": "\u0279\u02cci\u02d0 l\u02c8u\u02d0",
-          "start": 14.498,
-          "end": 15.068,
-          "duration": 0.57,
-          "frame_ahead_trigger": 14.758
-        },
-        {
-          "word": "pivot",
-          "clean_word": "pivot",
-          "phonemes": "p\u02c8\u026av\u0259t",
-          "start": 15.068,
-          "end": 15.388,
-          "duration": 0.32,
-          "frame_ahead_trigger": 15.328
-        },
-        {
-          "word": "replaces",
-          "clean_word": "replaces",
-          "phonemes": "\u0279\u1d7bpl\u02c8e\u026as\u1d7bz",
-          "start": 15.388,
-          "end": 15.928,
-          "duration": 0.54,
-          "frame_ahead_trigger": 15.648
-        },
-        {
-          "word": "non-linear",
-          "clean_word": "nonlinear",
-          "phonemes": "n\u02cc\u0251\u02d0nl\u02c8\u026an\u026a\u0279",
-          "start": 15.928,
-          "end": 16.558,
-          "duration": 0.63,
-          "frame_ahead_trigger": 16.188
-        },
-        {
-          "word": "curves",
-          "clean_word": "curves",
-          "phonemes": "k\u02c8\u025c\u02d0vz",
-          "start": 16.558,
-          "end": 16.814,
-          "duration": 0.256,
-          "frame_ahead_trigger": 16.818
-        },
-        {
-          "word": "with",
-          "clean_word": "with",
-          "phonemes": "w\u026a\u00f0",
-          "start": 16.814,
-          "end": 17.013,
-          "duration": 0.199,
-          "frame_ahead_trigger": 17.074
-        },
-        {
-          "word": "a",
-          "clean_word": "a",
-          "phonemes": "\u02c8e\u026a",
-          "start": 17.013,
-          "end": 17.098,
-          "duration": 0.085,
-          "frame_ahead_trigger": 17.273
-        },
-        {
-          "word": "piecewise",
-          "clean_word": "piecewise",
-          "phonemes": "p\u02c8i\u02d0swa\u026az",
-          "start": 17.098,
-          "end": 17.713,
-          "duration": 0.615,
-          "frame_ahead_trigger": 17.358
-        },
-        {
-          "word": "linear",
-          "clean_word": "linear",
-          "phonemes": "l\u02c8\u026an\u026a\u0279",
-          "start": 17.713,
-          "end": 17.973,
-          "duration": 0.26,
-          "frame_ahead_trigger": 17.973
-        },
-        {
-          "word": "switch,",
-          "clean_word": "switch",
-          "phonemes": "sw\u02c8\u026at\u0283",
-          "start": 17.973,
-          "end": 18.298,
-          "duration": 0.325,
-          "frame_ahead_trigger": 18.233
-        },
-        {
-          "word": "firing",
-          "clean_word": "firing",
-          "phonemes": "f\u02c8a\u026a\u025a\u0279\u026a\u014b",
-          "start": 18.298,
-          "end": 18.813,
-          "duration": 0.515,
-          "frame_ahead_trigger": 18.558
-        },
-        {
-          "word": "gradients",
-          "clean_word": "gradients",
-          "phonemes": "\u0261\u0279\u02c8e\u026adi\u0259nts",
-          "start": 18.813,
-          "end": 19.283,
-          "duration": 0.47,
-          "frame_ahead_trigger": 19.073
-        },
-        {
-          "word": "forward",
-          "clean_word": "forward",
-          "phonemes": "f\u02c8\u0254\u02d0\u0279w\u025ad",
-          "start": 19.283,
-          "end": 19.733,
-          "duration": 0.45,
-          "frame_ahead_trigger": 19.543
-        },
-        {
-          "word": "at",
-          "clean_word": "at",
-          "phonemes": "\u00e6t",
-          "start": 19.733,
-          "end": 19.913,
-          "duration": 0.18,
-          "frame_ahead_trigger": 19.993
-        },
-        {
-          "word": "a",
-          "clean_word": "a",
-          "phonemes": "\u02c8e\u026a",
-          "start": 19.913,
-          "end": 20.023,
-          "duration": 0.11,
-          "frame_ahead_trigger": 20.173
-        },
-        {
-          "word": "constant",
-          "clean_word": "constant",
-          "phonemes": "k\u02c8\u0251\u02d0nst\u0259nt",
-          "start": 20.023,
-          "end": 20.498,
-          "duration": 0.475,
-          "frame_ahead_trigger": 20.283
-        },
-        {
-          "word": "rate.",
-          "clean_word": "rate",
-          "phonemes": "\u0279\u02c8e\u026at",
-          "start": 20.498,
-          "end": 20.818,
-          "duration": 0.32,
-          "frame_ahead_trigger": 20.758
-        }
-      ],
-      "audio_duration": 6.55,
-      "slot_duration": 6.7
-    },
-    {
-      "beat_id": 4,
-      "text": "While dropout forces nodes to learn robust, redundant representations, preventing the co-adaptation that plagues narrow, brittle architectures.",
-      "visual_focus": "Nodes flickering on and off to reveal sparse, independent activation paths.",
-      "highlight_words": {
-        "dropout": "#38BDF8",
-        "redundant": "#38BDF8"
-      },
-      "svo_action": {
-        "subject": "Dropout Layer",
-        "action_verb": "prunes",
-        "direct_object": "Co-adapted Synapses",
-        "anchor_word": "dropout",
-        "semantic_role": "causal_elimination"
-      },
-      "visual_blueprint": {
-        "layout": "barrier_separation",
-        "title": "SYNAPTIC DROPOUT REGULARIZATION",
-        "sub": "Forcing independent feature extraction",
-        "accent_color": "#38BDF8",
-        "params": {
-          "stream_a_label": "Dense Co-adaptation",
-          "stream_b_label": "Sparse Robust Features",
-          "barrier_label": "Dropout Mask",
-          "barrier_sub": "0.5 Probability"
-        }
-      },
-      "thriller_role": "technical_secret_sauce",
-      "act": 3,
-      "motif_type": "visual_composition",
-      "motif_params": {
-        "layout": "barrier_separation",
-        "title": "SYNAPTIC DROPOUT REGULARIZATION",
-        "sub": "Forcing independent feature extraction",
-        "accent_color": "#38BDF8",
-        "stream_a_label": "Dense Co-adaptation",
-        "stream_b_label": "Sparse Robust Features",
-        "barrier_label": "Dropout Mask",
-        "barrier_sub": "0.5 Probability"
-      },
-      "kinetic_action": "blueprint_transform",
-      "start": 21.12,
-      "end": 29.27,
-      "duration": 8.15,
-      "word_timings": [
-        {
-          "word": "While",
-          "clean_word": "while",
-          "phonemes": "w\u02c8a\u026al",
-          "start": 21.132,
-          "end": 21.477,
-          "duration": 0.345,
-          "frame_ahead_trigger": 21.542
-        },
-        {
-          "word": "dropout",
-          "clean_word": "dropout",
-          "phonemes": "d\u0279\u02c8\u0251\u02d0pa\u028at",
-          "start": 21.477,
-          "end": 21.932,
-          "duration": 0.455,
-          "frame_ahead_trigger": 21.887
-        },
-        {
-          "word": "forces",
-          "clean_word": "forces",
-          "phonemes": "f\u02c8\u0254\u02d0\u0279s\u1d7bz",
-          "start": 21.932,
-          "end": 22.467,
-          "duration": 0.535,
-          "frame_ahead_trigger": 22.342
-        },
-        {
-          "word": "nodes",
-          "clean_word": "nodes",
-          "phonemes": "n\u02c8o\u028adz",
-          "start": 22.467,
-          "end": 22.697,
-          "duration": 0.23,
-          "frame_ahead_trigger": 22.877
-        },
-        {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 22.697,
-          "end": 22.967,
-          "duration": 0.27,
-          "frame_ahead_trigger": 23.107
-        },
-        {
-          "word": "learn",
-          "clean_word": "learn",
-          "phonemes": "l\u02c8\u025c\u02d0n",
-          "start": 22.967,
-          "end": 23.207,
-          "duration": 0.24,
-          "frame_ahead_trigger": 23.377
-        },
-        {
-          "word": "robust,",
-          "clean_word": "robust",
-          "phonemes": "\u0279o\u028ab\u02c8\u028cst",
-          "start": 23.207,
-          "end": 23.762,
-          "duration": 0.555,
-          "frame_ahead_trigger": 23.617
-        },
-        {
-          "word": "redundant",
-          "clean_word": "redundant",
-          "phonemes": "\u0279\u1d7bd\u02c8\u028cnd\u0259nt",
-          "start": 23.762,
-          "end": 24.392,
-          "duration": 0.63,
-          "frame_ahead_trigger": 24.172
-        },
-        {
-          "word": "representations,",
-          "clean_word": "representations",
-          "phonemes": "\u0279\u02cc\u025bp\u0279\u1d7bz\u02c8\u025bnt\u02c8e\u026a\u0283\u0259nz",
-          "start": 24.392,
-          "end": 25.402,
-          "duration": 1.01,
-          "frame_ahead_trigger": 24.802
-        },
-        {
-          "word": "preventing",
-          "clean_word": "preventing",
-          "phonemes": "p\u0279\u026av\u02c8\u025bnt\u026a\u014b",
-          "start": 25.402,
-          "end": 26.002,
-          "duration": 0.6,
-          "frame_ahead_trigger": 25.812
-        },
-        {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 26.002,
-          "end": 26.137,
-          "duration": 0.135,
-          "frame_ahead_trigger": 26.412
-        },
-        {
-          "word": "co-adaptation",
-          "clean_word": "coadaptation",
-          "phonemes": "k\u02cco\u028ad\u0250pt\u02c8e\u026a\u0283\u0259n",
-          "start": 26.137,
-          "end": 26.927,
-          "duration": 0.79,
-          "frame_ahead_trigger": 26.547
-        },
-        {
-          "word": "that",
-          "clean_word": "that",
-          "phonemes": "\u00f0\u02c8\u00e6t",
-          "start": 26.927,
-          "end": 27.237,
-          "duration": 0.31,
-          "frame_ahead_trigger": 27.337
-        },
-        {
-          "word": "plagues",
-          "clean_word": "plagues",
-          "phonemes": "pl\u02c8e\u026a\u0261z",
-          "start": 27.237,
-          "end": 27.587,
-          "duration": 0.35,
-          "frame_ahead_trigger": 27.647
-        },
-        {
-          "word": "narrow,",
-          "clean_word": "narrow",
-          "phonemes": "n\u02c8\u00e6\u0279o\u028a",
-          "start": 27.587,
-          "end": 27.857,
-          "duration": 0.27,
-          "frame_ahead_trigger": 27.997
-        },
-        {
-          "word": "brittle",
-          "clean_word": "brittle",
-          "phonemes": "b\u0279\u02c8\u026a\u027e\u0259l",
-          "start": 27.857,
-          "end": 28.432,
-          "duration": 0.575,
-          "frame_ahead_trigger": 28.267
-        },
-        {
-          "word": "architectures.",
-          "clean_word": "architectures",
-          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025az",
-          "start": 28.432,
-          "end": 29.197,
-          "duration": 0.765,
-          "frame_ahead_trigger": 28.842
-        }
-      ],
-      "audio_duration": 8.15,
-      "slot_duration": 8.3
-    },
-    {
-      "beat_id": 5,
-      "text": "This stack converged 6x faster on ImageNet, effectively igniting the modern deep learning revolution by leveraging raw GPU parallelism.",
-      "visual_focus": "Race bars showing dramatic speedup of ReLU + Dropout vs legacy Sigmoid.",
-      "highlight_words": {
-        "6x faster": "#F59E0B",
-        "GPU": "#F59E0B"
-      },
-      "svo_action": {
-        "subject": "AlexNet Architecture",
-        "action_verb": "outperforms",
-        "direct_object": "Sigmoid Baselines",
-        "anchor_word": "faster",
-        "semantic_role": "metric_evaluation"
-      },
-      "visual_blueprint": {
-        "layout": "horizontal_race_bars",
-        "title": "CONVERGENCE SPEEDUP BENCHMARK",
-        "sub": "Race bars showing dramatic speedup of ReLU + Dropout",
-        "params": {
-          "title": "CONVERGENCE SPEEDUP BENCHMARK",
-          "sub": "Race bars showing dramatic speedup of ReLU + Dropout",
-          "metric_name": "Training Speedup",
-          "unit": "Speedup Factor",
-          "contestants": [
-            {
-              "name": "AlexNet (ReLU/Dropout)",
-              "value": 6.0,
-              "display_val": "6.0x",
-              "is_hero": true,
-              "color": "#34D399"
-            },
-            {
-              "name": "Standard Sigmoid",
-              "value": 1.0,
-              "display_val": "1.0x",
-              "is_hero": false,
-              "color": "#EF4444"
-            }
-          ],
-          "delta_badge": "\u26a1 6x SOTA EFFICIENCY GAIN"
-        }
-      },
-      "thriller_role": "empirical_payoff",
-      "act": 4,
-      "motif_type": "horizontal_race_bars",
-      "kinetic_action": "bar_fill",
-      "motif_params": {
-        "title": "CONVERGENCE SPEEDUP BENCHMARK",
-        "sub": "Race bars showing dramatic speedup of ReLU + Dropout",
-        "metric_name": "Training Speedup",
-        "unit": "Speedup Factor",
-        "contestants": [
-          {
-            "name": "AlexNet (ReLU/Dropout)",
-            "value": 6.0,
-            "display_val": "6.0x",
-            "is_hero": true,
-            "color": "#34D399"
-          },
-          {
-            "name": "Standard Sigmoid",
-            "value": 1.0,
-            "display_val": "1.0x",
-            "is_hero": false,
-            "color": "#EF4444"
-          }
-        ],
-        "delta_badge": "\u26a1 6x SOTA EFFICIENCY GAIN"
-      },
-      "start": 29.42,
-      "end": 37.66,
-      "duration": 8.23,
-      "word_timings": [
-        {
-          "word": "This",
-          "clean_word": "this",
-          "phonemes": "\u00f0\u02c8\u026as",
-          "start": 29.426,
-          "end": 29.611,
-          "duration": 0.185,
-          "frame_ahead_trigger": 29.986
-        },
-        {
-          "word": "stack",
-          "clean_word": "stack",
-          "phonemes": "st\u02c8\u00e6k",
-          "start": 29.611,
-          "end": 29.881,
-          "duration": 0.27,
-          "frame_ahead_trigger": 30.171
-        },
-        {
-          "word": "converged",
-          "clean_word": "converged",
-          "phonemes": "k\u0259nv\u02c8\u025c\u02d0d\u0292d",
-          "start": 29.881,
-          "end": 30.411,
-          "duration": 0.53,
-          "frame_ahead_trigger": 30.441
-        },
-        {
-          "word": "6x",
-          "clean_word": "6x",
-          "phonemes": "s\u02c8\u026aks \u02c8\u025bks",
-          "start": 30.411,
-          "end": 31.031,
-          "duration": 0.62,
-          "frame_ahead_trigger": 30.971
-        },
-        {
-          "word": "faster",
-          "clean_word": "faster",
-          "phonemes": "f\u02c8\u00e6st\u025a",
-          "start": 31.031,
-          "end": 31.301,
-          "duration": 0.27,
-          "frame_ahead_trigger": 31.591
-        },
-        {
-          "word": "on",
-          "clean_word": "on",
-          "phonemes": "\u02c8\u0254n",
-          "start": 31.301,
-          "end": 31.476,
-          "duration": 0.175,
-          "frame_ahead_trigger": 31.861
-        },
-        {
-          "word": "ImageNet,",
-          "clean_word": "imagenet",
-          "phonemes": "\u02c8\u026am\u026ad\u0292 n\u02c8\u025bt",
-          "start": 31.476,
-          "end": 32.141,
-          "duration": 0.665,
-          "frame_ahead_trigger": 32.036
-        },
-        {
-          "word": "effectively",
-          "clean_word": "effectively",
-          "phonemes": "\u026af\u02c8\u025bkt\u026avli",
-          "start": 32.141,
-          "end": 32.656,
-          "duration": 0.515,
-          "frame_ahead_trigger": 32.701
-        },
-        {
-          "word": "igniting",
-          "clean_word": "igniting",
-          "phonemes": "\u026a\u0261n\u02c8a\u026a\u027e\u026a\u014b",
-          "start": 32.656,
-          "end": 33.186,
-          "duration": 0.53,
-          "frame_ahead_trigger": 33.216
-        },
-        {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 33.186,
-          "end": 33.305,
-          "duration": 0.119,
-          "frame_ahead_trigger": 33.746
-        },
-        {
-          "word": "modern",
-          "clean_word": "modern",
-          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
-          "start": 33.305,
-          "end": 33.676,
-          "duration": 0.371,
-          "frame_ahead_trigger": 33.865
-        },
-        {
-          "word": "deep",
-          "clean_word": "deep",
-          "phonemes": "d\u02c8i\u02d0p",
-          "start": 33.676,
-          "end": 33.901,
-          "duration": 0.225,
-          "frame_ahead_trigger": 34.236
-        },
-        {
-          "word": "learning",
-          "clean_word": "learning",
-          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
-          "start": 33.901,
-          "end": 34.261,
-          "duration": 0.36,
-          "frame_ahead_trigger": 34.461
-        },
-        {
-          "word": "revolution",
-          "clean_word": "revolution",
-          "phonemes": "\u0279\u02cc\u025bv\u0259l\u02c8u\u02d0\u0283\u0259n",
-          "start": 34.261,
-          "end": 34.986,
-          "duration": 0.725,
-          "frame_ahead_trigger": 34.821
-        },
-        {
-          "word": "by",
-          "clean_word": "by",
-          "phonemes": "b\u02c8a\u026a",
-          "start": 34.986,
-          "end": 35.246,
-          "duration": 0.26,
-          "frame_ahead_trigger": 35.546
-        },
-        {
-          "word": "leveraging",
-          "clean_word": "leveraging",
-          "phonemes": "l\u02c8\u025bv\u025a\u0279\u026ad\u0292\u026a\u014b",
-          "start": 35.246,
-          "end": 35.786,
-          "duration": 0.54,
-          "frame_ahead_trigger": 35.806
-        },
-        {
-          "word": "raw",
-          "clean_word": "raw",
-          "phonemes": "\u0279\u02c8\u0254\u02d0",
-          "start": 35.786,
-          "end": 36.036,
-          "duration": 0.25,
-          "frame_ahead_trigger": 36.346
-        },
-        {
-          "word": "GPU",
-          "clean_word": "gpu",
-          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
-          "start": 36.036,
-          "end": 36.721,
-          "duration": 0.685,
-          "frame_ahead_trigger": 36.596
-        },
-        {
-          "word": "parallelism.",
-          "clean_word": "parallelism",
-          "phonemes": "p\u02c8\u00e6\u0279\u0259l\u02cc\u025bl\u026az\u0259m",
-          "start": 36.721,
-          "end": 37.516,
-          "duration": 0.795,
-          "frame_ahead_trigger": 37.281
-        }
-      ],
-      "audio_duration": 8.23,
-      "slot_duration": 8.39
-    },
-    {
-      "beat_id": 6,
-      "text": "Follow machinoAI to see how frontier hardware architectures turn massive compute into intelligence.",
-      "visual_focus": "Logo pulse and looping flow.",
-      "highlight_words": {
-        "machinoAI": "#34D399"
-      },
-      "svo_action": {
-        "subject": "Viewer",
-        "action_verb": "follows",
-        "direct_object": "Daily Architectural Deep-dives",
-        "anchor_word": "machinoAI",
-        "semantic_role": "agent_action"
-      },
-      "visual_blueprint": {
-        "layout": "pipeline_stages",
-        "title": "SUBSCRIBE FOR PART 3",
-        "sub": "Deep learning ignition continues",
-        "accent_color": "#FFFFFF",
-        "params": {
-          "stage_1_label": "Research",
-          "stage_1_sub": "Read Papers",
-          "stage_2_label": "Visualize",
-          "stage_2_sub": "Chalkboard Flow",
-          "stage_3_label": "Execute",
-          "stage_3_sub": "Neural Ignition"
-        }
-      },
-      "thriller_role": "open_loop_outro",
-      "act": 4,
-      "start": 37.81,
-      "end": 43.84,
-      "duration": 6.04,
-      "word_timings": [
-        {
-          "word": "Follow",
-          "clean_word": "follow",
-          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
-          "start": 37.821,
-          "end": 38.241,
-          "duration": 0.42,
-          "frame_ahead_trigger": 38.531
-        },
-        {
-          "word": "machinoAI",
-          "clean_word": "machinoai",
-          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
-          "start": 38.241,
-          "end": 39.162,
-          "duration": 0.921,
-          "frame_ahead_trigger": 38.951
-        },
-        {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 39.162,
-          "end": 39.421,
-          "duration": 0.259,
-          "frame_ahead_trigger": 39.872
-        },
-        {
-          "word": "see",
-          "clean_word": "see",
-          "phonemes": "s\u02c8i\u02d0",
-          "start": 39.421,
-          "end": 39.57,
-          "duration": 0.149,
-          "frame_ahead_trigger": 40.131
-        },
-        {
-          "word": "how",
-          "clean_word": "how",
-          "phonemes": "h\u02c8a\u028a",
-          "start": 39.57,
-          "end": 39.766,
-          "duration": 0.196,
-          "frame_ahead_trigger": 40.28
-        },
-        {
-          "word": "frontier",
-          "clean_word": "frontier",
-          "phonemes": "f\u0279\u028cnt\u02c8\u026a\u0279",
-          "start": 39.766,
-          "end": 40.366,
-          "duration": 0.6,
-          "frame_ahead_trigger": 40.476
-        },
-        {
-          "word": "hardware",
-          "clean_word": "hardware",
-          "phonemes": "h\u02c8\u0251\u02d0\u0279dw\u025b\u0279",
-          "start": 40.366,
-          "end": 40.796,
-          "duration": 0.43,
-          "frame_ahead_trigger": 41.076
-        },
-        {
-          "word": "architectures",
-          "clean_word": "architectures",
-          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025az",
-          "start": 40.796,
-          "end": 41.726,
-          "duration": 0.93,
-          "frame_ahead_trigger": 41.506
-        },
-        {
-          "word": "turn",
-          "clean_word": "turn",
-          "phonemes": "t\u02c8\u025c\u02d0n",
-          "start": 41.726,
-          "end": 41.961,
-          "duration": 0.235,
-          "frame_ahead_trigger": 42.436
-        },
-        {
-          "word": "massive",
-          "clean_word": "massive",
-          "phonemes": "m\u02c8\u00e6s\u026av",
-          "start": 41.961,
-          "end": 42.211,
-          "duration": 0.25,
-          "frame_ahead_trigger": 42.671
-        },
-        {
-          "word": "compute",
-          "clean_word": "compute",
-          "phonemes": "k\u0259mpj\u02c8u\u02d0t",
-          "start": 42.211,
-          "end": 42.786,
-          "duration": 0.575,
-          "frame_ahead_trigger": 42.921
+          "start": 6.125,
+          "end": 6.505,
+          "duration": 0.38,
+          "frame_ahead_trigger": 6.085
         },
         {
           "word": "into",
           "clean_word": "into",
           "phonemes": "\u02cc\u026ant\u028a",
-          "start": 42.786,
-          "end": 43.176,
+          "start": 6.505,
+          "end": 6.74,
+          "duration": 0.235,
+          "frame_ahead_trigger": 6.465
+        },
+        {
+          "word": "absolute",
+          "clean_word": "absolute",
+          "phonemes": "\u02c8\u00e6bs\u0259l\u02ccu\u02d0t",
+          "start": 6.74,
+          "end": 7.371,
+          "duration": 0.631,
+          "frame_ahead_trigger": 6.7
+        },
+        {
+          "word": "flatlines.",
+          "clean_word": "flatlines",
+          "phonemes": "fl\u02c8\u00e6tla\u026anz",
+          "start": 7.371,
+          "end": 7.92,
+          "duration": 0.549,
+          "frame_ahead_trigger": 7.331
+        }
+      ],
+      "audio_duration": 8.0,
+      "slot_duration": 8.15
+    },
+    {
+      "beat_id": 2,
+      "text": "The culprit was the smooth Sigmoid curve, acting like a dampening sponge that absorbed gradient updates until early layers starved completely.",
+      "visual_focus": "Gradient signals dying as they pass backward through squashed layers",
+      "highlight_words": {
+        "Sigmoid curve": "#EF4444",
+        "dampening sponge": "#F59E0B",
+        "starved completely": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Sigmoid curve",
+        "action_verb": "absorbed",
+        "direct_object": "gradient updates",
+        "anchor_word": "sponge",
+        "semantic_role": "antagonist_mechanism"
+      },
+      "visual_blueprint": {
+        "layout": "neural_activation_wave",
+        "title": "VANISHING GRADIENT",
+        "sub": "Signal vanishes in early layers",
+        "accent_color": "#EF4444",
+        "params": {
+          "input_label": "Feature In",
+          "hidden_label": "Saturated Layer",
+          "output_label": "Vanishing Signal"
+        }
+      },
+      "thriller_role": "the_villain_bottleneck",
+      "act": 2,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "neural_activation_wave",
+        "title": "VANISHING GRADIENT",
+        "sub": "Signal vanishes in early layers",
+        "accent_color": "#EF4444",
+        "input_label": "Feature In",
+        "hidden_label": "Saturated Layer",
+        "output_label": "Vanishing Signal"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 8.15,
+      "end": 15.96,
+      "duration": 7.81,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 8.16,
+          "end": 8.22,
+          "duration": 0.06,
+          "frame_ahead_trigger": 8.27
+        },
+        {
+          "word": "culprit",
+          "clean_word": "culprit",
+          "phonemes": "k\u02c8\u028clp\u0279\u026at",
+          "start": 8.22,
+          "end": 8.795,
+          "duration": 0.575,
+          "frame_ahead_trigger": 8.33
+        },
+        {
+          "word": "was",
+          "clean_word": "was",
+          "phonemes": "w\u028cz",
+          "start": 8.795,
+          "end": 8.9,
+          "duration": 0.105,
+          "frame_ahead_trigger": 8.905
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 8.9,
+          "end": 9.039,
+          "duration": 0.139,
+          "frame_ahead_trigger": 9.01
+        },
+        {
+          "word": "smooth",
+          "clean_word": "smooth",
+          "phonemes": "sm\u02c8u\u02d0\u00f0",
+          "start": 9.039,
+          "end": 9.44,
+          "duration": 0.401,
+          "frame_ahead_trigger": 9.149
+        },
+        {
+          "word": "Sigmoid",
+          "clean_word": "sigmoid",
+          "phonemes": "s\u02c8\u026a\u0261m\u0254\u026ad",
+          "start": 9.44,
+          "end": 9.78,
+          "duration": 0.34,
+          "frame_ahead_trigger": 9.55
+        },
+        {
+          "word": "curve,",
+          "clean_word": "curve",
+          "phonemes": "k\u02c8\u025c\u02d0v",
+          "start": 9.78,
+          "end": 10.153,
+          "duration": 0.373,
+          "frame_ahead_trigger": 9.89
+        },
+        {
+          "word": "acting",
+          "clean_word": "acting",
+          "phonemes": "\u02c8\u00e6kt\u026a\u014b",
+          "start": 10.153,
+          "end": 10.535,
+          "duration": 0.382,
+          "frame_ahead_trigger": 10.263
+        },
+        {
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "l\u02c8a\u026ak",
+          "start": 10.535,
+          "end": 10.83,
+          "duration": 0.295,
+          "frame_ahead_trigger": 10.645
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 10.83,
+          "end": 10.99,
+          "duration": 0.16,
+          "frame_ahead_trigger": 10.94
+        },
+        {
+          "word": "dampening",
+          "clean_word": "dampening",
+          "phonemes": "d\u02c8\u00e6mp\u0259n\u026a\u014b",
+          "start": 10.99,
+          "end": 11.455,
+          "duration": 0.465,
+          "frame_ahead_trigger": 11.1
+        },
+        {
+          "word": "sponge",
+          "clean_word": "sponge",
+          "phonemes": "sp\u02c8\u028cnd\u0292",
+          "start": 11.455,
+          "end": 11.912,
+          "duration": 0.457,
+          "frame_ahead_trigger": 11.565
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 11.912,
+          "end": 12.135,
+          "duration": 0.223,
+          "frame_ahead_trigger": 12.022
+        },
+        {
+          "word": "absorbed",
+          "clean_word": "absorbed",
+          "phonemes": "\u0250bs\u02c8\u0254\u02d0\u0279bd",
+          "start": 12.135,
+          "end": 12.785,
+          "duration": 0.65,
+          "frame_ahead_trigger": 12.245
+        },
+        {
+          "word": "gradient",
+          "clean_word": "gradient",
+          "phonemes": "\u0261\u0279\u02c8e\u026adi\u0259nt",
+          "start": 12.785,
+          "end": 13.315,
+          "duration": 0.53,
+          "frame_ahead_trigger": 12.895
+        },
+        {
+          "word": "updates",
+          "clean_word": "updates",
+          "phonemes": "\u02c8\u028cpde\u026ats",
+          "start": 13.315,
+          "end": 13.729,
+          "duration": 0.414,
+          "frame_ahead_trigger": 13.425
+        },
+        {
+          "word": "until",
+          "clean_word": "until",
+          "phonemes": "\u028cnt\u02c8\u026al",
+          "start": 13.729,
+          "end": 14.02,
+          "duration": 0.291,
+          "frame_ahead_trigger": 13.839
+        },
+        {
+          "word": "early",
+          "clean_word": "early",
+          "phonemes": "\u02c8\u025c\u02d0li",
+          "start": 14.02,
+          "end": 14.34,
+          "duration": 0.32,
+          "frame_ahead_trigger": 14.13
+        },
+        {
+          "word": "layers",
+          "clean_word": "layers",
+          "phonemes": "l\u02c8e\u026a\u025az",
+          "start": 14.34,
+          "end": 14.77,
+          "duration": 0.43,
+          "frame_ahead_trigger": 14.45
+        },
+        {
+          "word": "starved",
+          "clean_word": "starved",
+          "phonemes": "st\u02c8\u0251\u02d0\u0279vd",
+          "start": 14.77,
+          "end": 15.24,
+          "duration": 0.47,
+          "frame_ahead_trigger": 14.88
+        },
+        {
+          "word": "completely.",
+          "clean_word": "completely",
+          "phonemes": "k\u0259mpl\u02c8i\u02d0tli",
+          "start": 15.24,
+          "end": 15.84,
+          "duration": 0.6,
+          "frame_ahead_trigger": 15.35
+        }
+      ],
+      "audio_duration": 7.81,
+      "slot_duration": 7.96
+    },
+    {
+      "beat_id": 3,
+      "text": "AlexNet shattered the bottleneck using piecewise linear ReLU\u2014a dead-simple zero-clamped linear hinge that let gradients surge through early layers without decaying.",
+      "visual_focus": "Sharp piecewise linear ReLU hinge maintaining constant slope",
+      "highlight_words": {
+        "shattered": "#10B981",
+        "linear ReLU": "#3B82F6",
+        "surge": "#10B981"
+      },
+      "svo_action": {
+        "subject": "Linear ReLU",
+        "action_verb": "surged",
+        "direct_object": "gradients",
+        "anchor_word": "hinge",
+        "semantic_role": "architectural_breakthrough"
+      },
+      "visual_blueprint": {
+        "layout": "vector_flow_field",
+        "title": "RECTIFIED LINEAR UNIT",
+        "sub": "f(x) = max(0, x)",
+        "accent_color": "#34D399",
+        "params": {
+          "field_title": "Gradient Manifold",
+          "source_label": "Zero-Gradient Floor",
+          "target_label": "Active Feature Space",
+          "stream_formula": "f(x) = max(0, x)"
+        }
+      },
+      "thriller_role": "eureka_pivot",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "vector_flow_field",
+        "title": "RECTIFIED LINEAR UNIT",
+        "sub": "f(x) = max(0, x)",
+        "accent_color": "#34D399",
+        "field_title": "Gradient Manifold",
+        "source_label": "Zero-Gradient Floor",
+        "target_label": "Active Feature Space",
+        "stream_formula": "f(x) = max(0, x)"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 16.11,
+      "end": 25.24,
+      "duration": 9.13,
+      "word_timings": [
+        {
+          "word": "AlexNet",
+          "clean_word": "alexnet",
+          "phonemes": "\u02c8\u00e6l\u026aks n\u02c8\u025bt",
+          "start": 16.118,
+          "end": 16.708,
+          "duration": 0.59,
+          "frame_ahead_trigger": 16.378
+        },
+        {
+          "word": "shattered",
+          "clean_word": "shattered",
+          "phonemes": "\u0283\u02c8\u00e6\u027e\u025ad",
+          "start": 16.708,
+          "end": 17.118,
+          "duration": 0.41,
+          "frame_ahead_trigger": 16.968
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 17.118,
+          "end": 17.318,
+          "duration": 0.2,
+          "frame_ahead_trigger": 17.378
+        },
+        {
+          "word": "bottleneck",
+          "clean_word": "bottleneck",
+          "phonemes": "b\u02c8\u0251\u02d0t\u0259ln\u02cc\u025bk",
+          "start": 17.318,
+          "end": 17.813,
+          "duration": 0.495,
+          "frame_ahead_trigger": 17.578
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 17.813,
+          "end": 18.243,
+          "duration": 0.43,
+          "frame_ahead_trigger": 18.073
+        },
+        {
+          "word": "piecewise",
+          "clean_word": "piecewise",
+          "phonemes": "p\u02c8i\u02d0swa\u026az",
+          "start": 18.243,
+          "end": 18.798,
+          "duration": 0.555,
+          "frame_ahead_trigger": 18.503
+        },
+        {
+          "word": "linear",
+          "clean_word": "linear",
+          "phonemes": "l\u02c8\u026an\u026a\u0279",
+          "start": 18.798,
+          "end": 19.268,
+          "duration": 0.47,
+          "frame_ahead_trigger": 19.058
+        },
+        {
+          "word": "ReLU\u2014a",
+          "clean_word": "relua",
+          "phonemes": "\u0279\u02cci\u02d0 l\u02c8u\u02d0\u0259",
+          "start": 19.268,
+          "end": 19.755,
+          "duration": 0.487,
+          "frame_ahead_trigger": 19.528
+        },
+        {
+          "word": "dead-simple",
+          "clean_word": "deadsimple",
+          "phonemes": "d\u02c8\u025bds\u026amp\u0259l",
+          "start": 19.755,
+          "end": 20.348,
+          "duration": 0.593,
+          "frame_ahead_trigger": 20.015
+        },
+        {
+          "word": "zero-clamped",
+          "clean_word": "zeroclamped",
+          "phonemes": "z\u02c8i\u0259\u0279\u0259kl\u02cc\u00e6mpt",
+          "start": 20.348,
+          "end": 21.038,
+          "duration": 0.69,
+          "frame_ahead_trigger": 20.608
+        },
+        {
+          "word": "linear",
+          "clean_word": "linear",
+          "phonemes": "l\u02c8\u026an\u026a\u0279",
+          "start": 21.038,
+          "end": 21.518,
+          "duration": 0.48,
+          "frame_ahead_trigger": 21.298
+        },
+        {
+          "word": "hinge",
+          "clean_word": "hinge",
+          "phonemes": "h\u02c8\u026and\u0292",
+          "start": 21.518,
+          "end": 21.808,
+          "duration": 0.29,
+          "frame_ahead_trigger": 21.778
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 21.808,
+          "end": 22.043,
+          "duration": 0.235,
+          "frame_ahead_trigger": 22.068
+        },
+        {
+          "word": "let",
+          "clean_word": "let",
+          "phonemes": "l\u02c8\u025bt",
+          "start": 22.043,
+          "end": 22.308,
+          "duration": 0.265,
+          "frame_ahead_trigger": 22.303
+        },
+        {
+          "word": "gradients",
+          "clean_word": "gradients",
+          "phonemes": "\u0261\u0279\u02c8e\u026adi\u0259nts",
+          "start": 22.308,
+          "end": 22.963,
+          "duration": 0.655,
+          "frame_ahead_trigger": 22.568
+        },
+        {
+          "word": "surge",
+          "clean_word": "surge",
+          "phonemes": "s\u02c8\u025c\u02d0d\u0292",
+          "start": 22.963,
+          "end": 23.328,
+          "duration": 0.365,
+          "frame_ahead_trigger": 23.223
+        },
+        {
+          "word": "through",
+          "clean_word": "through",
+          "phonemes": "\u03b8\u0279\u02c8u\u02d0",
+          "start": 23.328,
+          "end": 23.678,
+          "duration": 0.35,
+          "frame_ahead_trigger": 23.588
+        },
+        {
+          "word": "early",
+          "clean_word": "early",
+          "phonemes": "\u02c8\u025c\u02d0li",
+          "start": 23.678,
+          "end": 23.848,
+          "duration": 0.17,
+          "frame_ahead_trigger": 23.938
+        },
+        {
+          "word": "layers",
+          "clean_word": "layers",
+          "phonemes": "l\u02c8e\u026a\u025az",
+          "start": 23.848,
+          "end": 24.323,
+          "duration": 0.475,
+          "frame_ahead_trigger": 24.108
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 24.323,
+          "end": 24.663,
+          "duration": 0.34,
+          "frame_ahead_trigger": 24.583
+        },
+        {
+          "word": "decaying.",
+          "clean_word": "decaying",
+          "phonemes": "d\u1d7bk\u02c8e\u026a\u026a\u014b",
+          "start": 24.663,
+          "end": 25.093,
+          "duration": 0.43,
+          "frame_ahead_trigger": 24.923
+        }
+      ],
+      "audio_duration": 9.13,
+      "slot_duration": 9.28
+    },
+    {
+      "beat_id": 4,
+      "text": "To prevent over sixty million parameters from memorizing noise, dropout randomly deactivated half the neurons each pass, instantly killing co-adaptation.",
+      "visual_focus": "Neural network layer with 50 percent nodes dynamically masking out",
+      "highlight_words": {
+        "memorizing noise": "#EF4444",
+        "dropout": "#3B82F6",
+        "killing co-adaptation": "#10B981"
+      },
+      "svo_action": {
+        "subject": "Dropout",
+        "action_verb": "deactivated",
+        "direct_object": "half the neurons",
+        "anchor_word": "co-adaptation",
+        "semantic_role": "regularization_enforcement"
+      },
+      "visual_blueprint": {
+        "layout": "barrier_separation",
+        "title": "STOCHASTIC DROPOUT",
+        "sub": "50% node drop per iteration",
+        "accent_color": "#38BDF8",
+        "params": {
+          "stream_a_label": "Input Feature",
+          "stream_b_label": "Robust Representation",
+          "barrier_label": "Node Mask",
+          "barrier_sub": "Bernoulli(p=0.5)"
+        }
+      },
+      "thriller_role": "technical_deep_dive",
+      "act": 3,
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "barrier_separation",
+        "title": "STOCHASTIC DROPOUT",
+        "sub": "50% node drop per iteration",
+        "accent_color": "#38BDF8",
+        "stream_a_label": "Input Feature",
+        "stream_b_label": "Robust Representation",
+        "barrier_label": "Node Mask",
+        "barrier_sub": "Bernoulli(p=0.5)"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 25.39,
+      "end": 34.26,
+      "duration": 8.87,
+      "word_timings": [
+        {
+          "word": "To",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 25.409,
+          "end": 25.584,
+          "duration": 0.175,
+          "frame_ahead_trigger": 25.819
+        },
+        {
+          "word": "prevent",
+          "clean_word": "prevent",
+          "phonemes": "p\u0279\u026av\u02c8\u025bnt",
+          "start": 25.584,
+          "end": 25.974,
           "duration": 0.39,
-          "frame_ahead_trigger": 43.496
+          "frame_ahead_trigger": 25.994
+        },
+        {
+          "word": "over",
+          "clean_word": "over",
+          "phonemes": "\u02c8o\u028av\u025a",
+          "start": 25.974,
+          "end": 26.354,
+          "duration": 0.38,
+          "frame_ahead_trigger": 26.384
+        },
+        {
+          "word": "sixty",
+          "clean_word": "sixty",
+          "phonemes": "s\u02c8\u026aksti",
+          "start": 26.354,
+          "end": 26.714,
+          "duration": 0.36,
+          "frame_ahead_trigger": 26.764
+        },
+        {
+          "word": "million",
+          "clean_word": "million",
+          "phonemes": "m\u02c8\u026ali\u0259n",
+          "start": 26.714,
+          "end": 27.204,
+          "duration": 0.49,
+          "frame_ahead_trigger": 27.124
+        },
+        {
+          "word": "parameters",
+          "clean_word": "parameters",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025az",
+          "start": 27.204,
+          "end": 27.734,
+          "duration": 0.53,
+          "frame_ahead_trigger": 27.614
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 27.734,
+          "end": 27.954,
+          "duration": 0.22,
+          "frame_ahead_trigger": 28.144
+        },
+        {
+          "word": "memorizing",
+          "clean_word": "memorizing",
+          "phonemes": "m\u02c8\u025bm\u025a\u0279\u02cca\u026az\u026a\u014b",
+          "start": 27.954,
+          "end": 28.701,
+          "duration": 0.747,
+          "frame_ahead_trigger": 28.364
+        },
+        {
+          "word": "noise,",
+          "clean_word": "noise",
+          "phonemes": "n\u02c8\u0254\u026az",
+          "start": 28.701,
+          "end": 29.089,
+          "duration": 0.388,
+          "frame_ahead_trigger": 29.111
+        },
+        {
+          "word": "dropout",
+          "clean_word": "dropout",
+          "phonemes": "d\u0279\u02c8\u0251\u02d0pa\u028at",
+          "start": 29.089,
+          "end": 29.569,
+          "duration": 0.48,
+          "frame_ahead_trigger": 29.499
+        },
+        {
+          "word": "randomly",
+          "clean_word": "randomly",
+          "phonemes": "\u0279\u02c8\u00e6nd\u0259mli",
+          "start": 29.569,
+          "end": 30.053,
+          "duration": 0.484,
+          "frame_ahead_trigger": 29.979
+        },
+        {
+          "word": "deactivated",
+          "clean_word": "deactivated",
+          "phonemes": "di\u02d0\u02c8\u00e6kt\u1d7bv\u02cce\u026a\u027e\u1d7bd",
+          "start": 30.053,
+          "end": 31.034,
+          "duration": 0.981,
+          "frame_ahead_trigger": 30.463
+        },
+        {
+          "word": "half",
+          "clean_word": "half",
+          "phonemes": "h\u02c8\u00e6f",
+          "start": 31.034,
+          "end": 31.174,
+          "duration": 0.14,
+          "frame_ahead_trigger": 31.444
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 31.174,
+          "end": 31.379,
+          "duration": 0.205,
+          "frame_ahead_trigger": 31.584
+        },
+        {
+          "word": "neurons",
+          "clean_word": "neurons",
+          "phonemes": "n\u02c8\u028a\u0279\u0279\u0251\u02d0nz",
+          "start": 31.379,
+          "end": 31.909,
+          "duration": 0.53,
+          "frame_ahead_trigger": 31.789
+        },
+        {
+          "word": "each",
+          "clean_word": "each",
+          "phonemes": "\u02c8i\u02d0t\u0283",
+          "start": 31.909,
+          "end": 32.11,
+          "duration": 0.201,
+          "frame_ahead_trigger": 32.319
+        },
+        {
+          "word": "pass,",
+          "clean_word": "pass",
+          "phonemes": "p\u02c8\u00e6s",
+          "start": 32.11,
+          "end": 32.349,
+          "duration": 0.239,
+          "frame_ahead_trigger": 32.52
+        },
+        {
+          "word": "instantly",
+          "clean_word": "instantly",
+          "phonemes": "\u02c8\u026anst\u0259ntli",
+          "start": 32.349,
+          "end": 32.859,
+          "duration": 0.51,
+          "frame_ahead_trigger": 32.759
+        },
+        {
+          "word": "killing",
+          "clean_word": "killing",
+          "phonemes": "k\u02c8\u026al\u026a\u014b",
+          "start": 32.859,
+          "end": 33.274,
+          "duration": 0.415,
+          "frame_ahead_trigger": 33.269
+        },
+        {
+          "word": "co-adaptation.",
+          "clean_word": "coadaptation",
+          "phonemes": "k\u02cco\u028ad\u0250pt\u02c8e\u026a\u0283\u0259n",
+          "start": 33.274,
+          "end": 34.109,
+          "duration": 0.835,
+          "frame_ahead_trigger": 33.684
+        }
+      ],
+      "audio_duration": 8.87,
+      "slot_duration": 9.02
+    },
+    {
+      "beat_id": 5,
+      "text": "At ImageNet 2012, AlexNet plunged top-five error down to fifteen point three percent, humiliating classical hand-engineered vision by ten full points.",
+      "visual_focus": "Leaderboard bars showing historic drop from 26 percent to 15.3 percent",
+      "highlight_words": {
+        "fifteen point three percent": "#10B981",
+        "ten full points": "#3B82F6"
+      },
+      "svo_action": {
+        "subject": "AlexNet",
+        "action_verb": "plunged",
+        "direct_object": "top-five error",
+        "anchor_word": "ImageNet",
+        "semantic_role": "benchmark_triumph"
+      },
+      "visual_blueprint": {
+        "layout": "layer_stack",
+        "title": "IMAGENET 2012 TOP-5 ERROR",
+        "sub": "AlexNet vs Classical Baselines",
+        "accent_color": "#34D399",
+        "params": {
+          "bottom_layer": "Data Ingestion",
+          "mid_layer": "ReLU Transformation",
+          "top_layer": "Stochastic Output"
+        }
+      },
+      "thriller_role": "empirical_victory",
+      "act": 4,
+      "start": 34.41,
+      "end": 43.59,
+      "duration": 9.17,
+      "word_timings": [
+        {
+          "word": "At",
+          "clean_word": "at",
+          "phonemes": "\u00e6t",
+          "start": 34.423,
+          "end": 34.493,
+          "duration": 0.07,
+          "frame_ahead_trigger": 34.983
+        },
+        {
+          "word": "ImageNet",
+          "clean_word": "imagenet",
+          "phonemes": "\u02c8\u026am\u026ad\u0292 n\u02c8\u025bt",
+          "start": 34.493,
+          "end": 35.218,
+          "duration": 0.725,
+          "frame_ahead_trigger": 35.053
+        },
+        {
+          "word": "2012,",
+          "clean_word": "2012",
+          "phonemes": "t\u02c8u\u02d0 \u03b8\u02c8a\u028az\u0259nd tw\u02c8\u025blv",
+          "start": 35.218,
+          "end": 36.298,
+          "duration": 1.08,
+          "frame_ahead_trigger": 35.778
+        },
+        {
+          "word": "AlexNet",
+          "clean_word": "alexnet",
+          "phonemes": "\u02c8\u00e6l\u026aks n\u02c8\u025bt",
+          "start": 36.298,
+          "end": 36.823,
+          "duration": 0.525,
+          "frame_ahead_trigger": 36.858
+        },
+        {
+          "word": "plunged",
+          "clean_word": "plunged",
+          "phonemes": "pl\u02c8\u028cnd\u0292d",
+          "start": 36.823,
+          "end": 37.243,
+          "duration": 0.42,
+          "frame_ahead_trigger": 37.383
+        },
+        {
+          "word": "top-five",
+          "clean_word": "topfive",
+          "phonemes": "t\u02c8\u0251\u02d0pf\u026av",
+          "start": 37.243,
+          "end": 37.828,
+          "duration": 0.585,
+          "frame_ahead_trigger": 37.803
+        },
+        {
+          "word": "error",
+          "clean_word": "error",
+          "phonemes": "\u02c8\u025b\u0279\u025a",
+          "start": 37.828,
+          "end": 38.012,
+          "duration": 0.184,
+          "frame_ahead_trigger": 38.388
+        },
+        {
+          "word": "down",
+          "clean_word": "down",
+          "phonemes": "d\u02c8a\u028an",
+          "start": 38.012,
+          "end": 38.343,
+          "duration": 0.331,
+          "frame_ahead_trigger": 38.572
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 38.343,
+          "end": 38.453,
+          "duration": 0.11,
+          "frame_ahead_trigger": 38.903
+        },
+        {
+          "word": "fifteen",
+          "clean_word": "fifteen",
+          "phonemes": "f\u02c8\u026afti\u02d0n",
+          "start": 38.453,
+          "end": 38.803,
+          "duration": 0.35,
+          "frame_ahead_trigger": 39.013
+        },
+        {
+          "word": "point",
+          "clean_word": "point",
+          "phonemes": "p\u02c8\u0254\u026ant",
+          "start": 38.803,
+          "end": 39.243,
+          "duration": 0.44,
+          "frame_ahead_trigger": 39.363
+        },
+        {
+          "word": "three",
+          "clean_word": "three",
+          "phonemes": "\u03b8\u0279\u02c8i\u02d0",
+          "start": 39.243,
+          "end": 39.428,
+          "duration": 0.185,
+          "frame_ahead_trigger": 39.803
+        },
+        {
+          "word": "percent,",
+          "clean_word": "percent",
+          "phonemes": "p\u025as\u02c8\u025bnt",
+          "start": 39.428,
+          "end": 40.033,
+          "duration": 0.605,
+          "frame_ahead_trigger": 39.988
+        },
+        {
+          "word": "humiliating",
+          "clean_word": "humiliating",
+          "phonemes": "hju\u02d0m\u02c8\u026al\u026a\u02cce\u026a\u027e\u026a\u014b",
+          "start": 40.033,
+          "end": 40.748,
+          "duration": 0.715,
+          "frame_ahead_trigger": 40.593
+        },
+        {
+          "word": "classical",
+          "clean_word": "classical",
+          "phonemes": "kl\u02c8\u00e6s\u026ak\u0259l",
+          "start": 40.748,
+          "end": 41.208,
+          "duration": 0.46,
+          "frame_ahead_trigger": 41.308
+        },
+        {
+          "word": "hand-engineered",
+          "clean_word": "handengineered",
+          "phonemes": "h\u02cc\u00e6nd\u0259nd\u0292\u026an\u02c8\u026a\u0279d",
+          "start": 41.208,
+          "end": 42.118,
+          "duration": 0.91,
+          "frame_ahead_trigger": 41.768
+        },
+        {
+          "word": "vision",
+          "clean_word": "vision",
+          "phonemes": "v\u02c8\u026a\u0292\u0259n",
+          "start": 42.118,
+          "end": 42.508,
+          "duration": 0.39,
+          "frame_ahead_trigger": 42.678
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 42.508,
+          "end": 42.578,
+          "duration": 0.07,
+          "frame_ahead_trigger": 43.068
+        },
+        {
+          "word": "ten",
+          "clean_word": "ten",
+          "phonemes": "t\u02c8\u025bn",
+          "start": 42.578,
+          "end": 42.798,
+          "duration": 0.22,
+          "frame_ahead_trigger": 43.138
+        },
+        {
+          "word": "full",
+          "clean_word": "full",
+          "phonemes": "f\u02c8\u028al",
+          "start": 42.798,
+          "end": 43.038,
+          "duration": 0.24,
+          "frame_ahead_trigger": 43.358
+        },
+        {
+          "word": "points.",
+          "clean_word": "points",
+          "phonemes": "p\u02c8\u0254\u026ants",
+          "start": 43.038,
+          "end": 43.508,
+          "duration": 0.47,
+          "frame_ahead_trigger": 43.598
+        }
+      ],
+      "audio_duration": 9.17,
+      "slot_duration": 9.33
+    },
+    {
+      "beat_id": 6,
+      "text": "That simple mathematical hinge ignited deep learning. Follow machinoAI for daily deep-dives into the breakthrough architectures shaping modern artificial intelligence.",
+      "visual_focus": "Visual loop back to the ReLU hinge transforming vision models",
+      "highlight_words": {
+        "mathematical hinge": "#3B82F6",
+        "machinoAI": "#10B981"
+      },
+      "svo_action": {
+        "subject": "Mathematical hinge",
+        "action_verb": "ignited",
+        "direct_object": "deep learning",
+        "anchor_word": "revolution",
+        "semantic_role": "narrative_closure"
+      },
+      "visual_blueprint": {
+        "layout": "tree_hierarchy",
+        "title": "THE MODERN AI ERA",
+        "sub": "ReLU + Dropout + GPUs",
+        "accent_color": "#34D399",
+        "params": {
+          "root_label": "AlexNet",
+          "optimal_label": "Modern Transformers",
+          "pruned_label": "Obsolescence"
+        }
+      },
+      "thriller_role": "paradigm_shift_loop",
+      "act": 4,
+      "start": 43.74,
+      "end": 53.36,
+      "duration": 9.62,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 43.742,
+          "end": 43.957,
+          "duration": 0.215,
+          "frame_ahead_trigger": 44.452
+        },
+        {
+          "word": "simple",
+          "clean_word": "simple",
+          "phonemes": "s\u02c8\u026amp\u0259l",
+          "start": 43.957,
+          "end": 44.437,
+          "duration": 0.48,
+          "frame_ahead_trigger": 44.667
+        },
+        {
+          "word": "mathematical",
+          "clean_word": "mathematical",
+          "phonemes": "m\u02cc\u00e6\u03b8\u026am\u02c8\u00e6\u027e\u026ak\u0259l",
+          "start": 44.437,
+          "end": 45.155,
+          "duration": 0.718,
+          "frame_ahead_trigger": 45.147
+        },
+        {
+          "word": "hinge",
+          "clean_word": "hinge",
+          "phonemes": "h\u02c8\u026and\u0292",
+          "start": 45.155,
+          "end": 45.457,
+          "duration": 0.302,
+          "frame_ahead_trigger": 45.865
+        },
+        {
+          "word": "ignited",
+          "clean_word": "ignited",
+          "phonemes": "\u026a\u0261n\u02c8a\u026a\u027e\u1d7bd",
+          "start": 45.457,
+          "end": 46.112,
+          "duration": 0.655,
+          "frame_ahead_trigger": 46.167
+        },
+        {
+          "word": "deep",
+          "clean_word": "deep",
+          "phonemes": "d\u02c8i\u02d0p",
+          "start": 46.112,
+          "end": 46.333,
+          "duration": 0.221,
+          "frame_ahead_trigger": 46.822
+        },
+        {
+          "word": "learning.",
+          "clean_word": "learning",
+          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
+          "start": 46.333,
+          "end": 46.745,
+          "duration": 0.412,
+          "frame_ahead_trigger": 47.043
+        },
+        {
+          "word": "Follow",
+          "clean_word": "follow",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
+          "start": 46.745,
+          "end": 47.112,
+          "duration": 0.367,
+          "frame_ahead_trigger": 47.455
+        },
+        {
+          "word": "machinoAI",
+          "clean_word": "machinoai",
+          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
+          "start": 47.112,
+          "end": 48.077,
+          "duration": 0.965,
+          "frame_ahead_trigger": 47.822
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 48.077,
+          "end": 48.335,
+          "duration": 0.258,
+          "frame_ahead_trigger": 48.787
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 48.335,
+          "end": 48.647,
+          "duration": 0.312,
+          "frame_ahead_trigger": 49.045
+        },
+        {
+          "word": "deep-dives",
+          "clean_word": "deepdives",
+          "phonemes": "d\u02c8i\u02d0pd\u026avz",
+          "start": 48.647,
+          "end": 49.192,
+          "duration": 0.545,
+          "frame_ahead_trigger": 49.357
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 49.192,
+          "end": 49.532,
+          "duration": 0.34,
+          "frame_ahead_trigger": 49.902
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 49.532,
+          "end": 49.727,
+          "duration": 0.195,
+          "frame_ahead_trigger": 50.242
+        },
+        {
+          "word": "breakthrough",
+          "clean_word": "breakthrough",
+          "phonemes": "b\u0279\u02c8e\u026ak\u03b8\u0279u\u02d0",
+          "start": 49.727,
+          "end": 50.282,
+          "duration": 0.555,
+          "frame_ahead_trigger": 50.437
+        },
+        {
+          "word": "architectures",
+          "clean_word": "architectures",
+          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025az",
+          "start": 50.282,
+          "end": 50.972,
+          "duration": 0.69,
+          "frame_ahead_trigger": 50.992
+        },
+        {
+          "word": "shaping",
+          "clean_word": "shaping",
+          "phonemes": "\u0283\u02c8e\u026ap\u026a\u014b",
+          "start": 50.972,
+          "end": 51.492,
+          "duration": 0.52,
+          "frame_ahead_trigger": 51.682
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 51.492,
+          "end": 51.907,
+          "duration": 0.415,
+          "frame_ahead_trigger": 52.202
+        },
+        {
+          "word": "artificial",
+          "clean_word": "artificial",
+          "phonemes": "\u02cc\u0251\u02d0\u0279\u027e\u026af\u02c8\u026a\u0283\u0259l",
+          "start": 51.907,
+          "end": 52.472,
+          "duration": 0.565,
+          "frame_ahead_trigger": 52.617
         },
         {
           "word": "intelligence.",
           "clean_word": "intelligence",
           "phonemes": "\u026ant\u02c8\u025bl\u026ad\u0292\u0259ns",
-          "start": 43.176,
-          "end": 43.766,
-          "duration": 0.59,
-          "frame_ahead_trigger": 43.886
+          "start": 52.472,
+          "end": 53.282,
+          "duration": 0.81,
+          "frame_ahead_trigger": 53.182
         }
       ],
-      "audio_duration": 6.04,
-      "slot_duration": 6.03
+      "audio_duration": 9.62,
+      "slot_duration": 9.62
     }
   ],
   "math_formulas": [
     {
       "beat_id": 1,
-      "latex": "$\\sigma(x) = \\frac{1}{1 + e^{-x}} \\approx 0 \\text{ as } x \\to \\infty$",
+      "latex": "$N_{layers} = 8, \\text{Parameters} \\approx 60 \\times 10^6$",
       "filename": "alexnet_ignition_part2_beat1_formula.svg",
       "fontsize": 24,
-      "color": "#EF4444",
+      "color": "#38BDF8",
       "term_annotations": [
         {
-          "term": "\\sigma(x)",
-          "label": "Sigmoid Activation"
-        },
-        {
-          "term": "e^{-x}",
-          "label": "Exponential Decay"
+          "term": "N_{layers}",
+          "label": "Depth of Convolutional Stack"
         }
       ],
       "svg_filename": "alexnet_ignition_part2_beat1_formula.svg"
     },
     {
       "beat_id": 2,
-      "latex": "$\\frac{\\partial L}{\\partial w_1} = \\prod_{i=1}^{L} \\frac{\\partial h_{i+1}}{\\partial h_i} \\cdot \\frac{\\partial h_i}{\\partial w_i}$",
+      "latex": "$\\sigma(x) = \\frac{1}{1 + e^{-x}}, \\frac{d\\sigma}{dx} \\to 0$",
       "filename": "alexnet_ignition_part2_beat2_formula.svg",
       "fontsize": 24,
       "color": "#EF4444",
       "term_annotations": [
         {
-          "term": "\\prod",
-          "label": "Multiplicative Bottleneck"
-        },
-        {
-          "term": "\\partial",
-          "label": "Gradient Product"
+          "term": "\\sigma(x)",
+          "label": "Sigmoid Bottleneck"
         }
       ],
       "svg_filename": "alexnet_ignition_part2_beat2_formula.svg"
     },
     {
       "beat_id": 3,
-      "latex": "$\\mathrm{ReLU}(x) = \\max(0, x)$",
+      "latex": "$f(x) = \\max(0, x)$",
       "filename": "alexnet_ignition_part2_beat3_formula.svg",
       "fontsize": 24,
       "color": "#34D399",
       "term_annotations": [
         {
-          "term": "\\max(0, x)",
-          "label": "Piecewise Linear Switch"
+          "term": "f(x)",
+          "label": "Piecewise Linear ReLU"
         }
       ],
       "svg_filename": "alexnet_ignition_part2_beat3_formula.svg"
     },
     {
       "beat_id": 4,
-      "latex": "$h_{drop} = h \\odot \\mathrm{Bernoulli}(p)$",
+      "latex": "$\\tilde{x} = x \\odot m, m \\sim \\mathrm{Bernoulli}(0.5)$",
       "filename": "alexnet_ignition_part2_beat4_formula.svg",
       "fontsize": 24,
-      "color": "#38BDF8",
+      "color": "#F59E0B",
       "term_annotations": [
         {
-          "term": "\\odot",
-          "label": "Element-wise Masking"
-        },
-        {
-          "term": "p",
-          "label": "Dropout Probability"
+          "term": "m",
+          "label": "Dropout Binary Mask"
         }
       ],
       "svg_filename": "alexnet_ignition_part2_beat4_formula.svg"
     },
     {
       "beat_id": 5,
-      "latex": "$\\Delta \\mathrm{Time} = \\frac{T_{\\mathrm{Sigmoid}}}{T_{\\mathrm{ReLU}}} \\approx 6.0$",
+      "latex": "$\\mathrm{Throughput} \\propto N_{\\mathrm{GPU}} \\times \\mathrm{ReLU}$",
       "filename": "alexnet_ignition_part2_beat5_formula.svg",
       "fontsize": 24,
-      "color": "#F59E0B",
+      "color": "#34D399",
       "term_annotations": [
         {
-          "term": "T",
-          "label": "Training Epochs"
+          "term": "N_{\\mathrm{GPU}}",
+          "label": "Parallel Hardware"
         }
       ],
       "svg_filename": "alexnet_ignition_part2_beat5_formula.svg"
@@ -1355,233 +1495,102 @@
     "visual_entities": {
       "clusters": [
         {
-          "name": "SIGMOID",
-          "color": "#EF4444",
-          "items": [
-            "Saturation",
-            "Vanishing",
-            "Fractional"
-          ]
-        },
-        {
-          "name": "RELU",
+          "name": "ACTIVATE",
           "color": "#34D399",
           "items": [
-            "Linear",
-            "Constant",
-            "Firing"
+            "ReLU",
+            "ForwardPass"
           ]
         },
         {
-          "name": "DROPOUT",
+          "name": "INHIBIT",
+          "color": "#EF4444",
+          "items": [
+            "Sigmoid",
+            "Saturation"
+          ]
+        },
+        {
+          "name": "REGULATE",
           "color": "#38BDF8",
           "items": [
-            "Masking",
-            "Independent",
-            "Redundancy"
+            "Dropout",
+            "Robustness"
           ]
         }
       ],
       "incoming_token": {
-        "label": "Token: \"Layer\"",
-        "target_cluster": "RELU",
-        "token": "\"Layer\""
+        "label": "Data Flow",
+        "target_cluster": "ACTIVATE",
+        "token": "Image_Input"
       },
       "bottleneck_tokens": [
         {
-          "word": "Token 'Saturate'",
+          "word": "Sigmoid_Zero",
           "color": "#EF4444"
         },
         {
-          "word": "Token 'Vanish'",
-          "color": "#EF4444"
+          "word": "Co-adaptation",
+          "color": "#F59E0B"
         }
       ]
     },
-    "model_a": "AlexNet (ReLU/Dropout)",
+    "model_a": "AlexNet",
     "model_a_specs": [
-      "ReLU Activations",
-      "Dropout Masking",
-      "GPU Parallelism"
+      "ReLU Activation",
+      "Dropout Regularization",
+      "GPU Acceleration"
     ],
-    "model_b": "Classical CNN",
-    "model_b_specs": [
-      "Sigmoid Activations",
-      "No Regularization",
-      "Single-Thread CPU"
-    ],
-    "divide_title": "NON-LINEARITY IGNITION",
-    "model_a_stat": "6x",
-    "model_a_stat_label": "TRAINING SPEEDUP",
-    "model_b_stat": "1x",
-    "model_b_stat_label": "BASELINE EPOCHS",
-    "efficiency_badge": "\u26a1 6x CONVERGENCE SPEEDUP",
-    "benchmarks": [
-      {
-        "name": "Convergence",
-        "score_a": "6x",
-        "score_b": "1x"
-      },
-      {
-        "name": "Gradient Flow",
-        "score_a": "High",
-        "score_b": "Near Zero"
-      },
-      {
-        "name": "Feature Sparsity",
-        "score_a": "Robust",
-        "score_b": "Co-adapted"
-      }
-    ],
-    "scale_metric": "6x",
-    "scale_label": "Training Speedup",
-    "bottleneck_title": "GRADIENT VANISHING BOTTLENECK",
-    "bottleneck_desc": "Exponential signal decay",
-    "solution_title": "RECTIFIED LINEAR ARCHITECTURE",
-    "solution_components": "ReLU & Dropout",
-    "mechanism_title": "PIECEWISE LINEAR ACTIVATION",
-    "payoff_stat": "6x",
-    "payoff_label": "SPEEDUP",
-    "payoff_sub": "Empirical convergence efficiency",
-    "payoff_hero_stat": 6.0,
-    "payoff_hero_label": "ReLU Convergence",
-    "payoff_base_stat": 1.0,
-    "payoff_base_label": "Sigmoid Baseline",
-    "payoff_delta_badge": "\u26a1 6x CONVERGENCE GAIN",
-    "challenger": "AlexNet",
-    "incumbent": "Sigmoid-based CNN"
+    "model_b_specs": [],
+    "divide_title": "ARCHITECTURAL IGNITION",
+    "bottleneck_title": "SIGMOID SATURATION",
+    "bottleneck_desc": "Gradient decay through smooth, non-linear squashing",
+    "solution_title": "PIECEWISE LINEAR RELU",
+    "solution_components": "ReLU and Dropout mechanisms",
+    "mechanism_title": "STOCHASTIC NODE PRUNING",
+    "payoff_sub": "Defeating vanishing gradients through sparsity",
+    "payoff_hero_label": "AlexNet"
   },
-  "benchmark_comparison": {
-    "title": "CONVERGENCE SPEEDUP BENCHMARK",
-    "metric_name": "Training Speedup",
-    "unit": "Speedup Factor",
-    "contestants": [
-      {
-        "name": "AlexNet (ReLU/Dropout)",
-        "value": 6.0,
-        "display_val": "6.0x",
-        "is_hero": true,
-        "color": "#34D399"
-      },
-      {
-        "name": "Standard Sigmoid",
-        "value": 1.0,
-        "display_val": "1.0x",
-        "is_hero": false,
-        "color": "#EF4444"
-      }
+  "script_provider": "gemini",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "metadata.benchmarks"
     ],
-    "delta_badge": "\u26a1 6x SOTA EFFICIENCY GAIN",
-    "radar_axes": [
-      "Convergence",
-      "VRAM Efficiency",
-      "Accuracy",
-      "Gradient Health",
-      "Feature Sparsity"
-    ]
-  },
-  "code_snippet": {
-    "filename": "relu_op.py",
-    "language": "python",
-    "lines": [
-      "def relu_forward(x):",
-      "# Piecewise linear switch",
-      "return np.maximum(0, x)",
-      "def apply_dropout(x, p=0.5):",
-      "mask = np.random.rand(*x.shape) > p",
-      "return x * mask"
-    ],
-    "highlight_lines": [
-      3,
-      6
-    ],
-    "trace_register": "\u26a1 RECTIFIED SIGNAL FLOW",
-    "explanation": "Gradient propagation bypasses vanishing bottleneck"
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 641
   },
   "arxiv_id": "alexnet_imagenet_2012",
+  "feynman_certification": {
+    "converged_turn": 1,
+    "final_comprehension_score": 9.3,
+    "final_retention_hook_score": 8.8,
+    "ai_slop_eliminated": true,
+    "listener_verdict": "Yo, this actually hit the sweet spot. You didn't waste time with 'Welcome back guys, today we explore AlexNet'\u2014you jumped straight into the 2012 dead end and named the exact culprit: sigmoid squashing gradients. Explaining ReLU as a brutal uncurved hinge keeping gradients open clicked instantly, and dropout as stopping neurons from leaning on each other made intuitive sense without dumbing it down into baby talk. Pacing is crisp."
+  },
+  "thriller_metadata": {
+    "engine_version": "7.0",
+    "narrative_style": "intellectual_thriller",
+    "villain_entity": "Saturating Sigmoid Function",
+    "physical_analogy": "Dampening sponge absorbing gradient pressure",
+    "eureka_mechanism": "Piecewise Linear ReLU & Random Node Dropout",
+    "paradigm_shift": "Deep networks overcome vanishing gradients and co-adaptation via non-saturating hinges and stochastic masking"
+  },
   "hook_gating": {
-    "selected_hook": "Why do GPUs sit idle during LLM inference until AlexNet unlocks 6x throughput?",
-    "verdict": 67,
+    "selected_hook": "In 2012, computer vision models hit a brick wall because classic activation math crushed every training signal into absolute flatlines.",
+    "verdict": 63,
     "band": "WORKABLE",
-    "formula": "The Question",
+    "formula": "Unclassified",
     "properties": {
-      "SPECIFICITY": 74,
+      "SPECIFICITY": 56,
       "ADDRESS": 70,
       "STAKES": 55,
-      "CURIOSITY": 76,
+      "CURIOSITY": 60,
       "BREVITY": 100
     },
     "weakest_property": "STAKES",
-    "candidates_evaluated": 11,
-    "kept_bespoke": false,
-    "rankings": [
-      {
-        "hook": "Why do GPUs sit idle during LLM inference until AlexNet unlocks 6x throughput?",
-        "verdict": 67,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "What happens when deep neural networks of 2012 were suffocating, with classic Sigmoid activations vanishing their gradients into absolute nothingness?",
-        "verdict": 64,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Did you know deep neural networks of 2012 were suffocating, with classic Sigmoid activations vanishing their gradients into absolute nothingness?",
-        "verdict": 64,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Everyone assumed standard attention was optimal, until AlexNet proved a 6x leap.",
-        "verdict": 64,
-        "band": "WORKABLE",
-        "formula": "Unclassified"
-      },
-      {
-        "hook": "Why is AlexNet a major breakthrough? Because replacing slow Sigmoid with piecewise linear ReLU to defeat vanishing gradients, paired with random node dropout to prevent co-adaptation.",
-        "verdict": 59,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Standard systems hit an invisible wall right here: Replacing slow Sigmoid with piecewise linear ReLU to defeat vanishing gradients, paired with random node dropout to prevent co-adaptation.",
-        "verdict": 58,
-        "band": "WORKABLE",
-        "formula": "Unclassified"
-      },
-      {
-        "hook": "What happens when your model's memory footprint explodes? AlexNet reveals the solution.",
-        "verdict": 56,
-        "band": "WORKABLE",
-        "formula": "The Question"
-      },
-      {
-        "hook": "Standard transformer architectures hit an invisible memory wall that AlexNet finally breaks.",
-        "verdict": 55,
-        "band": "WORKABLE",
-        "formula": "Unclassified"
-      },
-      {
-        "hook": "Deep neural networks of 2012 were suffocating, with classic Sigmoid activations vanishing their gradients into absolute nothingness.",
-        "verdict": 39,
-        "band": "WEAK",
-        "formula": "Unclassified"
-      },
-      {
-        "hook": "Researchers just demonstrated an impressive 6x speedup using AlexNet.",
-        "verdict": 39,
-        "band": "WEAK",
-        "formula": "Unclassified"
-      },
-      {
-        "hook": "Replacing slow Sigmoid with piecewise linear ReLU to defeat vanishing gradients, paired with random node dropout to prevent co-adaptation.",
-        "verdict": 35,
-        "band": "WEAK",
-        "formula": "Unclassified"
-      }
-    ]
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
   },
   "entity_registry": [
     {
@@ -1596,19 +1605,32 @@
       "initial_scale": 1.0,
       "initial_opacity": 1.0,
       "parameters": {
-        "model_a_name": "AlexNet (ReLU/Dropout)",
-        "model_a_score": "6x",
-        "model_b_name": "Classical CNN",
-        "model_b_score": "1x",
-        "delta_label": "\u26a1 6x CONVERGENCE SPEEDUP"
+        "model_a_name": "AlexNet",
+        "model_a_score": "95%",
+        "model_b_name": "Baseline",
+        "model_b_score": "45%",
+        "delta_label": "+50% Efficiency"
       }
     }
   ],
-  "script_driven_visuals": true,
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 15.7 (target: Grade 9.0), overall score 6.5/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
   "youtube_upload": {
-    "video_id": "etU2qigV9eI",
-    "shorts_url": "https://youtube.com/shorts/etU2qigV9eI",
-    "studio_url": "https://studio.youtube.com/video/etU2qigV9eI/edit",
+    "video_id": "5lvB-LlqlbA",
+    "shorts_url": "https://youtube.com/shorts/5lvB-LlqlbA",
+    "studio_url": "https://studio.youtube.com/video/5lvB-LlqlbA/edit",
     "title": "AlexNet Explained #Shorts",
     "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/alexnet_ignition_part2_poster.png",
     "custom_thumbnail_set": true
