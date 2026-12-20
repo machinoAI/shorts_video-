@@ -210,7 +210,7 @@ def generate_fallback_caption(vars_dict: Dict[str, str]) -> Dict[str, str]:
 
 def _enforce_instagram_hashtags(spec: Dict[str, Any], data: Dict[str, str]) -> Dict[str, str]:
     """Subject-first hashtags, at most 5 in total across caption + hashtag block."""
-    from pipeline import packaging
+    from pipeline import shorts_packaging as packaging
     preferred = packaging.hashtags_for(spec, "instagram")
     llm_tags = re.findall(r"#[A-Za-z0-9_]+", data.get("hashtags", "") or "")
     merged, seen = [], set()
@@ -266,7 +266,7 @@ def format_full_caption_with_hashtags(post_data: Dict[str, str]) -> str:
     caption = post_data.get("caption", "").strip()
     hashtags = post_data.get("hashtags", "").strip()
     # Instagram allows at most 5 hashtags per Reel, counted across the whole caption.
-    from pipeline.packaging import INSTAGRAM_HASHTAGS, limit_hashtags
+    from pipeline.shorts_packaging import INSTAGRAM_HASHTAGS, limit_hashtags
     caption = limit_hashtags(caption, INSTAGRAM_HASHTAGS)
     used = len(re.findall(r"#[A-Za-z0-9_]+", caption))
     hashtags = limit_hashtags(hashtags, max(0, INSTAGRAM_HASHTAGS - used)) if used < INSTAGRAM_HASHTAGS else ""

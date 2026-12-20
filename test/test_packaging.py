@@ -2,7 +2,7 @@
 
 import re
 
-from pipeline import packaging as P
+from pipeline import shorts_packaging as P
 
 
 def _spec(**kw):

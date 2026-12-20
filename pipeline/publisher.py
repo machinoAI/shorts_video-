@@ -127,7 +127,7 @@ def generate_shorts_metadata(spec: Dict[str, Any], video_path: str) -> Dict[str,
     published titles, platform hashtag limits). This function adds the track-specific
     source block, provenance fields and the mobile title lint.
     """
-    from pipeline import packaging
+    from pipeline import shorts_packaging as packaging
 
     title_raw = spec.get("title", "AI Architecture Deep Dive")
     track = resolve_track(spec.get("category") or spec.get("metadata", {}).get("category", ""))
