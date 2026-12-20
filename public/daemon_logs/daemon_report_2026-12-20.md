@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-20 | **Timestamp:** 2026-12-20 08:10:03 UTC
+**Date:** 2026-12-20 | **Timestamp:** 2026-12-20 16:20:52 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: FlashAttention: Fast & Memory-Efficient Exact Attention: Part 4 - The 4x Speedup: Slashing Training Time and Unlocking 64K to 1M Context Windows
-- **Topic Queue Part:** `goat_flashattention_part_4` (arXiv: [2205.14135](https://arxiv.org/abs/2205.14135))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/sU5fAH87Cec](https://youtube.com/shorts/sU5fAH87Cec) (`sU5fAH87Cec`)
-- **High-CTR Poster:** [flashattention_4x_speedup_poster.png](public/thumbnails/flashattention_4x_speedup_poster.png)
+### Reel 1: Word2Vec: Semantic Vector Spaces: Part 4 - Crushing Word Analogy Benchmarks: Semantic and Syntactic Accuracy Milestones
+- **Topic Queue Part:** `goat_word2vec_part_4` (arXiv: [1301.3781](https://arxiv.org/abs/1301.3781))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/zReifRbZezg](https://youtube.com/shorts/zReifRbZezg) (`zReifRbZezg`)
+- **High-CTR Poster:** [word2vec_semantic_benchmarks_poster.png](public/thumbnails/word2vec_semantic_benchmarks_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `benchmark_news`
-- **Editorial Hook:** *GOAT Papers: FlashAttention: Fast & Memory-Efficient Exact Attention Mini-Series 4/5: FlashAttention: Fast & Memory-Efficient Exact Attention: Part 4 - The 4x Speedup: Slashing Training Time and Unlocking 64K to 1M Context Windows*
-- **Everyday Analogy:** *Benchmarking FlashAttention across BERT, GPT-2, and long-sequence models, proving 2-4x end-to-end wall-clock speedups with zero loss in mathematical precision.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_flashattention_4x_speedup_benchmark_news.mp4`
+- **Editorial Hook:** *GOAT Papers: Word2Vec: Semantic Vector Spaces Mini-Series 4/5: Word2Vec: Semantic Vector Spaces: Part 4 - Crushing Word Analogy Benchmarks: Semantic and Syntactic Accuracy Milestones*
+- **Everyday Analogy:** *Evaluating Word2Vec on thousands of complex semantic and grammatical analogies, setting historical state-of-the-art benchmarks in 2013.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_word2vec_semantic_benchmarks_benchmark_news.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
