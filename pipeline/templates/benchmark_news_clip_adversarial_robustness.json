@@ -1,1304 +1,1116 @@
 {
   "id": "clip_adversarial_robustness",
-  "title": "CLIP'S ADVERSARIAL SHIELD",
+  "title": "Why CLIP resists adversarial attacks",
   "category": "benchmark_news",
-  "domain_taxonomy": "quantitative_benchmark",
-  "hook_tag": "ADVERSARIAL ROBUSTNESS SHIELD",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "ROBUST AI SHIELD",
+  "brief": {
+    "viewer_question": "How does CLIP achieve better robustness against distribution shifts compared to traditional computer vision models?",
+    "one_sentence_insight": "Learning visual concepts through natural language supervision makes CLIP inherently more robust than models trained on fixed labels.",
+    "surprising_fact": "CLIP matches ResNet-50 accuracy on ImageNet zero-shot without using any of the 1.28 million training examples.",
+    "misconception": "That visual models must be trained on static, crowd-labeled object categories to achieve reliable performance.",
+    "mechanism_steps": [
+      "The model encodes images into a shared semantic space",
+      "The model encodes text captions into the same space",
+      "The model predicts which caption matches which image"
+    ],
+    "analogy": "Like learning to recognize a dog by reading definitions rather than just memorizing a stack of photos.",
+    "search_keyword": "CLIP model explained"
+  },
   "beats": [
     {
       "beat_id": 1,
-      "text": "Standard vision models crumble when you slightly tilt an image, yet CLIP ignores these adversarial ripples entirely.",
-      "visual_focus": "A side-by-side comparison of a standard ResNet-50 vs CLIP struggling and succeeding under noise.",
+      "role": "hook",
+      "text": "CLIP achieves state of the art results while ignoring traditional static class labels entirely.",
+      "visual_focus": "Text appearing on the chalkboard.",
       "highlight_words": {
-        "crumble": "#EF4444",
-        "ignores": "#34D399"
+        "CLIP": "#38BDF8"
       },
       "svo_action": {
-        "subject": "CLIP architecture",
-        "action_verb": "neutralizes",
-        "direct_object": "adversarial noise vectors",
-        "anchor_word": "ignores",
-        "semantic_role": "state_transition"
+        "subject": "CLIP",
+        "action_verb": "surpasses",
+        "direct_object": "static models",
+        "anchor_word": "CLIP",
+        "semantic_role": "agent_action"
       },
       "visual_blueprint": {
-        "layout": "vector_flow_field",
-        "title": "DISTRIBUTION SHIFT RESILIENCE",
-        "sub": "Visualization of model decision boundaries under perturbation",
-        "accent_color": "#38BDF8",
+        "layout": "g_before_after_stacked",
+        "title": "CLIP VS TRADITIONAL MODELS",
+        "sub": "Text appearing on the chalkboard.",
+        "accent_color": "#FB7185",
         "params": {
-          "field_title": "ADVERSARIAL PERTURBATION FIELD",
-          "source_label": "INPUT SPACE",
-          "target_label": "SEMANTIC EMBEDDING",
-          "stream_formula": "f(x + \\delta) \\approx f(x)"
-        }
+          "labels": [
+            "CLIP"
+          ]
+        },
+        "gallery_family": "before_after"
       },
-      "thriller_role": "pattern_interrupt_hook",
       "act": 1,
-      "hook_score": 56,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 52,
       "hook_band": "WORKABLE",
       "hook_formula": "Unclassified",
       "motif_type": "visual_composition",
       "motif_params": {
-        "layout": "vector_flow_field",
-        "title": "DISTRIBUTION SHIFT RESILIENCE",
-        "sub": "Visualization of model decision boundaries under perturbation",
-        "accent_color": "#38BDF8",
-        "field_title": "ADVERSARIAL PERTURBATION FIELD",
-        "source_label": "INPUT SPACE",
-        "target_label": "SEMANTIC EMBEDDING",
-        "stream_formula": "f(x + \\delta) \\approx f(x)"
+        "layout": "g_before_after_stacked",
+        "title": "CLIP VS TRADITIONAL MODELS",
+        "sub": "Text appearing on the chalkboard.",
+        "accent_color": "#FB7185",
+        "labels": [
+          "CLIP"
+        ]
       },
       "kinetic_action": "blueprint_transform",
       "start": 0.0,
-      "end": 6.31,
-      "duration": 6.31,
+      "end": 5.08,
+      "duration": 5.08,
+      "slot_duration": 5.5,
       "word_timings": [
-        {
-          "word": "Standard",
-          "clean_word": "standard",
-          "phonemes": "st\u02c8\u00e6nd\u025ad",
-          "start": 0.02,
-          "end": 0.545,
-          "duration": 0.525,
-          "frame_ahead_trigger": 0.0
-        },
-        {
-          "word": "vision",
-          "clean_word": "vision",
-          "phonemes": "v\u02c8\u026a\u0292\u0259n",
-          "start": 0.545,
-          "end": 0.885,
-          "duration": 0.34,
-          "frame_ahead_trigger": 0.505
-        },
-        {
-          "word": "models",
-          "clean_word": "models",
-          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
-          "start": 0.885,
-          "end": 1.305,
-          "duration": 0.42,
-          "frame_ahead_trigger": 0.845
-        },
-        {
-          "word": "crumble",
-          "clean_word": "crumble",
-          "phonemes": "k\u0279\u02c8\u028cmb\u0259l",
-          "start": 1.305,
-          "end": 1.745,
-          "duration": 0.44,
-          "frame_ahead_trigger": 1.265
-        },
-        {
-          "word": "when",
-          "clean_word": "when",
-          "phonemes": "w\u02cc\u025bn",
-          "start": 1.745,
-          "end": 2.04,
-          "duration": 0.295,
-          "frame_ahead_trigger": 1.705
-        },
-        {
-          "word": "you",
-          "clean_word": "you",
-          "phonemes": "ju\u02d0",
-          "start": 2.04,
-          "end": 2.2,
-          "duration": 0.16,
-          "frame_ahead_trigger": 2.0
-        },
-        {
-          "word": "slightly",
-          "clean_word": "slightly",
-          "phonemes": "sl\u02c8a\u026atli",
-          "start": 2.2,
-          "end": 2.575,
-          "duration": 0.375,
-          "frame_ahead_trigger": 2.16
-        },
-        {
-          "word": "tilt",
-          "clean_word": "tilt",
-          "phonemes": "t\u02c8\u026alt",
-          "start": 2.575,
-          "end": 2.845,
-          "duration": 0.27,
-          "frame_ahead_trigger": 2.535
-        },
-        {
-          "word": "an",
-          "clean_word": "an",
-          "phonemes": "\u00e6n",
-          "start": 2.845,
-          "end": 2.993,
-          "duration": 0.148,
-          "frame_ahead_trigger": 2.805
-        },
-        {
-          "word": "image,",
-          "clean_word": "image",
-          "phonemes": "\u02c8\u026am\u026ad\u0292",
-          "start": 2.993,
-          "end": 3.3,
-          "duration": 0.307,
-          "frame_ahead_trigger": 2.953
-        },
-        {
-          "word": "yet",
-          "clean_word": "yet",
-          "phonemes": "j\u02c8\u025bt",
-          "start": 3.3,
-          "end": 3.55,
-          "duration": 0.25,
-          "frame_ahead_trigger": 3.26
-        },
         {
           "word": "CLIP",
           "clean_word": "clip",
           "phonemes": "kl\u02c8\u026ap",
-          "start": 3.55,
-          "end": 3.84,
-          "duration": 0.29,
-          "frame_ahead_trigger": 3.51
+          "start": 0.0,
+          "end": 0.31,
+          "duration": 0.31,
+          "frame_ahead_trigger": 0.0
         },
         {
-          "word": "ignores",
-          "clean_word": "ignores",
-          "phonemes": "\u026a\u0261n\u02c8\u0254\u02d0\u0279z",
-          "start": 3.84,
-          "end": 4.295,
-          "duration": 0.455,
-          "frame_ahead_trigger": 3.8
+          "word": "achieves",
+          "clean_word": "achieves",
+          "phonemes": "\u0250t\u0283\u02c8i\u02d0vz",
+          "start": 0.31,
+          "end": 0.76,
+          "duration": 0.45,
+          "frame_ahead_trigger": 0.27
         },
         {
-          "word": "these",
-          "clean_word": "these",
-          "phonemes": "\u00f0\u02c8i\u02d0z",
-          "start": 4.295,
-          "end": 4.57,
-          "duration": 0.275,
-          "frame_ahead_trigger": 4.255
-        },
-        {
-          "word": "adversarial",
-          "clean_word": "adversarial",
-          "phonemes": "\u02cc\u00e6dv\u025as\u02c8\u025b\u0279\u026a\u0259l",
-          "start": 4.57,
-          "end": 5.305,
-          "duration": 0.735,
-          "frame_ahead_trigger": 4.53
-        },
-        {
-          "word": "ripples",
-          "clean_word": "ripples",
-          "phonemes": "\u0279\u02c8\u026ap\u0259lz",
-          "start": 5.305,
-          "end": 5.72,
-          "duration": 0.415,
-          "frame_ahead_trigger": 5.265
-        },
-        {
-          "word": "entirely.",
-          "clean_word": "entirely",
-          "phonemes": "\u025bnt\u02c8a\u026a\u025ali",
-          "start": 5.72,
-          "end": 6.195,
-          "duration": 0.475,
-          "frame_ahead_trigger": 5.68
-        }
-      ],
-      "audio_duration": 6.31,
-      "slot_duration": 6.46
-    },
-    {
-      "beat_id": 2,
-      "text": "Traditional models are trapped in narrow, fixed object categories, essentially blind to the messy, open-ended reality of the internet.",
-      "visual_focus": "A static, cluttered library filing system bursting at the seams with labels.",
-      "highlight_words": {
-        "trapped": "#EF4444",
-        "blind": "#EF4444"
-      },
-      "svo_action": {
-        "subject": "ResNet-50",
-        "action_verb": "constrains",
-        "direct_object": "visual latent space",
-        "anchor_word": "trapped",
-        "semantic_role": "causal_elimination"
-      },
-      "visual_blueprint": {
-        "layout": "catalog_routing",
-        "title": "THE CLOSED-SET BOTTLENECK",
-        "sub": "Fixed classification bins failing to represent real-world concepts",
-        "accent_color": "#EF4444",
-        "params": {
-          "index_label": "PREDETERMINED CATEGORY TABLE",
-          "drawer_a_label": "CAT",
-          "drawer_b_label": "DOG",
-          "drawer_c_label": "UNKNOWN"
-        }
-      },
-      "thriller_role": "villain_bottleneck",
-      "act": 2,
-      "motif_type": "visual_composition",
-      "motif_params": {
-        "layout": "catalog_routing",
-        "title": "THE CLOSED-SET BOTTLENECK",
-        "sub": "Fixed classification bins failing to represent real-world concepts",
-        "accent_color": "#EF4444",
-        "index_label": "PREDETERMINED CATEGORY TABLE",
-        "drawer_a_label": "CAT",
-        "drawer_b_label": "DOG",
-        "drawer_c_label": "UNKNOWN"
-      },
-      "kinetic_action": "blueprint_transform",
-      "start": 6.46,
-      "end": 13.55,
-      "duration": 7.08,
-      "word_timings": [
-        {
-          "word": "Traditional",
-          "clean_word": "traditional",
-          "phonemes": "t\u0279\u0250d\u02c8\u026a\u0283\u0259n\u0259l",
-          "start": 6.465,
-          "end": 7.075,
-          "duration": 0.61,
-          "frame_ahead_trigger": 6.575
-        },
-        {
-          "word": "models",
-          "clean_word": "models",
-          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
-          "start": 7.075,
-          "end": 7.635,
-          "duration": 0.56,
-          "frame_ahead_trigger": 7.185
-        },
-        {
-          "word": "are",
-          "clean_word": "are",
-          "phonemes": "\u0251\u02d0\u0279",
-          "start": 7.635,
-          "end": 7.745,
-          "duration": 0.11,
-          "frame_ahead_trigger": 7.745
-        },
-        {
-          "word": "trapped",
-          "clean_word": "trapped",
-          "phonemes": "t\u0279\u02c8\u00e6pt",
-          "start": 7.745,
-          "end": 8.065,
-          "duration": 0.32,
-          "frame_ahead_trigger": 7.855
-        },
-        {
-          "word": "in",
-          "clean_word": "in",
-          "phonemes": "\u02c8\u026an",
-          "start": 8.065,
-          "end": 8.27,
-          "duration": 0.206,
-          "frame_ahead_trigger": 8.175
-        },
-        {
-          "word": "narrow,",
-          "clean_word": "narrow",
-          "phonemes": "n\u02c8\u00e6\u0279o\u028a",
-          "start": 8.27,
-          "end": 8.645,
-          "duration": 0.374,
-          "frame_ahead_trigger": 8.38
-        },
-        {
-          "word": "fixed",
-          "clean_word": "fixed",
-          "phonemes": "f\u02c8\u026akst",
-          "start": 8.645,
-          "end": 9.05,
-          "duration": 0.405,
-          "frame_ahead_trigger": 8.755
-        },
-        {
-          "word": "object",
-          "clean_word": "object",
-          "phonemes": "\u02c8\u0251\u02d0bd\u0292\u025bkt",
-          "start": 9.05,
-          "end": 9.415,
-          "duration": 0.365,
-          "frame_ahead_trigger": 9.16
-        },
-        {
-          "word": "categories,",
-          "clean_word": "categories",
-          "phonemes": "k\u02c8\u00e6\u027e\u026a\u0261\u025a\u0279iz",
-          "start": 9.415,
-          "end": 10.115,
-          "duration": 0.7,
-          "frame_ahead_trigger": 9.525
-        },
-        {
-          "word": "essentially",
-          "clean_word": "essentially",
-          "phonemes": "\u1d7bs\u02c8\u025bn\u0283\u0259li",
-          "start": 10.115,
-          "end": 10.65,
-          "duration": 0.535,
-          "frame_ahead_trigger": 10.225
-        },
-        {
-          "word": "blind",
-          "clean_word": "blind",
-          "phonemes": "bl\u02c8a\u026and",
-          "start": 10.65,
-          "end": 11.055,
-          "duration": 0.405,
-          "frame_ahead_trigger": 10.76
-        },
-        {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 11.055,
-          "end": 11.22,
-          "duration": 0.165,
-          "frame_ahead_trigger": 11.165
-        },
-        {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 11.22,
-          "end": 11.375,
-          "duration": 0.155,
-          "frame_ahead_trigger": 11.33
-        },
-        {
-          "word": "messy,",
-          "clean_word": "messy",
-          "phonemes": "m\u02c8\u025bsi",
-          "start": 11.375,
-          "end": 11.591,
-          "duration": 0.216,
-          "frame_ahead_trigger": 11.485
-        },
-        {
-          "word": "open-ended",
-          "clean_word": "openended",
-          "phonemes": "o\u028ap\u0259n\u02c8\u025bnd\u1d7bd",
-          "start": 11.591,
-          "end": 12.215,
-          "duration": 0.624,
-          "frame_ahead_trigger": 11.701
-        },
-        {
-          "word": "reality",
-          "clean_word": "reality",
-          "phonemes": "\u0279\u026a\u02c8\u00e6l\u1d7b\u027ei",
-          "start": 12.215,
-          "end": 12.73,
-          "duration": 0.515,
-          "frame_ahead_trigger": 12.325
+          "word": "state",
+          "clean_word": "state",
+          "phonemes": "st\u02c8e\u026at",
+          "start": 0.76,
+          "end": 1.015,
+          "duration": 0.255,
+          "frame_ahead_trigger": 0.72
         },
         {
           "word": "of",
           "clean_word": "of",
           "phonemes": "\u028cv",
-          "start": 12.73,
-          "end": 12.814,
-          "duration": 0.084,
-          "frame_ahead_trigger": 12.84
+          "start": 1.015,
+          "end": 1.125,
+          "duration": 0.11,
+          "frame_ahead_trigger": 0.975
         },
         {
           "word": "the",
           "clean_word": "the",
           "phonemes": "\u00f0\u0259",
-          "start": 12.814,
-          "end": 12.95,
-          "duration": 0.136,
-          "frame_ahead_trigger": 12.924
+          "start": 1.125,
+          "end": 1.34,
+          "duration": 0.215,
+          "frame_ahead_trigger": 1.085
         },
         {
-          "word": "internet.",
-          "clean_word": "internet",
-          "phonemes": "\u02c8\u026ant\u025an\u02cc\u025bt",
-          "start": 12.95,
-          "end": 13.455,
-          "duration": 0.505,
-          "frame_ahead_trigger": 13.06
-        }
-      ],
-      "audio_duration": 7.08,
-      "slot_duration": 7.24
-    },
-    {
-      "beat_id": 3,
-      "text": "CLIP pivots to natural language supervision, learning to map images and text into a shared, universal vector manifold.",
-      "visual_focus": "Text and image vectors converging into a singular, flowing embedding space.",
-      "highlight_words": {
-        "pivots": "#34D399",
-        "shared": "#34D399"
-      },
-      "svo_action": {
-        "subject": "Contrastive Objective",
-        "action_verb": "projects",
-        "direct_object": "multimodal alignment",
-        "anchor_word": "pivots",
-        "semantic_role": "agent_action"
-      },
-      "visual_blueprint": {
-        "layout": "paper_figure",
-        "title": "CLIP'S ADVERSARIAL: FIGURE",
-        "sub": "Text and image vectors converging into a singular, flowing",
-        "params": {
-          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_fs-clip-vs-imagenet-robustness-plot.svg",
-          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_fs-clip-vs-imagenet-robustness-plot.png",
-          "arxiv_id": "2103.00020",
-          "title": "CLIP'S ADVERSARIAL: FIGURE",
-          "sub": "Text and image vectors converging into a singular, flowing",
-          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
-          "caption": "Fs-Clip-Vs-Imagenet-Robustness-Plot",
-          "preferred_renderer": "vector"
-        }
-      },
-      "thriller_role": "eureka_mechanism",
-      "act": 3,
-      "motif_type": "paper_figure",
-      "motif_params": {
-        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_fs-clip-vs-imagenet-robustness-plot.svg",
-        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_fs-clip-vs-imagenet-robustness-plot.png",
-        "arxiv_id": "2103.00020",
-        "title": "CLIP'S ADVERSARIAL: FIGURE",
-        "sub": "Text and image vectors converging into a singular, flowing",
-        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
-        "caption": "Fs-Clip-Vs-Imagenet-Robustness-Plot",
-        "preferred_renderer": "vector"
-      },
-      "kinetic_action": "figure_scan",
-      "start": 13.7,
-      "end": 20.46,
-      "duration": 6.76,
-      "word_timings": [
-        {
-          "word": "CLIP",
-          "clean_word": "clip",
-          "phonemes": "kl\u02c8\u026ap",
-          "start": 13.697,
-          "end": 13.927,
-          "duration": 0.23,
-          "frame_ahead_trigger": 13.957
+          "word": "art",
+          "clean_word": "art",
+          "phonemes": "\u02c8\u0251\u02d0\u0279t",
+          "start": 1.34,
+          "end": 1.475,
+          "duration": 0.135,
+          "frame_ahead_trigger": 1.3
         },
         {
-          "word": "pivots",
-          "clean_word": "pivots",
-          "phonemes": "p\u02c8\u026av\u0259ts",
-          "start": 13.927,
-          "end": 14.417,
-          "duration": 0.49,
-          "frame_ahead_trigger": 14.187
+          "word": "results",
+          "clean_word": "results",
+          "phonemes": "\u0279\u026az\u02c8\u028clts",
+          "start": 1.475,
+          "end": 2.02,
+          "duration": 0.545,
+          "frame_ahead_trigger": 1.435
         },
         {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 14.417,
-          "end": 14.647,
-          "duration": 0.23,
-          "frame_ahead_trigger": 14.677
-        },
-        {
-          "word": "natural",
-          "clean_word": "natural",
-          "phonemes": "n\u02c8\u00e6t\u0283\u025a\u0279\u0259l",
-          "start": 14.647,
-          "end": 15.067,
-          "duration": 0.42,
-          "frame_ahead_trigger": 14.907
-        },
-        {
-          "word": "language",
-          "clean_word": "language",
-          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
-          "start": 15.067,
-          "end": 15.517,
-          "duration": 0.45,
-          "frame_ahead_trigger": 15.327
-        },
-        {
-          "word": "supervision,",
-          "clean_word": "supervision",
-          "phonemes": "su\u02d0p\u025av\u02c8\u026a\u0292\u0259n",
-          "start": 15.517,
-          "end": 16.237,
-          "duration": 0.72,
-          "frame_ahead_trigger": 15.777
-        },
-        {
-          "word": "learning",
-          "clean_word": "learning",
-          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
-          "start": 16.237,
-          "end": 16.567,
-          "duration": 0.33,
-          "frame_ahead_trigger": 16.497
-        },
-        {
-          "word": "to",
-          "clean_word": "to",
-          "phonemes": "tu\u02d0",
-          "start": 16.567,
-          "end": 16.662,
-          "duration": 0.095,
-          "frame_ahead_trigger": 16.827
-        },
-        {
-          "word": "map",
-          "clean_word": "map",
-          "phonemes": "m\u02c8\u00e6p",
-          "start": 16.662,
-          "end": 16.902,
-          "duration": 0.24,
-          "frame_ahead_trigger": 16.922
-        },
-        {
-          "word": "images",
-          "clean_word": "images",
-          "phonemes": "\u02c8\u026am\u026ad\u0292\u1d7bz",
-          "start": 16.902,
-          "end": 17.397,
-          "duration": 0.495,
-          "frame_ahead_trigger": 17.162
-        },
-        {
-          "word": "and",
-          "clean_word": "and",
-          "phonemes": "\u00e6nd",
-          "start": 17.397,
-          "end": 17.597,
+          "word": "while",
+          "clean_word": "while",
+          "phonemes": "w\u02c8a\u026al",
+          "start": 2.02,
+          "end": 2.22,
           "duration": 0.2,
-          "frame_ahead_trigger": 17.657
+          "frame_ahead_trigger": 1.98
         },
         {
-          "word": "text",
-          "clean_word": "text",
-          "phonemes": "t\u02c8\u025bkst",
-          "start": 17.597,
-          "end": 17.927,
-          "duration": 0.33,
-          "frame_ahead_trigger": 17.857
+          "word": "ignoring",
+          "clean_word": "ignoring",
+          "phonemes": "\u026a\u0261n\u02c8\u0254\u02d0\u0279\u026a\u014b",
+          "start": 2.22,
+          "end": 2.825,
+          "duration": 0.605,
+          "frame_ahead_trigger": 2.18
         },
         {
-          "word": "into",
-          "clean_word": "into",
-          "phonemes": "\u02cc\u026ant\u028a",
-          "start": 17.927,
-          "end": 18.077,
-          "duration": 0.15,
-          "frame_ahead_trigger": 18.187
+          "word": "traditional",
+          "clean_word": "traditional",
+          "phonemes": "t\u0279\u0250d\u02c8\u026a\u0283\u0259n\u0259l",
+          "start": 2.825,
+          "end": 3.445,
+          "duration": 0.62,
+          "frame_ahead_trigger": 2.785
         },
         {
-          "word": "a",
-          "clean_word": "a",
-          "phonemes": "\u02c8e\u026a",
-          "start": 18.077,
-          "end": 18.377,
-          "duration": 0.3,
-          "frame_ahead_trigger": 18.337
+          "word": "static",
+          "clean_word": "static",
+          "phonemes": "st\u02c8\u00e6\u027e\u026ak",
+          "start": 3.445,
+          "end": 3.665,
+          "duration": 0.22,
+          "frame_ahead_trigger": 3.405
         },
         {
-          "word": "shared,",
-          "clean_word": "shared",
-          "phonemes": "\u0283\u02c8\u025b\u0279d",
-          "start": 18.377,
-          "end": 18.601,
-          "duration": 0.223,
-          "frame_ahead_trigger": 18.637
+          "word": "class",
+          "clean_word": "class",
+          "phonemes": "kl\u02c8\u00e6s",
+          "start": 3.665,
+          "end": 3.97,
+          "duration": 0.305,
+          "frame_ahead_trigger": 3.625
         },
         {
-          "word": "universal",
-          "clean_word": "universal",
-          "phonemes": "j\u02ccu\u02d0n\u026av\u02c8\u025c\u02d0s\u0259l",
-          "start": 18.601,
-          "end": 19.257,
-          "duration": 0.657,
-          "frame_ahead_trigger": 18.861
+          "word": "labels",
+          "clean_word": "labels",
+          "phonemes": "l\u02c8e\u026ab\u0259lz",
+          "start": 3.97,
+          "end": 4.55,
+          "duration": 0.58,
+          "frame_ahead_trigger": 3.93
         },
         {
-          "word": "vector",
-          "clean_word": "vector",
-          "phonemes": "v\u02c8\u025bkt\u025a",
-          "start": 19.257,
-          "end": 19.597,
-          "duration": 0.34,
-          "frame_ahead_trigger": 19.517
-        },
-        {
-          "word": "manifold.",
-          "clean_word": "manifold",
-          "phonemes": "m\u02c8\u00e6n\u026af\u02cco\u028ald",
-          "start": 19.597,
-          "end": 20.272,
-          "duration": 0.675,
-          "frame_ahead_trigger": 19.857
+          "word": "entirely.",
+          "clean_word": "entirely",
+          "phonemes": "\u025bnt\u02c8a\u026a\u025ali",
+          "start": 4.55,
+          "end": 4.99,
+          "duration": 0.44,
+          "frame_ahead_trigger": 4.51
         }
       ],
-      "audio_duration": 6.76,
-      "slot_duration": 6.91
+      "audio_duration": 5.08
     },
     {
-      "beat_id": 4,
-      "text": "By predicting which caption pairs with which image, the model ignores dataset-specific quirks and learns transferable visual features.",
-      "visual_focus": "A matching mechanism drawing dynamic lines between text tokens and pixel features.",
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Traditional vision models break when faced with new distributions like sketches or adversarial image noise.",
+      "visual_focus": "A graph showing performance drop on distribution shifts.",
       "highlight_words": {
-        "predicting": "#F59E0B",
-        "transferable": "#F59E0B"
+        "break": "#EF4444"
       },
       "svo_action": {
-        "subject": "Attention Mechanism",
-        "action_verb": "aligns",
-        "direct_object": "text-image similarity",
-        "anchor_word": "predicting",
-        "semantic_role": "agent_action"
+        "subject": "Model",
+        "action_verb": "collapses",
+        "direct_object": "adversarial inputs",
+        "anchor_word": "break",
+        "semantic_role": "state_transition"
       },
       "visual_blueprint": {
-        "layout": "attention_prism_refraction",
-        "title": "CONTRASTIVE DYNAMIC GATING",
-        "sub": "Refracting multi-modal features into a similarity matrix",
-        "accent_color": "#F59E0B",
+        "layout": "optimization_landscape",
+        "title": "PERFORMANCE BREAKDOWN",
+        "sub": "Standard models fail on non-standard distribution shifts",
+        "accent_color": "#EF4444",
         "params": {
-          "token_label": "IMAGE-TEXT SIMILARITY",
-          "matrix_title": "BATCH CONTRASTIVE LOSS"
+          "landscape_title": "Error Landscape",
+          "optima_label": "Distribution Shift"
         }
       },
-      "thriller_role": "technical_secret_sauce",
-      "act": 3,
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
       "motif_type": "visual_composition",
       "motif_params": {
-        "layout": "attention_prism_refraction",
-        "title": "CONTRASTIVE DYNAMIC GATING",
-        "sub": "Refracting multi-modal features into a similarity matrix",
-        "accent_color": "#F59E0B",
-        "token_label": "IMAGE-TEXT SIMILARITY",
-        "matrix_title": "BATCH CONTRASTIVE LOSS"
+        "layout": "optimization_landscape",
+        "title": "PERFORMANCE BREAKDOWN",
+        "sub": "Standard models fail on non-standard distribution shifts",
+        "accent_color": "#EF4444",
+        "landscape_title": "Error Landscape",
+        "optima_label": "Distribution Shift"
       },
       "kinetic_action": "blueprint_transform",
-      "start": 20.61,
-      "end": 27.78,
-      "duration": 7.17,
+      "start": 5.5,
+      "end": 11.35,
+      "duration": 5.84,
+      "slot_duration": 6.33,
       "word_timings": [
         {
-          "word": "By",
-          "clean_word": "by",
-          "phonemes": "b\u02c8a\u026a",
-          "start": 20.615,
-          "end": 20.845,
-          "duration": 0.23,
-          "frame_ahead_trigger": 21.025
+          "word": "Traditional",
+          "clean_word": "traditional",
+          "phonemes": "t\u0279\u0250d\u02c8\u026a\u0283\u0259n\u0259l",
+          "start": 5.504,
+          "end": 6.094,
+          "duration": 0.59,
+          "frame_ahead_trigger": 5.464
         },
         {
-          "word": "predicting",
-          "clean_word": "predicting",
-          "phonemes": "p\u0279\u026ad\u02c8\u026akt\u026a\u014b",
-          "start": 20.845,
-          "end": 21.32,
-          "duration": 0.475,
-          "frame_ahead_trigger": 21.255
+          "word": "vision",
+          "clean_word": "vision",
+          "phonemes": "v\u02c8\u026a\u0292\u0259n",
+          "start": 6.094,
+          "end": 6.409,
+          "duration": 0.315,
+          "frame_ahead_trigger": 6.054
         },
         {
-          "word": "which",
-          "clean_word": "which",
-          "phonemes": "w\u02c8\u026at\u0283",
-          "start": 21.32,
-          "end": 21.79,
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 6.409,
+          "end": 6.879,
           "duration": 0.47,
-          "frame_ahead_trigger": 21.73
+          "frame_ahead_trigger": 6.369
         },
         {
-          "word": "caption",
-          "clean_word": "caption",
-          "phonemes": "k\u02c8\u00e6p\u0283\u0259n",
-          "start": 21.79,
-          "end": 22.155,
-          "duration": 0.365,
-          "frame_ahead_trigger": 22.2
+          "word": "break",
+          "clean_word": "break",
+          "phonemes": "b\u0279\u02c8e\u026ak",
+          "start": 6.879,
+          "end": 7.194,
+          "duration": 0.315,
+          "frame_ahead_trigger": 6.839
         },
         {
-          "word": "pairs",
-          "clean_word": "pairs",
-          "phonemes": "p\u02c8\u025b\u0279z",
-          "start": 22.155,
-          "end": 22.395,
-          "duration": 0.24,
-          "frame_ahead_trigger": 22.565
+          "word": "when",
+          "clean_word": "when",
+          "phonemes": "w\u02cc\u025bn",
+          "start": 7.194,
+          "end": 7.489,
+          "duration": 0.295,
+          "frame_ahead_trigger": 7.154
+        },
+        {
+          "word": "faced",
+          "clean_word": "faced",
+          "phonemes": "f\u02c8e\u026asd",
+          "start": 7.489,
+          "end": 7.894,
+          "duration": 0.405,
+          "frame_ahead_trigger": 7.449
         },
         {
           "word": "with",
           "clean_word": "with",
           "phonemes": "w\u026a\u00f0",
-          "start": 22.395,
-          "end": 22.508,
-          "duration": 0.113,
-          "frame_ahead_trigger": 22.805
+          "start": 7.894,
+          "end": 7.98,
+          "duration": 0.086,
+          "frame_ahead_trigger": 7.854
         },
         {
-          "word": "which",
-          "clean_word": "which",
-          "phonemes": "w\u02c8\u026at\u0283",
-          "start": 22.508,
-          "end": 22.72,
-          "duration": 0.212,
-          "frame_ahead_trigger": 22.918
+          "word": "new",
+          "clean_word": "new",
+          "phonemes": "n\u02c8u\u02d0",
+          "start": 7.98,
+          "end": 8.199,
+          "duration": 0.219,
+          "frame_ahead_trigger": 7.94
         },
         {
-          "word": "image,",
-          "clean_word": "image",
-          "phonemes": "\u02c8\u026am\u026ad\u0292",
-          "start": 22.72,
-          "end": 23.16,
-          "duration": 0.44,
-          "frame_ahead_trigger": 23.13
+          "word": "distributions",
+          "clean_word": "distributions",
+          "phonemes": "d\u02cc\u026ast\u0279\u026abj\u02c8u\u02d0\u0283\u0259nz",
+          "start": 8.199,
+          "end": 9.104,
+          "duration": 0.905,
+          "frame_ahead_trigger": 8.159
         },
         {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 23.16,
-          "end": 23.245,
-          "duration": 0.085,
-          "frame_ahead_trigger": 23.57
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "l\u02c8a\u026ak",
+          "start": 9.104,
+          "end": 9.334,
+          "duration": 0.23,
+          "frame_ahead_trigger": 9.064
         },
         {
-          "word": "model",
-          "clean_word": "model",
-          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
-          "start": 23.245,
-          "end": 23.675,
-          "duration": 0.43,
-          "frame_ahead_trigger": 23.655
+          "word": "sketches",
+          "clean_word": "sketches",
+          "phonemes": "sk\u02c8\u025bt\u0283\u1d7bz",
+          "start": 9.334,
+          "end": 9.899,
+          "duration": 0.565,
+          "frame_ahead_trigger": 9.294
         },
         {
-          "word": "ignores",
-          "clean_word": "ignores",
-          "phonemes": "\u026a\u0261n\u02c8\u0254\u02d0\u0279z",
-          "start": 23.675,
-          "end": 24.085,
-          "duration": 0.41,
-          "frame_ahead_trigger": 24.085
-        },
-        {
-          "word": "dataset-specific",
-          "clean_word": "datasetspecific",
-          "phonemes": "d\u02cce\u026a\u027e\u0259s\u02cc\u025btsp\u026as\u02c8\u026af\u026ak",
-          "start": 24.085,
-          "end": 25.08,
-          "duration": 0.995,
-          "frame_ahead_trigger": 24.495
-        },
-        {
-          "word": "quirks",
-          "clean_word": "quirks",
-          "phonemes": "kw\u02c8\u025c\u02d0ks",
-          "start": 25.08,
-          "end": 25.575,
-          "duration": 0.495,
-          "frame_ahead_trigger": 25.49
-        },
-        {
-          "word": "and",
-          "clean_word": "and",
-          "phonemes": "\u00e6nd",
-          "start": 25.575,
-          "end": 25.681,
-          "duration": 0.106,
-          "frame_ahead_trigger": 25.985
-        },
-        {
-          "word": "learns",
-          "clean_word": "learns",
-          "phonemes": "l\u02c8\u025c\u02d0nz",
-          "start": 25.681,
-          "end": 26.03,
-          "duration": 0.349,
-          "frame_ahead_trigger": 26.091
-        },
-        {
-          "word": "transferable",
-          "clean_word": "transferable",
-          "phonemes": "t\u0279\u00e6nsf\u02c8\u025c\u02d0\u0279\u0259b\u0259l",
-          "start": 26.03,
-          "end": 26.79,
-          "duration": 0.76,
-          "frame_ahead_trigger": 26.44
-        },
-        {
-          "word": "visual",
-          "clean_word": "visual",
-          "phonemes": "v\u02c8\u026a\u0292u\u02d0\u0259l",
-          "start": 26.79,
-          "end": 27.2,
-          "duration": 0.41,
-          "frame_ahead_trigger": 27.2
-        },
-        {
-          "word": "features.",
-          "clean_word": "features",
-          "phonemes": "f\u02c8i\u02d0t\u0283\u025az",
-          "start": 27.2,
-          "end": 27.685,
-          "duration": 0.485,
-          "frame_ahead_trigger": 27.61
-        }
-      ],
-      "audio_duration": 7.17,
-      "slot_duration": 7.32
-    },
-    {
-      "beat_id": 5,
-      "text": "The proof is in the zero-shot transfer, matching ResNet-50 on ImageNet without seeing a single training image example.",
-      "visual_focus": "Performance bar chart showing equality between CLIP and ResNet-50.",
-      "highlight_words": {
-        "matching": "#34D399"
-      },
-      "svo_action": {
-        "subject": "CLIP",
-        "action_verb": "equates",
-        "direct_object": "supervised accuracy",
-        "anchor_word": "matching",
-        "semantic_role": "metric_evaluation"
-      },
-      "visual_blueprint": {
-        "layout": "pipeline_stages",
-        "title": "CLIP'S ADVERSARIAL: CLIP",
-        "sub": "Performance bar chart showing equality between CLIP",
-        "accent_color": "#38BDF8",
-        "stage_1_label": "STAGE 1: CLIP",
-        "stage_2_label": "STAGE 2: EQUATES ENGINE",
-        "stage_3_label": "STAGE 3: SUPERVISED"
-      },
-      "thriller_role": "empirical_payoff",
-      "act": 4,
-      "motif_type": "visual_composition",
-      "motif_params": {
-        "layout": "pipeline_stages",
-        "title": "CLIP'S ADVERSARIAL: CLIP",
-        "sub": "Performance bar chart showing equality between CLIP",
-        "accent_color": "#38BDF8",
-        "stage_1_label": "STAGE 1: CLIP",
-        "stage_2_label": "STAGE 2: EQUATES ENGINE",
-        "stage_3_label": "STAGE 3: SUPERVISED",
-        "stage_1_sub": " ",
-        "stage_2_sub": " ",
-        "stage_3_sub": " "
-      },
-      "kinetic_action": "blueprint_transform",
-      "start": 27.93,
-      "end": 34.67,
-      "duration": 6.74,
-      "word_timings": [
-        {
-          "word": "The",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 27.938,
-          "end": 28.028,
-          "duration": 0.09,
-          "frame_ahead_trigger": 28.498
-        },
-        {
-          "word": "proof",
-          "clean_word": "proof",
-          "phonemes": "p\u0279\u02c8u\u02d0f",
-          "start": 28.028,
-          "end": 28.398,
-          "duration": 0.37,
-          "frame_ahead_trigger": 28.588
-        },
-        {
-          "word": "is",
-          "clean_word": "is",
-          "phonemes": "\u026az",
-          "start": 28.398,
-          "end": 28.508,
-          "duration": 0.11,
-          "frame_ahead_trigger": 28.958
-        },
-        {
-          "word": "in",
-          "clean_word": "in",
-          "phonemes": "\u02c8\u026an",
-          "start": 28.508,
-          "end": 28.663,
-          "duration": 0.155,
-          "frame_ahead_trigger": 29.068
-        },
-        {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 28.663,
-          "end": 28.828,
+          "word": "or",
+          "clean_word": "or",
+          "phonemes": "\u0254\u02d0\u0279",
+          "start": 9.899,
+          "end": 10.064,
           "duration": 0.165,
-          "frame_ahead_trigger": 29.223
+          "frame_ahead_trigger": 9.859
         },
         {
-          "word": "zero-shot",
-          "clean_word": "zeroshot",
-          "phonemes": "z\u02c8i\u0259\u0279\u0259\u0283\u02cc\u0251\u02d0t",
-          "start": 28.828,
-          "end": 29.303,
-          "duration": 0.475,
-          "frame_ahead_trigger": 29.388
-        },
-        {
-          "word": "transfer,",
-          "clean_word": "transfer",
-          "phonemes": "t\u0279\u02c8\u00e6nsf\u025c\u02d0",
-          "start": 29.303,
-          "end": 29.902,
-          "duration": 0.599,
-          "frame_ahead_trigger": 29.863
-        },
-        {
-          "word": "matching",
-          "clean_word": "matching",
-          "phonemes": "m\u02c8\u00e6t\u0283\u026a\u014b",
-          "start": 29.902,
-          "end": 30.288,
-          "duration": 0.386,
-          "frame_ahead_trigger": 30.462
-        },
-        {
-          "word": "ResNet-50",
-          "clean_word": "resnet50",
-          "phonemes": "\u0279\u02c8\u025bz n\u02c8\u025bt f\u02c8\u026afti",
-          "start": 30.288,
-          "end": 31.078,
-          "duration": 0.79,
-          "frame_ahead_trigger": 30.848
-        },
-        {
-          "word": "on",
-          "clean_word": "on",
-          "phonemes": "\u02c8\u0254n",
-          "start": 31.078,
-          "end": 31.373,
-          "duration": 0.295,
-          "frame_ahead_trigger": 31.638
-        },
-        {
-          "word": "ImageNet",
-          "clean_word": "imagenet",
-          "phonemes": "\u02c8\u026am\u026ad\u0292 n\u02c8\u025bt",
-          "start": 31.373,
-          "end": 31.968,
-          "duration": 0.595,
-          "frame_ahead_trigger": 31.933
-        },
-        {
-          "word": "without",
-          "clean_word": "without",
-          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
-          "start": 31.968,
-          "end": 32.353,
-          "duration": 0.385,
-          "frame_ahead_trigger": 32.528
-        },
-        {
-          "word": "seeing",
-          "clean_word": "seeing",
-          "phonemes": "s\u02c8i\u02d0\u026a\u014b",
-          "start": 32.353,
-          "end": 32.688,
-          "duration": 0.335,
-          "frame_ahead_trigger": 32.913
-        },
-        {
-          "word": "a",
-          "clean_word": "a",
-          "phonemes": "\u02c8e\u026a",
-          "start": 32.688,
-          "end": 32.888,
-          "duration": 0.2,
-          "frame_ahead_trigger": 33.248
-        },
-        {
-          "word": "single",
-          "clean_word": "single",
-          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
-          "start": 32.888,
-          "end": 33.213,
-          "duration": 0.325,
-          "frame_ahead_trigger": 33.448
-        },
-        {
-          "word": "training",
-          "clean_word": "training",
-          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
-          "start": 33.213,
-          "end": 33.783,
-          "duration": 0.57,
-          "frame_ahead_trigger": 33.773
+          "word": "adversarial",
+          "clean_word": "adversarial",
+          "phonemes": "\u02cc\u00e6dv\u025as\u02c8\u025b\u0279\u026a\u0259l",
+          "start": 10.064,
+          "end": 10.579,
+          "duration": 0.515,
+          "frame_ahead_trigger": 10.024
         },
         {
           "word": "image",
           "clean_word": "image",
           "phonemes": "\u02c8\u026am\u026ad\u0292",
-          "start": 33.783,
-          "end": 34.013,
-          "duration": 0.23,
-          "frame_ahead_trigger": 34.343
+          "start": 10.579,
+          "end": 11.018,
+          "duration": 0.439,
+          "frame_ahead_trigger": 10.539
         },
         {
-          "word": "example.",
-          "clean_word": "example",
-          "phonemes": "\u025b\u0261z\u02c8\u00e6mp\u0259l",
-          "start": 34.013,
-          "end": 34.558,
-          "duration": 0.545,
-          "frame_ahead_trigger": 34.573
+          "word": "noise.",
+          "clean_word": "noise",
+          "phonemes": "n\u02c8\u0254\u026az",
+          "start": 11.018,
+          "end": 11.299,
+          "duration": 0.281,
+          "frame_ahead_trigger": 10.978
         }
       ],
-      "audio_duration": 6.74,
-      "slot_duration": 6.89
+      "audio_duration": 5.84
     },
     {
-      "beat_id": 6,
-      "text": "Follow machinoAI for daily deep-dives into the architecture that redefined visual intelligence at scale.",
-      "visual_focus": "Subtle zoom out of the CLIP embedding landscape.",
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "CLIP learns visual concepts from raw text supervision, bypassing the need for fixed category labels.",
+      "visual_focus": "Diagram showing text and images merging in one space.",
       "highlight_words": {
-        "redefined": "#34D399"
+        "raw text": "#34D399"
       },
       "svo_action": {
-        "subject": "Viewer",
-        "action_verb": "follows",
-        "direct_object": "machinoAI insights",
-        "anchor_word": "Follow",
+        "subject": "CLIP",
+        "action_verb": "maps",
+        "direct_object": "images to text",
+        "anchor_word": "supervision",
         "semantic_role": "agent_action"
       },
       "visual_blueprint": {
-        "layout": "barrier_separation",
-        "title": "ARCHITECTURAL EVOLUTION",
-        "sub": "Moving beyond static classification limits",
-        "accent_color": "#38BDF8",
+        "layout": "paper_figure",
+        "title": "WHY CLIP RESISTS: FIGURE",
+        "sub": "Diagram showing text and images merging in one space.",
         "params": {
-          "stream_a_label": "STATIC LABELS",
-          "stream_b_label": "TRANSFERABLE CONCEPTS",
-          "barrier_label": "THE CLIP PARADIGM",
-          "barrier_sub": "End of supervised bottleneck"
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_zs-clip-vs-imagenet-robustness-plot.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_zs-clip-vs-imagenet-robustness-plot.png",
+          "arxiv_id": "2103.00020",
+          "title": "WHY CLIP RESISTS: FIGURE",
+          "sub": "Diagram showing text and images merging in one space.",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Zs-Clip-Vs-Imagenet-Robustness-Plot",
+          "preferred_renderer": "vector"
         }
       },
-      "thriller_role": "open_loop_outro",
-      "act": 4,
-      "start": 34.82,
-      "end": 41.07,
-      "duration": 6.25,
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_zs-clip-vs-imagenet-robustness-plot.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_zs-clip-vs-imagenet-robustness-plot.png",
+        "arxiv_id": "2103.00020",
+        "title": "WHY CLIP RESISTS: FIGURE",
+        "sub": "Diagram showing text and images merging in one space.",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Zs-Clip-Vs-Imagenet-Robustness-Plot",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 11.84,
+      "end": 17.52,
+      "duration": 5.68,
+      "slot_duration": 6.04,
       "word_timings": [
         {
-          "word": "Follow",
-          "clean_word": "follow",
-          "phonemes": "f\u02c8\u0251\u02d0lo\u028a",
-          "start": 34.834,
-          "end": 35.239,
-          "duration": 0.405,
-          "frame_ahead_trigger": 35.544
+          "word": "CLIP",
+          "clean_word": "clip",
+          "phonemes": "kl\u02c8\u026ap",
+          "start": 11.836,
+          "end": 12.026,
+          "duration": 0.19,
+          "frame_ahead_trigger": 11.796
         },
         {
-          "word": "machinoAI",
-          "clean_word": "machinoai",
-          "phonemes": "m\u0259\u0283\u02c8i\u02d0no\u028a \u02cce\u026a\u02c8a\u026a",
-          "start": 35.239,
-          "end": 36.269,
-          "duration": 1.03,
-          "frame_ahead_trigger": 35.949
-        },
-        {
-          "word": "for",
-          "clean_word": "for",
-          "phonemes": "f\u0254\u02d0\u0279",
-          "start": 36.269,
-          "end": 36.399,
-          "duration": 0.13,
-          "frame_ahead_trigger": 36.979
-        },
-        {
-          "word": "daily",
-          "clean_word": "daily",
-          "phonemes": "d\u02c8e\u026ali",
-          "start": 36.399,
-          "end": 36.729,
-          "duration": 0.33,
-          "frame_ahead_trigger": 37.109
-        },
-        {
-          "word": "deep-dives",
-          "clean_word": "deepdives",
-          "phonemes": "d\u02c8i\u02d0pd\u026avz",
-          "start": 36.729,
-          "end": 37.264,
-          "duration": 0.535,
-          "frame_ahead_trigger": 37.439
-        },
-        {
-          "word": "into",
-          "clean_word": "into",
-          "phonemes": "\u02cc\u026ant\u028a",
-          "start": 37.264,
-          "end": 37.499,
-          "duration": 0.235,
-          "frame_ahead_trigger": 37.974
-        },
-        {
-          "word": "the",
-          "clean_word": "the",
-          "phonemes": "\u00f0\u0259",
-          "start": 37.499,
-          "end": 37.619,
-          "duration": 0.12,
-          "frame_ahead_trigger": 38.209
-        },
-        {
-          "word": "architecture",
-          "clean_word": "architecture",
-          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025a",
-          "start": 37.619,
-          "end": 38.408,
-          "duration": 0.789,
-          "frame_ahead_trigger": 38.329
-        },
-        {
-          "word": "that",
-          "clean_word": "that",
-          "phonemes": "\u00f0\u02c8\u00e6t",
-          "start": 38.408,
-          "end": 38.634,
-          "duration": 0.226,
-          "frame_ahead_trigger": 39.118
-        },
-        {
-          "word": "redefined",
-          "clean_word": "redefined",
-          "phonemes": "\u0279\u02cci\u02d0d\u1d7bf\u02c8a\u026and",
-          "start": 38.634,
-          "end": 39.33,
-          "duration": 0.696,
-          "frame_ahead_trigger": 39.344
+          "word": "learns",
+          "clean_word": "learns",
+          "phonemes": "l\u02c8\u025c\u02d0nz",
+          "start": 12.026,
+          "end": 12.416,
+          "duration": 0.39,
+          "frame_ahead_trigger": 11.986
         },
         {
           "word": "visual",
           "clean_word": "visual",
           "phonemes": "v\u02c8\u026a\u0292u\u02d0\u0259l",
-          "start": 39.33,
-          "end": 39.789,
-          "duration": 0.459,
-          "frame_ahead_trigger": 40.04
+          "start": 12.416,
+          "end": 13.046,
+          "duration": 0.63,
+          "frame_ahead_trigger": 12.376
         },
         {
-          "word": "intelligence",
-          "clean_word": "intelligence",
-          "phonemes": "\u026ant\u02c8\u025bl\u026ad\u0292\u0259ns",
-          "start": 39.789,
-          "end": 40.474,
-          "duration": 0.685,
-          "frame_ahead_trigger": 40.499
+          "word": "concepts",
+          "clean_word": "concepts",
+          "phonemes": "k\u02c8\u0251\u02d0ns\u025bpts",
+          "start": 13.046,
+          "end": 13.456,
+          "duration": 0.41,
+          "frame_ahead_trigger": 13.006
         },
         {
-          "word": "at",
-          "clean_word": "at",
-          "phonemes": "\u00e6t",
-          "start": 40.474,
-          "end": 40.569,
-          "duration": 0.095,
-          "frame_ahead_trigger": 41.184
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 13.456,
+          "end": 13.791,
+          "duration": 0.335,
+          "frame_ahead_trigger": 13.416
         },
         {
-          "word": "scale.",
-          "clean_word": "scale",
-          "phonemes": "sk\u02c8e\u026al",
-          "start": 40.569,
-          "end": 40.944,
-          "duration": 0.375,
-          "frame_ahead_trigger": 41.279
-        }
-      ],
-      "audio_duration": 6.25,
-      "slot_duration": 6.25
-    }
-  ],
-  "math_formulas": [
-    {
-      "beat_id": 1,
-      "latex": "$N_{\\mathrm{pairs}} = 400 \\times 10^6$",
-      "filename": "clip_adversarial_robustness_beat1_formula.svg",
-      "fontsize": 24,
-      "color": "#38BDF8",
-      "term_annotations": [
-        {
-          "term": "N_{\\mathrm{pairs}}",
-          "label": "Total Internet Image-Text Pairs"
-        }
-      ],
-      "svg_filename": "clip_adversarial_robustness_beat1_formula.svg"
-    },
-    {
-      "beat_id": 2,
-      "latex": "$\\mathcal{L} = \\sum_{i=1}^{M} \\log(P(y_i|x_i))$",
-      "filename": "clip_adversarial_robustness_beat2_formula.svg",
-      "fontsize": 24,
-      "color": "#EF4444",
-      "term_annotations": [
-        {
-          "term": "P(y_i|x_i)",
-          "label": "Fixed Set Probability"
-        }
-      ],
-      "svg_filename": "clip_adversarial_robustness_beat2_formula.svg"
-    },
-    {
-      "beat_id": 3,
-      "latex": "$\\mathbf{v}_{i} = \\mathrm{Enc}_{img}(x_i), \\quad \\mathbf{v}_{t} = \\mathrm{Enc}_{text}(t_i)$",
-      "filename": "clip_adversarial_robustness_beat3_formula.svg",
-      "fontsize": 24,
-      "color": "#34D399",
-      "term_annotations": [
-        {
-          "term": "\\mathbf{v}_{i}",
-          "label": "Image Vector"
+          "word": "raw",
+          "clean_word": "raw",
+          "phonemes": "\u0279\u02c8\u0254\u02d0",
+          "start": 13.791,
+          "end": 13.991,
+          "duration": 0.2,
+          "frame_ahead_trigger": 13.751
         },
         {
-          "term": "\\mathbf{v}_{t}",
-          "label": "Text Vector"
+          "word": "text",
+          "clean_word": "text",
+          "phonemes": "t\u02c8\u025bkst",
+          "start": 13.991,
+          "end": 14.381,
+          "duration": 0.39,
+          "frame_ahead_trigger": 13.951
+        },
+        {
+          "word": "supervision,",
+          "clean_word": "supervision",
+          "phonemes": "su\u02d0p\u025av\u02c8\u026a\u0292\u0259n",
+          "start": 14.381,
+          "end": 15.081,
+          "duration": 0.7,
+          "frame_ahead_trigger": 14.341
+        },
+        {
+          "word": "bypassing",
+          "clean_word": "bypassing",
+          "phonemes": "b\u02c8a\u026ap\u00e6s\u026a\u014b",
+          "start": 15.081,
+          "end": 15.471,
+          "duration": 0.39,
+          "frame_ahead_trigger": 15.041
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 15.471,
+          "end": 15.591,
+          "duration": 0.12,
+          "frame_ahead_trigger": 15.431
+        },
+        {
+          "word": "need",
+          "clean_word": "need",
+          "phonemes": "n\u02c8i\u02d0d",
+          "start": 15.591,
+          "end": 15.899,
+          "duration": 0.308,
+          "frame_ahead_trigger": 15.551
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 15.899,
+          "end": 16.201,
+          "duration": 0.302,
+          "frame_ahead_trigger": 15.859
+        },
+        {
+          "word": "fixed",
+          "clean_word": "fixed",
+          "phonemes": "f\u02c8\u026akst",
+          "start": 16.201,
+          "end": 16.476,
+          "duration": 0.275,
+          "frame_ahead_trigger": 16.161
+        },
+        {
+          "word": "category",
+          "clean_word": "category",
+          "phonemes": "k\u02c8\u00e6\u027e\u026a\u0261\u025a\u0279i",
+          "start": 16.476,
+          "end": 16.996,
+          "duration": 0.52,
+          "frame_ahead_trigger": 16.436
+        },
+        {
+          "word": "labels.",
+          "clean_word": "labels",
+          "phonemes": "l\u02c8e\u026ab\u0259lz",
+          "start": 16.996,
+          "end": 17.466,
+          "duration": 0.47,
+          "frame_ahead_trigger": 16.956
         }
       ],
-      "svg_filename": "clip_adversarial_robustness_beat3_formula.svg"
+      "audio_duration": 5.68
     },
     {
       "beat_id": 4,
-      "latex": "$\\mathcal{S}_{i,j} = \\frac{\\mathbf{v}_i \\cdot \\mathbf{v}_j}{\\|\\mathbf{v}_i\\| \\|\\mathbf{v}_j\\|}$",
-      "filename": "clip_adversarial_robustness_beat4_formula.svg",
-      "fontsize": 24,
-      "color": "#F59E0B",
-      "term_annotations": [
+      "role": "how_it_works",
+      "text": "The model uses an image encoder and text encoder to predict matching pairs during training.",
+      "visual_focus": "Two parallel encoders feeding into a matrix.",
+      "highlight_words": {
+        "image encoder": "#38BDF8",
+        "text encoder": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Encoders",
+        "action_verb": "compute",
+        "direct_object": "embedding vectors",
+        "anchor_word": "predict",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_embedding_space_analogy",
+        "title": "DUAL ENCODER DESIGN",
+        "sub": "Two parallel encoders feeding into a matrix.",
+        "accent_color": "#F59E0B",
+        "params": {
+          "labels": [
+            "Encoders"
+          ]
+        },
+        "gallery_family": "embedding_space"
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_embedding_space_analogy",
+        "title": "DUAL ENCODER DESIGN",
+        "sub": "Two parallel encoders feeding into a matrix.",
+        "accent_color": "#F59E0B",
+        "labels": [
+          "Encoders"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 17.88,
+      "end": 22.88,
+      "duration": 5.0,
+      "slot_duration": 5.49,
+      "word_timings": [
         {
-          "term": "\\mathcal{S}_{i,j}",
-          "label": "Cosine Similarity"
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 17.891,
+          "end": 18.041,
+          "duration": 0.15,
+          "frame_ahead_trigger": 17.851
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 18.041,
+          "end": 18.431,
+          "duration": 0.39,
+          "frame_ahead_trigger": 18.001
+        },
+        {
+          "word": "uses",
+          "clean_word": "uses",
+          "phonemes": "j\u02c8u\u02d0s\u1d7bz",
+          "start": 18.431,
+          "end": 18.786,
+          "duration": 0.355,
+          "frame_ahead_trigger": 18.391
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 18.786,
+          "end": 18.906,
+          "duration": 0.12,
+          "frame_ahead_trigger": 18.746
+        },
+        {
+          "word": "image",
+          "clean_word": "image",
+          "phonemes": "\u02c8\u026am\u026ad\u0292",
+          "start": 18.906,
+          "end": 19.126,
+          "duration": 0.22,
+          "frame_ahead_trigger": 18.866
+        },
+        {
+          "word": "encoder",
+          "clean_word": "encoder",
+          "phonemes": "\u025b\u014bk\u02c8o\u028ad\u025a",
+          "start": 19.126,
+          "end": 19.731,
+          "duration": 0.605,
+          "frame_ahead_trigger": 19.086
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 19.731,
+          "end": 19.866,
+          "duration": 0.135,
+          "frame_ahead_trigger": 19.691
+        },
+        {
+          "word": "text",
+          "clean_word": "text",
+          "phonemes": "t\u02c8\u025bkst",
+          "start": 19.866,
+          "end": 20.241,
+          "duration": 0.375,
+          "frame_ahead_trigger": 19.826
+        },
+        {
+          "word": "encoder",
+          "clean_word": "encoder",
+          "phonemes": "\u025b\u014bk\u02c8o\u028ad\u025a",
+          "start": 20.241,
+          "end": 20.551,
+          "duration": 0.31,
+          "frame_ahead_trigger": 20.201
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 20.551,
+          "end": 20.836,
+          "duration": 0.285,
+          "frame_ahead_trigger": 20.511
+        },
+        {
+          "word": "predict",
+          "clean_word": "predict",
+          "phonemes": "p\u0279\u026ad\u02c8\u026akt",
+          "start": 20.836,
+          "end": 21.196,
+          "duration": 0.36,
+          "frame_ahead_trigger": 20.796
+        },
+        {
+          "word": "matching",
+          "clean_word": "matching",
+          "phonemes": "m\u02c8\u00e6t\u0283\u026a\u014b",
+          "start": 21.196,
+          "end": 21.656,
+          "duration": 0.46,
+          "frame_ahead_trigger": 21.156
+        },
+        {
+          "word": "pairs",
+          "clean_word": "pairs",
+          "phonemes": "p\u02c8\u025b\u0279z",
+          "start": 21.656,
+          "end": 21.938,
+          "duration": 0.282,
+          "frame_ahead_trigger": 21.616
+        },
+        {
+          "word": "during",
+          "clean_word": "during",
+          "phonemes": "d\u02c8\u028a\u0279\u0279\u026a\u014b",
+          "start": 21.938,
+          "end": 22.406,
+          "duration": 0.468,
+          "frame_ahead_trigger": 21.898
+        },
+        {
+          "word": "training.",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 22.406,
+          "end": 22.781,
+          "duration": 0.375,
+          "frame_ahead_trigger": 22.366
         }
       ],
-      "svg_filename": "clip_adversarial_robustness_beat4_formula.svg"
+      "audio_duration": 5.0
     },
     {
       "beat_id": 5,
-      "latex": "$\\mathrm{Accuracy}_{zero-shot} = \\mathrm{Accuracy}_{supervised}$",
-      "filename": "clip_adversarial_robustness_beat5_formula.svg",
-      "fontsize": 24,
-      "color": "#34D399",
-      "term_annotations": [
+      "role": "proof",
+      "text": "CLIP matches ResNet-50 accuracy on ImageNet without using any of the 1.28 million training examples.",
+      "visual_focus": "Bar chart comparing the two models.",
+      "highlight_words": {
+        "1.28 million": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "CLIP",
+        "action_verb": "matches",
+        "direct_object": "ResNet-50 performance",
+        "anchor_word": "accuracy",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "IMAGENET ZERO-SHOT PERFORMANCE",
+        "sub": "Matching baseline accuracy without specific training data",
+        "accent_color": "#34D399",
+        "params": {
+          "metric_name": "Zero-shot Accuracy",
+          "unit": "Percentage",
+          "delta_badge": "0% gap"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "horizontal_race_bars",
+        "title": "IMAGENET ZERO-SHOT PERFORMANCE",
+        "sub": "Matching baseline accuracy without specific training data",
+        "accent_color": "#34D399",
+        "metric_name": "Zero-shot Accuracy",
+        "unit": "Percentage",
+        "delta_badge": "0% gap"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 23.38,
+      "end": 30.22,
+      "duration": 6.84,
+      "slot_duration": 7.27,
+      "word_timings": [
         {
-          "term": "\\mathrm{Accuracy}_{zero-shot}",
-          "label": "CLIP Performance"
+          "word": "CLIP",
+          "clean_word": "clip",
+          "phonemes": "kl\u02c8\u026ap",
+          "start": 23.375,
+          "end": 23.545,
+          "duration": 0.17,
+          "frame_ahead_trigger": 23.335
+        },
+        {
+          "word": "matches",
+          "clean_word": "matches",
+          "phonemes": "m\u02c8\u00e6t\u0283\u1d7bz",
+          "start": 23.545,
+          "end": 24.135,
+          "duration": 0.59,
+          "frame_ahead_trigger": 23.505
+        },
+        {
+          "word": "ResNet-50",
+          "clean_word": "resnet50",
+          "phonemes": "\u0279\u02c8\u025bz n\u02c8\u025bt f\u02c8\u026afti",
+          "start": 24.135,
+          "end": 24.87,
+          "duration": 0.735,
+          "frame_ahead_trigger": 24.095
+        },
+        {
+          "word": "accuracy",
+          "clean_word": "accuracy",
+          "phonemes": "\u02c8\u00e6kj\u028a\u0279\u0259si",
+          "start": 24.87,
+          "end": 25.405,
+          "duration": 0.535,
+          "frame_ahead_trigger": 24.83
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 25.405,
+          "end": 25.57,
+          "duration": 0.165,
+          "frame_ahead_trigger": 25.365
+        },
+        {
+          "word": "ImageNet",
+          "clean_word": "imagenet",
+          "phonemes": "\u02c8\u026am\u026ad\u0292 n\u02c8\u025bt",
+          "start": 25.57,
+          "end": 26.1,
+          "duration": 0.53,
+          "frame_ahead_trigger": 25.53
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 26.1,
+          "end": 26.579,
+          "duration": 0.479,
+          "frame_ahead_trigger": 26.06
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 26.579,
+          "end": 27.0,
+          "duration": 0.421,
+          "frame_ahead_trigger": 26.539
+        },
+        {
+          "word": "any",
+          "clean_word": "any",
+          "phonemes": "\u02cc\u025bni",
+          "start": 27.0,
+          "end": 27.175,
+          "duration": 0.175,
+          "frame_ahead_trigger": 26.96
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 27.175,
+          "end": 27.33,
+          "duration": 0.155,
+          "frame_ahead_trigger": 27.135
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 27.33,
+          "end": 27.408,
+          "duration": 0.078,
+          "frame_ahead_trigger": 27.29
+        },
+        {
+          "word": "1.28",
+          "clean_word": "128",
+          "phonemes": "w\u02c8\u028cnh\u02c8\u028cnd\u0279\u026ad tw\u02c8\u025bnti \u02c8e\u026at",
+          "start": 27.408,
+          "end": 28.715,
+          "duration": 1.307,
+          "frame_ahead_trigger": 27.368
+        },
+        {
+          "word": "million",
+          "clean_word": "million",
+          "phonemes": "m\u02c8\u026ali\u0259n",
+          "start": 28.715,
+          "end": 29.205,
+          "duration": 0.49,
+          "frame_ahead_trigger": 28.675
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 29.205,
+          "end": 29.62,
+          "duration": 0.415,
+          "frame_ahead_trigger": 29.165
+        },
+        {
+          "word": "examples.",
+          "clean_word": "examples",
+          "phonemes": "\u025b\u0261z\u02c8\u00e6mp\u0259lz",
+          "start": 29.62,
+          "end": 30.17,
+          "duration": 0.55,
+          "frame_ahead_trigger": 29.58
         }
       ],
-      "svg_filename": "clip_adversarial_robustness_beat5_formula.svg"
+      "audio_duration": 6.84
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how CLIP achieves robustness through text, proving static labels are not required.",
+      "visual_focus": "The text wrapping back to the beginning.",
+      "highlight_words": {
+        "robustness": "#34D399"
+      },
+      "svo_action": {
+        "subject": "CLIP",
+        "action_verb": "demonstrates",
+        "direct_object": "superior robustness",
+        "anchor_word": "robustness",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "THE ROBUSTNESS SHIELD",
+        "sub": "Summarizing the transferable visual model approach",
+        "accent_color": "#34D399",
+        "params": {}
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 30.65,
+      "end": 35.83,
+      "duration": 5.18,
+      "slot_duration": 5.28,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 30.664,
+          "end": 30.929,
+          "duration": 0.265,
+          "frame_ahead_trigger": 30.624
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 30.929,
+          "end": 31.054,
+          "duration": 0.125,
+          "frame_ahead_trigger": 30.889
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 31.054,
+          "end": 31.239,
+          "duration": 0.185,
+          "frame_ahead_trigger": 31.014
+        },
+        {
+          "word": "CLIP",
+          "clean_word": "clip",
+          "phonemes": "kl\u02c8\u026ap",
+          "start": 31.239,
+          "end": 31.509,
+          "duration": 0.27,
+          "frame_ahead_trigger": 31.199
+        },
+        {
+          "word": "achieves",
+          "clean_word": "achieves",
+          "phonemes": "\u0250t\u0283\u02c8i\u02d0vz",
+          "start": 31.509,
+          "end": 32.124,
+          "duration": 0.615,
+          "frame_ahead_trigger": 31.469
+        },
+        {
+          "word": "robustness",
+          "clean_word": "robustness",
+          "phonemes": "\u0279o\u028ab\u02c8\u028cstn\u0259s",
+          "start": 32.124,
+          "end": 32.604,
+          "duration": 0.48,
+          "frame_ahead_trigger": 32.084
+        },
+        {
+          "word": "through",
+          "clean_word": "through",
+          "phonemes": "\u03b8\u0279\u02c8u\u02d0",
+          "start": 32.604,
+          "end": 32.983,
+          "duration": 0.379,
+          "frame_ahead_trigger": 32.564
+        },
+        {
+          "word": "text,",
+          "clean_word": "text",
+          "phonemes": "t\u02c8\u025bkst",
+          "start": 32.983,
+          "end": 33.34,
+          "duration": 0.357,
+          "frame_ahead_trigger": 32.943
+        },
+        {
+          "word": "proving",
+          "clean_word": "proving",
+          "phonemes": "p\u0279\u02c8u\u02d0v\u026a\u014b",
+          "start": 33.34,
+          "end": 33.859,
+          "duration": 0.519,
+          "frame_ahead_trigger": 33.3
+        },
+        {
+          "word": "static",
+          "clean_word": "static",
+          "phonemes": "st\u02c8\u00e6\u027e\u026ak",
+          "start": 33.859,
+          "end": 34.289,
+          "duration": 0.43,
+          "frame_ahead_trigger": 33.819
+        },
+        {
+          "word": "labels",
+          "clean_word": "labels",
+          "phonemes": "l\u02c8e\u026ab\u0259lz",
+          "start": 34.289,
+          "end": 34.674,
+          "duration": 0.385,
+          "frame_ahead_trigger": 34.249
+        },
+        {
+          "word": "are",
+          "clean_word": "are",
+          "phonemes": "\u0251\u02d0\u0279",
+          "start": 34.674,
+          "end": 34.834,
+          "duration": 0.16,
+          "frame_ahead_trigger": 34.634
+        },
+        {
+          "word": "not",
+          "clean_word": "not",
+          "phonemes": "n\u02c8\u0251\u02d0t",
+          "start": 34.834,
+          "end": 35.169,
+          "duration": 0.335,
+          "frame_ahead_trigger": 34.794
+        },
+        {
+          "word": "required.",
+          "clean_word": "required",
+          "phonemes": "\u0279\u1d7bkw\u02c8a\u026a\u025ad",
+          "start": 35.169,
+          "end": 35.719,
+          "duration": 0.55,
+          "frame_ahead_trigger": 35.129
+        }
+      ],
+      "audio_duration": 5.18
     }
   ],
+  "packaging": {
+    "subject": "CLIP",
+    "search_keyword": "CLIP model explained",
+    "title_candidates": [
+      "Why CLIP resists adversarial attacks",
+      "CLIP vs ResNet-50: Zero-shot performance",
+      "How CLIP outperforms without labeled data"
+    ],
+    "on_screen_hook": "CLIP vs adversarial attacks",
+    "description_first_line": "This CLIP model explained video breaks down how natural language supervision provides robustness against real-world distribution shifts.",
+    "takeaway": "CLIP uses text-image pairing to learn robust visual concepts that generalize far better than fixed labels.",
+    "topic_hashtags": [
+      "#CLIP",
+      "#ComputerVision",
+      "#DeepLearning"
+    ],
+    "search_phrases": [
+      "CLIP model explained",
+      "CLIP vs ResNet robustness",
+      "how CLIP zero-shot works"
+    ],
+    "pinned_comment_question": "Do you think language-based supervision is the future of robust computer vision?"
+  },
+  "math_formulas": [],
   "sfx_cues": [
     {
       "timestamp": 0.8,
@@ -1337,77 +1149,42 @@
     }
   ],
   "metadata": {
-    "visual_metaphor": "semantic_clusters",
-    "visual_entities": {
-      "clusters": [
-        {
-          "name": "Text",
-          "color": "#38BDF8",
-          "items": [
-            "caption",
-            "label",
-            "query"
-          ]
-        },
-        {
-          "name": "Image",
-          "color": "#10B981",
-          "items": [
-            "pixel",
-            "feature",
-            "patch"
-          ]
-        },
-        {
-          "name": "Latent",
-          "color": "#F59E0B",
-          "items": [
-            "embedding",
-            "manifold",
-            "dot-product"
-          ]
-        }
-      ],
-      "incoming_token": {
-        "label": "Token: \"dog\"",
-        "target_cluster": "Latent",
-        "token": "\"dog\""
-      },
-      "bottleneck_tokens": [
-        {
-          "word": "Token 'ImageNet-R'",
-          "color": "#EF4444"
-        },
-        {
-          "word": "Token 'Sketch'",
-          "color": "#F59E0B"
-        }
-      ]
-    },
+    "visual_metaphor": "attention_flow",
     "model_a": "CLIP",
     "model_a_specs": [
-      "400 Million (Image, Text) Pairs",
-      "Zero-Shot Transfer",
-      "Natural Language Supervision"
+      "400 million pairs",
+      "Zero-shot transfer",
+      "Language supervision"
     ],
     "model_b": "ResNet-50",
     "model_b_specs": [
-      "1.28 Million Training Examples",
-      "Fixed Object Categories",
-      "Fully Supervised"
+      "Fixed labels",
+      "Crowd-labeled training",
+      "Standard vision baseline"
     ],
-    "divide_title": "ZERO-SHOT PARITY",
-    "efficiency_badge": "\u26a1 PARITY ACHIEVED",
-    "bottleneck_title": "THE CLOSED-SET BOTTLENECK",
-    "bottleneck_desc": "Fixed labeling schemes limit generalization",
-    "solution_title": "CONTRASTIVE ALIGNMENT",
-    "solution_components": "Image Encoder + Text Encoder",
-    "mechanism_title": "STRUCTURED LATENT ACTIVATION",
-    "payoff_delta_badge": "\u26a1 0% DIFF",
+    "divide_title": "ROBUSTNESS VS LABELS",
+    "efficiency_badge": "0% gap",
+    "scale_metric": "400 million",
+    "scale_label": "IMAGE TEXT PAIRS",
+    "bottleneck_title": "ADVERSARIAL VULNERABILITY",
+    "bottleneck_desc": "Traditional vision models break on shifts",
+    "solution_title": "NATURAL LANGUAGE SUPERVISION",
+    "solution_components": "Image and text encoders",
+    "mechanism_title": "CONTRASTIVE PRETRAINING",
+    "payoff_delta_badge": "PARITY",
     "challenger": "CLIP",
     "incumbent": "ResNet-50"
   },
   "script_provider": "gemini",
+  "paper_title": "Learning Transferable Visual Models From Natural Language Supervision",
+  "authors": [
+    "Alec Radford",
+    "Jong Wook Kim",
+    "Chris Hallacy",
+    "Aditya Ramesh",
+    "Gabriel Goh"
+  ],
+  "topic": "CLIP: Contrastive Language-Image Pretraining: Part 4 - The Adversarial Robustness Shield: Outperforming ResNet-50 on Real-World Distribution Shifts",
   "quality_flags": {
     "scrubbed_fields": [
       "beats[5].visual_blueprint.params.contestants",
@@ -1417,35 +1194,34 @@
       "metadata.model_b_stat",
       "metadata.payoff_base_stat",
       "metadata.payoff_hero_stat",
-      "metadata.payoff_stat",
-      "metadata.scale_metric"
+      "metadata.payoff_stat"
     ],
     "ungrounded_narration_numbers": [],
     "leaked_example_values": [],
-    "grounding_source_chars": 1986
+    "grounding_source_chars": 5222
   },
   "arxiv_id": "2103.00020",
   "paper_figures": [
     {
       "figure_id": "fig_1",
-      "stem": "fs-clip-vs-imagenet-robustness-plot",
-      "caption": "Fs-Clip-Vs-Imagenet-Robustness-Plot",
+      "stem": "zs-clip-vs-imagenet-robustness-plot",
+      "caption": "Zs-Clip-Vs-Imagenet-Robustness-Plot",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/source/fs-clip-vs-imagenet-robustness-plot.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_fs-clip-vs-imagenet-robustness-plot.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_fs-clip-vs-imagenet-robustness-plot.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/source/zs-clip-vs-imagenet-robustness-plot.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_zs-clip-vs-imagenet-robustness-plot.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_zs-clip-vs-imagenet-robustness-plot.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 105
     },
     {
       "figure_id": "fig_2",
-      "stem": "zs-clip-vs-imagenet-robustness-plot",
-      "caption": "Zs-Clip-Vs-Imagenet-Robustness-Plot",
+      "stem": "fs-clip-vs-imagenet-robustness-plot",
+      "caption": "Fs-Clip-Vs-Imagenet-Robustness-Plot",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/source/zs-clip-vs-imagenet-robustness-plot.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_2_zs-clip-vs-imagenet-robustness-plot.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_2_zs-clip-vs-imagenet-robustness-plot.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/source/fs-clip-vs-imagenet-robustness-plot.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_2_fs-clip-vs-imagenet-robustness-plot.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_2_fs-clip-vs-imagenet-robustness-plot.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 105
@@ -1476,25 +1252,25 @@
     },
     {
       "figure_id": "fig_5",
-      "stem": "linear-probe-clip-vs-enet",
-      "caption": "Linear-Probe-Clip-Vs-Enet",
+      "stem": "linear-probes-transfer",
+      "caption": "Linear-Probes-Transfer",
       "page_num": 0,
-      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/source/linear-probe-clip-vs-enet.pdf",
-      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_5_linear-probe-clip-vs-enet.svg",
-      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_5_linear-probe-clip-vs-enet.png",
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/source/linear-probes-transfer.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_5_linear-probes-transfer.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_5_linear-probes-transfer.png",
       "original_type": "pdf",
       "type": "vector_pdf",
       "score": 60
     }
   ],
   "hook_gating": {
-    "selected_hook": "Standard vision models crumble when you slightly tilt an image, yet CLIP ignores these adversarial ripples entirely.",
-    "verdict": 56,
+    "selected_hook": "CLIP achieves state of the art results while ignoring traditional static class labels entirely.",
+    "verdict": 52,
     "band": "WORKABLE",
     "formula": "Unclassified",
     "properties": {
-      "SPECIFICITY": 40,
-      "ADDRESS": 76,
+      "SPECIFICITY": 34,
+      "ADDRESS": 70,
       "STAKES": 55,
       "CURIOSITY": 60,
       "BREVITY": 100
@@ -1505,32 +1281,129 @@
   },
   "entity_registry": [
     {
-      "entity_id": "dual_metric_gauge",
-      "entity_type": "dual_metric",
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
       "z_index": 10,
       "initial_position": [
         0.0,
-        0.0,
+        0.4,
         0.0
       ],
       "initial_scale": 1.0,
       "initial_opacity": 1.0,
-      "parameters": {
-        "model_a_name": "CLIP",
-        "model_a_score": "95%",
-        "model_b_name": "ResNet-50",
-        "model_b_score": "45%",
-        "delta_label": "\u26a1 PARITY ACHIEVED"
-      }
+      "parameters": {}
     }
   ],
+  "visual_plan": {
+    "layouts": {
+      "1": "g_before_after_stacked",
+      "2": "optimization_landscape",
+      "3": "paper_figure",
+      "4": "g_embedding_space_analogy",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "g_before_after_stacked",
+      "stakes": "optimization_landscape",
+      "key_idea": "paper_figure",
+      "how_it_works": "g_embedding_space_analogy",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
   "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 384975473,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.164,
+        "pause_after": 0.419,
+        "segments": [
+          {
+            "text": "CLIP achieves state of the art results while ignoring traditional static class labels entirely.",
+            "speed": 1.164,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.129,
+        "pause_after": 0.487,
+        "segments": [
+          {
+            "text": "Traditional vision models break when faced with new distributions like sketches or adversarial image noise.",
+            "speed": 1.152,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.06,
+        "pause_after": 0.36,
+        "segments": [
+          {
+            "text": "CLIP learns visual concepts from raw text supervision, bypassing the need for fixed category labels.",
+            "speed": 1.081,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.119,
+        "pause_after": 0.494,
+        "segments": [
+          {
+            "text": "The model uses an image encoder and text encoder to predict matching pairs during training.",
+            "speed": 1.142,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.075,
+        "pause_after": 0.429,
+        "segments": [
+          {
+            "text": "CLIP matches ResNet-50 accuracy on ImageNet without using any of the 1.28 million training examples.",
+            "speed": 1.074,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.083,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how CLIP achieves robustness through text, proving static labels are not required.",
+            "speed": 1.05,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
   "publish_gate": {
     "decision": "publish",
     "reasons": [],
     "warnings": [
-      "No vision model audited the keyframes (scores are heuristic placeholders).",
-      "Script critic: \u274c REJECTED: Script reading level is Grade 14.7 (target: Grade 9.0), overall score 6.7/10 is below threshold 8.0."
+      "No vision model audited the keyframes (scores are heuristic placeholders)."
     ],
     "action": {
       "youtube_upload": true,
@@ -1540,10 +1413,10 @@
     }
   },
   "youtube_upload": {
-    "video_id": "UUQTtg8uBqQ",
-    "shorts_url": "https://youtube.com/shorts/UUQTtg8uBqQ",
-    "studio_url": "https://studio.youtube.com/video/UUQTtg8uBqQ/edit",
-    "title": "CLIP'S ADVERSARIAL SHIELD Explained #Shorts",
+    "video_id": "VlXzytofZiA",
+    "shorts_url": "https://youtube.com/shorts/VlXzytofZiA",
+    "studio_url": "https://studio.youtube.com/video/VlXzytofZiA/edit",
+    "title": "Why CLIP resists adversarial attacks",
     "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/clip_adversarial_robustness_poster.png",
     "custom_thumbnail_set": true
   }
