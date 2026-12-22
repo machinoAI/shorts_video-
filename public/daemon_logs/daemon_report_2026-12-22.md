@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-22 | **Timestamp:** 2026-12-22 18:51:08 UTC
+**Date:** 2026-12-22 | **Timestamp:** 2026-12-22 19:52:28 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: DPO: Direct Preference Optimization: Part 4 - Benchmarking Preference Alignment: Beating PPO on TL;DR Summarization and Anthropic HH
-- **Topic Queue Part:** `goat_dpo_part_4` (arXiv: [2305.18290](https://arxiv.org/abs/2305.18290))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/ftZLhOufil0](https://youtube.com/shorts/ftZLhOufil0) (`ftZLhOufil0`)
-- **High-CTR Poster:** [dpo_preference_alignment_poster.png](public/thumbnails/dpo_preference_alignment_poster.png)
+### Reel 1: NeRF: Neural Radiance Fields for View Synthesis: Part 4 - Photorealistic Novel View Synthesis: Generating Unseen 360-Degree Trajectories from Sparse Photos
+- **Topic Queue Part:** `goat_nerf_part_4` (arXiv: [2003.08934](https://arxiv.org/abs/2003.08934))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/4qi-9XXY0Xk](https://youtube.com/shorts/4qi-9XXY0Xk) (`4qi-9XXY0Xk`)
+- **High-CTR Poster:** [nerf_view_synthesis_photorealism_poster.png](public/thumbnails/nerf_view_synthesis_photorealism_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `benchmark_news`
-- **Editorial Hook:** *GOAT Papers: DPO: Direct Preference Optimization Mini-Series 4/5: DPO: Direct Preference Optimization: Part 4 - Benchmarking Preference Alignment: Beating PPO on TL;DR Summarization and Anthropic HH*
-- **Everyday Analogy:** *Demonstrating that DPO matches or exceeds PPO in human preference evaluations while training radically faster with zero reinforcement learning overhead.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_dpo_preference_alignment_benchmark_news.mp4`
+- **Editorial Hook:** *GOAT Papers: NeRF: Neural Radiance Fields for View Synthesis Mini-Series 4/5: NeRF: Neural Radiance Fields for View Synthesis: Part 4 - Photorealistic Novel View Synthesis: Generating Unseen 360-Degree Trajectories from Sparse Photos*
+- **Everyday Analogy:** *Evaluating NeRF across synthetic Blender objects and real forward-facing scenes, setting unprecedented PSNR and SSIM visual quality records.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_nerf_view_synthesis_photorealism_benchmark_news.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs

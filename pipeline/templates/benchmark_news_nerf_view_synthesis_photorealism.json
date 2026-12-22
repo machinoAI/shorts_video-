@@ -1,0 +1,1471 @@
+{
+  "id": "nerf_view_synthesis_photorealism",
+  "title": "How NeRF renders photorealistic novel views",
+  "category": "benchmark_news",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "NEURAL RENDERING",
+  "brief": {
+    "viewer_question": "how does NeRF turn photos into 3D?",
+    "one_sentence_insight": "NeRF optimizes a continuous 5D function to represent volumetric scene density and color from sparse image inputs.",
+    "surprising_fact": "The model uses no convolutional layers at all, relying entirely on a fully connected multilayer perceptron.",
+    "misconception": "View synthesis does not require pre-computed voxel grids to achieve high visual fidelity.",
+    "mechanism_steps": [
+      "March camera rays through the scene to generate 3D points.",
+      "Feed coordinates and viewing direction into an MLP.",
+      "Accumulate densities and colors into 2D pixels via volume rendering."
+    ],
+    "analogy": "Think of it like a light field scanner that learns to fill in the gaps between real photos.",
+    "search_keyword": "NeRF explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "NeRF makes photorealistic 3D synthesis possible using only a sparse set of static photos.",
+      "visual_focus": "A 3D object rotating smoothly while the camera moves through a virtual scene.",
+      "highlight_words": {
+        "NeRF": "#34D399",
+        "3D": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Neural network",
+        "action_verb": "optimizes",
+        "direct_object": "scene geometry",
+        "anchor_word": "synthesis",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "projection_rays",
+        "title": "NEURAL RADIANCE FIELDS",
+        "sub": "Transforming sparse images into continuous 5D functions",
+        "accent_color": "#38BDF8",
+        "params": {
+          "camera_label": "Input Camera",
+          "focal_plane_label": "Neural Field",
+          "target_label": "Novel View"
+        }
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 34,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "projection_rays",
+        "title": "NEURAL RADIANCE FIELDS",
+        "sub": "Transforming sparse images into continuous 5D functions",
+        "accent_color": "#38BDF8",
+        "camera_label": "Input Camera",
+        "focal_plane_label": "Neural Field",
+        "target_label": "Novel View"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.71,
+      "duration": 5.71,
+      "slot_duration": 6.08,
+      "word_timings": [
+        {
+          "word": "NeRF",
+          "clean_word": "nerf",
+          "phonemes": "n\u02c8i\u02d0 \u02cc\u0251\u02d0\u0279\u0279\u02c8\u025bf",
+          "start": 0.01,
+          "end": 0.6,
+          "duration": 0.59,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "makes",
+          "clean_word": "makes",
+          "phonemes": "m\u02c8e\u026aks",
+          "start": 0.6,
+          "end": 1.04,
+          "duration": 0.44,
+          "frame_ahead_trigger": 0.56
+        },
+        {
+          "word": "photorealistic",
+          "clean_word": "photorealistic",
+          "phonemes": "f\u02cco\u028a\u027eo\u028a\u0279i\u02d0\u0259l\u02c8\u026ast\u026ak",
+          "start": 1.04,
+          "end": 2.01,
+          "duration": 0.97,
+          "frame_ahead_trigger": 1.0
+        },
+        {
+          "word": "3D",
+          "clean_word": "3d",
+          "phonemes": "\u03b8\u0279\u02c8i\u02d0 d\u02c8i\u02d0",
+          "start": 2.01,
+          "end": 2.435,
+          "duration": 0.425,
+          "frame_ahead_trigger": 1.97
+        },
+        {
+          "word": "synthesis",
+          "clean_word": "synthesis",
+          "phonemes": "s\u02c8\u026an\u03b8\u0259s\u02cc\u026as",
+          "start": 2.435,
+          "end": 2.98,
+          "duration": 0.545,
+          "frame_ahead_trigger": 2.395
+        },
+        {
+          "word": "possible",
+          "clean_word": "possible",
+          "phonemes": "p\u02c8\u0251\u02d0s\u1d7bb\u0259l",
+          "start": 2.98,
+          "end": 3.405,
+          "duration": 0.425,
+          "frame_ahead_trigger": 2.94
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 3.405,
+          "end": 3.67,
+          "duration": 0.265,
+          "frame_ahead_trigger": 3.365
+        },
+        {
+          "word": "only",
+          "clean_word": "only",
+          "phonemes": "\u02c8o\u028anli",
+          "start": 3.67,
+          "end": 4.035,
+          "duration": 0.365,
+          "frame_ahead_trigger": 3.63
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 4.035,
+          "end": 4.15,
+          "duration": 0.115,
+          "frame_ahead_trigger": 3.995
+        },
+        {
+          "word": "sparse",
+          "clean_word": "sparse",
+          "phonemes": "sp\u02c8\u0251\u02d0\u0279s",
+          "start": 4.15,
+          "end": 4.605,
+          "duration": 0.455,
+          "frame_ahead_trigger": 4.11
+        },
+        {
+          "word": "set",
+          "clean_word": "set",
+          "phonemes": "s\u02c8\u025bt",
+          "start": 4.605,
+          "end": 4.795,
+          "duration": 0.19,
+          "frame_ahead_trigger": 4.565
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 4.795,
+          "end": 4.868,
+          "duration": 0.073,
+          "frame_ahead_trigger": 4.755
+        },
+        {
+          "word": "static",
+          "clean_word": "static",
+          "phonemes": "st\u02c8\u00e6\u027e\u026ak",
+          "start": 4.868,
+          "end": 5.165,
+          "duration": 0.297,
+          "frame_ahead_trigger": 4.828
+        },
+        {
+          "word": "photos.",
+          "clean_word": "photos",
+          "phonemes": "f\u02c8o\u028a\u027eo\u028az",
+          "start": 5.165,
+          "end": 5.635,
+          "duration": 0.47,
+          "frame_ahead_trigger": 5.125
+        }
+      ],
+      "audio_duration": 5.71
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Traditional voxel methods struggle with memory, forcing lower resolutions or blurring out fine scene details.",
+      "visual_focus": "A blurry, low-resolution grid representation failing to capture the sharp edges of a teapot.",
+      "highlight_words": {
+        "voxel": "#EF4444",
+        "memory": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Voxel grid",
+        "action_verb": "constrains",
+        "direct_object": "memory usage",
+        "anchor_word": "memory",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "g_graph_net_web",
+        "title": "VOXEL BOTTLENECKS",
+        "sub": "A blurry, low-resolution grid representation failing to capture",
+        "accent_color": "#FB7185",
+        "params": {
+          "labels": [
+            "Voxel grid",
+            "voxel",
+            "memory",
+            "memory usage",
+            "constrains"
+          ]
+        },
+        "gallery_family": "graph_net"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_graph_net_web",
+        "title": "VOXEL BOTTLENECKS",
+        "sub": "A blurry, low-resolution grid representation failing to capture",
+        "accent_color": "#FB7185",
+        "labels": [
+          "Voxel grid",
+          "voxel",
+          "memory",
+          "memory usage",
+          "constrains"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 6.08,
+      "end": 12.12,
+      "duration": 6.04,
+      "slot_duration": 6.56,
+      "word_timings": [
+        {
+          "word": "Traditional",
+          "clean_word": "traditional",
+          "phonemes": "t\u0279\u0250d\u02c8\u026a\u0283\u0259n\u0259l",
+          "start": 6.08,
+          "end": 6.72,
+          "duration": 0.64,
+          "frame_ahead_trigger": 6.04
+        },
+        {
+          "word": "voxel",
+          "clean_word": "voxel",
+          "phonemes": "v\u02c8\u0251\u02d0ks\u0259l",
+          "start": 6.72,
+          "end": 7.2,
+          "duration": 0.48,
+          "frame_ahead_trigger": 6.68
+        },
+        {
+          "word": "methods",
+          "clean_word": "methods",
+          "phonemes": "m\u02c8\u025b\u03b8\u0259dz",
+          "start": 7.2,
+          "end": 7.555,
+          "duration": 0.355,
+          "frame_ahead_trigger": 7.16
+        },
+        {
+          "word": "struggle",
+          "clean_word": "struggle",
+          "phonemes": "st\u0279\u02c8\u028c\u0261\u0259l",
+          "start": 7.555,
+          "end": 8.04,
+          "duration": 0.485,
+          "frame_ahead_trigger": 7.515
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 8.04,
+          "end": 8.213,
+          "duration": 0.173,
+          "frame_ahead_trigger": 8.0
+        },
+        {
+          "word": "memory,",
+          "clean_word": "memory",
+          "phonemes": "m\u02c8\u025bm\u025a\u0279i",
+          "start": 8.213,
+          "end": 8.64,
+          "duration": 0.427,
+          "frame_ahead_trigger": 8.173
+        },
+        {
+          "word": "forcing",
+          "clean_word": "forcing",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279s\u026a\u014b",
+          "start": 8.64,
+          "end": 9.18,
+          "duration": 0.54,
+          "frame_ahead_trigger": 8.6
+        },
+        {
+          "word": "lower",
+          "clean_word": "lower",
+          "phonemes": "l\u02c8o\u028a\u025a",
+          "start": 9.18,
+          "end": 9.325,
+          "duration": 0.145,
+          "frame_ahead_trigger": 9.14
+        },
+        {
+          "word": "resolutions",
+          "clean_word": "resolutions",
+          "phonemes": "\u0279\u02cc\u025bz\u0259l\u02c8u\u02d0\u0283\u0259nz",
+          "start": 9.325,
+          "end": 10.085,
+          "duration": 0.76,
+          "frame_ahead_trigger": 9.285
+        },
+        {
+          "word": "or",
+          "clean_word": "or",
+          "phonemes": "\u0254\u02d0\u0279",
+          "start": 10.085,
+          "end": 10.255,
+          "duration": 0.17,
+          "frame_ahead_trigger": 10.045
+        },
+        {
+          "word": "blurring",
+          "clean_word": "blurring",
+          "phonemes": "bl\u02c8\u025c\u02d0\u0279\u026a\u014b",
+          "start": 10.255,
+          "end": 10.865,
+          "duration": 0.61,
+          "frame_ahead_trigger": 10.215
+        },
+        {
+          "word": "out",
+          "clean_word": "out",
+          "phonemes": "\u02c8a\u028at",
+          "start": 10.865,
+          "end": 10.98,
+          "duration": 0.115,
+          "frame_ahead_trigger": 10.825
+        },
+        {
+          "word": "fine",
+          "clean_word": "fine",
+          "phonemes": "f\u02c8a\u026an",
+          "start": 10.98,
+          "end": 11.28,
+          "duration": 0.3,
+          "frame_ahead_trigger": 10.94
+        },
+        {
+          "word": "scene",
+          "clean_word": "scene",
+          "phonemes": "s\u02c8i\u02d0n",
+          "start": 11.28,
+          "end": 11.53,
+          "duration": 0.25,
+          "frame_ahead_trigger": 11.24
+        },
+        {
+          "word": "details.",
+          "clean_word": "details",
+          "phonemes": "di\u02d0t\u02c8e\u026alz",
+          "start": 11.53,
+          "end": 12.075,
+          "duration": 0.545,
+          "frame_ahead_trigger": 11.49
+        }
+      ],
+      "audio_duration": 6.04
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "NeRF represents a scene as a continuous function, outputting density and color at any location.",
+      "visual_focus": "A smooth, continuous energy field replacing rigid blocks.",
+      "highlight_words": {
+        "continuous function": "#34D399"
+      },
+      "svo_action": {
+        "subject": "MLP",
+        "action_verb": "maps",
+        "direct_object": "5D coordinates",
+        "anchor_word": "continuous",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "HOW NERF RENDERS: FIGURE",
+        "sub": "A smooth, continuous energy field replacing rigid blocks.",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_1_pipeline_v2_small.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_1_pipeline_v2_small.png",
+          "arxiv_id": "2003.08934",
+          "title": "HOW NERF RENDERS: FIGURE",
+          "sub": "A smooth, continuous energy field replacing rigid blocks.",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Pipeline V2 Small",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_1_pipeline_v2_small.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_1_pipeline_v2_small.png",
+        "arxiv_id": "2003.08934",
+        "title": "HOW NERF RENDERS: FIGURE",
+        "sub": "A smooth, continuous energy field replacing rigid blocks.",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Pipeline V2 Small",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 12.64,
+      "end": 18.34,
+      "duration": 5.7,
+      "slot_duration": 6.0,
+      "word_timings": [
+        {
+          "word": "NeRF",
+          "clean_word": "nerf",
+          "phonemes": "n\u02c8i\u02d0 \u02cc\u0251\u02d0\u0279\u0279\u02c8\u025bf",
+          "start": 12.645,
+          "end": 13.32,
+          "duration": 0.675,
+          "frame_ahead_trigger": 12.605
+        },
+        {
+          "word": "represents",
+          "clean_word": "represents",
+          "phonemes": "\u0279\u02cc\u025bp\u0279\u1d7bz\u02c8\u025bnts",
+          "start": 13.32,
+          "end": 13.945,
+          "duration": 0.625,
+          "frame_ahead_trigger": 13.28
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 13.945,
+          "end": 14.19,
+          "duration": 0.245,
+          "frame_ahead_trigger": 13.905
+        },
+        {
+          "word": "scene",
+          "clean_word": "scene",
+          "phonemes": "s\u02c8i\u02d0n",
+          "start": 14.19,
+          "end": 14.565,
+          "duration": 0.375,
+          "frame_ahead_trigger": 14.15
+        },
+        {
+          "word": "as",
+          "clean_word": "as",
+          "phonemes": "\u00e6z",
+          "start": 14.565,
+          "end": 14.619,
+          "duration": 0.054,
+          "frame_ahead_trigger": 14.525
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 14.619,
+          "end": 14.705,
+          "duration": 0.086,
+          "frame_ahead_trigger": 14.579
+        },
+        {
+          "word": "continuous",
+          "clean_word": "continuous",
+          "phonemes": "k\u0259nt\u02c8\u026anju\u02d0\u0259s",
+          "start": 14.705,
+          "end": 15.466,
+          "duration": 0.761,
+          "frame_ahead_trigger": 14.665
+        },
+        {
+          "word": "function,",
+          "clean_word": "function",
+          "phonemes": "f\u02c8\u028c\u014bk\u0283\u0259n",
+          "start": 15.466,
+          "end": 16.015,
+          "duration": 0.549,
+          "frame_ahead_trigger": 15.426
+        },
+        {
+          "word": "outputting",
+          "clean_word": "outputting",
+          "phonemes": "a\u028atp\u02c8\u028a\u027e\u026a\u014b",
+          "start": 16.015,
+          "end": 16.4,
+          "duration": 0.385,
+          "frame_ahead_trigger": 15.975
+        },
+        {
+          "word": "density",
+          "clean_word": "density",
+          "phonemes": "d\u02c8\u025bns\u1d7b\u027ei",
+          "start": 16.4,
+          "end": 16.805,
+          "duration": 0.405,
+          "frame_ahead_trigger": 16.36
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 16.805,
+          "end": 17.07,
+          "duration": 0.265,
+          "frame_ahead_trigger": 16.765
+        },
+        {
+          "word": "color",
+          "clean_word": "color",
+          "phonemes": "k\u02c8\u028cl\u025a",
+          "start": 17.07,
+          "end": 17.365,
+          "duration": 0.295,
+          "frame_ahead_trigger": 17.03
+        },
+        {
+          "word": "at",
+          "clean_word": "at",
+          "phonemes": "\u00e6t",
+          "start": 17.365,
+          "end": 17.455,
+          "duration": 0.09,
+          "frame_ahead_trigger": 17.325
+        },
+        {
+          "word": "any",
+          "clean_word": "any",
+          "phonemes": "\u02cc\u025bni",
+          "start": 17.455,
+          "end": 17.67,
+          "duration": 0.215,
+          "frame_ahead_trigger": 17.415
+        },
+        {
+          "word": "location.",
+          "clean_word": "location",
+          "phonemes": "lo\u028ak\u02c8e\u026a\u0283\u0259n",
+          "start": 17.67,
+          "end": 18.23,
+          "duration": 0.56,
+          "frame_ahead_trigger": 17.63
+        }
+      ],
+      "audio_duration": 5.7
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "The model uses ray marching to sample space, then feeds coordinates into a neural network.",
+      "visual_focus": "A ray shooting through space, sampling points that glow into colors.",
+      "highlight_words": {
+        "ray marching": "#38BDF8",
+        "neural network": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Camera rays",
+        "action_verb": "probe",
+        "direct_object": "3D points",
+        "anchor_word": "marching",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "vector_flow_field",
+        "title": "RAY MARCHING PIPELINE",
+        "sub": "Sampling points along a projection vector",
+        "accent_color": "#38BDF8",
+        "params": {
+          "field_title": "Querying 5D Coordinates",
+          "source_label": "Ray Path",
+          "target_label": "RGB Emission",
+          "stream_formula": " "
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "vector_flow_field",
+        "title": "RAY MARCHING PIPELINE",
+        "sub": "Sampling points along a projection vector",
+        "accent_color": "#38BDF8",
+        "field_title": "Querying 5D Coordinates",
+        "source_label": "Ray Path",
+        "target_label": "RGB Emission",
+        "stream_formula": " "
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 18.64,
+      "end": 23.73,
+      "duration": 5.09,
+      "slot_duration": 5.57,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 18.655,
+          "end": 18.8,
+          "duration": 0.145,
+          "frame_ahead_trigger": 18.615
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 18.8,
+          "end": 19.175,
+          "duration": 0.375,
+          "frame_ahead_trigger": 18.76
+        },
+        {
+          "word": "uses",
+          "clean_word": "uses",
+          "phonemes": "j\u02c8u\u02d0s\u1d7bz",
+          "start": 19.175,
+          "end": 19.522,
+          "duration": 0.347,
+          "frame_ahead_trigger": 19.135
+        },
+        {
+          "word": "ray",
+          "clean_word": "ray",
+          "phonemes": "\u0279\u02c8e\u026a",
+          "start": 19.522,
+          "end": 19.655,
+          "duration": 0.133,
+          "frame_ahead_trigger": 19.482
+        },
+        {
+          "word": "marching",
+          "clean_word": "marching",
+          "phonemes": "m\u02c8\u0251\u02d0\u0279t\u0283\u026a\u014b",
+          "start": 19.655,
+          "end": 20.22,
+          "duration": 0.565,
+          "frame_ahead_trigger": 19.615
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 20.22,
+          "end": 20.295,
+          "duration": 0.075,
+          "frame_ahead_trigger": 20.18
+        },
+        {
+          "word": "sample",
+          "clean_word": "sample",
+          "phonemes": "s\u02c8\u00e6mp\u0259l",
+          "start": 20.295,
+          "end": 20.735,
+          "duration": 0.44,
+          "frame_ahead_trigger": 20.255
+        },
+        {
+          "word": "space,",
+          "clean_word": "space",
+          "phonemes": "sp\u02c8e\u026as",
+          "start": 20.735,
+          "end": 21.093,
+          "duration": 0.358,
+          "frame_ahead_trigger": 20.695
+        },
+        {
+          "word": "then",
+          "clean_word": "then",
+          "phonemes": "\u00f0\u02c8\u025bn",
+          "start": 21.093,
+          "end": 21.395,
+          "duration": 0.302,
+          "frame_ahead_trigger": 21.053
+        },
+        {
+          "word": "feeds",
+          "clean_word": "feeds",
+          "phonemes": "f\u02c8i\u02d0dz",
+          "start": 21.395,
+          "end": 21.65,
+          "duration": 0.255,
+          "frame_ahead_trigger": 21.355
+        },
+        {
+          "word": "coordinates",
+          "clean_word": "coordinates",
+          "phonemes": "ko\u028a\u02c8\u0254\u02d0\u0279d\u1d7bn\u0259ts",
+          "start": 21.65,
+          "end": 22.3,
+          "duration": 0.65,
+          "frame_ahead_trigger": 21.61
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 22.3,
+          "end": 22.64,
+          "duration": 0.34,
+          "frame_ahead_trigger": 22.26
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 22.64,
+          "end": 22.82,
+          "duration": 0.18,
+          "frame_ahead_trigger": 22.6
+        },
+        {
+          "word": "neural",
+          "clean_word": "neural",
+          "phonemes": "n\u02c8\u028a\u0279\u0279\u0259l",
+          "start": 22.82,
+          "end": 23.195,
+          "duration": 0.375,
+          "frame_ahead_trigger": 22.78
+        },
+        {
+          "word": "network.",
+          "clean_word": "network",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0k",
+          "start": 23.195,
+          "end": 23.585,
+          "duration": 0.39,
+          "frame_ahead_trigger": 23.155
+        }
+      ],
+      "audio_duration": 5.09
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "Optimizing this function yields significantly higher visual fidelity than prior work on synthetic objects.",
+      "visual_focus": "A comparison showing sharper details against a baseline grid model.",
+      "highlight_words": {
+        "higher visual fidelity": "#34D399"
+      },
+      "svo_action": {
+        "subject": "NeRF",
+        "action_verb": "surpasses",
+        "direct_object": "previous baselines",
+        "anchor_word": "fidelity",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN3C|DIFFUSE S",
+        "sub": "A comparison showing sharper details against a",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN3C|DIFFUSE S",
+          "sub": "A comparison showing sharper details against a",
+          "metric_name": "\\multicolumn3c|Diffuse Synthetic 360^\\circ",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "Ours",
+              "value": 40.15,
+              "display_val": "40.1",
+              "is_hero": true,
+              "color": "#EF4444"
+            },
+            {
+              "name": "LLFF",
+              "value": 34.38,
+              "display_val": "34.4",
+              "is_hero": false,
+              "color": "#A855F7"
+            },
+            {
+              "name": "SRN",
+              "value": 33.2,
+              "display_val": "33.2",
+              "is_hero": false,
+              "color": "#38BDF8"
+            },
+            {
+              "name": "NV",
+              "value": 29.62,
+              "display_val": "29.6",
+              "is_hero": false,
+              "color": "#F59E0B"
+            }
+          ],
+          "delta_badge": "\u26a1 +16.8% OVER LLFF"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN3C|DIFFUSE S",
+        "sub": "A comparison showing sharper details against a",
+        "metric_name": "\\multicolumn3c|Diffuse Synthetic 360^\\circ",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "Ours",
+            "value": 40.15,
+            "display_val": "40.1",
+            "is_hero": true,
+            "color": "#EF4444"
+          },
+          {
+            "name": "LLFF",
+            "value": 34.38,
+            "display_val": "34.4",
+            "is_hero": false,
+            "color": "#A855F7"
+          },
+          {
+            "name": "SRN",
+            "value": 33.2,
+            "display_val": "33.2",
+            "is_hero": false,
+            "color": "#38BDF8"
+          },
+          {
+            "name": "NV",
+            "value": 29.62,
+            "display_val": "29.6",
+            "is_hero": false,
+            "color": "#F59E0B"
+          }
+        ],
+        "delta_badge": "\u26a1 +16.8% OVER LLFF"
+      },
+      "start": 24.21,
+      "end": 30.42,
+      "duration": 6.21,
+      "slot_duration": 6.59,
+      "word_timings": [
+        {
+          "word": "Optimizing",
+          "clean_word": "optimizing",
+          "phonemes": "\u02c8\u0251\u02d0pt\u026am\u02cca\u026az\u026a\u014b",
+          "start": 24.223,
+          "end": 24.973,
+          "duration": 0.75,
+          "frame_ahead_trigger": 24.183
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 24.973,
+          "end": 25.258,
+          "duration": 0.285,
+          "frame_ahead_trigger": 24.933
+        },
+        {
+          "word": "function",
+          "clean_word": "function",
+          "phonemes": "f\u02c8\u028c\u014bk\u0283\u0259n",
+          "start": 25.258,
+          "end": 25.763,
+          "duration": 0.505,
+          "frame_ahead_trigger": 25.218
+        },
+        {
+          "word": "yields",
+          "clean_word": "yields",
+          "phonemes": "j\u02c8i\u02d0ldz",
+          "start": 25.763,
+          "end": 26.133,
+          "duration": 0.37,
+          "frame_ahead_trigger": 25.723
+        },
+        {
+          "word": "significantly",
+          "clean_word": "significantly",
+          "phonemes": "s\u026a\u0261n\u02c8\u026af\u026ak\u0259ntli",
+          "start": 26.133,
+          "end": 26.898,
+          "duration": 0.765,
+          "frame_ahead_trigger": 26.093
+        },
+        {
+          "word": "higher",
+          "clean_word": "higher",
+          "phonemes": "h\u02c8a\u026a\u025a",
+          "start": 26.898,
+          "end": 27.328,
+          "duration": 0.43,
+          "frame_ahead_trigger": 26.858
+        },
+        {
+          "word": "visual",
+          "clean_word": "visual",
+          "phonemes": "v\u02c8\u026a\u0292u\u02d0\u0259l",
+          "start": 27.328,
+          "end": 27.743,
+          "duration": 0.415,
+          "frame_ahead_trigger": 27.288
+        },
+        {
+          "word": "fidelity",
+          "clean_word": "fidelity",
+          "phonemes": "f\u1d7bd\u02c8\u025bl\u1d7b\u027ei",
+          "start": 27.743,
+          "end": 28.248,
+          "duration": 0.505,
+          "frame_ahead_trigger": 27.703
+        },
+        {
+          "word": "than",
+          "clean_word": "than",
+          "phonemes": "\u00f0\u0250n",
+          "start": 28.248,
+          "end": 28.413,
+          "duration": 0.165,
+          "frame_ahead_trigger": 28.208
+        },
+        {
+          "word": "prior",
+          "clean_word": "prior",
+          "phonemes": "p\u0279\u02c8a\u026a\u025a",
+          "start": 28.413,
+          "end": 28.788,
+          "duration": 0.375,
+          "frame_ahead_trigger": 28.373
+        },
+        {
+          "word": "work",
+          "clean_word": "work",
+          "phonemes": "w\u02c8\u025c\u02d0k",
+          "start": 28.788,
+          "end": 28.988,
+          "duration": 0.2,
+          "frame_ahead_trigger": 28.748
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 28.988,
+          "end": 29.248,
+          "duration": 0.26,
+          "frame_ahead_trigger": 28.948
+        },
+        {
+          "word": "synthetic",
+          "clean_word": "synthetic",
+          "phonemes": "s\u026an\u03b8\u02c8\u025b\u027e\u026ak",
+          "start": 29.248,
+          "end": 29.663,
+          "duration": 0.415,
+          "frame_ahead_trigger": 29.208
+        },
+        {
+          "word": "objects.",
+          "clean_word": "objects",
+          "phonemes": "\u02c8\u0251\u02d0bd\u0292\u025bkts",
+          "start": 29.663,
+          "end": 30.373,
+          "duration": 0.71,
+          "frame_ahead_trigger": 29.623
+        }
+      ],
+      "audio_duration": 6.21
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how NeRF renders photorealistic novel views using only a sparse input.",
+      "visual_focus": "The 3D scene from the hook smoothly finishing its rotation.",
+      "highlight_words": {
+        "photorealistic": "#34D399"
+      },
+      "svo_action": {
+        "subject": "NeRF",
+        "action_verb": "closes",
+        "direct_object": "synthesis loop",
+        "anchor_word": "views",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "NEURAL RADIANCE FIELDS",
+        "sub": "Optimizing novel view synthesis",
+        "accent_color": "#FFFFFF",
+        "params": {
+          "paper_figure": "Model Overview"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 30.81,
+      "end": 35.84,
+      "duration": 5.04,
+      "slot_duration": 5.13,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 30.811,
+          "end": 31.021,
+          "duration": 0.21,
+          "frame_ahead_trigger": 30.771
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 31.021,
+          "end": 31.141,
+          "duration": 0.12,
+          "frame_ahead_trigger": 30.981
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 31.141,
+          "end": 31.271,
+          "duration": 0.13,
+          "frame_ahead_trigger": 31.101
+        },
+        {
+          "word": "NeRF",
+          "clean_word": "nerf",
+          "phonemes": "n\u02c8i\u02d0 \u02cc\u0251\u02d0\u0279\u0279\u02c8\u025bf",
+          "start": 31.271,
+          "end": 32.036,
+          "duration": 0.765,
+          "frame_ahead_trigger": 31.231
+        },
+        {
+          "word": "renders",
+          "clean_word": "renders",
+          "phonemes": "\u0279\u02c8\u025bnd\u025az",
+          "start": 32.036,
+          "end": 32.476,
+          "duration": 0.44,
+          "frame_ahead_trigger": 31.996
+        },
+        {
+          "word": "photorealistic",
+          "clean_word": "photorealistic",
+          "phonemes": "f\u02cco\u028a\u027eo\u028a\u0279i\u02d0\u0259l\u02c8\u026ast\u026ak",
+          "start": 32.476,
+          "end": 33.476,
+          "duration": 1.0,
+          "frame_ahead_trigger": 32.436
+        },
+        {
+          "word": "novel",
+          "clean_word": "novel",
+          "phonemes": "n\u02c8\u0251\u02d0v\u0259l",
+          "start": 33.476,
+          "end": 33.796,
+          "duration": 0.32,
+          "frame_ahead_trigger": 33.436
+        },
+        {
+          "word": "views",
+          "clean_word": "views",
+          "phonemes": "vj\u02c8u\u02d0z",
+          "start": 33.796,
+          "end": 34.051,
+          "duration": 0.255,
+          "frame_ahead_trigger": 33.756
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 34.051,
+          "end": 34.631,
+          "duration": 0.58,
+          "frame_ahead_trigger": 34.011
+        },
+        {
+          "word": "only",
+          "clean_word": "only",
+          "phonemes": "\u02c8o\u028anli",
+          "start": 34.631,
+          "end": 34.916,
+          "duration": 0.285,
+          "frame_ahead_trigger": 34.591
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 34.916,
+          "end": 35.011,
+          "duration": 0.095,
+          "frame_ahead_trigger": 34.876
+        },
+        {
+          "word": "sparse",
+          "clean_word": "sparse",
+          "phonemes": "sp\u02c8\u0251\u02d0\u0279s",
+          "start": 35.011,
+          "end": 35.466,
+          "duration": 0.455,
+          "frame_ahead_trigger": 34.971
+        },
+        {
+          "word": "input.",
+          "clean_word": "input",
+          "phonemes": "\u02c8\u026anp\u028at",
+          "start": 35.466,
+          "end": 35.766,
+          "duration": 0.3,
+          "frame_ahead_trigger": 35.426
+        }
+      ],
+      "audio_duration": 5.04
+    }
+  ],
+  "packaging": {
+    "subject": "NeRF",
+    "search_keyword": "NeRF explained",
+    "title_candidates": [
+      "Why NeRF is better for view synthesis",
+      "NeRF vs voxels in 3D rendering",
+      "How NeRF generates photorealistic views"
+    ],
+    "on_screen_hook": "NEURAL RADIANCE FIELDS",
+    "description_first_line": "NeRF explained: how we generate photorealistic 3D scenes from a few sparse photos.",
+    "takeaway": "NeRF uses an MLP to represent a 3D scene as a continuous field of density and color.",
+    "topic_hashtags": [
+      "#NeRF",
+      "#ComputerVision"
+    ],
+    "search_phrases": [
+      "what is NeRF",
+      "how NeRF works",
+      "NeRF neural rendering"
+    ],
+    "pinned_comment_question": "Do you think we will use NeRF for 3D asset generation in games?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "attention_flow",
+    "model_a": "NeRF",
+    "model_a_specs": [
+      "Continuous 5D function",
+      "Fully connected MLP",
+      "Differentiable volume rendering"
+    ],
+    "model_b": "Voxel Baselines",
+    "model_b_specs": [
+      "Discretized representation",
+      "Convolutional layers",
+      "Limited resolution"
+    ],
+    "divide_title": "NEURAL RADIANCE VS VOXELS",
+    "bottleneck_title": "VOXEL MEMORY LIMITS",
+    "bottleneck_desc": "High memory cost for voxel grids",
+    "solution_title": "CONTINUOUS SCENE FIELD",
+    "solution_components": "MLP for density and radiance",
+    "mechanism_title": "RAY MARCHING RENDERING",
+    "payoff_sub": "Achieving higher fidelity renderings",
+    "payoff_hero_label": "NeRF",
+    "payoff_base_label": "Baseline",
+    "challenger": "NeRF",
+    "incumbent": "Voxel Methods"
+  },
+  "script_provider": "gemini",
+  "paper_title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+  "authors": [
+    "Ben Mildenhall",
+    "Pratul P. Srinivasan",
+    "Matthew Tancik",
+    "Jonathan T. Barron",
+    "Ravi Ramamoorthi"
+  ],
+  "topic": "NeRF: Neural Radiance Fields for View Synthesis: Part 4 - Photorealistic Novel View Synthesis: Generating Unseen 360-Degree Trajectories from Sparse Photos",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "metadata.benchmarks"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 5590
+  },
+  "arxiv_id": "2003.08934",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "pipeline_v2_small",
+      "caption": "Pipeline V2 Small",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/source/figs/pipeline_v2_small.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_1_pipeline_v2_small.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_1_pipeline_v2_small.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "teaser_small",
+      "caption": "Teaser Small",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/source/figs/teaser_small.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_2_teaser_small.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_2_teaser_small.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "viewdirs_small",
+      "caption": "Viewdirs Small",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/source/figs/viewdirs_small.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_3_viewdirs_small.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_3_viewdirs_small.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "netdiag",
+      "caption": "Netdiag",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/source/figs/netdiag.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_4_netdiag.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_4_netdiag.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "llff",
+      "caption": "Llff",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/source/figs/real_results_new/fern/llff.jpg",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2003.08934/chalkboard_figures/fig_5_llff.png",
+      "original_type": "jpg",
+      "type": "raster_image",
+      "score": 95
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "NeRF makes photorealistic 3D synthesis possible using only a sparse set of static photos.",
+    "verdict": 34,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 34,
+      "ADDRESS": 26,
+      "STAKES": 22,
+      "CURIOSITY": 24,
+      "BREVITY": 100
+    },
+    "weakest_property": "STAKES",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "projection_rays",
+      "2": "g_graph_net_web",
+      "3": "paper_figure",
+      "4": "vector_flow_field",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "projection_rays",
+      "stakes": "g_graph_net_web",
+      "key_idea": "paper_figure",
+      "how_it_works": "vector_flow_field",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 947905877,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.204,
+        "pause_after": 0.375,
+        "segments": [
+          {
+            "text": "NeRF makes photorealistic 3D synthesis possible using only a sparse set of static photos.",
+            "speed": 1.18,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.145,
+        "pause_after": 0.515,
+        "segments": [
+          {
+            "text": "Traditional voxel methods struggle with memory, forcing lower resolutions or blurring out fine scene details.",
+            "speed": 1.167,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.063,
+        "pause_after": 0.31,
+        "segments": [
+          {
+            "text": "NeRF represents a scene as a continuous function, outputting density and color at any location.",
+            "speed": 1.085,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.114,
+        "pause_after": 0.478,
+        "segments": [
+          {
+            "text": "The model uses ray marching to sample space, then feeds coordinates into a neural network.",
+            "speed": 1.137,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.092,
+        "pause_after": 0.388,
+        "segments": [
+          {
+            "text": "Optimizing this function yields significantly higher visual fidelity than prior work on synthetic objects.",
+            "speed": 1.092,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.097,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how NeRF renders photorealistic novel views using only a sparse input.",
+            "speed": 1.064,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 12.5 (target: Grade 9.0), overall score 7.2/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "4qi-9XXY0Xk",
+    "shorts_url": "https://youtube.com/shorts/4qi-9XXY0Xk",
+    "studio_url": "https://studio.youtube.com/video/4qi-9XXY0Xk/edit",
+    "title": "Why NeRF is better for view synthesis",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/nerf_view_synthesis_photorealism_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
