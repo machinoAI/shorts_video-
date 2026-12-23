@@ -1,0 +1,1527 @@
+{
+  "id": "resnet_residual_connections_explained",
+  "title": "Why every LLM uses ResNet connections",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "RESIDUAL ARCHITECTURE",
+  "brief": {
+    "viewer_question": "Why do modern LLMs like GPT-4 still rely on the ResNet architecture?",
+    "one_sentence_insight": "Residual connections allow deep networks to learn identity mappings, preventing the degradation of performance as depth increases.",
+    "surprising_fact": "Deeper plain networks have higher training error than shallower ones, a phenomenon not caused by overfitting.",
+    "misconception": "Adding more layers to a deep neural network always improves its accuracy.",
+    "mechanism_steps": [
+      "Input signals flow into a layer to learn a residual function.",
+      "The original input is added back to the learned output via a shortcut connection.",
+      "This structure allows gradients to flow through the network without disappearing during backpropagation."
+    ],
+    "analogy": "A highway bypass that lets traffic skip a congested construction zone to reach the destination faster.",
+    "search_keyword": "ResNet explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "ResNet is the reason your favorite AI models actually manage to scale up.",
+      "visual_focus": "A deep stack of neural network layers showing a bottleneck at the bottom.",
+      "highlight_words": {
+        "ResNet": "#34D399"
+      },
+      "svo_action": {
+        "subject": "ResNet",
+        "action_verb": "drives",
+        "direct_object": "AI scaling",
+        "anchor_word": "scale",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "neural_activation_wave",
+        "title": "THE SCALING PROBLEM",
+        "sub": "Why deep networks often fail to converge",
+        "accent_color": "#38BDF8",
+        "params": {
+          "input_label": "Data Input",
+          "hidden_label": "Deep Layers",
+          "output_label": "Output"
+        }
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 53,
+      "hook_band": "WORKABLE",
+      "hook_formula": "The Origin",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "neural_activation_wave",
+        "title": "THE SCALING PROBLEM",
+        "sub": "Why deep networks often fail to converge",
+        "accent_color": "#38BDF8",
+        "input_label": "Data Input",
+        "hidden_label": "Deep Layers",
+        "output_label": "Output"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 4.22,
+      "duration": 4.22,
+      "slot_duration": 4.66,
+      "word_timings": [
+        {
+          "word": "ResNet",
+          "clean_word": "resnet",
+          "phonemes": "\u0279\u02c8\u025bz n\u02c8\u025bt",
+          "start": 0.01,
+          "end": 0.47,
+          "duration": 0.46,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 0.47,
+          "end": 0.63,
+          "duration": 0.16,
+          "frame_ahead_trigger": 0.43
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 0.63,
+          "end": 0.745,
+          "duration": 0.115,
+          "frame_ahead_trigger": 0.59
+        },
+        {
+          "word": "reason",
+          "clean_word": "reason",
+          "phonemes": "\u0279\u02c8i\u02d0z\u0259n",
+          "start": 0.745,
+          "end": 1.045,
+          "duration": 0.3,
+          "frame_ahead_trigger": 0.705
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 1.045,
+          "end": 1.31,
+          "duration": 0.265,
+          "frame_ahead_trigger": 1.005
+        },
+        {
+          "word": "favorite",
+          "clean_word": "favorite",
+          "phonemes": "f\u02c8e\u026av\u025a\u0279\u1d7bt",
+          "start": 1.31,
+          "end": 1.705,
+          "duration": 0.395,
+          "frame_ahead_trigger": 1.27
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 1.705,
+          "end": 2.115,
+          "duration": 0.41,
+          "frame_ahead_trigger": 1.665
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 2.115,
+          "end": 2.45,
+          "duration": 0.335,
+          "frame_ahead_trigger": 2.075
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 2.45,
+          "end": 3.14,
+          "duration": 0.69,
+          "frame_ahead_trigger": 2.41
+        },
+        {
+          "word": "manage",
+          "clean_word": "manage",
+          "phonemes": "m\u02c8\u00e6n\u026ad\u0292",
+          "start": 3.14,
+          "end": 3.48,
+          "duration": 0.34,
+          "frame_ahead_trigger": 3.1
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 3.48,
+          "end": 3.58,
+          "duration": 0.1,
+          "frame_ahead_trigger": 3.44
+        },
+        {
+          "word": "scale",
+          "clean_word": "scale",
+          "phonemes": "sk\u02c8e\u026al",
+          "start": 3.58,
+          "end": 4.01,
+          "duration": 0.43,
+          "frame_ahead_trigger": 3.54
+        },
+        {
+          "word": "up.",
+          "clean_word": "up",
+          "phonemes": "\u02c8\u028cp",
+          "start": 4.01,
+          "end": 4.14,
+          "duration": 0.13,
+          "frame_ahead_trigger": 3.97
+        }
+      ],
+      "audio_duration": 4.22
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "As networks get deeper, they hit a wall where accuracy drops, like a congested highway.",
+      "visual_focus": "A graph showing training error rising as layers are added to a plain network.",
+      "highlight_words": {
+        "congested": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Degradation",
+        "action_verb": "blocks",
+        "direct_object": "learning progress",
+        "anchor_word": "deeper",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "optimization_landscape",
+        "title": "THE DEGRADATION WALL",
+        "sub": "Deeper networks show higher training error",
+        "accent_color": "#EF4444",
+        "params": {
+          "landscape_title": "Plain Network Training Error",
+          "optima_label": "Saturation"
+        }
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "optimization_landscape",
+        "title": "THE DEGRADATION WALL",
+        "sub": "Deeper networks show higher training error",
+        "accent_color": "#EF4444",
+        "landscape_title": "Plain Network Training Error",
+        "optima_label": "Saturation"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 4.66,
+      "end": 9.2,
+      "duration": 4.54,
+      "slot_duration": 5.01,
+      "word_timings": [
+        {
+          "word": "As",
+          "clean_word": "as",
+          "phonemes": "\u00e6z",
+          "start": 4.663,
+          "end": 4.743,
+          "duration": 0.08,
+          "frame_ahead_trigger": 4.623
+        },
+        {
+          "word": "networks",
+          "clean_word": "networks",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0ks",
+          "start": 4.743,
+          "end": 5.228,
+          "duration": 0.485,
+          "frame_ahead_trigger": 4.703
+        },
+        {
+          "word": "get",
+          "clean_word": "get",
+          "phonemes": "\u0261\u02c8\u025bt",
+          "start": 5.228,
+          "end": 5.403,
+          "duration": 0.175,
+          "frame_ahead_trigger": 5.188
+        },
+        {
+          "word": "deeper,",
+          "clean_word": "deeper",
+          "phonemes": "d\u02c8i\u02d0p\u025a",
+          "start": 5.403,
+          "end": 5.804,
+          "duration": 0.401,
+          "frame_ahead_trigger": 5.363
+        },
+        {
+          "word": "they",
+          "clean_word": "they",
+          "phonemes": "\u00f0e\u026a",
+          "start": 5.804,
+          "end": 5.963,
+          "duration": 0.159,
+          "frame_ahead_trigger": 5.764
+        },
+        {
+          "word": "hit",
+          "clean_word": "hit",
+          "phonemes": "h\u02c8\u026at",
+          "start": 5.963,
+          "end": 6.188,
+          "duration": 0.225,
+          "frame_ahead_trigger": 5.923
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 6.188,
+          "end": 6.313,
+          "duration": 0.125,
+          "frame_ahead_trigger": 6.148
+        },
+        {
+          "word": "wall",
+          "clean_word": "wall",
+          "phonemes": "w\u02c8\u0254\u02d0l",
+          "start": 6.313,
+          "end": 6.633,
+          "duration": 0.32,
+          "frame_ahead_trigger": 6.273
+        },
+        {
+          "word": "where",
+          "clean_word": "where",
+          "phonemes": "w\u02c8\u025b\u0279",
+          "start": 6.633,
+          "end": 6.793,
+          "duration": 0.16,
+          "frame_ahead_trigger": 6.593
+        },
+        {
+          "word": "accuracy",
+          "clean_word": "accuracy",
+          "phonemes": "\u02c8\u00e6kj\u028a\u0279\u0259si",
+          "start": 6.793,
+          "end": 7.353,
+          "duration": 0.56,
+          "frame_ahead_trigger": 6.753
+        },
+        {
+          "word": "drops,",
+          "clean_word": "drops",
+          "phonemes": "d\u0279\u02c8\u0251\u02d0ps",
+          "start": 7.353,
+          "end": 7.628,
+          "duration": 0.275,
+          "frame_ahead_trigger": 7.313
+        },
+        {
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "l\u02c8a\u026ak",
+          "start": 7.628,
+          "end": 8.033,
+          "duration": 0.405,
+          "frame_ahead_trigger": 7.588
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 8.033,
+          "end": 8.133,
+          "duration": 0.1,
+          "frame_ahead_trigger": 7.993
+        },
+        {
+          "word": "congested",
+          "clean_word": "congested",
+          "phonemes": "k\u0259nd\u0292\u02c8\u025bst\u1d7bd",
+          "start": 8.133,
+          "end": 8.728,
+          "duration": 0.595,
+          "frame_ahead_trigger": 8.093
+        },
+        {
+          "word": "highway.",
+          "clean_word": "highway",
+          "phonemes": "h\u02c8a\u026awe\u026a",
+          "start": 8.728,
+          "end": 9.118,
+          "duration": 0.39,
+          "frame_ahead_trigger": 8.688
+        }
+      ],
+      "audio_duration": 4.54
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "Residual connections fix this by adding a highway shortcut that carries the input signal forward.",
+      "visual_focus": "A bypass line drawn parallel to a layer block, skipping the processing logic.",
+      "highlight_words": {
+        "highway shortcut": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Shortcut",
+        "action_verb": "carries",
+        "direct_object": "signal",
+        "anchor_word": "shortcut",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "split_flow",
+        "title": "RESIDUAL LEARNING",
+        "sub": "Adding identity to processed layers",
+        "accent_color": "#34D399",
+        "params": {
+          "input_label": "Layer Input",
+          "router_label": "Addition",
+          "branch_a_label": "Residual",
+          "branch_a_sub": "Weights",
+          "branch_b_label": "Identity",
+          "branch_b_sub": "Shortcut"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "split_flow",
+        "title": "RESIDUAL LEARNING",
+        "sub": "Adding identity to processed layers",
+        "accent_color": "#34D399",
+        "input_label": "Layer Input",
+        "router_label": "Addition",
+        "branch_a_label": "Residual",
+        "branch_a_sub": "Weights",
+        "branch_b_label": "Identity",
+        "branch_b_sub": "Shortcut"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 9.67,
+      "end": 15.03,
+      "duration": 5.36,
+      "slot_duration": 5.7,
+      "word_timings": [
+        {
+          "word": "Residual",
+          "clean_word": "residual",
+          "phonemes": "\u0279\u1d7bs\u02c8\u026ad\u0292u\u02d0\u0259l",
+          "start": 9.683,
+          "end": 10.393,
+          "duration": 0.71,
+          "frame_ahead_trigger": 9.643
+        },
+        {
+          "word": "connections",
+          "clean_word": "connections",
+          "phonemes": "k\u0259n\u02c8\u025bk\u0283\u0259nz",
+          "start": 10.393,
+          "end": 10.853,
+          "duration": 0.46,
+          "frame_ahead_trigger": 10.353
+        },
+        {
+          "word": "fix",
+          "clean_word": "fix",
+          "phonemes": "f\u02c8\u026aks",
+          "start": 10.853,
+          "end": 11.223,
+          "duration": 0.37,
+          "frame_ahead_trigger": 10.813
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 11.223,
+          "end": 11.408,
+          "duration": 0.185,
+          "frame_ahead_trigger": 11.183
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 11.408,
+          "end": 11.648,
+          "duration": 0.24,
+          "frame_ahead_trigger": 11.368
+        },
+        {
+          "word": "adding",
+          "clean_word": "adding",
+          "phonemes": "\u02c8\u00e6d\u026a\u014b",
+          "start": 11.648,
+          "end": 11.958,
+          "duration": 0.31,
+          "frame_ahead_trigger": 11.608
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 11.958,
+          "end": 12.063,
+          "duration": 0.105,
+          "frame_ahead_trigger": 11.918
+        },
+        {
+          "word": "highway",
+          "clean_word": "highway",
+          "phonemes": "h\u02c8a\u026awe\u026a",
+          "start": 12.063,
+          "end": 12.523,
+          "duration": 0.46,
+          "frame_ahead_trigger": 12.023
+        },
+        {
+          "word": "shortcut",
+          "clean_word": "shortcut",
+          "phonemes": "\u0283\u02c8\u0254\u02d0\u0279tk\u028ct",
+          "start": 12.523,
+          "end": 13.108,
+          "duration": 0.585,
+          "frame_ahead_trigger": 12.483
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 13.108,
+          "end": 13.228,
+          "duration": 0.12,
+          "frame_ahead_trigger": 13.068
+        },
+        {
+          "word": "carries",
+          "clean_word": "carries",
+          "phonemes": "k\u02c8\u00e6\u0279iz",
+          "start": 13.228,
+          "end": 13.628,
+          "duration": 0.4,
+          "frame_ahead_trigger": 13.188
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 13.628,
+          "end": 13.753,
+          "duration": 0.125,
+          "frame_ahead_trigger": 13.588
+        },
+        {
+          "word": "input",
+          "clean_word": "input",
+          "phonemes": "\u02c8\u026anp\u028at",
+          "start": 13.753,
+          "end": 14.088,
+          "duration": 0.335,
+          "frame_ahead_trigger": 13.713
+        },
+        {
+          "word": "signal",
+          "clean_word": "signal",
+          "phonemes": "s\u02c8\u026a\u0261n\u0259l",
+          "start": 14.088,
+          "end": 14.462,
+          "duration": 0.374,
+          "frame_ahead_trigger": 14.048
+        },
+        {
+          "word": "forward.",
+          "clean_word": "forward",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279w\u025ad",
+          "start": 14.462,
+          "end": 14.923,
+          "duration": 0.461,
+          "frame_ahead_trigger": 14.422
+        }
+      ],
+      "audio_duration": 5.36
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "The layer learns the difference, or residue, while the shortcut preserves the essential original information.",
+      "visual_focus": "Mathematical representation of a residual block showing sum operation.",
+      "highlight_words": {
+        "residue": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Layer",
+        "action_verb": "learns",
+        "direct_object": "difference",
+        "anchor_word": "residue",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "WHY EVERY LLM USES: FIGURE",
+        "sub": "Mathematical representation of a residual block showing sum",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_1_arch.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_1_arch.png",
+          "arxiv_id": "1512.03385",
+          "title": "WHY EVERY LLM USES: FIGURE",
+          "sub": "Mathematical representation of a residual block showing sum",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Arch",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_1_arch.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_1_arch.png",
+        "arxiv_id": "1512.03385",
+        "title": "WHY EVERY LLM USES: FIGURE",
+        "sub": "Mathematical representation of a residual block showing sum",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Arch",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 15.37,
+      "end": 20.95,
+      "duration": 5.58,
+      "slot_duration": 6.0,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 15.378,
+          "end": 15.458,
+          "duration": 0.08,
+          "frame_ahead_trigger": 15.338
+        },
+        {
+          "word": "layer",
+          "clean_word": "layer",
+          "phonemes": "l\u02c8e\u026a\u025a",
+          "start": 15.458,
+          "end": 15.748,
+          "duration": 0.29,
+          "frame_ahead_trigger": 15.418
+        },
+        {
+          "word": "learns",
+          "clean_word": "learns",
+          "phonemes": "l\u02c8\u025c\u02d0nz",
+          "start": 15.748,
+          "end": 16.198,
+          "duration": 0.45,
+          "frame_ahead_trigger": 15.708
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 16.198,
+          "end": 16.333,
+          "duration": 0.135,
+          "frame_ahead_trigger": 16.158
+        },
+        {
+          "word": "difference,",
+          "clean_word": "difference",
+          "phonemes": "d\u02c8\u026af\u0279\u0259ns",
+          "start": 16.333,
+          "end": 16.843,
+          "duration": 0.51,
+          "frame_ahead_trigger": 16.293
+        },
+        {
+          "word": "or",
+          "clean_word": "or",
+          "phonemes": "\u0254\u02d0\u0279",
+          "start": 16.843,
+          "end": 16.924,
+          "duration": 0.081,
+          "frame_ahead_trigger": 16.803
+        },
+        {
+          "word": "residue,",
+          "clean_word": "residue",
+          "phonemes": "\u0279\u02c8\u025bs\u026ad\u02ccu\u02d0",
+          "start": 16.924,
+          "end": 17.363,
+          "duration": 0.439,
+          "frame_ahead_trigger": 16.884
+        },
+        {
+          "word": "while",
+          "clean_word": "while",
+          "phonemes": "w\u02c8a\u026al",
+          "start": 17.363,
+          "end": 17.756,
+          "duration": 0.393,
+          "frame_ahead_trigger": 17.323
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 17.756,
+          "end": 17.888,
+          "duration": 0.132,
+          "frame_ahead_trigger": 17.716
+        },
+        {
+          "word": "shortcut",
+          "clean_word": "shortcut",
+          "phonemes": "\u0283\u02c8\u0254\u02d0\u0279tk\u028ct",
+          "start": 17.888,
+          "end": 18.413,
+          "duration": 0.525,
+          "frame_ahead_trigger": 17.848
+        },
+        {
+          "word": "preserves",
+          "clean_word": "preserves",
+          "phonemes": "p\u0279\u026az\u02c8\u025c\u02d0vz",
+          "start": 18.413,
+          "end": 18.945,
+          "duration": 0.532,
+          "frame_ahead_trigger": 18.373
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 18.945,
+          "end": 19.078,
+          "duration": 0.133,
+          "frame_ahead_trigger": 18.905
+        },
+        {
+          "word": "essential",
+          "clean_word": "essential",
+          "phonemes": "\u1d7bs\u02c8\u025bn\u0283\u0259l",
+          "start": 19.078,
+          "end": 19.593,
+          "duration": 0.515,
+          "frame_ahead_trigger": 19.038
+        },
+        {
+          "word": "original",
+          "clean_word": "original",
+          "phonemes": "\u025a\u0279\u02c8\u026ad\u0292\u026an\u0259l",
+          "start": 19.593,
+          "end": 20.108,
+          "duration": 0.515,
+          "frame_ahead_trigger": 19.553
+        },
+        {
+          "word": "information.",
+          "clean_word": "information",
+          "phonemes": "\u02cc\u026anf\u025am\u02c8e\u026a\u0283\u0259n",
+          "start": 20.108,
+          "end": 20.848,
+          "duration": 0.74,
+          "frame_ahead_trigger": 20.068
+        }
+      ],
+      "audio_duration": 5.58
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "This design allows networks to reach 152 layers, winning the ImageNet competition with 3.57 percent error.",
+      "visual_focus": "Comparison of error rates between a 152 layer network and standard models.",
+      "highlight_words": {
+        "152 layers": "#34D399",
+        "3.57 percent": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "ResNet",
+        "action_verb": "attains",
+        "direct_object": "top performance",
+        "anchor_word": "winning",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN2C|COCO TRAI",
+        "sub": "Comparison of error rates between a 152 layer",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN2C|COCO TRAI",
+          "sub": "Comparison of error rates between a 152 layer",
+          "metric_name": "\\multicolumn2c|COCO train",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "+multi-scale testing",
+              "value": 53.8,
+              "display_val": "53.8",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "+context",
+              "value": 51.1,
+              "display_val": "51.1",
+              "is_hero": false,
+              "color": "#10B981"
+            },
+            {
+              "name": "+box refinement",
+              "value": 49.9,
+              "display_val": "49.9",
+              "is_hero": false,
+              "color": "#EF4444"
+            },
+            {
+              "name": "baseline Faster R-CNN (R",
+              "value": 48.4,
+              "display_val": "48.4",
+              "is_hero": false,
+              "color": "#A855F7"
+            }
+          ],
+          "delta_badge": "\u26a1 +5.3% OVER +CONTEXT"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN2C|COCO TRAI",
+        "sub": "Comparison of error rates between a 152 layer",
+        "metric_name": "\\multicolumn2c|COCO train",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "+multi-scale testing",
+            "value": 53.8,
+            "display_val": "53.8",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "+context",
+            "value": 51.1,
+            "display_val": "51.1",
+            "is_hero": false,
+            "color": "#10B981"
+          },
+          {
+            "name": "+box refinement",
+            "value": 49.9,
+            "display_val": "49.9",
+            "is_hero": false,
+            "color": "#EF4444"
+          },
+          {
+            "name": "baseline Faster R-CNN (R",
+            "value": 48.4,
+            "display_val": "48.4",
+            "is_hero": false,
+            "color": "#A855F7"
+          }
+        ],
+        "delta_badge": "\u26a1 +5.3% OVER +CONTEXT"
+      },
+      "start": 21.37,
+      "end": 29.02,
+      "duration": 7.65,
+      "slot_duration": 8.05,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 21.376,
+          "end": 21.661,
+          "duration": 0.285,
+          "frame_ahead_trigger": 21.336
+        },
+        {
+          "word": "design",
+          "clean_word": "design",
+          "phonemes": "d\u026az\u02c8a\u026an",
+          "start": 21.661,
+          "end": 22.016,
+          "duration": 0.355,
+          "frame_ahead_trigger": 21.621
+        },
+        {
+          "word": "allows",
+          "clean_word": "allows",
+          "phonemes": "\u0250l\u02c8a\u028az",
+          "start": 22.016,
+          "end": 22.301,
+          "duration": 0.285,
+          "frame_ahead_trigger": 21.976
+        },
+        {
+          "word": "networks",
+          "clean_word": "networks",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0ks",
+          "start": 22.301,
+          "end": 22.796,
+          "duration": 0.495,
+          "frame_ahead_trigger": 22.261
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 22.796,
+          "end": 22.936,
+          "duration": 0.14,
+          "frame_ahead_trigger": 22.756
+        },
+        {
+          "word": "reach",
+          "clean_word": "reach",
+          "phonemes": "\u0279\u02c8i\u02d0t\u0283",
+          "start": 22.936,
+          "end": 23.336,
+          "duration": 0.4,
+          "frame_ahead_trigger": 22.896
+        },
+        {
+          "word": "152",
+          "clean_word": "152",
+          "phonemes": "w\u02c8\u028cnh\u02c8\u028cnd\u0279\u026ad f\u02c8\u026afti t\u02c8u\u02d0",
+          "start": 23.336,
+          "end": 24.606,
+          "duration": 1.27,
+          "frame_ahead_trigger": 23.296
+        },
+        {
+          "word": "layers,",
+          "clean_word": "layers",
+          "phonemes": "l\u02c8e\u026a\u025az",
+          "start": 24.606,
+          "end": 24.923,
+          "duration": 0.317,
+          "frame_ahead_trigger": 24.566
+        },
+        {
+          "word": "winning",
+          "clean_word": "winning",
+          "phonemes": "w\u02c8\u026an\u026a\u014b",
+          "start": 24.923,
+          "end": 25.201,
+          "duration": 0.278,
+          "frame_ahead_trigger": 24.883
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 25.201,
+          "end": 25.331,
+          "duration": 0.13,
+          "frame_ahead_trigger": 25.161
+        },
+        {
+          "word": "ImageNet",
+          "clean_word": "imagenet",
+          "phonemes": "\u02c8\u026am\u026ad\u0292 n\u02c8\u025bt",
+          "start": 25.331,
+          "end": 25.936,
+          "duration": 0.605,
+          "frame_ahead_trigger": 25.291
+        },
+        {
+          "word": "competition",
+          "clean_word": "competition",
+          "phonemes": "k\u02cc\u0251\u02d0mp\u0259t\u02c8\u026a\u0283\u0259n",
+          "start": 25.936,
+          "end": 26.671,
+          "duration": 0.735,
+          "frame_ahead_trigger": 25.896
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 26.671,
+          "end": 26.826,
+          "duration": 0.155,
+          "frame_ahead_trigger": 26.631
+        },
+        {
+          "word": "3.57",
+          "clean_word": "357",
+          "phonemes": "\u03b8\u0279\u02c8i\u02d0h\u02c8\u028cnd\u0279\u026ad f\u02c8\u026afti s\u02c8\u025bv\u0259n",
+          "start": 26.826,
+          "end": 28.296,
+          "duration": 1.47,
+          "frame_ahead_trigger": 26.786
+        },
+        {
+          "word": "percent",
+          "clean_word": "percent",
+          "phonemes": "p\u025as\u02c8\u025bnt",
+          "start": 28.296,
+          "end": 28.631,
+          "duration": 0.335,
+          "frame_ahead_trigger": 28.256
+        },
+        {
+          "word": "error.",
+          "clean_word": "error",
+          "phonemes": "\u02c8\u025b\u0279\u025a",
+          "start": 28.631,
+          "end": 28.906,
+          "duration": 0.275,
+          "frame_ahead_trigger": 28.591
+        }
+      ],
+      "audio_duration": 7.65
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "Without these connections, deep models would crumble, which is exactly why ResNet matters.",
+      "visual_focus": "Animation of the shortcut closing back into the start of the next layer.",
+      "highlight_words": {
+        "ResNet": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Shortcut",
+        "action_verb": "stabilizes",
+        "direct_object": "network",
+        "anchor_word": "matters",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "layer_stack",
+        "title": "STABLE ARCHITECTURE",
+        "sub": "Foundation for modern models",
+        "accent_color": "#38BDF8",
+        "params": {
+          "bottom_layer": "Residual Block",
+          "mid_layer": "Residual Block",
+          "top_layer": "Residual Block"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 29.42,
+      "end": 34.41,
+      "duration": 4.99,
+      "slot_duration": 5.09,
+      "word_timings": [
+        {
+          "word": "Without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 29.427,
+          "end": 29.907,
+          "duration": 0.48,
+          "frame_ahead_trigger": 29.387
+        },
+        {
+          "word": "these",
+          "clean_word": "these",
+          "phonemes": "\u00f0\u02c8i\u02d0z",
+          "start": 29.907,
+          "end": 30.102,
+          "duration": 0.195,
+          "frame_ahead_trigger": 29.867
+        },
+        {
+          "word": "connections,",
+          "clean_word": "connections",
+          "phonemes": "k\u0259n\u02c8\u025bk\u0283\u0259nz",
+          "start": 30.102,
+          "end": 30.837,
+          "duration": 0.735,
+          "frame_ahead_trigger": 30.062
+        },
+        {
+          "word": "deep",
+          "clean_word": "deep",
+          "phonemes": "d\u02c8i\u02d0p",
+          "start": 30.837,
+          "end": 31.037,
+          "duration": 0.2,
+          "frame_ahead_trigger": 30.797
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 31.037,
+          "end": 31.597,
+          "duration": 0.56,
+          "frame_ahead_trigger": 30.997
+        },
+        {
+          "word": "would",
+          "clean_word": "would",
+          "phonemes": "w\u02c8\u028ad",
+          "start": 31.597,
+          "end": 31.797,
+          "duration": 0.2,
+          "frame_ahead_trigger": 31.557
+        },
+        {
+          "word": "crumble,",
+          "clean_word": "crumble",
+          "phonemes": "k\u0279\u02c8\u028cmb\u0259l",
+          "start": 31.797,
+          "end": 32.252,
+          "duration": 0.455,
+          "frame_ahead_trigger": 31.757
+        },
+        {
+          "word": "which",
+          "clean_word": "which",
+          "phonemes": "w\u02c8\u026at\u0283",
+          "start": 32.252,
+          "end": 32.577,
+          "duration": 0.325,
+          "frame_ahead_trigger": 32.212
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 32.577,
+          "end": 32.674,
+          "duration": 0.097,
+          "frame_ahead_trigger": 32.537
+        },
+        {
+          "word": "exactly",
+          "clean_word": "exactly",
+          "phonemes": "\u025b\u0261z\u02c8\u00e6ktli",
+          "start": 32.674,
+          "end": 33.227,
+          "duration": 0.553,
+          "frame_ahead_trigger": 32.634
+        },
+        {
+          "word": "why",
+          "clean_word": "why",
+          "phonemes": "w\u02c8a\u026a",
+          "start": 33.227,
+          "end": 33.357,
+          "duration": 0.13,
+          "frame_ahead_trigger": 33.187
+        },
+        {
+          "word": "ResNet",
+          "clean_word": "resnet",
+          "phonemes": "\u0279\u02c8\u025bz n\u02c8\u025bt",
+          "start": 33.357,
+          "end": 34.102,
+          "duration": 0.745,
+          "frame_ahead_trigger": 33.317
+        },
+        {
+          "word": "matters.",
+          "clean_word": "matters",
+          "phonemes": "m\u02c8\u00e6\u027e\u025az",
+          "start": 34.102,
+          "end": 34.357,
+          "duration": 0.255,
+          "frame_ahead_trigger": 34.062
+        }
+      ],
+      "audio_duration": 4.99
+    }
+  ],
+  "packaging": {
+    "subject": "ResNet",
+    "search_keyword": "ResNet explained",
+    "title_candidates": [
+      "Why ResNet powers modern LLMs",
+      "ResNet vs plain deep networks",
+      "How residual connections work"
+    ],
+    "on_screen_hook": "ResNet explained",
+    "description_first_line": "ResNet explained: why residual connections are the backbone of modern neural network depth.",
+    "takeaway": "Residual connections allow deep networks to learn effectively by keeping an identity shortcut.",
+    "topic_hashtags": [
+      "#ResNet",
+      "#DeepLearning"
+    ],
+    "search_phrases": [
+      "how ResNet works",
+      "what is residual learning",
+      "why deep networks need skip connections"
+    ],
+    "pinned_comment_question": "Do you think we will ever move past residual connections in future LLM architectures?"
+  },
+  "math_formulas": [
+    {
+      "beat_id": 4,
+      "latex": "$y = F(x, \\{W_i\\}) + x$",
+      "filename": "resnet_residual_connections_explained_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "F(x)",
+          "label": "Residual mapping"
+        },
+        {
+          "term": "x",
+          "label": "Shortcut input"
+        }
+      ],
+      "svg_filename": "resnet_residual_connections_explained_beat4_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "neural_routing",
+    "model_a": "ResNet",
+    "model_a_specs": [
+      "152 layers",
+      "residual mapping",
+      "identity shortcut"
+    ],
+    "model_b": "VGG",
+    "model_b_specs": [
+      "plain structure",
+      "higher complexity",
+      "degradation problem"
+    ],
+    "divide_title": "RESIDUAL VS PLAIN",
+    "model_a_stat": "3.57",
+    "model_a_stat_label": "TOP-1 ERROR",
+    "efficiency_badge": "3.57% ERROR",
+    "benchmarks": [
+      {
+        "name": "ImageNet",
+        "score_a": "3.57%",
+        "score_b": null
+      }
+    ],
+    "scale_metric": "152",
+    "scale_label": "LAYERS",
+    "bottleneck_title": "DEGRADATION PROBLEM",
+    "bottleneck_desc": "Accuracy saturation in plain networks",
+    "solution_title": "RESIDUAL LEARNING",
+    "solution_components": "Identity Shortcut Connection",
+    "mechanism_title": "IDENTITY MAPPING",
+    "payoff_stat": "3.57",
+    "payoff_label": "TEST ERROR",
+    "payoff_sub": "Winner of ILSVRC 2015",
+    "payoff_hero_stat": 3.57,
+    "payoff_hero_label": "ResNet-152",
+    "payoff_delta_badge": "1ST PLACE"
+  },
+  "benchmark_comparison": {
+    "title": "BENCHMARK SHOWDOWN: IMAGENET ERROR",
+    "metric_name": "Top-1 Error",
+    "unit": "Percent",
+    "contestants": [
+      {
+        "name": "ResNet-152",
+        "value": "3.57",
+        "display_val": "3.57%",
+        "is_hero": true,
+        "color": "#10B981"
+      }
+    ],
+    "delta_badge": "WINNER",
+    "radar_axes": [
+      "Accuracy",
+      "Depth",
+      "Complexity"
+    ]
+  },
+  "script_provider": "gemini",
+  "paper_title": "Deep Residual Learning for Image Recognition",
+  "authors": [
+    "Kaiming He",
+    "Xiangyu Zhang",
+    "Shaoqing Ren",
+    "Jian Sun"
+  ],
+  "topic": "ResNet: Deep Residual Learning: Part 5 - The Indestructible Skeleton: Why Every Modern Transformer Still Relies on Residual Connections",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 4439
+  },
+  "arxiv_id": "1512.03385",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "arch",
+      "caption": "Arch",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/source/eps/arch.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_1_arch.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_1_arch.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "imagenet",
+      "caption": "Imagenet",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/source/eps/imagenet.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_2_imagenet.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_2_imagenet.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "std",
+      "caption": "Std",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/source/eps/std.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_3_std.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_3_std.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "cifar",
+      "caption": "Cifar",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/source/eps/cifar.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_4_cifar.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_4_cifar.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "teaser",
+      "caption": "Teaser",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/source/eps/teaser.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_5_teaser.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1512.03385/chalkboard_figures/fig_5_teaser.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "ResNet is the reason your favorite AI models actually manage to scale up.",
+    "verdict": 53,
+    "band": "WORKABLE",
+    "formula": "The Origin",
+    "properties": {
+      "SPECIFICITY": 35,
+      "ADDRESS": 76,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "ResNet",
+        "model_a_score": "3.57",
+        "model_b_name": "VGG",
+        "model_b_score": "45%",
+        "delta_label": "3.57% ERROR"
+      }
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "neural_activation_wave",
+      "2": "optimization_landscape",
+      "3": "split_flow",
+      "4": "paper_figure",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "neural_activation_wave",
+      "stakes": "optimization_landscape",
+      "key_idea": "split_flow",
+      "how_it_works": "paper_figure",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 4,
+    "figure_role": "how_it_works",
+    "code_beat": 3
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 2297741497,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.167,
+        "pause_after": 0.438,
+        "segments": [
+          {
+            "text": "ResNet is the reason your favorite AI models actually manage to scale up.",
+            "speed": 1.167,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.135,
+        "pause_after": 0.47,
+        "segments": [
+          {
+            "text": "As networks get deeper, they hit a wall where accuracy drops, like a congested highway.",
+            "speed": 1.157,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.066,
+        "pause_after": 0.34,
+        "segments": [
+          {
+            "text": "Residual connections fix this by adding a highway shortcut that carries the input signal forward.",
+            "speed": 1.087,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.116,
+        "pause_after": 0.413,
+        "segments": [
+          {
+            "text": "The layer learns the difference, or residue, while the shortcut preserves the essential original information.",
+            "speed": 1.139,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.075,
+        "pause_after": 0.401,
+        "segments": [
+          {
+            "text": "This design allows networks to reach 152 layers, winning the ImageNet competition with 3.57 percent error.",
+            "speed": 1.074,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.066,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "Without these connections, deep models would crumble, which is exactly why ResNet matters.",
+            "speed": 1.034,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders)."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "0DoSOu9XJ_M",
+    "shorts_url": "https://youtube.com/shorts/0DoSOu9XJ_M",
+    "studio_url": "https://studio.youtube.com/video/0DoSOu9XJ_M/edit",
+    "title": "Why ResNet powers modern LLMs",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/resnet_residual_connections_explained_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
