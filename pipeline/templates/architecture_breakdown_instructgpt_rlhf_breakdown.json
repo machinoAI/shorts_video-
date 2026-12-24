@@ -1,0 +1,1487 @@
+{
+  "id": "instructgpt_rlhf_breakdown",
+  "title": "Why InstructGPT alignment beats GPT-3",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "ALIGNMENT BREAKTHROUGH",
+  "brief": {
+    "viewer_question": "How did InstructGPT turn raw LLMs into helpful assistants using human feedback?",
+    "one_sentence_insight": "Fine-tuning with human feedback aligns model outputs with user intent better than simply scaling parameter counts.",
+    "surprising_fact": "A 1.3B parameter InstructGPT model is preferred by humans over a 175B GPT-3 model.",
+    "misconception": "Bigger models are always better at following instructions.",
+    "mechanism_steps": [
+      "Supervised fine-tuning on human-written demonstrations",
+      "Training a reward model to rank output preferences",
+      "Reinforcement learning to optimize the policy"
+    ],
+    "analogy": "Treating the model like an intern: first show them examples, then grade their performance, then let them practice.",
+    "search_keyword": "InstructGPT explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "Why do smaller models beat massive language models at following human instructions?",
+      "visual_focus": "A side-by-side comparison of a massive 175B model and a compact 1.3B model.",
+      "highlight_words": {
+        "smaller models": "#34D399",
+        "human instructions": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "InstructGPT",
+        "action_verb": "outperforms",
+        "direct_object": "GPT-3",
+        "anchor_word": "beat",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "comparison_side_by_side",
+        "title": "SCALING VS ALIGNMENT",
+        "sub": "Size does not equal intent alignment",
+        "accent_color": "#38BDF8",
+        "params": {
+          "col_a_stat": "Baseline",
+          "col_b_stat": "Winner",
+          "col_a_title": "GPT-3 175B",
+          "col_b_title": "InstructGPT 1.3B"
+        }
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 44,
+      "hook_band": "WEAK",
+      "hook_formula": "The Question",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "comparison_side_by_side",
+        "title": "SCALING VS ALIGNMENT",
+        "sub": "Size does not equal intent alignment",
+        "accent_color": "#38BDF8",
+        "col_a_title": "GPT-3 175B",
+        "col_a_stat": "Baseline",
+        "col_b_title": "InstructGPT 1.3B",
+        "col_b_stat": "Winner"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 4.5,
+      "duration": 4.5,
+      "slot_duration": 4.96,
+      "word_timings": [
+        {
+          "word": "Why",
+          "clean_word": "why",
+          "phonemes": "w\u02c8a\u026a",
+          "start": 0.005,
+          "end": 0.185,
+          "duration": 0.18,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "do",
+          "clean_word": "do",
+          "phonemes": "d\u02c8u\u02d0",
+          "start": 0.185,
+          "end": 0.415,
+          "duration": 0.23,
+          "frame_ahead_trigger": 0.145
+        },
+        {
+          "word": "smaller",
+          "clean_word": "smaller",
+          "phonemes": "sm\u02c8\u0254\u02d0l\u025a",
+          "start": 0.415,
+          "end": 0.725,
+          "duration": 0.31,
+          "frame_ahead_trigger": 0.375
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 0.725,
+          "end": 1.145,
+          "duration": 0.42,
+          "frame_ahead_trigger": 0.685
+        },
+        {
+          "word": "beat",
+          "clean_word": "beat",
+          "phonemes": "b\u02c8i\u02d0t",
+          "start": 1.145,
+          "end": 1.475,
+          "duration": 0.33,
+          "frame_ahead_trigger": 1.105
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 1.475,
+          "end": 1.93,
+          "duration": 0.455,
+          "frame_ahead_trigger": 1.435
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 1.93,
+          "end": 2.325,
+          "duration": 0.395,
+          "frame_ahead_trigger": 1.89
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 2.325,
+          "end": 2.715,
+          "duration": 0.39,
+          "frame_ahead_trigger": 2.285
+        },
+        {
+          "word": "at",
+          "clean_word": "at",
+          "phonemes": "\u00e6t",
+          "start": 2.715,
+          "end": 2.865,
+          "duration": 0.15,
+          "frame_ahead_trigger": 2.675
+        },
+        {
+          "word": "following",
+          "clean_word": "following",
+          "phonemes": "f\u02c8\u0251\u02d0lo\u028a\u026a\u014b",
+          "start": 2.865,
+          "end": 3.315,
+          "duration": 0.45,
+          "frame_ahead_trigger": 2.825
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 3.315,
+          "end": 3.845,
+          "duration": 0.53,
+          "frame_ahead_trigger": 3.275
+        },
+        {
+          "word": "instructions?",
+          "clean_word": "instructions",
+          "phonemes": "\u026anst\u0279\u02c8\u028ck\u0283\u0259nz",
+          "start": 3.845,
+          "end": 4.46,
+          "duration": 0.615,
+          "frame_ahead_trigger": 3.805
+        }
+      ],
+      "audio_duration": 4.5
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Standard language models only predict the next word, often ignoring what the user actually wants.",
+      "visual_focus": "A text generation stream flickering between 'helpful response' and 'random internet noise'.",
+      "highlight_words": {
+        "ignoring": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Language models",
+        "action_verb": "predicts",
+        "direct_object": "tokens",
+        "anchor_word": "predict",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_token_conveyor_row",
+        "title": "THE ALIGNMENT GAP",
+        "sub": "A text generation stream flickering between 'helpful response'",
+        "accent_color": "#34D399",
+        "params": {
+          "labels": [
+            "Language models",
+            "Standard",
+            "language",
+            "models",
+            "only",
+            "predict"
+          ]
+        },
+        "gallery_family": "token_conveyor"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_token_conveyor_row",
+        "title": "THE ALIGNMENT GAP",
+        "sub": "A text generation stream flickering between 'helpful response'",
+        "accent_color": "#34D399",
+        "labels": [
+          "Language models",
+          "Standard",
+          "language",
+          "models",
+          "only",
+          "predict"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 4.96,
+      "end": 10.09,
+      "duration": 5.12,
+      "slot_duration": 5.65,
+      "word_timings": [
+        {
+          "word": "Standard",
+          "clean_word": "standard",
+          "phonemes": "st\u02c8\u00e6nd\u025ad",
+          "start": 4.975,
+          "end": 5.32,
+          "duration": 0.345,
+          "frame_ahead_trigger": 4.935
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 5.32,
+          "end": 5.95,
+          "duration": 0.63,
+          "frame_ahead_trigger": 5.28
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 5.95,
+          "end": 6.31,
+          "duration": 0.36,
+          "frame_ahead_trigger": 5.91
+        },
+        {
+          "word": "only",
+          "clean_word": "only",
+          "phonemes": "\u02c8o\u028anli",
+          "start": 6.31,
+          "end": 6.595,
+          "duration": 0.285,
+          "frame_ahead_trigger": 6.27
+        },
+        {
+          "word": "predict",
+          "clean_word": "predict",
+          "phonemes": "p\u0279\u026ad\u02c8\u026akt",
+          "start": 6.595,
+          "end": 7.055,
+          "duration": 0.46,
+          "frame_ahead_trigger": 6.555
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 7.055,
+          "end": 7.16,
+          "duration": 0.105,
+          "frame_ahead_trigger": 7.015
+        },
+        {
+          "word": "next",
+          "clean_word": "next",
+          "phonemes": "n\u02c8\u025bkst",
+          "start": 7.16,
+          "end": 7.505,
+          "duration": 0.345,
+          "frame_ahead_trigger": 7.12
+        },
+        {
+          "word": "word,",
+          "clean_word": "word",
+          "phonemes": "w\u02c8\u025c\u02d0d",
+          "start": 7.505,
+          "end": 7.81,
+          "duration": 0.305,
+          "frame_ahead_trigger": 7.465
+        },
+        {
+          "word": "often",
+          "clean_word": "often",
+          "phonemes": "\u02c8\u0254f\u0259n",
+          "start": 7.81,
+          "end": 8.075,
+          "duration": 0.265,
+          "frame_ahead_trigger": 7.77
+        },
+        {
+          "word": "ignoring",
+          "clean_word": "ignoring",
+          "phonemes": "\u026a\u0261n\u02c8\u0254\u02d0\u0279\u026a\u014b",
+          "start": 8.075,
+          "end": 8.6,
+          "duration": 0.525,
+          "frame_ahead_trigger": 8.035
+        },
+        {
+          "word": "what",
+          "clean_word": "what",
+          "phonemes": "w\u02cc\u028ct",
+          "start": 8.6,
+          "end": 8.755,
+          "duration": 0.155,
+          "frame_ahead_trigger": 8.56
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 8.755,
+          "end": 8.855,
+          "duration": 0.1,
+          "frame_ahead_trigger": 8.715
+        },
+        {
+          "word": "user",
+          "clean_word": "user",
+          "phonemes": "j\u02c8u\u02d0z\u025a",
+          "start": 8.855,
+          "end": 9.16,
+          "duration": 0.305,
+          "frame_ahead_trigger": 8.815
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 9.16,
+          "end": 9.63,
+          "duration": 0.47,
+          "frame_ahead_trigger": 9.12
+        },
+        {
+          "word": "wants.",
+          "clean_word": "wants",
+          "phonemes": "w\u02c8\u0254nts",
+          "start": 9.63,
+          "end": 10.035,
+          "duration": 0.405,
+          "frame_ahead_trigger": 9.59
+        }
+      ],
+      "audio_duration": 5.12
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "InstructGPT aligns models using human feedback to bridge the gap between text prediction and helpfulness.",
+      "visual_focus": "A human hand icon selecting the best response from a list of model outputs.",
+      "highlight_words": {
+        "human feedback": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Human Feedback",
+        "action_verb": "aligns",
+        "direct_object": "Language Model",
+        "anchor_word": "aligns",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "WHY INSTRUCTGPT: FIGURE",
+        "sub": "A human hand icon selecting the best response from a list",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_1_metadata-with-model-size.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_1_metadata-with-model-size.png",
+          "arxiv_id": "2203.02155",
+          "title": "WHY INSTRUCTGPT: FIGURE",
+          "sub": "A human hand icon selecting the best response from a list",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Metadata-With-Model-Size",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_1_metadata-with-model-size.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_1_metadata-with-model-size.png",
+        "arxiv_id": "2203.02155",
+        "title": "WHY INSTRUCTGPT: FIGURE",
+        "sub": "A human hand icon selecting the best response from a list",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Metadata-With-Model-Size",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 10.62,
+      "end": 17.37,
+      "duration": 6.75,
+      "slot_duration": 7.07,
+      "word_timings": [
+        {
+          "word": "InstructGPT",
+          "clean_word": "instructgpt",
+          "phonemes": "\u026anst\u0279\u02c8\u028ckt d\u0292\u02cci\u02d0p\u02cci\u02d0t\u02c8i\u02d0",
+          "start": 10.619,
+          "end": 11.934,
+          "duration": 1.315,
+          "frame_ahead_trigger": 10.579
+        },
+        {
+          "word": "aligns",
+          "clean_word": "aligns",
+          "phonemes": "\u0250l\u02c8a\u026anz",
+          "start": 11.934,
+          "end": 12.389,
+          "duration": 0.455,
+          "frame_ahead_trigger": 11.894
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 12.389,
+          "end": 12.809,
+          "duration": 0.42,
+          "frame_ahead_trigger": 12.349
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 12.809,
+          "end": 13.204,
+          "duration": 0.395,
+          "frame_ahead_trigger": 12.769
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 13.204,
+          "end": 13.799,
+          "duration": 0.595,
+          "frame_ahead_trigger": 13.164
+        },
+        {
+          "word": "feedback",
+          "clean_word": "feedback",
+          "phonemes": "f\u02c8i\u02d0db\u00e6k",
+          "start": 13.799,
+          "end": 14.204,
+          "duration": 0.405,
+          "frame_ahead_trigger": 13.759
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 14.204,
+          "end": 14.434,
+          "duration": 0.23,
+          "frame_ahead_trigger": 14.164
+        },
+        {
+          "word": "bridge",
+          "clean_word": "bridge",
+          "phonemes": "b\u0279\u02c8\u026ad\u0292",
+          "start": 14.434,
+          "end": 14.749,
+          "duration": 0.315,
+          "frame_ahead_trigger": 14.394
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 14.749,
+          "end": 14.864,
+          "duration": 0.115,
+          "frame_ahead_trigger": 14.709
+        },
+        {
+          "word": "gap",
+          "clean_word": "gap",
+          "phonemes": "\u0261\u02c8\u00e6p",
+          "start": 14.864,
+          "end": 14.994,
+          "duration": 0.13,
+          "frame_ahead_trigger": 14.824
+        },
+        {
+          "word": "between",
+          "clean_word": "between",
+          "phonemes": "b\u1d7btw\u02c8i\u02d0n",
+          "start": 14.994,
+          "end": 15.619,
+          "duration": 0.625,
+          "frame_ahead_trigger": 14.954
+        },
+        {
+          "word": "text",
+          "clean_word": "text",
+          "phonemes": "t\u02c8\u025bkst",
+          "start": 15.619,
+          "end": 15.984,
+          "duration": 0.365,
+          "frame_ahead_trigger": 15.579
+        },
+        {
+          "word": "prediction",
+          "clean_word": "prediction",
+          "phonemes": "p\u0279\u026ad\u02c8\u026ak\u0283\u0259n",
+          "start": 15.984,
+          "end": 16.494,
+          "duration": 0.51,
+          "frame_ahead_trigger": 15.944
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 16.494,
+          "end": 16.659,
+          "duration": 0.165,
+          "frame_ahead_trigger": 16.454
+        },
+        {
+          "word": "helpfulness.",
+          "clean_word": "helpfulness",
+          "phonemes": "h\u02c8\u025blpf\u0259ln\u0259s",
+          "start": 16.659,
+          "end": 17.319,
+          "duration": 0.66,
+          "frame_ahead_trigger": 16.619
+        }
+      ],
+      "audio_duration": 6.75
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "First, tune on examples, then train a reward model, finally optimize using reinforcement learning.",
+      "visual_focus": "A three-stage flowchart illustrating SFT, RM training, and PPO steps.",
+      "highlight_words": {
+        "reward model": "#F59E0B",
+        "reinforcement learning": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "PPO Algorithm",
+        "action_verb": "optimizes",
+        "direct_object": "Policy",
+        "anchor_word": "optimize",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_feedback_cycle_agent_env",
+        "title": "VECTOR FLOW FIELD: PPO ALGORITHM",
+        "sub": "A three-stage flowchart illustrating SFT, RM training, and PPO steps.",
+        "accent_color": "#A78BFA",
+        "params": {
+          "labels": [
+            "PPO Algorithm",
+            "reward model",
+            "reinforcement learning",
+            "Policy",
+            "optimizes"
+          ]
+        },
+        "gallery_family": "feedback_cycle"
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_feedback_cycle_agent_env",
+        "title": "VECTOR FLOW FIELD: PPO ALGORITHM",
+        "sub": "A three-stage flowchart illustrating SFT, RM training, and PPO steps.",
+        "accent_color": "#A78BFA",
+        "labels": [
+          "PPO Algorithm",
+          "reward model",
+          "reinforcement learning",
+          "Policy",
+          "optimizes"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 17.69,
+      "end": 23.49,
+      "duration": 5.8,
+      "slot_duration": 6.27,
+      "word_timings": [
+        {
+          "word": "First,",
+          "clean_word": "first",
+          "phonemes": "f\u02c8\u025c\u02d0st",
+          "start": 17.689,
+          "end": 18.009,
+          "duration": 0.32,
+          "frame_ahead_trigger": 17.649
+        },
+        {
+          "word": "tune",
+          "clean_word": "tune",
+          "phonemes": "t\u02c8u\u02d0n",
+          "start": 18.009,
+          "end": 18.264,
+          "duration": 0.255,
+          "frame_ahead_trigger": 17.969
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 18.264,
+          "end": 18.489,
+          "duration": 0.225,
+          "frame_ahead_trigger": 18.224
+        },
+        {
+          "word": "examples,",
+          "clean_word": "examples",
+          "phonemes": "\u025b\u0261z\u02c8\u00e6mp\u0259lz",
+          "start": 18.489,
+          "end": 18.944,
+          "duration": 0.455,
+          "frame_ahead_trigger": 18.449
+        },
+        {
+          "word": "then",
+          "clean_word": "then",
+          "phonemes": "\u00f0\u02c8\u025bn",
+          "start": 18.944,
+          "end": 19.299,
+          "duration": 0.355,
+          "frame_ahead_trigger": 18.904
+        },
+        {
+          "word": "train",
+          "clean_word": "train",
+          "phonemes": "t\u0279\u02c8e\u026an",
+          "start": 19.299,
+          "end": 19.564,
+          "duration": 0.265,
+          "frame_ahead_trigger": 19.259
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 19.564,
+          "end": 19.759,
+          "duration": 0.195,
+          "frame_ahead_trigger": 19.524
+        },
+        {
+          "word": "reward",
+          "clean_word": "reward",
+          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279d",
+          "start": 19.759,
+          "end": 20.199,
+          "duration": 0.44,
+          "frame_ahead_trigger": 19.719
+        },
+        {
+          "word": "model,",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 20.199,
+          "end": 20.626,
+          "duration": 0.427,
+          "frame_ahead_trigger": 20.159
+        },
+        {
+          "word": "finally",
+          "clean_word": "finally",
+          "phonemes": "f\u02c8a\u026an\u0259li",
+          "start": 20.626,
+          "end": 21.034,
+          "duration": 0.408,
+          "frame_ahead_trigger": 20.586
+        },
+        {
+          "word": "optimize",
+          "clean_word": "optimize",
+          "phonemes": "\u02c8\u0251\u02d0pt\u026am\u02cca\u026az",
+          "start": 21.034,
+          "end": 21.694,
+          "duration": 0.66,
+          "frame_ahead_trigger": 20.994
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 21.694,
+          "end": 22.169,
+          "duration": 0.475,
+          "frame_ahead_trigger": 21.654
+        },
+        {
+          "word": "reinforcement",
+          "clean_word": "reinforcement",
+          "phonemes": "\u0279\u02cci\u02d0\u026anf\u02c8\u0254\u02d0\u0279sm\u0259nt",
+          "start": 22.169,
+          "end": 23.054,
+          "duration": 0.885,
+          "frame_ahead_trigger": 22.129
+        },
+        {
+          "word": "learning.",
+          "clean_word": "learning",
+          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
+          "start": 23.054,
+          "end": 23.394,
+          "duration": 0.34,
+          "frame_ahead_trigger": 23.014
+        }
+      ],
+      "audio_duration": 5.8
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "Even with 100 times fewer parameters, InstructGPT beats the larger baseline in human preference tests.",
+      "visual_focus": "A bar chart showing 1.3B InstructGPT preference scores over the 175B SFT baseline.",
+      "highlight_words": {
+        "100 times": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "InstructGPT",
+        "action_verb": "beats",
+        "direct_object": "GPT-3",
+        "anchor_word": "beats",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: HUMAN PREFERENCE",
+        "sub": "A bar chart showing 1.3B InstructGPT preference",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: HUMAN PREFERENCE",
+          "sub": "A bar chart showing 1.3B InstructGPT preference",
+          "metric_name": "Human preference over 175B SFT baseline",
+          "unit": "Win Rate",
+          "contestants": [
+            {
+              "name": "InstructGPT",
+              "value": 1.3,
+              "display_val": "1.3B",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "GPT-3",
+              "value": 175.0,
+              "display_val": "175B",
+              "is_hero": false,
+              "color": "#EF4444"
+            }
+          ],
+          "delta_badge": "100x reduction"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: HUMAN PREFERENCE",
+        "sub": "A bar chart showing 1.3B InstructGPT preference",
+        "metric_name": "Human preference over 175B SFT baseline",
+        "unit": "Win Rate",
+        "contestants": [
+          {
+            "name": "InstructGPT",
+            "value": 1.3,
+            "display_val": "1.3B",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "GPT-3",
+            "value": 175.0,
+            "display_val": "175B",
+            "is_hero": false,
+            "color": "#EF4444"
+          }
+        ],
+        "delta_badge": "100x reduction"
+      },
+      "start": 23.96,
+      "end": 30.62,
+      "duration": 6.66,
+      "slot_duration": 7.02,
+      "word_timings": [
+        {
+          "word": "Even",
+          "clean_word": "even",
+          "phonemes": "\u02c8i\u02d0v\u0259n",
+          "start": 23.969,
+          "end": 24.329,
+          "duration": 0.36,
+          "frame_ahead_trigger": 23.929
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 24.329,
+          "end": 24.579,
+          "duration": 0.25,
+          "frame_ahead_trigger": 24.289
+        },
+        {
+          "word": "100",
+          "clean_word": "100",
+          "phonemes": "w\u02c8\u028cnh\u02c8\u028cnd\u0279\u026ad",
+          "start": 24.579,
+          "end": 25.239,
+          "duration": 0.66,
+          "frame_ahead_trigger": 24.539
+        },
+        {
+          "word": "times",
+          "clean_word": "times",
+          "phonemes": "t\u02c8a\u026amz",
+          "start": 25.239,
+          "end": 25.609,
+          "duration": 0.37,
+          "frame_ahead_trigger": 25.199
+        },
+        {
+          "word": "fewer",
+          "clean_word": "fewer",
+          "phonemes": "fj\u02c8u\u02d0\u025a",
+          "start": 25.609,
+          "end": 25.829,
+          "duration": 0.22,
+          "frame_ahead_trigger": 25.569
+        },
+        {
+          "word": "parameters,",
+          "clean_word": "parameters",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025az",
+          "start": 25.829,
+          "end": 26.393,
+          "duration": 0.564,
+          "frame_ahead_trigger": 25.789
+        },
+        {
+          "word": "InstructGPT",
+          "clean_word": "instructgpt",
+          "phonemes": "\u026anst\u0279\u02c8\u028ckt d\u0292\u02cci\u02d0p\u02cci\u02d0t\u02c8i\u02d0",
+          "start": 26.393,
+          "end": 27.584,
+          "duration": 1.191,
+          "frame_ahead_trigger": 26.353
+        },
+        {
+          "word": "beats",
+          "clean_word": "beats",
+          "phonemes": "b\u02c8i\u02d0ts",
+          "start": 27.584,
+          "end": 27.994,
+          "duration": 0.41,
+          "frame_ahead_trigger": 27.544
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 27.994,
+          "end": 28.114,
+          "duration": 0.12,
+          "frame_ahead_trigger": 27.954
+        },
+        {
+          "word": "larger",
+          "clean_word": "larger",
+          "phonemes": "l\u02c8\u0251\u02d0\u0279d\u0292\u025a",
+          "start": 28.114,
+          "end": 28.624,
+          "duration": 0.51,
+          "frame_ahead_trigger": 28.074
+        },
+        {
+          "word": "baseline",
+          "clean_word": "baseline",
+          "phonemes": "b\u02c8e\u026asla\u026an",
+          "start": 28.624,
+          "end": 29.119,
+          "duration": 0.495,
+          "frame_ahead_trigger": 28.584
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 29.119,
+          "end": 29.334,
+          "duration": 0.215,
+          "frame_ahead_trigger": 29.079
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 29.334,
+          "end": 29.644,
+          "duration": 0.31,
+          "frame_ahead_trigger": 29.294
+        },
+        {
+          "word": "preference",
+          "clean_word": "preference",
+          "phonemes": "p\u0279\u02c8\u025bf\u0279\u0259ns",
+          "start": 29.644,
+          "end": 30.324,
+          "duration": 0.68,
+          "frame_ahead_trigger": 29.604
+        },
+        {
+          "word": "tests.",
+          "clean_word": "tests",
+          "phonemes": "t\u02c8\u025bsts",
+          "start": 30.324,
+          "end": 30.564,
+          "duration": 0.24,
+          "frame_ahead_trigger": 30.284
+        }
+      ],
+      "audio_duration": 6.66
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how alignment allows smaller models to outperform giant ones, explaining why.",
+      "visual_focus": "The loop arrow connecting back to the initial model comparison.",
+      "highlight_words": {
+        "alignment": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Feedback",
+        "action_verb": "enables",
+        "direct_object": "Performance",
+        "anchor_word": "alignment",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "THE ALIGNMENT LOOP",
+        "sub": "Iterative feedback cycle",
+        "accent_color": "#34D399",
+        "params": {
+          "paper_figure": "alignment_cycle_diagram"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 30.98,
+      "end": 35.98,
+      "duration": 5.0,
+      "slot_duration": 5.09,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 30.998,
+          "end": 31.263,
+          "duration": 0.265,
+          "frame_ahead_trigger": 30.958
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 31.263,
+          "end": 31.363,
+          "duration": 0.1,
+          "frame_ahead_trigger": 31.223
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 31.363,
+          "end": 31.618,
+          "duration": 0.255,
+          "frame_ahead_trigger": 31.323
+        },
+        {
+          "word": "alignment",
+          "clean_word": "alignment",
+          "phonemes": "\u0250l\u02c8a\u026anm\u0259nt",
+          "start": 31.618,
+          "end": 32.168,
+          "duration": 0.55,
+          "frame_ahead_trigger": 31.578
+        },
+        {
+          "word": "allows",
+          "clean_word": "allows",
+          "phonemes": "\u0250l\u02c8a\u028az",
+          "start": 32.168,
+          "end": 32.518,
+          "duration": 0.35,
+          "frame_ahead_trigger": 32.128
+        },
+        {
+          "word": "smaller",
+          "clean_word": "smaller",
+          "phonemes": "sm\u02c8\u0254\u02d0l\u025a",
+          "start": 32.518,
+          "end": 32.923,
+          "duration": 0.405,
+          "frame_ahead_trigger": 32.478
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 32.923,
+          "end": 33.418,
+          "duration": 0.495,
+          "frame_ahead_trigger": 32.883
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 33.418,
+          "end": 33.608,
+          "duration": 0.19,
+          "frame_ahead_trigger": 33.378
+        },
+        {
+          "word": "outperform",
+          "clean_word": "outperform",
+          "phonemes": "a\u028atp\u025af\u02c8\u0254\u02d0\u0279m",
+          "start": 33.608,
+          "end": 34.313,
+          "duration": 0.705,
+          "frame_ahead_trigger": 33.568
+        },
+        {
+          "word": "giant",
+          "clean_word": "giant",
+          "phonemes": "d\u0292\u02c8a\u026a\u0259nt",
+          "start": 34.313,
+          "end": 34.706,
+          "duration": 0.393,
+          "frame_ahead_trigger": 34.273
+        },
+        {
+          "word": "ones,",
+          "clean_word": "ones",
+          "phonemes": "w\u02cc\u028cnz",
+          "start": 34.706,
+          "end": 35.023,
+          "duration": 0.317,
+          "frame_ahead_trigger": 34.666
+        },
+        {
+          "word": "explaining",
+          "clean_word": "explaining",
+          "phonemes": "\u025bkspl\u02c8e\u026an\u026a\u014b",
+          "start": 35.023,
+          "end": 35.553,
+          "duration": 0.53,
+          "frame_ahead_trigger": 34.983
+        },
+        {
+          "word": "why.",
+          "clean_word": "why",
+          "phonemes": "w\u02c8a\u026a",
+          "start": 35.553,
+          "end": 35.883,
+          "duration": 0.33,
+          "frame_ahead_trigger": 35.513
+        }
+      ],
+      "audio_duration": 5.0
+    }
+  ],
+  "packaging": {
+    "subject": "InstructGPT",
+    "search_keyword": "InstructGPT explained",
+    "title_candidates": [
+      "Why InstructGPT alignment beats GPT-3",
+      "InstructGPT vs GPT-3: The power of feedback",
+      "How InstructGPT works: The alignment secret"
+    ],
+    "on_screen_hook": "ALIGNMENT BEATS SIZE",
+    "description_first_line": "InstructGPT explained: How alignment via human feedback creates smaller, smarter models.",
+    "takeaway": "Human feedback is the bridge that makes models truly helpful.",
+    "topic_hashtags": [
+      "#InstructGPT",
+      "#RLHF",
+      "#LLM"
+    ],
+    "search_phrases": [
+      "how does InstructGPT work",
+      "RLHF alignment explained",
+      "InstructGPT vs GPT-3",
+      "what is alignment in AI"
+    ],
+    "pinned_comment_question": "Do you think human feedback is the best way to define 'helpfulness' for AI?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "neural_routing",
+    "model_a": "InstructGPT",
+    "model_a_specs": [
+      "1.3B parameters",
+      "RLHF trained",
+      "Instruction-tuned"
+    ],
+    "model_b": "GPT-3",
+    "model_b_specs": [
+      "175B parameters",
+      "SFT only",
+      "Pretrained"
+    ],
+    "divide_title": "SMALLER VS LARGER",
+    "model_a_stat": "1.3B",
+    "model_a_stat_label": "PARAMETERS",
+    "model_b_stat": "175B",
+    "model_b_stat_label": "PARAMETERS",
+    "efficiency_badge": "100x fewer",
+    "benchmarks": [
+      {
+        "name": "Human Preference",
+        "score_a": "Win",
+        "score_b": "Loss"
+      }
+    ],
+    "scale_metric": "1.3B",
+    "scale_label": "INSTRUCTGPT SIZE",
+    "bottleneck_title": "ALIGNMENT GAP",
+    "bottleneck_desc": "Raw LLMs are not helpful",
+    "solution_title": "RLHF PIPELINE",
+    "solution_components": "SFT, Reward Model, PPO",
+    "mechanism_title": "ALIGNMENT STEPS",
+    "payoff_stat": "100x",
+    "payoff_label": "SIZE REDUCTION",
+    "payoff_sub": "Higher preference with less compute",
+    "payoff_hero_stat": 1.3,
+    "payoff_hero_label": "InstructGPT",
+    "payoff_base_stat": 175,
+    "payoff_base_label": "GPT-3",
+    "payoff_delta_badge": "100x fewer",
+    "challenger": "InstructGPT",
+    "incumbent": "GPT-3"
+  },
+  "benchmark_comparison": {
+    "title": "BENCHMARK SHOWDOWN: HUMAN PREFERENCE",
+    "metric_name": "Human preference over 175B SFT baseline",
+    "unit": "Win Rate",
+    "contestants": [
+      {
+        "name": "InstructGPT",
+        "value": 1.3,
+        "display_val": "1.3B",
+        "is_hero": true,
+        "color": "#10B981"
+      },
+      {
+        "name": "GPT-3",
+        "value": 175,
+        "display_val": "175B",
+        "is_hero": false,
+        "color": "#EF4444"
+      }
+    ],
+    "delta_badge": "100x reduction",
+    "radar_axes": [
+      "Helpfulness",
+      "Honesty",
+      "Harmlessness"
+    ]
+  },
+  "script_provider": "gemini",
+  "paper_title": "Training language models to follow instructions with human feedback",
+  "authors": [
+    "Long Ouyang",
+    "Jeff Wu",
+    "Xu Jiang",
+    "Diogo Almeida",
+    "Carroll L. Wainwright"
+  ],
+  "topic": "InstructGPT: RLHF Alignment: Part 5 - The ChatGPT Ignition: The Single Paper That Brought AI to 100 Million Consumers",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 4346
+  },
+  "arxiv_id": "2203.02155",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "metadata-with-model-size",
+      "caption": "Metadata-With-Model-Size",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/metadata-with-model-size.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_1_metadata-with-model-size.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_1_metadata-with-model-size.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "academic-evals-v-episodes",
+      "caption": "Academic-Evals-V-Episodes",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/academic-evals-v-episodes.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_2_academic-evals-v-episodes.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_2_academic-evals-v-episodes.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "academic-evals-v-pretrain-loss",
+      "caption": "Academic-Evals-V-Pretrain-Loss",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/academic-evals-v-pretrain-loss.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_3_academic-evals-v-pretrain-loss.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_3_academic-evals-v-pretrain-loss.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "academic-evals-v-kl",
+      "caption": "Academic-Evals-V-Kl",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/academic-evals-v-kl.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_4_academic-evals-v-kl.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_4_academic-evals-v-kl.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "human-evals-v-lrs",
+      "caption": "Human-Evals-V-Lrs",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/source/figs/human-evals-v-lrs.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_5_human-evals-v-lrs.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.02155/chalkboard_figures/fig_5_human-evals-v-lrs.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Why do smaller models beat massive language models at following human instructions?",
+    "verdict": 44,
+    "band": "WEAK",
+    "formula": "The Question",
+    "properties": {
+      "SPECIFICITY": 18,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "InstructGPT",
+        "model_a_score": "1.3B",
+        "model_b_name": "GPT-3",
+        "model_b_score": "175B",
+        "delta_label": "100x fewer"
+      }
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "comparison_side_by_side",
+      "2": "g_token_conveyor_row",
+      "3": "paper_figure",
+      "4": "g_feedback_cycle_agent_env",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "comparison_side_by_side",
+      "stakes": "g_token_conveyor_row",
+      "key_idea": "paper_figure",
+      "how_it_works": "g_feedback_cycle_agent_env",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 3590236799,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.144,
+        "pause_after": 0.46,
+        "segments": [
+          {
+            "text": "Why do smaller models beat massive language models at following human instructions?",
+            "speed": 1.11,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.124,
+        "pause_after": 0.529,
+        "segments": [
+          {
+            "text": "Standard language models only predict the next word, often ignoring what the user actually wants.",
+            "speed": 1.146,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.02,
+        "pause_after": 0.315,
+        "segments": [
+          {
+            "text": "InstructGPT aligns models using human feedback to bridge the gap between text prediction and helpfulness.",
+            "speed": 1.04,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.074,
+        "pause_after": 0.47,
+        "segments": [
+          {
+            "text": "First, tune on examples, then train a reward model, finally optimize using reinforcement learning.",
+            "speed": 1.074,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.051,
+        "pause_after": 0.364,
+        "segments": [
+          {
+            "text": "Even with 100 times fewer parameters, InstructGPT beats the larger baseline in human preference tests.",
+            "speed": 1.051,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.063,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how alignment allows smaller models to outperform giant ones, explaining why.",
+            "speed": 1.031,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 12.1 (target: Grade 9.0), overall score 7.8/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "eOPlqjF2uew",
+    "shorts_url": "https://youtube.com/shorts/eOPlqjF2uew",
+    "studio_url": "https://studio.youtube.com/video/eOPlqjF2uew/edit",
+    "title": "Why InstructGPT alignment beats GPT-3",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/instructgpt_rlhf_breakdown_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
