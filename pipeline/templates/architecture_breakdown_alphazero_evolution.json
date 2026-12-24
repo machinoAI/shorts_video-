@@ -1,0 +1,1278 @@
+{
+  "id": "alphazero_evolution",
+  "title": "How AlphaZero learned from scratch",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "algorithmic_search",
+  "hook_tag": "AI RESEARCH",
+  "brief": {
+    "viewer_question": "How did AlphaZero stop needing human expert data to master games like Go?",
+    "one_sentence_insight": "AlphaZero replaces human knowledge with pure self-play reinforcement learning, searching games entirely from scratch.",
+    "surprising_fact": "AlphaZero achieved superhuman performance in chess, shogi, and Go without any human game data.",
+    "misconception": "It is not just a faster version of AlphaGo but a fundamentally different approach to training.",
+    "mechanism_steps": [
+      "The neural network generates game moves by evaluating the board state.",
+      "Monte Carlo tree search explores potential future moves based on those evaluations.",
+      "The network iteratively learns from its own game outcomes to improve search accuracy."
+    ],
+    "analogy": "Like a musician learning to compose by listening only to their own recordings instead of studying masters.",
+    "search_keyword": "AlphaZero explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "AlphaZero mastered chess and Go without studying a single human game record.",
+      "visual_focus": "Text title transition to game board geometry",
+      "highlight_words": {
+        "AlphaZero": "#34D399"
+      },
+      "svo_action": {
+        "subject": "AlphaZero",
+        "action_verb": "masters",
+        "direct_object": "complex games",
+        "anchor_word": "mastered",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_camera_3d_multiview",
+        "title": "HOW ALPHAZERO: ALPHAZERO",
+        "sub": "Text title transition to game board geometry",
+        "accent_color": "#A78BFA",
+        "params": {
+          "labels": [
+            "AlphaZero"
+          ]
+        },
+        "gallery_family": "camera_3d"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 32,
+      "hook_band": "WEAK",
+      "hook_formula": "The Impossible Claim",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_camera_3d_multiview",
+        "title": "HOW ALPHAZERO: ALPHAZERO",
+        "sub": "Text title transition to game board geometry",
+        "accent_color": "#A78BFA",
+        "labels": [
+          "AlphaZero"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 4.3,
+      "duration": 4.3,
+      "slot_duration": 4.77,
+      "word_timings": [
+        {
+          "word": "AlphaZero",
+          "clean_word": "alphazero",
+          "phonemes": "\u02c8\u00e6lf\u0259 z\u02c8i\u0259\u0279o\u028a",
+          "start": 0.01,
+          "end": 0.69,
+          "duration": 0.68,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "mastered",
+          "clean_word": "mastered",
+          "phonemes": "m\u02c8\u00e6st\u025ad",
+          "start": 0.69,
+          "end": 1.15,
+          "duration": 0.46,
+          "frame_ahead_trigger": 0.65
+        },
+        {
+          "word": "chess",
+          "clean_word": "chess",
+          "phonemes": "t\u0283\u02c8\u025bs",
+          "start": 1.15,
+          "end": 1.405,
+          "duration": 0.255,
+          "frame_ahead_trigger": 1.11
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 1.405,
+          "end": 1.554,
+          "duration": 0.149,
+          "frame_ahead_trigger": 1.365
+        },
+        {
+          "word": "Go",
+          "clean_word": "go",
+          "phonemes": "\u0261\u02c8o\u028a",
+          "start": 1.554,
+          "end": 1.795,
+          "duration": 0.241,
+          "frame_ahead_trigger": 1.514
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 1.795,
+          "end": 2.17,
+          "duration": 0.375,
+          "frame_ahead_trigger": 1.755
+        },
+        {
+          "word": "studying",
+          "clean_word": "studying",
+          "phonemes": "st\u02c8\u028cdi\u026a\u014b",
+          "start": 2.17,
+          "end": 2.615,
+          "duration": 0.445,
+          "frame_ahead_trigger": 2.13
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 2.615,
+          "end": 2.74,
+          "duration": 0.125,
+          "frame_ahead_trigger": 2.575
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 2.74,
+          "end": 3.135,
+          "duration": 0.395,
+          "frame_ahead_trigger": 2.7
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 3.135,
+          "end": 3.655,
+          "duration": 0.52,
+          "frame_ahead_trigger": 3.095
+        },
+        {
+          "word": "game",
+          "clean_word": "game",
+          "phonemes": "\u0261\u02c8e\u026am",
+          "start": 3.655,
+          "end": 3.91,
+          "duration": 0.255,
+          "frame_ahead_trigger": 3.615
+        },
+        {
+          "word": "record.",
+          "clean_word": "record",
+          "phonemes": "\u0279\u02c8\u025bk\u025ad",
+          "start": 3.91,
+          "end": 4.2,
+          "duration": 0.29,
+          "frame_ahead_trigger": 3.87
+        }
+      ],
+      "audio_duration": 4.3
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Earlier models relied on massive databases of human moves, which capped their potential.",
+      "visual_focus": "Human-labeled databases hitting a ceiling",
+      "highlight_words": {
+        "human moves": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Human databases",
+        "action_verb": "cap",
+        "direct_object": "agent performance",
+        "anchor_word": "capped",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "g_retrieval_fan",
+        "title": "THE KNOWLEDGE BOTTLENECK",
+        "sub": "Human-labeled databases hitting a ceiling",
+        "accent_color": "#FB7185",
+        "params": {
+          "labels": [
+            "Human databases"
+          ]
+        },
+        "gallery_family": "retrieval"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_retrieval_fan",
+        "title": "THE KNOWLEDGE BOTTLENECK",
+        "sub": "Human-labeled databases hitting a ceiling",
+        "accent_color": "#FB7185",
+        "labels": [
+          "Human databases"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 4.77,
+      "end": 9.64,
+      "duration": 4.88,
+      "slot_duration": 5.41,
+      "word_timings": [
+        {
+          "word": "Earlier",
+          "clean_word": "earlier",
+          "phonemes": "\u02c8\u025c\u02d0l\u026a\u025a",
+          "start": 4.78,
+          "end": 5.175,
+          "duration": 0.395,
+          "frame_ahead_trigger": 4.74
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 5.175,
+          "end": 5.6,
+          "duration": 0.425,
+          "frame_ahead_trigger": 5.135
+        },
+        {
+          "word": "relied",
+          "clean_word": "relied",
+          "phonemes": "\u0279\u1d7bl\u02c8a\u026ad",
+          "start": 5.6,
+          "end": 6.005,
+          "duration": 0.405,
+          "frame_ahead_trigger": 5.56
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 6.005,
+          "end": 6.31,
+          "duration": 0.305,
+          "frame_ahead_trigger": 5.965
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 6.31,
+          "end": 6.545,
+          "duration": 0.235,
+          "frame_ahead_trigger": 6.27
+        },
+        {
+          "word": "databases",
+          "clean_word": "databases",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259b\u02cce\u026as\u1d7bz",
+          "start": 6.545,
+          "end": 7.385,
+          "duration": 0.84,
+          "frame_ahead_trigger": 6.505
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 7.385,
+          "end": 7.436,
+          "duration": 0.051,
+          "frame_ahead_trigger": 7.345
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 7.436,
+          "end": 7.97,
+          "duration": 0.534,
+          "frame_ahead_trigger": 7.396
+        },
+        {
+          "word": "moves,",
+          "clean_word": "moves",
+          "phonemes": "m\u02c8u\u02d0vz",
+          "start": 7.97,
+          "end": 8.37,
+          "duration": 0.4,
+          "frame_ahead_trigger": 7.93
+        },
+        {
+          "word": "which",
+          "clean_word": "which",
+          "phonemes": "w\u02c8\u026at\u0283",
+          "start": 8.37,
+          "end": 8.575,
+          "duration": 0.205,
+          "frame_ahead_trigger": 8.33
+        },
+        {
+          "word": "capped",
+          "clean_word": "capped",
+          "phonemes": "k\u02c8\u00e6pt",
+          "start": 8.575,
+          "end": 8.9,
+          "duration": 0.325,
+          "frame_ahead_trigger": 8.535
+        },
+        {
+          "word": "their",
+          "clean_word": "their",
+          "phonemes": "\u00f0\u025b\u0279",
+          "start": 8.9,
+          "end": 9.075,
+          "duration": 0.175,
+          "frame_ahead_trigger": 8.86
+        },
+        {
+          "word": "potential.",
+          "clean_word": "potential",
+          "phonemes": "p\u0259t\u02c8\u025bn\u0283\u0259l",
+          "start": 9.075,
+          "end": 9.56,
+          "duration": 0.485,
+          "frame_ahead_trigger": 9.035
+        }
+      ],
+      "audio_duration": 4.88
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "AlphaZero flips this by using pure self-play to discover its own winning strategies.",
+      "visual_focus": "Network looping back onto itself",
+      "highlight_words": {
+        "self-play": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Model",
+        "action_verb": "learns",
+        "direct_object": "winning strategies",
+        "anchor_word": "discover",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "PURE SELF-PLAY",
+        "sub": "Agent creates its own training data",
+        "accent_color": "#34D399",
+        "params": {
+          "input_1_label": "Search",
+          "input_2_label": "Evaluation",
+          "input_3_label": "Game Results",
+          "fused_label": "Policy Update"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "convergence_funnel",
+        "title": "PURE SELF-PLAY",
+        "sub": "Agent creates its own training data",
+        "accent_color": "#34D399",
+        "input_1_label": "Search",
+        "input_2_label": "Evaluation",
+        "input_3_label": "Game Results",
+        "fused_label": "Policy Update"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 10.18,
+      "end": 15.08,
+      "duration": 4.91,
+      "slot_duration": 5.23,
+      "word_timings": [
+        {
+          "word": "AlphaZero",
+          "clean_word": "alphazero",
+          "phonemes": "\u02c8\u00e6lf\u0259 z\u02c8i\u0259\u0279o\u028a",
+          "start": 10.181,
+          "end": 11.031,
+          "duration": 0.85,
+          "frame_ahead_trigger": 10.141
+        },
+        {
+          "word": "flips",
+          "clean_word": "flips",
+          "phonemes": "fl\u02c8\u026aps",
+          "start": 11.031,
+          "end": 11.301,
+          "duration": 0.27,
+          "frame_ahead_trigger": 10.991
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 11.301,
+          "end": 11.431,
+          "duration": 0.13,
+          "frame_ahead_trigger": 11.261
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 11.431,
+          "end": 11.786,
+          "duration": 0.355,
+          "frame_ahead_trigger": 11.391
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 11.786,
+          "end": 12.186,
+          "duration": 0.4,
+          "frame_ahead_trigger": 11.746
+        },
+        {
+          "word": "pure",
+          "clean_word": "pure",
+          "phonemes": "pj\u02c8\u028a\u0279",
+          "start": 12.186,
+          "end": 12.461,
+          "duration": 0.275,
+          "frame_ahead_trigger": 12.146
+        },
+        {
+          "word": "self-play",
+          "clean_word": "selfplay",
+          "phonemes": "s\u02c8\u025blfple\u026a",
+          "start": 12.461,
+          "end": 13.071,
+          "duration": 0.61,
+          "frame_ahead_trigger": 12.421
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 13.071,
+          "end": 13.166,
+          "duration": 0.095,
+          "frame_ahead_trigger": 13.031
+        },
+        {
+          "word": "discover",
+          "clean_word": "discover",
+          "phonemes": "d\u026ask\u02c8\u028cv\u025a",
+          "start": 13.166,
+          "end": 13.646,
+          "duration": 0.48,
+          "frame_ahead_trigger": 13.126
+        },
+        {
+          "word": "its",
+          "clean_word": "its",
+          "phonemes": "\u026ats",
+          "start": 13.646,
+          "end": 13.746,
+          "duration": 0.1,
+          "frame_ahead_trigger": 13.606
+        },
+        {
+          "word": "own",
+          "clean_word": "own",
+          "phonemes": "\u02c8o\u028an",
+          "start": 13.746,
+          "end": 14.046,
+          "duration": 0.3,
+          "frame_ahead_trigger": 13.706
+        },
+        {
+          "word": "winning",
+          "clean_word": "winning",
+          "phonemes": "w\u02c8\u026an\u026a\u014b",
+          "start": 14.046,
+          "end": 14.411,
+          "duration": 0.365,
+          "frame_ahead_trigger": 14.006
+        },
+        {
+          "word": "strategies.",
+          "clean_word": "strategies",
+          "phonemes": "st\u0279\u02c8\u00e6\u027e\u0259d\u0292iz",
+          "start": 14.411,
+          "end": 15.026,
+          "duration": 0.615,
+          "frame_ahead_trigger": 14.371
+        }
+      ],
+      "audio_duration": 4.91
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "It uses Monte Carlo tree search to simulate futures and improve its policy predictions.",
+      "visual_focus": "Search tree branching out from a node",
+      "highlight_words": {
+        "Monte Carlo": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Algorithm",
+        "action_verb": "explores",
+        "direct_object": "game futures",
+        "anchor_word": "search",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_search_tree_deep",
+        "title": "TREE SEARCH",
+        "sub": "Search tree branching out from a node",
+        "accent_color": "#34D399",
+        "params": {
+          "labels": [
+            "Algorithm"
+          ]
+        },
+        "gallery_family": "search_tree"
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_search_tree_deep",
+        "title": "TREE SEARCH",
+        "sub": "Search tree branching out from a node",
+        "accent_color": "#34D399",
+        "labels": [
+          "Algorithm"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 15.41,
+      "end": 20.54,
+      "duration": 5.13,
+      "slot_duration": 5.6,
+      "word_timings": [
+        {
+          "word": "It",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 15.417,
+          "end": 15.507,
+          "duration": 0.09,
+          "frame_ahead_trigger": 15.377
+        },
+        {
+          "word": "uses",
+          "clean_word": "uses",
+          "phonemes": "j\u02c8u\u02d0s\u1d7bz",
+          "start": 15.507,
+          "end": 15.802,
+          "duration": 0.295,
+          "frame_ahead_trigger": 15.467
+        },
+        {
+          "word": "Monte",
+          "clean_word": "monte",
+          "phonemes": "m\u02c8\u0251\u02d0nti",
+          "start": 15.802,
+          "end": 16.192,
+          "duration": 0.39,
+          "frame_ahead_trigger": 15.762
+        },
+        {
+          "word": "Carlo",
+          "clean_word": "carlo",
+          "phonemes": "k\u02c8\u0251\u02d0\u0279lo\u028a",
+          "start": 16.192,
+          "end": 16.852,
+          "duration": 0.66,
+          "frame_ahead_trigger": 16.152
+        },
+        {
+          "word": "tree",
+          "clean_word": "tree",
+          "phonemes": "t\u0279\u02c8i\u02d0",
+          "start": 16.852,
+          "end": 16.937,
+          "duration": 0.085,
+          "frame_ahead_trigger": 16.812
+        },
+        {
+          "word": "search",
+          "clean_word": "search",
+          "phonemes": "s\u02c8\u025c\u02d0t\u0283",
+          "start": 16.937,
+          "end": 17.352,
+          "duration": 0.415,
+          "frame_ahead_trigger": 16.897
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 17.352,
+          "end": 17.517,
+          "duration": 0.165,
+          "frame_ahead_trigger": 17.312
+        },
+        {
+          "word": "simulate",
+          "clean_word": "simulate",
+          "phonemes": "s\u02c8\u026amj\u028al\u02cce\u026at",
+          "start": 17.517,
+          "end": 18.107,
+          "duration": 0.59,
+          "frame_ahead_trigger": 17.477
+        },
+        {
+          "word": "futures",
+          "clean_word": "futures",
+          "phonemes": "fj\u02c8u\u02d0t\u0283\u025az",
+          "start": 18.107,
+          "end": 18.752,
+          "duration": 0.645,
+          "frame_ahead_trigger": 18.067
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 18.752,
+          "end": 18.809,
+          "duration": 0.057,
+          "frame_ahead_trigger": 18.712
+        },
+        {
+          "word": "improve",
+          "clean_word": "improve",
+          "phonemes": "\u026amp\u0279\u02c8u\u02d0v",
+          "start": 18.809,
+          "end": 19.247,
+          "duration": 0.438,
+          "frame_ahead_trigger": 18.769
+        },
+        {
+          "word": "its",
+          "clean_word": "its",
+          "phonemes": "\u026ats",
+          "start": 19.247,
+          "end": 19.412,
+          "duration": 0.165,
+          "frame_ahead_trigger": 19.207
+        },
+        {
+          "word": "policy",
+          "clean_word": "policy",
+          "phonemes": "p\u02c8\u0251\u02d0l\u026asi",
+          "start": 19.412,
+          "end": 19.882,
+          "duration": 0.47,
+          "frame_ahead_trigger": 19.372
+        },
+        {
+          "word": "predictions.",
+          "clean_word": "predictions",
+          "phonemes": "p\u0279\u026ad\u02c8\u026ak\u0283\u0259nz",
+          "start": 19.882,
+          "end": 20.477,
+          "duration": 0.595,
+          "frame_ahead_trigger": 19.842
+        }
+      ],
+      "audio_duration": 5.13
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "This leads to superhuman play, beating previous versions decisively in every tested board game.",
+      "visual_focus": "Performance gap graph",
+      "highlight_words": {
+        "superhuman": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "AlphaZero",
+        "action_verb": "beats",
+        "direct_object": "baselines",
+        "anchor_word": "beating",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "g_gauge_battery",
+        "title": "LAYERED VIEW: ALPHAZERO",
+        "sub": "Performance gap graph",
+        "accent_color": "#F59E0B",
+        "params": {
+          "labels": [
+            "AlphaZero"
+          ]
+        },
+        "gallery_family": "gauge"
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_gauge_battery",
+        "title": "LAYERED VIEW: ALPHAZERO",
+        "sub": "Performance gap graph",
+        "accent_color": "#F59E0B",
+        "labels": [
+          "AlphaZero"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 21.01,
+      "end": 26.7,
+      "duration": 5.7,
+      "slot_duration": 6.11,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 21.02,
+          "end": 21.16,
+          "duration": 0.14,
+          "frame_ahead_trigger": 20.98
+        },
+        {
+          "word": "leads",
+          "clean_word": "leads",
+          "phonemes": "l\u02c8i\u02d0dz",
+          "start": 21.16,
+          "end": 21.62,
+          "duration": 0.46,
+          "frame_ahead_trigger": 21.12
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 21.62,
+          "end": 21.83,
+          "duration": 0.21,
+          "frame_ahead_trigger": 21.58
+        },
+        {
+          "word": "superhuman",
+          "clean_word": "superhuman",
+          "phonemes": "s\u02c8u\u02d0p\u025ahj\u02ccu\u02d0m\u0259n",
+          "start": 21.83,
+          "end": 22.637,
+          "duration": 0.807,
+          "frame_ahead_trigger": 21.79
+        },
+        {
+          "word": "play,",
+          "clean_word": "play",
+          "phonemes": "pl\u02c8e\u026a",
+          "start": 22.637,
+          "end": 23.03,
+          "duration": 0.393,
+          "frame_ahead_trigger": 22.597
+        },
+        {
+          "word": "beating",
+          "clean_word": "beating",
+          "phonemes": "b\u02c8i\u02d0\u027e\u026a\u014b",
+          "start": 23.03,
+          "end": 23.42,
+          "duration": 0.39,
+          "frame_ahead_trigger": 22.99
+        },
+        {
+          "word": "previous",
+          "clean_word": "previous",
+          "phonemes": "p\u0279\u02c8i\u02d0vi\u0259s",
+          "start": 23.42,
+          "end": 23.875,
+          "duration": 0.455,
+          "frame_ahead_trigger": 23.38
+        },
+        {
+          "word": "versions",
+          "clean_word": "versions",
+          "phonemes": "v\u02c8\u025c\u02d0\u0292\u0259nz",
+          "start": 23.875,
+          "end": 24.405,
+          "duration": 0.53,
+          "frame_ahead_trigger": 23.835
+        },
+        {
+          "word": "decisively",
+          "clean_word": "decisively",
+          "phonemes": "d\u1d7bs\u02c8a\u026as\u026avli",
+          "start": 24.405,
+          "end": 24.955,
+          "duration": 0.55,
+          "frame_ahead_trigger": 24.365
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 24.955,
+          "end": 25.29,
+          "duration": 0.335,
+          "frame_ahead_trigger": 24.915
+        },
+        {
+          "word": "every",
+          "clean_word": "every",
+          "phonemes": "\u02c8\u025bv\u0279i",
+          "start": 25.29,
+          "end": 25.58,
+          "duration": 0.29,
+          "frame_ahead_trigger": 25.25
+        },
+        {
+          "word": "tested",
+          "clean_word": "tested",
+          "phonemes": "t\u02c8\u025bst\u1d7bd",
+          "start": 25.58,
+          "end": 26.015,
+          "duration": 0.435,
+          "frame_ahead_trigger": 25.54
+        },
+        {
+          "word": "board",
+          "clean_word": "board",
+          "phonemes": "b\u02c8\u0254\u02d0\u0279d",
+          "start": 26.015,
+          "end": 26.31,
+          "duration": 0.295,
+          "frame_ahead_trigger": 25.975
+        },
+        {
+          "word": "game.",
+          "clean_word": "game",
+          "phonemes": "\u0261\u02c8e\u026am",
+          "start": 26.31,
+          "end": 26.59,
+          "duration": 0.28,
+          "frame_ahead_trigger": 26.27
+        }
+      ],
+      "audio_duration": 5.7
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how AlphaZero reached peak performance without any human guidance at all.",
+      "visual_focus": "Cycle back to first frame",
+      "highlight_words": {
+        "peak performance": "#34D399"
+      },
+      "svo_action": {
+        "subject": "AlphaZero",
+        "action_verb": "reached",
+        "direct_object": "peak performance",
+        "anchor_word": "reached",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "LEARNING FROM SCRATCH",
+        "sub": "Closing the loop",
+        "accent_color": "#FFFFFF",
+        "params": {
+          "figure_reference": "Loop end"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 27.12,
+      "end": 31.47,
+      "duration": 4.34,
+      "slot_duration": 4.44,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 27.136,
+          "end": 27.366,
+          "duration": 0.23,
+          "frame_ahead_trigger": 27.096
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 27.366,
+          "end": 27.458,
+          "duration": 0.092,
+          "frame_ahead_trigger": 27.326
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 27.458,
+          "end": 27.651,
+          "duration": 0.193,
+          "frame_ahead_trigger": 27.418
+        },
+        {
+          "word": "AlphaZero",
+          "clean_word": "alphazero",
+          "phonemes": "\u02c8\u00e6lf\u0259 z\u02c8i\u0259\u0279o\u028a",
+          "start": 27.651,
+          "end": 28.311,
+          "duration": 0.66,
+          "frame_ahead_trigger": 27.611
+        },
+        {
+          "word": "reached",
+          "clean_word": "reached",
+          "phonemes": "\u0279\u02c8i\u02d0t\u0283t",
+          "start": 28.311,
+          "end": 28.676,
+          "duration": 0.365,
+          "frame_ahead_trigger": 28.271
+        },
+        {
+          "word": "peak",
+          "clean_word": "peak",
+          "phonemes": "p\u02c8i\u02d0k",
+          "start": 28.676,
+          "end": 29.136,
+          "duration": 0.46,
+          "frame_ahead_trigger": 28.636
+        },
+        {
+          "word": "performance",
+          "clean_word": "performance",
+          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279m\u0259ns",
+          "start": 29.136,
+          "end": 29.631,
+          "duration": 0.495,
+          "frame_ahead_trigger": 29.096
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 29.631,
+          "end": 30.011,
+          "duration": 0.38,
+          "frame_ahead_trigger": 29.591
+        },
+        {
+          "word": "any",
+          "clean_word": "any",
+          "phonemes": "\u02cc\u025bni",
+          "start": 30.011,
+          "end": 30.226,
+          "duration": 0.215,
+          "frame_ahead_trigger": 29.971
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 30.226,
+          "end": 30.581,
+          "duration": 0.355,
+          "frame_ahead_trigger": 30.186
+        },
+        {
+          "word": "guidance",
+          "clean_word": "guidance",
+          "phonemes": "\u0261\u02c8a\u026ad\u0259ns",
+          "start": 30.581,
+          "end": 31.011,
+          "duration": 0.43,
+          "frame_ahead_trigger": 30.541
+        },
+        {
+          "word": "at",
+          "clean_word": "at",
+          "phonemes": "\u00e6t",
+          "start": 31.011,
+          "end": 31.126,
+          "duration": 0.115,
+          "frame_ahead_trigger": 30.971
+        },
+        {
+          "word": "all.",
+          "clean_word": "all",
+          "phonemes": "\u02c8\u0254\u02d0l",
+          "start": 31.126,
+          "end": 31.381,
+          "duration": 0.255,
+          "frame_ahead_trigger": 31.086
+        }
+      ],
+      "audio_duration": 4.34
+    }
+  ],
+  "packaging": {
+    "subject": "AlphaZero",
+    "search_keyword": "AlphaZero explained",
+    "title_candidates": [
+      "Why AlphaZero ditched human data",
+      "AlphaGo vs AlphaZero: No human data",
+      "How AlphaZero learns from scratch"
+    ],
+    "on_screen_hook": "AI learns from itself",
+    "description_first_line": "AlphaZero explained: learn how this model achieves superhuman performance through pure self-play.",
+    "takeaway": "AlphaZero achieves mastery by using self-play to ignore human bias and explore new strategies.",
+    "topic_hashtags": [
+      "#AlphaZero",
+      "#ReinforcementLearning"
+    ],
+    "search_phrases": [
+      "how does alphazero work",
+      "alphazero vs alphago",
+      "ai learning from self-play"
+    ],
+    "pinned_comment_question": "Do you think we can apply this pure self-play approach to scientific discovery?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "reasoning_tree",
+    "model_a": "AlphaZero",
+    "model_a_specs": [
+      "Pure self-play",
+      "No human data",
+      "General search"
+    ],
+    "model_b": "AlphaGo",
+    "model_b_specs": [
+      "Supervised learning",
+      "Human data",
+      "Specialized"
+    ],
+    "divide_title": "EXPERT VS SCRATCH",
+    "bottleneck_title": "KNOWLEDGE LIMITS",
+    "bottleneck_desc": "Human data constraints",
+    "solution_title": "SELF-PLAY AGENT",
+    "solution_components": "Search and Evaluate",
+    "mechanism_title": "TREE SEARCH",
+    "payoff_sub": "Superhuman mastery",
+    "challenger": "AlphaZero",
+    "incumbent": "AlphaGo"
+  },
+  "script_provider": "gemini",
+  "paper_title": "AlphaGo: Mastering the Game of Go: Part 5 - From Expert Bootstrapping to Pure Self-Play: The AlphaZero Legacy",
+  "topic": "AlphaGo: Mastering the Game of Go: Part 5 - From Expert Bootstrapping to Pure Self-Play: The AlphaZero Legacy",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "metadata.benchmarks"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 586
+  },
+  "arxiv_id": "alphago_nature_2016",
+  "hook_gating": {
+    "selected_hook": "AlphaZero mastered chess and Go without studying a single human game record.",
+    "verdict": 32,
+    "band": "WEAK",
+    "formula": "The Impossible Claim",
+    "properties": {
+      "SPECIFICITY": 24,
+      "ADDRESS": 26,
+      "STAKES": 22,
+      "CURIOSITY": 24,
+      "BREVITY": 100
+    },
+    "weakest_property": "STAKES",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "search_tree",
+      "entity_type": "search_tree",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    },
+    {
+      "entity_id": "branch_bound_laser",
+      "entity_type": "branch_bound",
+      "z_index": 12,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "g_camera_3d_multiview",
+      "2": "g_retrieval_fan",
+      "3": "convergence_funnel",
+      "4": "g_search_tree_deep",
+      "5": "g_gauge_battery"
+    },
+    "role_layouts": {
+      "hook": "g_camera_3d_multiview",
+      "stakes": "g_retrieval_fan",
+      "key_idea": "convergence_funnel",
+      "how_it_works": "g_search_tree_deep",
+      "proof": "g_gauge_battery"
+    },
+    "figure_beat": null,
+    "figure_role": null,
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 913454982,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.139,
+        "pause_after": 0.465,
+        "segments": [
+          {
+            "text": "AlphaZero mastered chess and Go without studying a single human game record.",
+            "speed": 1.139,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.093,
+        "pause_after": 0.531,
+        "segments": [
+          {
+            "text": "Earlier models relied on massive databases of human moves, which capped their potential.",
+            "speed": 1.093,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.032,
+        "pause_after": 0.326,
+        "segments": [
+          {
+            "text": "AlphaZero flips this by using pure self-play to discover its own winning strategies.",
+            "speed": 1.032,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.064,
+        "pause_after": 0.473,
+        "segments": [
+          {
+            "text": "It uses Monte Carlo tree search to simulate futures and improve its policy predictions.",
+            "speed": 1.064,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.047,
+        "pause_after": 0.416,
+        "segments": [
+          {
+            "text": "This leads to superhuman play, beating previous versions decisively in every tested board game.",
+            "speed": 1.047,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.03,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how AlphaZero reached peak performance without any human guidance at all.",
+            "speed": 1.0,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 11.2 (target: Grade 9.0), overall score 7.7/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "9eWnMzMIgpo",
+    "shorts_url": "https://youtube.com/shorts/9eWnMzMIgpo",
+    "studio_url": "https://studio.youtube.com/video/9eWnMzMIgpo/edit",
+    "title": "Why AlphaZero ditched human data",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/alphazero_evolution_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
