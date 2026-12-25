@@ -1,0 +1,1367 @@
+{
+  "id": "word2vec_dense_retrieval_history",
+  "title": "How Word2Vec built the foundation for RAG",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "VECTOR EMBEDDING ORIGINS",
+  "brief": {
+    "viewer_question": "how did word vectors lead to modern dense retrieval and RAG?",
+    "one_sentence_insight": "Word2Vec proved that simple neural architectures could learn dense semantic word representations, enabling modern vector search and retrieval.",
+    "surprising_fact": "Training high-quality word vectors takes less than a day on a 1.6 billion word dataset.",
+    "misconception": "People think word embeddings started with Transformers, but Word2Vec established the fundamental linear space for semantic similarity.",
+    "mechanism_steps": [
+      "The model ingests a massive text corpus to build a vocabulary index.",
+      "Weights are optimized so that words with similar contexts cluster together in vector space.",
+      "The resulting static vectors represent semantic meaning as dense numerical coordinate points."
+    ],
+    "analogy": "Treating words like GPS coordinates on a map where nearby points share similar meanings.",
+    "search_keyword": "Word2Vec explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "Word2Vec sparked the modern era of semantic search and dense vector retrieval systems.",
+      "visual_focus": "A glowing word cloud with words like King and Queen drifting together.",
+      "highlight_words": {
+        "Word2Vec": "#34D399",
+        "semantic search": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Word2Vec",
+        "action_verb": "sparked",
+        "direct_object": "retrieval systems",
+        "anchor_word": "sparked",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "grid_memory",
+        "title": "VECTOR SPACE ORIGINS",
+        "sub": "Mapping semantic relationships into continuous space",
+        "accent_color": "#38BDF8",
+        "params": {
+          "grid_title": "Semantic Cluster Space",
+          "active_cell_label": "Word Vectors",
+          "efficiency_label": "High Dimensionality"
+        }
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 34,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "grid_memory",
+        "title": "VECTOR SPACE ORIGINS",
+        "sub": "Mapping semantic relationships into continuous space",
+        "accent_color": "#38BDF8",
+        "grid_title": "Semantic Cluster Space",
+        "active_cell_label": "Word Vectors",
+        "efficiency_label": "High Dimensionality"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 4.89,
+      "duration": 4.89,
+      "slot_duration": 5.35,
+      "word_timings": [
+        {
+          "word": "Word2Vec",
+          "clean_word": "word2vec",
+          "phonemes": "w\u02c8\u025c\u02d0d t\u02c8u\u02d0 v\u02c8\u025bk",
+          "start": 0.01,
+          "end": 0.875,
+          "duration": 0.865,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "sparked",
+          "clean_word": "sparked",
+          "phonemes": "sp\u02c8\u0251\u02d0\u0279kt",
+          "start": 0.875,
+          "end": 1.405,
+          "duration": 0.53,
+          "frame_ahead_trigger": 0.835
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 1.405,
+          "end": 1.411,
+          "duration": 0.006,
+          "frame_ahead_trigger": 1.365
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 1.411,
+          "end": 1.74,
+          "duration": 0.329,
+          "frame_ahead_trigger": 1.371
+        },
+        {
+          "word": "era",
+          "clean_word": "era",
+          "phonemes": "\u02c8i\u0259\u0279\u0259",
+          "start": 1.74,
+          "end": 2.055,
+          "duration": 0.315,
+          "frame_ahead_trigger": 1.7
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 2.055,
+          "end": 2.27,
+          "duration": 0.215,
+          "frame_ahead_trigger": 2.015
+        },
+        {
+          "word": "semantic",
+          "clean_word": "semantic",
+          "phonemes": "s\u0259m\u02c8\u00e6nt\u026ak",
+          "start": 2.27,
+          "end": 2.7,
+          "duration": 0.43,
+          "frame_ahead_trigger": 2.23
+        },
+        {
+          "word": "search",
+          "clean_word": "search",
+          "phonemes": "s\u02c8\u025c\u02d0t\u0283",
+          "start": 2.7,
+          "end": 3.065,
+          "duration": 0.365,
+          "frame_ahead_trigger": 2.66
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 3.065,
+          "end": 3.235,
+          "duration": 0.17,
+          "frame_ahead_trigger": 3.025
+        },
+        {
+          "word": "dense",
+          "clean_word": "dense",
+          "phonemes": "d\u02c8\u025bns",
+          "start": 3.235,
+          "end": 3.45,
+          "duration": 0.215,
+          "frame_ahead_trigger": 3.195
+        },
+        {
+          "word": "vector",
+          "clean_word": "vector",
+          "phonemes": "v\u02c8\u025bkt\u025a",
+          "start": 3.45,
+          "end": 3.87,
+          "duration": 0.42,
+          "frame_ahead_trigger": 3.41
+        },
+        {
+          "word": "retrieval",
+          "clean_word": "retrieval",
+          "phonemes": "\u0279\u1d7bt\u0279\u02c8i\u02d0v\u0259l",
+          "start": 3.87,
+          "end": 4.36,
+          "duration": 0.49,
+          "frame_ahead_trigger": 3.83
+        },
+        {
+          "word": "systems.",
+          "clean_word": "systems",
+          "phonemes": "s\u02c8\u026ast\u0259mz",
+          "start": 4.36,
+          "end": 4.83,
+          "duration": 0.47,
+          "frame_ahead_trigger": 4.32
+        }
+      ],
+      "audio_duration": 4.89
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Old N-gram models treated words as disconnected islands, failing to capture any actual meaning.",
+      "visual_focus": "Disconnected dots representing words floating in isolation.",
+      "highlight_words": {
+        "disconnected": "#EF4444",
+        "meaning": "#FFFFFF"
+      },
+      "svo_action": {
+        "subject": "N-gram models",
+        "action_verb": "isolated",
+        "direct_object": "word nodes",
+        "anchor_word": "disconnected",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "HOW WORD2VEC BUILT: FIGURE",
+        "sub": "Disconnected dots representing words floating in isolation.",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/chalkboard_figures/fig_1_efficient-models.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/chalkboard_figures/fig_1_efficient-models.png",
+          "arxiv_id": "1301.3781",
+          "title": "HOW WORD2VEC BUILT: FIGURE",
+          "sub": "Disconnected dots representing words floating in isolation.",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Efficient-Models",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/chalkboard_figures/fig_1_efficient-models.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/chalkboard_figures/fig_1_efficient-models.png",
+        "arxiv_id": "1301.3781",
+        "title": "HOW WORD2VEC BUILT: FIGURE",
+        "sub": "Disconnected dots representing words floating in isolation.",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Efficient-Models",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 5.35,
+      "end": 10.88,
+      "duration": 5.53,
+      "slot_duration": 6.03,
+      "word_timings": [
+        {
+          "word": "Old",
+          "clean_word": "old",
+          "phonemes": "\u02c8o\u028ald",
+          "start": 5.365,
+          "end": 5.62,
+          "duration": 0.255,
+          "frame_ahead_trigger": 5.325
+        },
+        {
+          "word": "N-gram",
+          "clean_word": "ngram",
+          "phonemes": "\u02c8\u025b\u014b\u0261\u0279\u02c8\u00e6m",
+          "start": 5.62,
+          "end": 6.185,
+          "duration": 0.565,
+          "frame_ahead_trigger": 5.58
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 6.185,
+          "end": 6.555,
+          "duration": 0.37,
+          "frame_ahead_trigger": 6.145
+        },
+        {
+          "word": "treated",
+          "clean_word": "treated",
+          "phonemes": "t\u0279\u02c8i\u02d0\u027e\u1d7bd",
+          "start": 6.555,
+          "end": 7.034,
+          "duration": 0.479,
+          "frame_ahead_trigger": 6.515
+        },
+        {
+          "word": "words",
+          "clean_word": "words",
+          "phonemes": "w\u02c8\u025c\u02d0dz",
+          "start": 7.034,
+          "end": 7.47,
+          "duration": 0.436,
+          "frame_ahead_trigger": 6.994
+        },
+        {
+          "word": "as",
+          "clean_word": "as",
+          "phonemes": "\u00e6z",
+          "start": 7.47,
+          "end": 7.494,
+          "duration": 0.024,
+          "frame_ahead_trigger": 7.43
+        },
+        {
+          "word": "disconnected",
+          "clean_word": "disconnected",
+          "phonemes": "d\u026ask\u0259n\u02c8\u025bkt\u1d7bd",
+          "start": 7.494,
+          "end": 8.165,
+          "duration": 0.671,
+          "frame_ahead_trigger": 7.454
+        },
+        {
+          "word": "islands,",
+          "clean_word": "islands",
+          "phonemes": "\u02c8a\u026al\u0259ndz",
+          "start": 8.165,
+          "end": 8.58,
+          "duration": 0.415,
+          "frame_ahead_trigger": 8.125
+        },
+        {
+          "word": "failing",
+          "clean_word": "failing",
+          "phonemes": "f\u02c8e\u026al\u026a\u014b",
+          "start": 8.58,
+          "end": 9.015,
+          "duration": 0.435,
+          "frame_ahead_trigger": 8.54
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 9.015,
+          "end": 9.2,
+          "duration": 0.185,
+          "frame_ahead_trigger": 8.975
+        },
+        {
+          "word": "capture",
+          "clean_word": "capture",
+          "phonemes": "k\u02c8\u00e6pt\u0283\u025a",
+          "start": 9.2,
+          "end": 9.675,
+          "duration": 0.475,
+          "frame_ahead_trigger": 9.16
+        },
+        {
+          "word": "any",
+          "clean_word": "any",
+          "phonemes": "\u02cc\u025bni",
+          "start": 9.675,
+          "end": 9.935,
+          "duration": 0.26,
+          "frame_ahead_trigger": 9.635
+        },
+        {
+          "word": "actual",
+          "clean_word": "actual",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259l",
+          "start": 9.935,
+          "end": 10.355,
+          "duration": 0.42,
+          "frame_ahead_trigger": 9.895
+        },
+        {
+          "word": "meaning.",
+          "clean_word": "meaning",
+          "phonemes": "m\u02c8i\u02d0n\u026a\u014b",
+          "start": 10.355,
+          "end": 10.775,
+          "duration": 0.42,
+          "frame_ahead_trigger": 10.315
+        }
+      ],
+      "audio_duration": 5.53
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "Word2Vec learns dense vectors where related words cluster together, effectively measuring their semantic distance.",
+      "visual_focus": "Points moving from random positions into neat semantic clusters.",
+      "highlight_words": {
+        "dense vectors": "#34D399",
+        "semantic distance": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Word2Vec",
+        "action_verb": "clusters",
+        "direct_object": "word representations",
+        "anchor_word": "cluster",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_embedding_space_clusters",
+        "title": "THE AHA MOMENT",
+        "sub": "Points moving from random positions into neat semantic clusters.",
+        "accent_color": "#F59E0B",
+        "params": {
+          "labels": [
+            "Word2Vec"
+          ]
+        },
+        "gallery_family": "embedding_space"
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_embedding_space_clusters",
+        "title": "THE AHA MOMENT",
+        "sub": "Points moving from random positions into neat semantic clusters.",
+        "accent_color": "#F59E0B",
+        "labels": [
+          "Word2Vec"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 11.39,
+      "end": 18.09,
+      "duration": 6.71,
+      "slot_duration": 7.04,
+      "word_timings": [
+        {
+          "word": "Word2Vec",
+          "clean_word": "word2vec",
+          "phonemes": "w\u02c8\u025c\u02d0d t\u02c8u\u02d0 v\u02c8\u025bk",
+          "start": 11.397,
+          "end": 12.237,
+          "duration": 0.84,
+          "frame_ahead_trigger": 11.357
+        },
+        {
+          "word": "learns",
+          "clean_word": "learns",
+          "phonemes": "l\u02c8\u025c\u02d0nz",
+          "start": 12.237,
+          "end": 12.692,
+          "duration": 0.455,
+          "frame_ahead_trigger": 12.197
+        },
+        {
+          "word": "dense",
+          "clean_word": "dense",
+          "phonemes": "d\u02c8\u025bns",
+          "start": 12.692,
+          "end": 13.027,
+          "duration": 0.335,
+          "frame_ahead_trigger": 12.652
+        },
+        {
+          "word": "vectors",
+          "clean_word": "vectors",
+          "phonemes": "v\u02c8\u025bkt\u025az",
+          "start": 13.027,
+          "end": 13.427,
+          "duration": 0.4,
+          "frame_ahead_trigger": 12.987
+        },
+        {
+          "word": "where",
+          "clean_word": "where",
+          "phonemes": "w\u02c8\u025b\u0279",
+          "start": 13.427,
+          "end": 13.762,
+          "duration": 0.335,
+          "frame_ahead_trigger": 13.387
+        },
+        {
+          "word": "related",
+          "clean_word": "related",
+          "phonemes": "\u0279\u1d7bl\u02c8e\u026a\u027e\u1d7bd",
+          "start": 13.762,
+          "end": 14.334,
+          "duration": 0.572,
+          "frame_ahead_trigger": 13.722
+        },
+        {
+          "word": "words",
+          "clean_word": "words",
+          "phonemes": "w\u02c8\u025c\u02d0dz",
+          "start": 14.334,
+          "end": 14.812,
+          "duration": 0.478,
+          "frame_ahead_trigger": 14.294
+        },
+        {
+          "word": "cluster",
+          "clean_word": "cluster",
+          "phonemes": "kl\u02c8\u028cst\u025a",
+          "start": 14.812,
+          "end": 15.212,
+          "duration": 0.4,
+          "frame_ahead_trigger": 14.772
+        },
+        {
+          "word": "together,",
+          "clean_word": "together",
+          "phonemes": "t\u0259\u0261\u02c8\u025b\u00f0\u025a",
+          "start": 15.212,
+          "end": 15.707,
+          "duration": 0.495,
+          "frame_ahead_trigger": 15.172
+        },
+        {
+          "word": "effectively",
+          "clean_word": "effectively",
+          "phonemes": "\u026af\u02c8\u025bkt\u026avli",
+          "start": 15.707,
+          "end": 16.292,
+          "duration": 0.585,
+          "frame_ahead_trigger": 15.667
+        },
+        {
+          "word": "measuring",
+          "clean_word": "measuring",
+          "phonemes": "m\u02c8\u025b\u0292\u025a\u0279\u026a\u014b",
+          "start": 16.292,
+          "end": 16.767,
+          "duration": 0.475,
+          "frame_ahead_trigger": 16.252
+        },
+        {
+          "word": "their",
+          "clean_word": "their",
+          "phonemes": "\u00f0\u025b\u0279",
+          "start": 16.767,
+          "end": 16.937,
+          "duration": 0.17,
+          "frame_ahead_trigger": 16.727
+        },
+        {
+          "word": "semantic",
+          "clean_word": "semantic",
+          "phonemes": "s\u0259m\u02c8\u00e6nt\u026ak",
+          "start": 16.937,
+          "end": 17.512,
+          "duration": 0.575,
+          "frame_ahead_trigger": 16.897
+        },
+        {
+          "word": "distance.",
+          "clean_word": "distance",
+          "phonemes": "d\u02c8\u026ast\u0259ns",
+          "start": 17.512,
+          "end": 18.037,
+          "duration": 0.525,
+          "frame_ahead_trigger": 17.472
+        }
+      ],
+      "audio_duration": 6.71
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "The model uses stochastic gradient descent to move vector coordinates based on surrounding context.",
+      "visual_focus": "A central word sliding its surrounding neighbor words closer in the vector space.",
+      "highlight_words": {
+        "stochastic gradient descent": "#38BDF8",
+        "context": "#FFFFFF"
+      },
+      "svo_action": {
+        "subject": "Gradient Descent",
+        "action_verb": "updates",
+        "direct_object": "vector weights",
+        "anchor_word": "gradient",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "vector_flow_field",
+        "title": "LEARNING THE MAP",
+        "sub": "Updating weights via context prediction",
+        "accent_color": "#38BDF8",
+        "params": {
+          "field_title": "Word Embedding Trajectories",
+          "source_label": "Random Initialization",
+          "target_label": "Semantic Space",
+          "stream_formula": "$w_{new} = w_{old} + \\eta \\nabla J$"
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "vector_flow_field",
+        "title": "LEARNING THE MAP",
+        "sub": "Updating weights via context prediction",
+        "accent_color": "#38BDF8",
+        "field_title": "Word Embedding Trajectories",
+        "source_label": "Random Initialization",
+        "target_label": "Semantic Space",
+        "stream_formula": "$w_{new} = w_{old} + \\eta \\nabla J$"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 18.42,
+      "end": 23.95,
+      "duration": 5.53,
+      "slot_duration": 6.0,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 18.432,
+          "end": 18.587,
+          "duration": 0.155,
+          "frame_ahead_trigger": 18.392
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 18.587,
+          "end": 18.992,
+          "duration": 0.405,
+          "frame_ahead_trigger": 18.547
+        },
+        {
+          "word": "uses",
+          "clean_word": "uses",
+          "phonemes": "j\u02c8u\u02d0s\u1d7bz",
+          "start": 18.992,
+          "end": 19.357,
+          "duration": 0.365,
+          "frame_ahead_trigger": 18.952
+        },
+        {
+          "word": "stochastic",
+          "clean_word": "stochastic",
+          "phonemes": "st\u0259t\u0283\u02c8\u00e6st\u026ak",
+          "start": 19.357,
+          "end": 19.877,
+          "duration": 0.52,
+          "frame_ahead_trigger": 19.317
+        },
+        {
+          "word": "gradient",
+          "clean_word": "gradient",
+          "phonemes": "\u0261\u0279\u02c8e\u026adi\u0259nt",
+          "start": 19.877,
+          "end": 20.487,
+          "duration": 0.61,
+          "frame_ahead_trigger": 19.837
+        },
+        {
+          "word": "descent",
+          "clean_word": "descent",
+          "phonemes": "d\u1d7bs\u02c8\u025bnt",
+          "start": 20.487,
+          "end": 20.839,
+          "duration": 0.352,
+          "frame_ahead_trigger": 20.447
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 20.839,
+          "end": 21.027,
+          "duration": 0.188,
+          "frame_ahead_trigger": 20.799
+        },
+        {
+          "word": "move",
+          "clean_word": "move",
+          "phonemes": "m\u02c8u\u02d0v",
+          "start": 21.027,
+          "end": 21.276,
+          "duration": 0.249,
+          "frame_ahead_trigger": 20.987
+        },
+        {
+          "word": "vector",
+          "clean_word": "vector",
+          "phonemes": "v\u02c8\u025bkt\u025a",
+          "start": 21.276,
+          "end": 21.612,
+          "duration": 0.336,
+          "frame_ahead_trigger": 21.236
+        },
+        {
+          "word": "coordinates",
+          "clean_word": "coordinates",
+          "phonemes": "ko\u028a\u02c8\u0254\u02d0\u0279d\u1d7bn\u0259ts",
+          "start": 21.612,
+          "end": 22.327,
+          "duration": 0.715,
+          "frame_ahead_trigger": 21.572
+        },
+        {
+          "word": "based",
+          "clean_word": "based",
+          "phonemes": "b\u02c8e\u026ast",
+          "start": 22.327,
+          "end": 22.577,
+          "duration": 0.25,
+          "frame_ahead_trigger": 22.287
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 22.577,
+          "end": 22.827,
+          "duration": 0.25,
+          "frame_ahead_trigger": 22.537
+        },
+        {
+          "word": "surrounding",
+          "clean_word": "surrounding",
+          "phonemes": "s\u025a\u0279\u02c8a\u028and\u026a\u014b",
+          "start": 22.827,
+          "end": 23.282,
+          "duration": 0.455,
+          "frame_ahead_trigger": 22.787
+        },
+        {
+          "word": "context.",
+          "clean_word": "context",
+          "phonemes": "k\u02c8\u0251\u02d0nt\u025bkst",
+          "start": 23.282,
+          "end": 23.902,
+          "duration": 0.62,
+          "frame_ahead_trigger": 23.242
+        }
+      ],
+      "audio_duration": 5.53
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "This efficient architecture learns high quality vectors from 1.6 billion words in under one day.",
+      "visual_focus": "A progress bar filling up quickly with a high performance count.",
+      "highlight_words": {
+        "1.6 billion": "#F59E0B",
+        "one day": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Word2Vec",
+        "action_verb": "processes",
+        "direct_object": "1.6 billion words",
+        "anchor_word": "1.6 billion",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "g_gauge_thermometer",
+        "title": "HOW WORD2VEC BUILT: WORD2VEC",
+        "sub": "A progress bar filling up quickly with a high performance count.",
+        "accent_color": "#FB7185",
+        "params": {
+          "labels": [
+            "Word2Vec"
+          ]
+        },
+        "gallery_family": "gauge"
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_gauge_thermometer",
+        "title": "HOW WORD2VEC BUILT: WORD2VEC",
+        "sub": "A progress bar filling up quickly with a high performance count.",
+        "accent_color": "#FB7185",
+        "labels": [
+          "Word2Vec"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 24.42,
+      "end": 30.31,
+      "duration": 5.88,
+      "slot_duration": 6.3,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 24.434,
+          "end": 24.709,
+          "duration": 0.275,
+          "frame_ahead_trigger": 24.394
+        },
+        {
+          "word": "efficient",
+          "clean_word": "efficient",
+          "phonemes": "\u026af\u02c8\u026a\u0283\u0259nt",
+          "start": 24.709,
+          "end": 25.164,
+          "duration": 0.455,
+          "frame_ahead_trigger": 24.669
+        },
+        {
+          "word": "architecture",
+          "clean_word": "architecture",
+          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025a",
+          "start": 25.164,
+          "end": 26.002,
+          "duration": 0.838,
+          "frame_ahead_trigger": 25.124
+        },
+        {
+          "word": "learns",
+          "clean_word": "learns",
+          "phonemes": "l\u02c8\u025c\u02d0nz",
+          "start": 26.002,
+          "end": 26.419,
+          "duration": 0.417,
+          "frame_ahead_trigger": 25.962
+        },
+        {
+          "word": "high",
+          "clean_word": "high",
+          "phonemes": "h\u02c8a\u026a",
+          "start": 26.419,
+          "end": 26.659,
+          "duration": 0.24,
+          "frame_ahead_trigger": 26.379
+        },
+        {
+          "word": "quality",
+          "clean_word": "quality",
+          "phonemes": "kw\u02c8\u0254l\u1d7b\u027ei",
+          "start": 26.659,
+          "end": 27.209,
+          "duration": 0.55,
+          "frame_ahead_trigger": 26.619
+        },
+        {
+          "word": "vectors",
+          "clean_word": "vectors",
+          "phonemes": "v\u02c8\u025bkt\u025az",
+          "start": 27.209,
+          "end": 27.579,
+          "duration": 0.37,
+          "frame_ahead_trigger": 27.169
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 27.579,
+          "end": 27.739,
+          "duration": 0.16,
+          "frame_ahead_trigger": 27.539
+        },
+        {
+          "word": "1.6",
+          "clean_word": "16",
+          "phonemes": "s\u02c8\u026aksti\u02d0n",
+          "start": 27.739,
+          "end": 28.444,
+          "duration": 0.705,
+          "frame_ahead_trigger": 27.699
+        },
+        {
+          "word": "billion",
+          "clean_word": "billion",
+          "phonemes": "b\u02c8\u026ali\u0259n",
+          "start": 28.444,
+          "end": 28.809,
+          "duration": 0.365,
+          "frame_ahead_trigger": 28.404
+        },
+        {
+          "word": "words",
+          "clean_word": "words",
+          "phonemes": "w\u02c8\u025c\u02d0dz",
+          "start": 28.809,
+          "end": 29.304,
+          "duration": 0.495,
+          "frame_ahead_trigger": 28.769
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 29.304,
+          "end": 29.389,
+          "duration": 0.085,
+          "frame_ahead_trigger": 29.264
+        },
+        {
+          "word": "under",
+          "clean_word": "under",
+          "phonemes": "\u02c8\u028cnd\u025a",
+          "start": 29.389,
+          "end": 29.649,
+          "duration": 0.26,
+          "frame_ahead_trigger": 29.349
+        },
+        {
+          "word": "one",
+          "clean_word": "one",
+          "phonemes": "w\u02cc\u028cn",
+          "start": 29.649,
+          "end": 29.999,
+          "duration": 0.35,
+          "frame_ahead_trigger": 29.609
+        },
+        {
+          "word": "day.",
+          "clean_word": "day",
+          "phonemes": "d\u02c8e\u026a",
+          "start": 29.999,
+          "end": 30.204,
+          "duration": 0.205,
+          "frame_ahead_trigger": 29.959
+        }
+      ],
+      "audio_duration": 5.88
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how Word2Vec enables the retrieval systems used for search today.",
+      "visual_focus": "The word cloud labels dissolving into a modern RAG retrieval database.",
+      "highlight_words": {
+        "retrieval systems": "#34D399",
+        "search": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Word2Vec",
+        "action_verb": "enables",
+        "direct_object": "retrieval",
+        "anchor_word": "retrieval",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "THE MODERN LEGACY",
+        "sub": "From embeddings to semantic retrieval",
+        "accent_color": "#34D399",
+        "params": {
+          "input_1_label": "Word2Vec",
+          "input_2_label": "Sentence Embeddings",
+          "input_3_label": "Dense Search",
+          "fused_label": "Modern RAG"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 30.73,
+      "end": 35.25,
+      "duration": 4.53,
+      "slot_duration": 4.62,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 30.744,
+          "end": 31.014,
+          "duration": 0.27,
+          "frame_ahead_trigger": 30.704
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 31.014,
+          "end": 31.144,
+          "duration": 0.13,
+          "frame_ahead_trigger": 30.974
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 31.144,
+          "end": 31.269,
+          "duration": 0.125,
+          "frame_ahead_trigger": 31.104
+        },
+        {
+          "word": "Word2Vec",
+          "clean_word": "word2vec",
+          "phonemes": "w\u02c8\u025c\u02d0d t\u02c8u\u02d0 v\u02c8\u025bk",
+          "start": 31.269,
+          "end": 32.274,
+          "duration": 1.005,
+          "frame_ahead_trigger": 31.229
+        },
+        {
+          "word": "enables",
+          "clean_word": "enables",
+          "phonemes": "\u025bn\u02c8e\u026ab\u0259lz",
+          "start": 32.274,
+          "end": 32.774,
+          "duration": 0.5,
+          "frame_ahead_trigger": 32.234
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 32.774,
+          "end": 32.879,
+          "duration": 0.105,
+          "frame_ahead_trigger": 32.734
+        },
+        {
+          "word": "retrieval",
+          "clean_word": "retrieval",
+          "phonemes": "\u0279\u1d7bt\u0279\u02c8i\u02d0v\u0259l",
+          "start": 32.879,
+          "end": 33.404,
+          "duration": 0.525,
+          "frame_ahead_trigger": 32.839
+        },
+        {
+          "word": "systems",
+          "clean_word": "systems",
+          "phonemes": "s\u02c8\u026ast\u0259mz",
+          "start": 33.404,
+          "end": 33.949,
+          "duration": 0.545,
+          "frame_ahead_trigger": 33.364
+        },
+        {
+          "word": "used",
+          "clean_word": "used",
+          "phonemes": "j\u02c8u\u02d0zd",
+          "start": 33.949,
+          "end": 34.324,
+          "duration": 0.375,
+          "frame_ahead_trigger": 33.909
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 34.324,
+          "end": 34.434,
+          "duration": 0.11,
+          "frame_ahead_trigger": 34.284
+        },
+        {
+          "word": "search",
+          "clean_word": "search",
+          "phonemes": "s\u02c8\u025c\u02d0t\u0283",
+          "start": 34.434,
+          "end": 34.814,
+          "duration": 0.38,
+          "frame_ahead_trigger": 34.394
+        },
+        {
+          "word": "today.",
+          "clean_word": "today",
+          "phonemes": "t\u0259d\u02c8e\u026a",
+          "start": 34.814,
+          "end": 35.159,
+          "duration": 0.345,
+          "frame_ahead_trigger": 34.774
+        }
+      ],
+      "audio_duration": 4.53
+    }
+  ],
+  "packaging": {
+    "subject": "Word2Vec",
+    "search_keyword": "Word2Vec explained",
+    "title_candidates": [
+      "Why Word2Vec started the AI search revolution",
+      "Word2Vec vs N-grams: Understanding semantic search",
+      "How Word2Vec enables modern RAG systems"
+    ],
+    "on_screen_hook": "How AI learned meaning",
+    "description_first_line": "Word2Vec explained: discover how static word vectors built the foundation for modern dense retrieval and RAG systems.",
+    "takeaway": "Word2Vec proved that simple neural networks could learn rich semantic representations at massive scale.",
+    "topic_hashtags": [
+      "#Word2Vec",
+      "#Embeddings",
+      "#NLP"
+    ],
+    "search_phrases": [
+      "what is word2vec",
+      "how word embeddings work",
+      "word2vec vs dense retrieval",
+      "semantic search explained"
+    ],
+    "pinned_comment_question": "Do you think we have finally moved past the need for static word embeddings in modern LLMs?"
+  },
+  "math_formulas": [
+    {
+      "beat_id": 4,
+      "latex": "$w_{t+1} = w_t + \\eta \\nabla J(w_t)$",
+      "filename": "word2vec_dense_retrieval_history_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "\\eta",
+          "label": "Learning Rate"
+        },
+        {
+          "term": "\\nabla J",
+          "label": "Gradient Step"
+        }
+      ],
+      "svg_filename": "word2vec_dense_retrieval_history_beat4_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "semantic_clusters",
+    "model_a": "Word2Vec",
+    "model_a_specs": [
+      "CBOW and Skip-gram",
+      "Distributed representations",
+      "Efficient training"
+    ],
+    "model_b": "N-gram",
+    "model_b_specs": [
+      "Atomic unit representation",
+      "No semantic distance",
+      "High memory scale"
+    ],
+    "divide_title": "VECTORS VS ATOMIC INDICES",
+    "efficiency_badge": "1.6B WORDS/DAY",
+    "benchmarks": [
+      {
+        "name": "Semantic-Syntactic Word Relationship",
+        "score_a": "high",
+        "score_b": "low"
+      }
+    ],
+    "scale_metric": "1.6",
+    "scale_label": "BILLION WORDS",
+    "bottleneck_title": "THE MEANING GAP",
+    "bottleneck_desc": "Older models lacked semantic relationships.",
+    "solution_title": "DENSE VECTOR SPACE",
+    "solution_components": "Continuous Vector Representations",
+    "mechanism_title": "STOCHASTIC CONTEXT UPDATES",
+    "payoff_stat": "1",
+    "payoff_label": "TRAINING DAYS",
+    "payoff_sub": "Efficiency revolution for semantic learning",
+    "payoff_hero_stat": 1,
+    "payoff_hero_label": "Word2Vec",
+    "payoff_base_label": "Neural Networks",
+    "payoff_delta_badge": "RAPID TRAINING"
+  },
+  "script_provider": "gemini",
+  "paper_title": "Efficient Estimation of Word Representations in Vector Space",
+  "authors": [
+    "Tomas Mikolov",
+    "Kai Chen",
+    "Greg Corrado",
+    "Jeffrey Dean"
+  ],
+  "topic": "Word2Vec: Semantic Vector Spaces: Part 5 - The Vector Database Genesis: How Word2Vec Built the Foundation for Dense Retrieval and RAG",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.contestants",
+      "benchmark_comparison",
+      "metadata.model_a_stat"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 5661
+  },
+  "arxiv_id": "1301.3781",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "efficient-models",
+      "caption": "Efficient-Models",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/source/efficient-models.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/chalkboard_figures/fig_1_efficient-models.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1301.3781/chalkboard_figures/fig_1_efficient-models.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Word2Vec sparked the modern era of semantic search and dense vector retrieval systems.",
+    "verdict": 34,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 34,
+      "ADDRESS": 26,
+      "STAKES": 22,
+      "CURIOSITY": 24,
+      "BREVITY": 100
+    },
+    "weakest_property": "STAKES",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "Word2Vec",
+        "model_a_score": "95%",
+        "model_b_name": "N-gram",
+        "model_b_score": "45%",
+        "delta_label": "1.6B WORDS/DAY"
+      }
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "grid_memory",
+      "2": "paper_figure",
+      "3": "g_embedding_space_clusters",
+      "4": "vector_flow_field",
+      "5": "g_gauge_thermometer"
+    },
+    "role_layouts": {
+      "hook": "grid_memory",
+      "stakes": "paper_figure",
+      "key_idea": "g_embedding_space_clusters",
+      "how_it_works": "vector_flow_field",
+      "proof": "g_gauge_thermometer"
+    },
+    "figure_beat": 2,
+    "figure_role": "stakes",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 2735892629,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.159,
+        "pause_after": 0.46,
+        "segments": [
+          {
+            "text": "Word2Vec sparked the modern era of semantic search and dense vector retrieval systems.",
+            "speed": 1.135,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.114,
+        "pause_after": 0.502,
+        "segments": [
+          {
+            "text": "Old N-gram models treated words as disconnected islands, failing to capture any actual meaning.",
+            "speed": 1.114,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.039,
+        "pause_after": 0.33,
+        "segments": [
+          {
+            "text": "Word2Vec learns dense vectors where related words cluster together, effectively measuring their semantic distance.",
+            "speed": 1.018,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.092,
+        "pause_after": 0.477,
+        "segments": [
+          {
+            "text": "The model uses stochastic gradient descent to move vector coordinates based on surrounding context.",
+            "speed": 1.092,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.044,
+        "pause_after": 0.42,
+        "segments": [
+          {
+            "text": "This efficient architecture learns high quality vectors from 1.6 billion words in under one day.",
+            "speed": 1.043,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.069,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how Word2Vec enables the retrieval systems used for search today.",
+            "speed": 1.016,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script contains 1 heavy jargon term(s): stochastic, reading level is Grade 11.1 (target: Grade 9.0), overall score 7.0/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "K9JnLnHF-I8",
+    "shorts_url": "https://youtube.com/shorts/K9JnLnHF-I8",
+    "studio_url": "https://studio.youtube.com/video/K9JnLnHF-I8/edit",
+    "title": "Why Word2Vec started the AI search revolution",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/word2vec_dense_retrieval_history_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
