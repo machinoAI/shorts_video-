@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-25 | **Timestamp:** 2026-12-25 17:57:29 UTC
+**Date:** 2026-12-25 | **Timestamp:** 2026-12-25 19:00:11 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: Word2Vec: Semantic Vector Spaces: Part 5 - The Vector Database Genesis: How Word2Vec Built the Foundation for Dense Retrieval and RAG
-- **Topic Queue Part:** `goat_word2vec_part_5` (arXiv: [1301.3781](https://arxiv.org/abs/1301.3781))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/K9JnLnHF-I8](https://youtube.com/shorts/K9JnLnHF-I8) (`K9JnLnHF-I8`)
-- **High-CTR Poster:** [word2vec_dense_retrieval_history_poster.png](public/thumbnails/word2vec_dense_retrieval_history_poster.png)
+### Reel 1: Deep Q-Networks (DQN): Deep Reinforcement Learning: Part 5 - The Deep RL Revolution: From 8-Bit Cartridges to Robotics and Autonomous Systems
+- **Topic Queue Part:** `goat_dqn_part_5` (arXiv: [1312.5602](https://arxiv.org/abs/1312.5602))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/XkXuhN5upFQ](https://youtube.com/shorts/XkXuhN5upFQ) (`XkXuhN5upFQ`)
+- **High-CTR Poster:** [deep_q_networks_atari_poster.png](public/thumbnails/deep_q_networks_atari_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `architecture_breakdown`
-- **Editorial Hook:** *GOAT Papers: Word2Vec: Semantic Vector Spaces Mini-Series 5/5: Word2Vec: Semantic Vector Spaces: Part 5 - The Vector Database Genesis: How Word2Vec Built the Foundation for Dense Retrieval and RAG*
-- **Everyday Analogy:** *Tracing the lineage from Word2Vec through GloVe and Sentence-Transformers to modern dense vector search and RAG retrieval systems.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_word2vec_dense_retrieval_history_architecture_breakdown.mp4`
+- **Editorial Hook:** *GOAT Papers: Deep Q-Networks (DQN): Deep Reinforcement Learning Mini-Series 5/5: Deep Q-Networks (DQN): Deep Reinforcement Learning: Part 5 - The Deep RL Revolution: From 8-Bit Cartridges to Robotics and Autonomous Systems*
+- **Everyday Analogy:** *How DQN sparked modern Deep RL, leading directly to AlphaGo, robotic manipulation, and reinforcement learning alignment for frontier LLMs.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_deep_q_networks_atari_architecture_breakdown.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs

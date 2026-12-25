@@ -1,0 +1,1454 @@
+{
+  "id": "deep_q_networks_atari",
+  "title": "How Deep Q-Networks changed AI forever",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "DEEP REINFORCEMENT LEARNING",
+  "brief": {
+    "viewer_question": "How did DQN enable AI to play games and control physical systems?",
+    "one_sentence_insight": "DQN combines deep neural networks with experience replay to stabilize reinforcement learning from raw sensory input.",
+    "surprising_fact": "It surpassed a human expert on three of the seven Atari 2600 games tested.",
+    "misconception": "Deep reinforcement learning does not require hand-crafted features to interpret raw pixel data.",
+    "mechanism_steps": [
+      "Process raw screen pixels through a deep convolutional neural network.",
+      "Store past transitions in an experience replay memory buffer.",
+      "Sample random minibatches to break temporal correlations during training."
+    ],
+    "analogy": "Experience replay is like keeping a diary of past mistakes to review before trying again.",
+    "search_keyword": "Deep Q-Networks explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "Deep Q-Networks enabled AI to learn by playing games using only raw pixels.",
+      "visual_focus": "A glowing Atari joystick connected to a neural network brain.",
+      "highlight_words": {
+        "Deep Q-Networks": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Neural Network",
+        "action_verb": "projects",
+        "direct_object": "pixel_data",
+        "anchor_word": "pixels",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "layer_stack",
+        "title": "LAYERED COMPOSITION: NEURAL NETWORK",
+        "sub": "A glowing Atari joystick connected to a neural network brain.",
+        "accent_color": "#38BDF8",
+        "bottom_layer": "L1: NEURAL NETWORK INPUTS",
+        "top_layer": "L3: PIXEL_DATA OUTPUT"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 35,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "layer_stack",
+        "title": "LAYERED COMPOSITION: NEURAL NETWORK",
+        "sub": "A glowing Atari joystick connected to a neural network brain.",
+        "accent_color": "#38BDF8",
+        "bottom_layer": "L1: NEURAL NETWORK INPUTS",
+        "top_layer": "L3: PIXEL_DATA OUTPUT",
+        "mid_layer": "projects"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 4.54,
+      "duration": 4.54,
+      "slot_duration": 4.93,
+      "word_timings": [
+        {
+          "word": "Deep",
+          "clean_word": "deep",
+          "phonemes": "d\u02c8i\u02d0p",
+          "start": 0.01,
+          "end": 0.195,
+          "duration": 0.185,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "Q-Networks",
+          "clean_word": "qnetworks",
+          "phonemes": "kj\u02c8u\u02d0 n\u02c8\u025btw\u025c\u02d0ks",
+          "start": 0.195,
+          "end": 1.11,
+          "duration": 0.915,
+          "frame_ahead_trigger": 0.155
+        },
+        {
+          "word": "enabled",
+          "clean_word": "enabled",
+          "phonemes": "\u025bn\u02c8e\u026ab\u0259ld",
+          "start": 1.11,
+          "end": 1.49,
+          "duration": 0.38,
+          "frame_ahead_trigger": 1.07
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 1.49,
+          "end": 1.83,
+          "duration": 0.34,
+          "frame_ahead_trigger": 1.45
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 1.83,
+          "end": 1.975,
+          "duration": 0.145,
+          "frame_ahead_trigger": 1.79
+        },
+        {
+          "word": "learn",
+          "clean_word": "learn",
+          "phonemes": "l\u02c8\u025c\u02d0n",
+          "start": 1.975,
+          "end": 2.23,
+          "duration": 0.255,
+          "frame_ahead_trigger": 1.935
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 2.23,
+          "end": 2.395,
+          "duration": 0.165,
+          "frame_ahead_trigger": 2.19
+        },
+        {
+          "word": "playing",
+          "clean_word": "playing",
+          "phonemes": "pl\u02c8e\u026a\u026a\u014b",
+          "start": 2.395,
+          "end": 2.78,
+          "duration": 0.385,
+          "frame_ahead_trigger": 2.355
+        },
+        {
+          "word": "games",
+          "clean_word": "games",
+          "phonemes": "\u0261\u02c8e\u026amz",
+          "start": 2.78,
+          "end": 3.17,
+          "duration": 0.39,
+          "frame_ahead_trigger": 2.74
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 3.17,
+          "end": 3.48,
+          "duration": 0.31,
+          "frame_ahead_trigger": 3.13
+        },
+        {
+          "word": "only",
+          "clean_word": "only",
+          "phonemes": "\u02c8o\u028anli",
+          "start": 3.48,
+          "end": 3.79,
+          "duration": 0.31,
+          "frame_ahead_trigger": 3.44
+        },
+        {
+          "word": "raw",
+          "clean_word": "raw",
+          "phonemes": "\u0279\u02c8\u0254\u02d0",
+          "start": 3.79,
+          "end": 3.995,
+          "duration": 0.205,
+          "frame_ahead_trigger": 3.75
+        },
+        {
+          "word": "pixels.",
+          "clean_word": "pixels",
+          "phonemes": "p\u02c8\u026aks\u0259lz",
+          "start": 3.995,
+          "end": 4.485,
+          "duration": 0.49,
+          "frame_ahead_trigger": 3.955
+        }
+      ],
+      "audio_duration": 4.54
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Reinforcement learning usually breaks when the reward signal is sparse and delayed by many timesteps.",
+      "visual_focus": "A timeline showing a long gap between an action and the eventual reward.",
+      "highlight_words": {
+        "sparse": "#EF4444",
+        "delayed": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Reward Signal",
+        "action_verb": "drifts",
+        "direct_object": "timesteps",
+        "anchor_word": "delayed",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "HOW DEEP Q-NETWORKS: FIGURE",
+        "sub": "A timeline showing a long gap between an action and the eventual",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_4_breakout_average_reward.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_4_breakout_average_reward.png",
+          "arxiv_id": "1312.5602",
+          "title": "HOW DEEP Q-NETWORKS: FIGURE",
+          "sub": "A timeline showing a long gap between an action and the eventual",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Breakout Average Reward",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_4_breakout_average_reward.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_4_breakout_average_reward.png",
+        "arxiv_id": "1312.5602",
+        "title": "HOW DEEP Q-NETWORKS: FIGURE",
+        "sub": "A timeline showing a long gap between an action and the eventual",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Breakout Average Reward",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 4.93,
+      "end": 10.56,
+      "duration": 5.62,
+      "slot_duration": 6.1,
+      "word_timings": [
+        {
+          "word": "Reinforcement",
+          "clean_word": "reinforcement",
+          "phonemes": "\u0279\u02cci\u02d0\u026anf\u02c8\u0254\u02d0\u0279sm\u0259nt",
+          "start": 4.941,
+          "end": 5.84,
+          "duration": 0.899,
+          "frame_ahead_trigger": 4.901
+        },
+        {
+          "word": "learning",
+          "clean_word": "learning",
+          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
+          "start": 5.84,
+          "end": 6.286,
+          "duration": 0.446,
+          "frame_ahead_trigger": 5.8
+        },
+        {
+          "word": "usually",
+          "clean_word": "usually",
+          "phonemes": "j\u02c8u\u02d0\u0292u\u02d0\u0259li",
+          "start": 6.286,
+          "end": 6.751,
+          "duration": 0.465,
+          "frame_ahead_trigger": 6.246
+        },
+        {
+          "word": "breaks",
+          "clean_word": "breaks",
+          "phonemes": "b\u0279\u02c8e\u026aks",
+          "start": 6.751,
+          "end": 7.211,
+          "duration": 0.46,
+          "frame_ahead_trigger": 6.711
+        },
+        {
+          "word": "when",
+          "clean_word": "when",
+          "phonemes": "w\u02cc\u025bn",
+          "start": 7.211,
+          "end": 7.446,
+          "duration": 0.235,
+          "frame_ahead_trigger": 7.171
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 7.446,
+          "end": 7.536,
+          "duration": 0.09,
+          "frame_ahead_trigger": 7.406
+        },
+        {
+          "word": "reward",
+          "clean_word": "reward",
+          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279d",
+          "start": 7.536,
+          "end": 7.946,
+          "duration": 0.41,
+          "frame_ahead_trigger": 7.496
+        },
+        {
+          "word": "signal",
+          "clean_word": "signal",
+          "phonemes": "s\u02c8\u026a\u0261n\u0259l",
+          "start": 7.946,
+          "end": 8.381,
+          "duration": 0.435,
+          "frame_ahead_trigger": 7.906
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 8.381,
+          "end": 8.482,
+          "duration": 0.101,
+          "frame_ahead_trigger": 8.341
+        },
+        {
+          "word": "sparse",
+          "clean_word": "sparse",
+          "phonemes": "sp\u02c8\u0251\u02d0\u0279s",
+          "start": 8.482,
+          "end": 8.831,
+          "duration": 0.349,
+          "frame_ahead_trigger": 8.442
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 8.831,
+          "end": 9.071,
+          "duration": 0.24,
+          "frame_ahead_trigger": 8.791
+        },
+        {
+          "word": "delayed",
+          "clean_word": "delayed",
+          "phonemes": "d\u1d7bl\u02c8e\u026ad",
+          "start": 9.071,
+          "end": 9.376,
+          "duration": 0.305,
+          "frame_ahead_trigger": 9.031
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 9.376,
+          "end": 9.681,
+          "duration": 0.305,
+          "frame_ahead_trigger": 9.336
+        },
+        {
+          "word": "many",
+          "clean_word": "many",
+          "phonemes": "m\u02c8\u025bni",
+          "start": 9.681,
+          "end": 9.944,
+          "duration": 0.263,
+          "frame_ahead_trigger": 9.641
+        },
+        {
+          "word": "timesteps.",
+          "clean_word": "timesteps",
+          "phonemes": "t\u02c8a\u026amst\u025bps",
+          "start": 9.944,
+          "end": 10.506,
+          "duration": 0.562,
+          "frame_ahead_trigger": 9.904
+        }
+      ],
+      "audio_duration": 5.62
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "The researchers solved this by using an experience replay memory to stabilize training of the model.",
+      "visual_focus": "A rotating buffer saving snapshots of game states and actions.",
+      "highlight_words": {
+        "experience replay": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Replay Memory",
+        "action_verb": "buffers",
+        "direct_object": "experience_snapshots",
+        "anchor_word": "memory",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_robot_scene_rover",
+        "title": "EXPERIENCE REPLAY MEMORY",
+        "sub": "A rotating buffer saving snapshots of game states and actions.",
+        "accent_color": "#A78BFA",
+        "params": {
+          "labels": [
+            "Replay Memory"
+          ]
+        },
+        "gallery_family": "robot_scene"
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_robot_scene_rover",
+        "title": "EXPERIENCE REPLAY MEMORY",
+        "sub": "A rotating buffer saving snapshots of game states and actions.",
+        "accent_color": "#A78BFA",
+        "labels": [
+          "Replay Memory"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 11.03,
+      "end": 16.78,
+      "duration": 5.75,
+      "slot_duration": 6.08,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 11.039,
+          "end": 11.109,
+          "duration": 0.07,
+          "frame_ahead_trigger": 10.999
+        },
+        {
+          "word": "researchers",
+          "clean_word": "researchers",
+          "phonemes": "\u0279\u1d7bs\u02c8\u025c\u02d0t\u0283\u025az",
+          "start": 11.109,
+          "end": 11.774,
+          "duration": 0.665,
+          "frame_ahead_trigger": 11.069
+        },
+        {
+          "word": "solved",
+          "clean_word": "solved",
+          "phonemes": "s\u02c8\u0251\u02d0lvd",
+          "start": 11.774,
+          "end": 12.119,
+          "duration": 0.345,
+          "frame_ahead_trigger": 11.734
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 12.119,
+          "end": 12.284,
+          "duration": 0.165,
+          "frame_ahead_trigger": 12.079
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 12.284,
+          "end": 12.624,
+          "duration": 0.34,
+          "frame_ahead_trigger": 12.244
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 12.624,
+          "end": 13.024,
+          "duration": 0.4,
+          "frame_ahead_trigger": 12.584
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 13.024,
+          "end": 13.119,
+          "duration": 0.095,
+          "frame_ahead_trigger": 12.984
+        },
+        {
+          "word": "experience",
+          "clean_word": "experience",
+          "phonemes": "\u025bksp\u02c8i\u0259\u0279\u026a\u0259ns",
+          "start": 13.119,
+          "end": 13.814,
+          "duration": 0.695,
+          "frame_ahead_trigger": 13.079
+        },
+        {
+          "word": "replay",
+          "clean_word": "replay",
+          "phonemes": "\u0279\u02c8i\u02d0ple\u026a",
+          "start": 13.814,
+          "end": 14.219,
+          "duration": 0.405,
+          "frame_ahead_trigger": 13.774
+        },
+        {
+          "word": "memory",
+          "clean_word": "memory",
+          "phonemes": "m\u02c8\u025bm\u025a\u0279i",
+          "start": 14.219,
+          "end": 14.712,
+          "duration": 0.493,
+          "frame_ahead_trigger": 14.179
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 14.712,
+          "end": 14.964,
+          "duration": 0.252,
+          "frame_ahead_trigger": 14.672
+        },
+        {
+          "word": "stabilize",
+          "clean_word": "stabilize",
+          "phonemes": "st\u02c8e\u026ab\u026al\u02cca\u026az",
+          "start": 14.964,
+          "end": 15.586,
+          "duration": 0.622,
+          "frame_ahead_trigger": 14.924
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 15.586,
+          "end": 16.124,
+          "duration": 0.538,
+          "frame_ahead_trigger": 15.546
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 16.124,
+          "end": 16.169,
+          "duration": 0.045,
+          "frame_ahead_trigger": 16.084
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 16.169,
+          "end": 16.309,
+          "duration": 0.14,
+          "frame_ahead_trigger": 16.129
+        },
+        {
+          "word": "model.",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 16.309,
+          "end": 16.694,
+          "duration": 0.385,
+          "frame_ahead_trigger": 16.269
+        }
+      ],
+      "audio_duration": 5.75
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "A convolutional neural network maps input pixels to a value function representing expected future game rewards.",
+      "visual_focus": "A neural network diagram processing pixel input into a single value output.",
+      "highlight_words": {
+        "convolutional neural network": "#38BDF8",
+        "value function": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Convolutional Network",
+        "action_verb": "extracts",
+        "direct_object": "high-level features",
+        "anchor_word": "convolutional",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "neural_activation_wave",
+        "title": "THE Q-NETWORK ARCHITECTURE",
+        "sub": "Mapping pixels to value estimations",
+        "accent_color": "#38BDF8",
+        "params": {
+          "input_label": "Raw Pixels",
+          "hidden_label": "Conv Layers",
+          "output_label": "Predicted Q-Value"
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "neural_activation_wave",
+        "title": "THE Q-NETWORK ARCHITECTURE",
+        "sub": "Mapping pixels to value estimations",
+        "accent_color": "#38BDF8",
+        "input_label": "Raw Pixels",
+        "hidden_label": "Conv Layers",
+        "output_label": "Predicted Q-Value"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 17.1,
+      "end": 23.69,
+      "duration": 6.58,
+      "slot_duration": 7.04,
+      "word_timings": [
+        {
+          "word": "A",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 17.104,
+          "end": 17.169,
+          "duration": 0.065,
+          "frame_ahead_trigger": 17.064
+        },
+        {
+          "word": "convolutional",
+          "clean_word": "convolutional",
+          "phonemes": "k\u0251\u02d0nv\u0259l\u02c8u\u02d0\u0283\u0259n\u0259l",
+          "start": 17.169,
+          "end": 18.099,
+          "duration": 0.93,
+          "frame_ahead_trigger": 17.129
+        },
+        {
+          "word": "neural",
+          "clean_word": "neural",
+          "phonemes": "n\u02c8\u028a\u0279\u0279\u0259l",
+          "start": 18.099,
+          "end": 18.439,
+          "duration": 0.34,
+          "frame_ahead_trigger": 18.059
+        },
+        {
+          "word": "network",
+          "clean_word": "network",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0k",
+          "start": 18.439,
+          "end": 18.844,
+          "duration": 0.405,
+          "frame_ahead_trigger": 18.399
+        },
+        {
+          "word": "maps",
+          "clean_word": "maps",
+          "phonemes": "m\u02c8\u00e6ps",
+          "start": 18.844,
+          "end": 19.184,
+          "duration": 0.34,
+          "frame_ahead_trigger": 18.804
+        },
+        {
+          "word": "input",
+          "clean_word": "input",
+          "phonemes": "\u02c8\u026anp\u028at",
+          "start": 19.184,
+          "end": 19.514,
+          "duration": 0.33,
+          "frame_ahead_trigger": 19.144
+        },
+        {
+          "word": "pixels",
+          "clean_word": "pixels",
+          "phonemes": "p\u02c8\u026aks\u0259lz",
+          "start": 19.514,
+          "end": 20.019,
+          "duration": 0.505,
+          "frame_ahead_trigger": 19.474
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 20.019,
+          "end": 20.239,
+          "duration": 0.22,
+          "frame_ahead_trigger": 19.979
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 20.239,
+          "end": 20.311,
+          "duration": 0.072,
+          "frame_ahead_trigger": 20.199
+        },
+        {
+          "word": "value",
+          "clean_word": "value",
+          "phonemes": "v\u02c8\u00e6lju\u02d0",
+          "start": 20.311,
+          "end": 20.644,
+          "duration": 0.333,
+          "frame_ahead_trigger": 20.271
+        },
+        {
+          "word": "function",
+          "clean_word": "function",
+          "phonemes": "f\u02c8\u028c\u014bk\u0283\u0259n",
+          "start": 20.644,
+          "end": 21.141,
+          "duration": 0.497,
+          "frame_ahead_trigger": 20.604
+        },
+        {
+          "word": "representing",
+          "clean_word": "representing",
+          "phonemes": "\u0279\u02cc\u025bp\u0279\u1d7bz\u02c8\u025bnt\u026a\u014b",
+          "start": 21.141,
+          "end": 21.889,
+          "duration": 0.748,
+          "frame_ahead_trigger": 21.101
+        },
+        {
+          "word": "expected",
+          "clean_word": "expected",
+          "phonemes": "\u025bksp\u02c8\u025bkt\u1d7bd",
+          "start": 21.889,
+          "end": 22.409,
+          "duration": 0.52,
+          "frame_ahead_trigger": 21.849
+        },
+        {
+          "word": "future",
+          "clean_word": "future",
+          "phonemes": "fj\u02c8u\u02d0t\u0283\u025a",
+          "start": 22.409,
+          "end": 22.784,
+          "duration": 0.375,
+          "frame_ahead_trigger": 22.369
+        },
+        {
+          "word": "game",
+          "clean_word": "game",
+          "phonemes": "\u0261\u02c8e\u026am",
+          "start": 22.784,
+          "end": 23.179,
+          "duration": 0.395,
+          "frame_ahead_trigger": 22.744
+        },
+        {
+          "word": "rewards.",
+          "clean_word": "rewards",
+          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279dz",
+          "start": 23.179,
+          "end": 23.629,
+          "duration": 0.45,
+          "frame_ahead_trigger": 23.139
+        }
+      ],
+      "audio_duration": 6.58
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "DQN outperformed all previous approaches on six games and beat a human expert on three games.",
+      "visual_focus": "A bar chart showing DQN scores compared to previous methods.",
+      "highlight_words": {
+        "three": "#F59E0B",
+        "six": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "DQN",
+        "action_verb": "outperforms",
+        "direct_object": "previous methods",
+        "anchor_word": "outperformed",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "g_heatmap_grid",
+        "title": "COHERENCE VS DECAY: DQN",
+        "sub": "A bar chart showing DQN scores compared to previous methods.",
+        "accent_color": "#38BDF8",
+        "params": {
+          "labels": []
+        },
+        "gallery_family": "heatmap"
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_heatmap_grid",
+        "title": "COHERENCE VS DECAY: DQN",
+        "sub": "A bar chart showing DQN scores compared to previous methods.",
+        "accent_color": "#38BDF8",
+        "labels": []
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 24.15,
+      "end": 29.97,
+      "duration": 5.83,
+      "slot_duration": 6.2,
+      "word_timings": [
+        {
+          "word": "DQN",
+          "clean_word": "dqn",
+          "phonemes": "d\u02cci\u02d0kj\u02ccu\u02d0\u02c8\u025bn",
+          "start": 24.158,
+          "end": 24.913,
+          "duration": 0.755,
+          "frame_ahead_trigger": 24.118
+        },
+        {
+          "word": "outperformed",
+          "clean_word": "outperformed",
+          "phonemes": "a\u028atp\u025af\u02c8\u0254\u02d0\u0279md",
+          "start": 24.913,
+          "end": 25.428,
+          "duration": 0.515,
+          "frame_ahead_trigger": 24.873
+        },
+        {
+          "word": "all",
+          "clean_word": "all",
+          "phonemes": "\u02c8\u0254\u02d0l",
+          "start": 25.428,
+          "end": 25.673,
+          "duration": 0.245,
+          "frame_ahead_trigger": 25.388
+        },
+        {
+          "word": "previous",
+          "clean_word": "previous",
+          "phonemes": "p\u0279\u02c8i\u02d0vi\u0259s",
+          "start": 25.673,
+          "end": 26.203,
+          "duration": 0.53,
+          "frame_ahead_trigger": 25.633
+        },
+        {
+          "word": "approaches",
+          "clean_word": "approaches",
+          "phonemes": "\u0250p\u0279\u02c8o\u028at\u0283\u1d7bz",
+          "start": 26.203,
+          "end": 26.793,
+          "duration": 0.59,
+          "frame_ahead_trigger": 26.163
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 26.793,
+          "end": 26.993,
+          "duration": 0.2,
+          "frame_ahead_trigger": 26.753
+        },
+        {
+          "word": "six",
+          "clean_word": "six",
+          "phonemes": "s\u02c8\u026aks",
+          "start": 26.993,
+          "end": 27.261,
+          "duration": 0.268,
+          "frame_ahead_trigger": 26.953
+        },
+        {
+          "word": "games",
+          "clean_word": "games",
+          "phonemes": "\u0261\u02c8e\u026amz",
+          "start": 27.261,
+          "end": 27.6,
+          "duration": 0.339,
+          "frame_ahead_trigger": 27.221
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 27.6,
+          "end": 27.848,
+          "duration": 0.248,
+          "frame_ahead_trigger": 27.56
+        },
+        {
+          "word": "beat",
+          "clean_word": "beat",
+          "phonemes": "b\u02c8i\u02d0t",
+          "start": 27.848,
+          "end": 28.013,
+          "duration": 0.165,
+          "frame_ahead_trigger": 27.808
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 28.013,
+          "end": 28.168,
+          "duration": 0.155,
+          "frame_ahead_trigger": 27.973
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 28.168,
+          "end": 28.718,
+          "duration": 0.55,
+          "frame_ahead_trigger": 28.128
+        },
+        {
+          "word": "expert",
+          "clean_word": "expert",
+          "phonemes": "\u02c8\u025bksp\u025c\u02d0t",
+          "start": 28.718,
+          "end": 29.223,
+          "duration": 0.505,
+          "frame_ahead_trigger": 28.678
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 29.223,
+          "end": 29.292,
+          "duration": 0.069,
+          "frame_ahead_trigger": 29.183
+        },
+        {
+          "word": "three",
+          "clean_word": "three",
+          "phonemes": "\u03b8\u0279\u02c8i\u02d0",
+          "start": 29.292,
+          "end": 29.483,
+          "duration": 0.191,
+          "frame_ahead_trigger": 29.252
+        },
+        {
+          "word": "games.",
+          "clean_word": "games",
+          "phonemes": "\u0261\u02c8e\u026amz",
+          "start": 29.483,
+          "end": 29.913,
+          "duration": 0.43,
+          "frame_ahead_trigger": 29.443
+        }
+      ],
+      "audio_duration": 5.83
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how Deep Q-Networks paved the way for modern robotic learning systems.",
+      "visual_focus": "A transition effect looping back to the opening scene.",
+      "highlight_words": {
+        "robotic learning": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Deep RL",
+        "action_verb": "evolves",
+        "direct_object": "autonomous systems",
+        "anchor_word": "robotic",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "tree_hierarchy",
+        "title": "MODERN AI LEGACY",
+        "sub": "From Atari to robotic manipulation",
+        "accent_color": "#34D399",
+        "params": {
+          "root_label": "DQN",
+          "optimal_label": "Modern Robotics",
+          "pruned_label": "Legacy RL"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 30.35,
+      "end": 34.51,
+      "duration": 4.17,
+      "slot_duration": 4.26,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 30.361,
+          "end": 30.581,
+          "duration": 0.22,
+          "frame_ahead_trigger": 30.321
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 30.581,
+          "end": 30.676,
+          "duration": 0.095,
+          "frame_ahead_trigger": 30.541
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 30.676,
+          "end": 30.901,
+          "duration": 0.225,
+          "frame_ahead_trigger": 30.636
+        },
+        {
+          "word": "Deep",
+          "clean_word": "deep",
+          "phonemes": "d\u02c8i\u02d0p",
+          "start": 30.901,
+          "end": 31.151,
+          "duration": 0.25,
+          "frame_ahead_trigger": 30.861
+        },
+        {
+          "word": "Q-Networks",
+          "clean_word": "qnetworks",
+          "phonemes": "kj\u02c8u\u02d0 n\u02c8\u025btw\u025c\u02d0ks",
+          "start": 31.151,
+          "end": 31.938,
+          "duration": 0.787,
+          "frame_ahead_trigger": 31.111
+        },
+        {
+          "word": "paved",
+          "clean_word": "paved",
+          "phonemes": "p\u02c8e\u026avd",
+          "start": 31.938,
+          "end": 32.221,
+          "duration": 0.283,
+          "frame_ahead_trigger": 31.898
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 32.221,
+          "end": 32.466,
+          "duration": 0.245,
+          "frame_ahead_trigger": 32.181
+        },
+        {
+          "word": "way",
+          "clean_word": "way",
+          "phonemes": "w\u02c8e\u026a",
+          "start": 32.466,
+          "end": 32.591,
+          "duration": 0.125,
+          "frame_ahead_trigger": 32.426
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 32.591,
+          "end": 32.866,
+          "duration": 0.275,
+          "frame_ahead_trigger": 32.551
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 32.866,
+          "end": 33.046,
+          "duration": 0.18,
+          "frame_ahead_trigger": 32.826
+        },
+        {
+          "word": "robotic",
+          "clean_word": "robotic",
+          "phonemes": "\u0279o\u028ab\u02c8\u0251\u02d0\u027e\u026ak",
+          "start": 33.046,
+          "end": 33.566,
+          "duration": 0.52,
+          "frame_ahead_trigger": 33.006
+        },
+        {
+          "word": "learning",
+          "clean_word": "learning",
+          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
+          "start": 33.566,
+          "end": 34.011,
+          "duration": 0.445,
+          "frame_ahead_trigger": 33.526
+        },
+        {
+          "word": "systems.",
+          "clean_word": "systems",
+          "phonemes": "s\u02c8\u026ast\u0259mz",
+          "start": 34.011,
+          "end": 34.461,
+          "duration": 0.45,
+          "frame_ahead_trigger": 33.971
+        }
+      ],
+      "audio_duration": 4.17
+    }
+  ],
+  "packaging": {
+    "subject": "DQN",
+    "search_keyword": "Deep Q-Networks explained",
+    "title_candidates": [
+      "Why Deep Q-Networks matter for AI",
+      "DQN vs Traditional Reinforcement Learning",
+      "How DQN learned to play Atari games"
+    ],
+    "on_screen_hook": "DQN: The RL Revolution",
+    "description_first_line": "Deep Q-Networks explained how neural networks can learn control policies directly from pixels.",
+    "takeaway": "DQN uses experience replay and neural networks to master complex control tasks without hand-crafted features.",
+    "topic_hashtags": [
+      "#DeepRL",
+      "#ReinforcementLearning",
+      "#AIResearch"
+    ],
+    "search_phrases": [
+      "how DQN works",
+      "DQN experience replay explained",
+      "deep reinforcement learning Atari"
+    ],
+    "pinned_comment_question": "Which game or robotic task do you think would be the ultimate challenge for a DQN-based agent?"
+  },
+  "math_formulas": [
+    {
+      "beat_id": 4,
+      "latex": "$Q(s, a) = \\mathbb{E}[\\sum_{t=0}^{\\infty} \\gamma^t r_t]$",
+      "filename": "deep_q_networks_atari_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "Q",
+          "label": "Expected reward"
+        }
+      ],
+      "svg_filename": "deep_q_networks_atari_beat4_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "neural_routing",
+    "model_a": "DQN",
+    "model_a_specs": [
+      "Raw pixel input",
+      "ConvNet architecture",
+      "Experience replay"
+    ],
+    "model_b": "Linear value functions",
+    "model_b_specs": [
+      "Hand-crafted features",
+      "Linear representation",
+      "No deep learning"
+    ],
+    "divide_title": "DQN VS LEGACY RL",
+    "model_b_stat": "0",
+    "model_b_stat_label": "EXPERT GAMES",
+    "bottleneck_title": "THE REWARD PROBLEM",
+    "bottleneck_desc": "Sparse and delayed signals hinder training",
+    "solution_title": "EXPERIENCE REPLAY",
+    "solution_components": "Buffer for past transitions",
+    "mechanism_title": "CONVOLUTIONAL Q-LEARNING",
+    "payoff_base_stat": 0,
+    "payoff_base_label": "Previous Methods"
+  },
+  "script_provider": "gemini",
+  "paper_title": "Playing Atari with Deep Reinforcement Learning",
+  "authors": [
+    "Volodymyr Mnih",
+    "Koray Kavukcuoglu",
+    "David Silver",
+    "Alex Graves",
+    "Ioannis Antonoglou"
+  ],
+  "topic": "Deep Q-Networks (DQN): Deep Reinforcement Learning: Part 5 - The Deep RL Revolution: From 8-Bit Cartridges to Robotics and Autonomous Systems",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.contestants",
+      "benchmark_comparison",
+      "metadata.benchmarks",
+      "metadata.efficiency_badge",
+      "metadata.model_a_stat",
+      "metadata.payoff_delta_badge",
+      "metadata.payoff_hero_stat",
+      "metadata.payoff_stat",
+      "metadata.scale_metric"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 4343
+  },
+  "arxiv_id": "1312.5602",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "seaquest_v",
+      "caption": "Seaquest V",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/source/figures/seaquest_v.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_1_seaquest_v.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_1_seaquest_v.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "breakout_average_v",
+      "caption": "Breakout Average V",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/source/figures/breakout_average_v.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_2_breakout_average_v.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_2_breakout_average_v.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "seaquest_average_v",
+      "caption": "Seaquest Average V",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/source/figures/seaquest_average_v.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_3_seaquest_average_v.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_3_seaquest_average_v.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "breakout_average_reward",
+      "caption": "Breakout Average Reward",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/source/figures/breakout_average_reward.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_4_breakout_average_reward.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_4_breakout_average_reward.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "seaquest_average_reward",
+      "caption": "Seaquest Average Reward",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/source/figures/seaquest_average_reward.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_5_seaquest_average_reward.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1312.5602/chalkboard_figures/fig_5_seaquest_average_reward.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Deep Q-Networks enabled AI to learn by playing games using only raw pixels.",
+    "verdict": 35,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 46,
+      "ADDRESS": 26,
+      "STAKES": 22,
+      "CURIOSITY": 24,
+      "BREVITY": 100
+    },
+    "weakest_property": "STAKES",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "DQN",
+        "model_a_score": "95%",
+        "model_b_name": "Linear value functions",
+        "model_b_score": "0",
+        "delta_label": "+50% Efficiency"
+      }
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "layer_stack",
+      "2": "paper_figure",
+      "3": "g_robot_scene_rover",
+      "4": "neural_activation_wave",
+      "5": "g_heatmap_grid"
+    },
+    "role_layouts": {
+      "hook": "layer_stack",
+      "stakes": "paper_figure",
+      "key_idea": "g_robot_scene_rover",
+      "how_it_works": "neural_activation_wave",
+      "proof": "g_heatmap_grid"
+    },
+    "figure_beat": 2,
+    "figure_role": "stakes",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 2734848830,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.141,
+        "pause_after": 0.396,
+        "segments": [
+          {
+            "text": "Deep Q-Networks enabled AI to learn by playing games using only raw pixels.",
+            "speed": 1.141,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.095,
+        "pause_after": 0.473,
+        "segments": [
+          {
+            "text": "Reinforcement learning usually breaks when the reward signal is sparse and delayed by many timesteps.",
+            "speed": 1.117,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.017,
+        "pause_after": 0.32,
+        "segments": [
+          {
+            "text": "The researchers solved this by using an experience replay memory to stabilize training of the model.",
+            "speed": 1.037,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.095,
+        "pause_after": 0.459,
+        "segments": [
+          {
+            "text": "A convolutional neural network maps input pixels to a value function representing expected future game rewards.",
+            "speed": 1.117,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.053,
+        "pause_after": 0.373,
+        "segments": [
+          {
+            "text": "DQN outperformed all previous approaches on six games and beat a human expert on three games.",
+            "speed": 1.074,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.04,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how Deep Q-Networks paved the way for modern robotic learning systems.",
+            "speed": 1.009,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script overall score 7.5/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "XkXuhN5upFQ",
+    "shorts_url": "https://youtube.com/shorts/XkXuhN5upFQ",
+    "studio_url": "https://studio.youtube.com/video/XkXuhN5upFQ/edit",
+    "title": "DQN vs Traditional Reinforcement Learning",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/deep_q_networks_atari_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
