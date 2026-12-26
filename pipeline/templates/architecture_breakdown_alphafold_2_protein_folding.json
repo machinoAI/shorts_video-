@@ -1,0 +1,1314 @@
+{
+  "id": "alphafold_2_protein_folding",
+  "title": "Mapping the proteome with AlphaFold 2",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "PROTEIN FOLDING",
+  "brief": {
+    "viewer_question": "How did AlphaFold 2 generate 3D structures for nearly all known proteins?",
+    "one_sentence_insight": "AlphaFold 2 predicts protein structures by iteratively refining spatial constraints based on evolutionary and physical sequence patterns.",
+    "surprising_fact": "The database contains structures for 200 million proteins, effectively mapping the entire known protein universe.",
+    "misconception": "It is not a simple lookup table, but a deep learning model predicting geometry from first principles.",
+    "mechanism_steps": [
+      "The model embeds sequence data to extract evolutionary relationships",
+      "An attention-based module iterates on spatial coordinate constraints",
+      "The final structure emerges by minimizing energy-like geometric violation losses"
+    ],
+    "analogy": "Like solving a massive 3D jigsaw puzzle where the pieces change shape based on their neighbors.",
+    "search_keyword": "AlphaFold 2 explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "AlphaFold 2 solved a fifty year old biology challenge by mapping 200 million proteins.",
+      "visual_focus": "A glowing 3D protein structure rotating in the center of the chalkboard.",
+      "highlight_words": {
+        "AlphaFold 2": "#38BDF8",
+        "200 million": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "AlphaFold 2",
+        "action_verb": "maps",
+        "direct_object": "protein structures",
+        "anchor_word": "mapping",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_camera_3d_rays",
+        "title": "PROTEIN FOLDING SCALE",
+        "sub": "A glowing 3D protein structure rotating in the center",
+        "accent_color": "#FB7185",
+        "params": {
+          "labels": [
+            "AlphaFold 2"
+          ]
+        },
+        "gallery_family": "camera_3d"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 41,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_camera_3d_rays",
+        "title": "PROTEIN FOLDING SCALE",
+        "sub": "A glowing 3D protein structure rotating in the center",
+        "accent_color": "#FB7185",
+        "labels": [
+          "AlphaFold 2"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.75,
+      "duration": 5.75,
+      "slot_duration": 6.2,
+      "word_timings": [
+        {
+          "word": "AlphaFold",
+          "clean_word": "alphafold",
+          "phonemes": "\u02c8\u00e6lf\u0259 f\u02c8o\u028ald",
+          "start": 0.01,
+          "end": 0.695,
+          "duration": 0.685,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "2",
+          "clean_word": "2",
+          "phonemes": "t\u02c8u\u02d0",
+          "start": 0.695,
+          "end": 0.955,
+          "duration": 0.26,
+          "frame_ahead_trigger": 0.655
+        },
+        {
+          "word": "solved",
+          "clean_word": "solved",
+          "phonemes": "s\u02c8\u0251\u02d0lvd",
+          "start": 0.955,
+          "end": 1.26,
+          "duration": 0.305,
+          "frame_ahead_trigger": 0.915
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 1.26,
+          "end": 1.41,
+          "duration": 0.15,
+          "frame_ahead_trigger": 1.22
+        },
+        {
+          "word": "fifty",
+          "clean_word": "fifty",
+          "phonemes": "f\u02c8\u026afti",
+          "start": 1.41,
+          "end": 1.81,
+          "duration": 0.4,
+          "frame_ahead_trigger": 1.37
+        },
+        {
+          "word": "year",
+          "clean_word": "year",
+          "phonemes": "j\u02c8\u026a\u0279",
+          "start": 1.81,
+          "end": 2.005,
+          "duration": 0.195,
+          "frame_ahead_trigger": 1.77
+        },
+        {
+          "word": "old",
+          "clean_word": "old",
+          "phonemes": "\u02c8o\u028ald",
+          "start": 2.005,
+          "end": 2.4,
+          "duration": 0.395,
+          "frame_ahead_trigger": 1.965
+        },
+        {
+          "word": "biology",
+          "clean_word": "biology",
+          "phonemes": "ba\u026a\u02c8\u0251\u02d0l\u0259d\u0292i",
+          "start": 2.4,
+          "end": 3.075,
+          "duration": 0.675,
+          "frame_ahead_trigger": 2.36
+        },
+        {
+          "word": "challenge",
+          "clean_word": "challenge",
+          "phonemes": "t\u0283\u02c8\u00e6l\u026and\u0292",
+          "start": 3.075,
+          "end": 3.475,
+          "duration": 0.4,
+          "frame_ahead_trigger": 3.035
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 3.475,
+          "end": 3.615,
+          "duration": 0.14,
+          "frame_ahead_trigger": 3.435
+        },
+        {
+          "word": "mapping",
+          "clean_word": "mapping",
+          "phonemes": "m\u02c8\u00e6p\u026a\u014b",
+          "start": 3.615,
+          "end": 4.025,
+          "duration": 0.41,
+          "frame_ahead_trigger": 3.575
+        },
+        {
+          "word": "200",
+          "clean_word": "200",
+          "phonemes": "t\u02c8u\u02d0h\u02c8\u028cnd\u0279\u026ad",
+          "start": 4.025,
+          "end": 4.81,
+          "duration": 0.785,
+          "frame_ahead_trigger": 3.985
+        },
+        {
+          "word": "million",
+          "clean_word": "million",
+          "phonemes": "m\u02c8\u026ali\u0259n",
+          "start": 4.81,
+          "end": 5.1,
+          "duration": 0.29,
+          "frame_ahead_trigger": 4.77
+        },
+        {
+          "word": "proteins.",
+          "clean_word": "proteins",
+          "phonemes": "p\u0279\u02c8o\u028ati\u02d0nz",
+          "start": 5.1,
+          "end": 5.69,
+          "duration": 0.59,
+          "frame_ahead_trigger": 5.06
+        }
+      ],
+      "audio_duration": 5.75
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Previously, lab experiments to determine one protein structure could take months of manual effort.",
+      "visual_focus": "A side-by-side comparison of a slow lab process versus rapid compute.",
+      "highlight_words": {
+        "months": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Lab experiments",
+        "action_verb": "limit",
+        "direct_object": "research throughput",
+        "anchor_word": "effort",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "g_queue_batch_queue",
+        "title": "RESEARCH BOTTLENECK",
+        "sub": "A side-by-side comparison of a slow lab process versus rapid compute.",
+        "accent_color": "#38BDF8",
+        "params": {
+          "labels": [
+            "Lab experiments"
+          ]
+        },
+        "gallery_family": "queue_batch"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_queue_batch_queue",
+        "title": "RESEARCH BOTTLENECK",
+        "sub": "A side-by-side comparison of a slow lab process versus rapid compute.",
+        "accent_color": "#38BDF8",
+        "labels": [
+          "Lab experiments"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 6.2,
+      "end": 11.56,
+      "duration": 5.36,
+      "slot_duration": 5.9,
+      "word_timings": [
+        {
+          "word": "Previously,",
+          "clean_word": "previously",
+          "phonemes": "p\u0279\u02c8i\u02d0vi\u0259sli",
+          "start": 6.232,
+          "end": 6.852,
+          "duration": 0.62,
+          "frame_ahead_trigger": 6.192
+        },
+        {
+          "word": "lab",
+          "clean_word": "lab",
+          "phonemes": "l\u02c8\u00e6b",
+          "start": 6.852,
+          "end": 7.157,
+          "duration": 0.305,
+          "frame_ahead_trigger": 6.812
+        },
+        {
+          "word": "experiments",
+          "clean_word": "experiments",
+          "phonemes": "\u025bksp\u02c8\u025b\u0279\u026am\u0259nts",
+          "start": 7.157,
+          "end": 7.837,
+          "duration": 0.68,
+          "frame_ahead_trigger": 7.117
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 7.837,
+          "end": 7.932,
+          "duration": 0.095,
+          "frame_ahead_trigger": 7.797
+        },
+        {
+          "word": "determine",
+          "clean_word": "determine",
+          "phonemes": "d\u026at\u02c8\u025c\u02d0m\u026an",
+          "start": 7.932,
+          "end": 8.49,
+          "duration": 0.558,
+          "frame_ahead_trigger": 7.892
+        },
+        {
+          "word": "one",
+          "clean_word": "one",
+          "phonemes": "w\u02cc\u028cn",
+          "start": 8.49,
+          "end": 8.647,
+          "duration": 0.157,
+          "frame_ahead_trigger": 8.45
+        },
+        {
+          "word": "protein",
+          "clean_word": "protein",
+          "phonemes": "p\u0279\u02c8o\u028ati\u02d0n",
+          "start": 8.647,
+          "end": 9.152,
+          "duration": 0.505,
+          "frame_ahead_trigger": 8.607
+        },
+        {
+          "word": "structure",
+          "clean_word": "structure",
+          "phonemes": "st\u0279\u02c8\u028ckt\u0283\u025a",
+          "start": 9.152,
+          "end": 9.847,
+          "duration": 0.695,
+          "frame_ahead_trigger": 9.112
+        },
+        {
+          "word": "could",
+          "clean_word": "could",
+          "phonemes": "k\u02c8\u028ad",
+          "start": 9.847,
+          "end": 9.997,
+          "duration": 0.15,
+          "frame_ahead_trigger": 9.807
+        },
+        {
+          "word": "take",
+          "clean_word": "take",
+          "phonemes": "t\u02c8e\u026ak",
+          "start": 9.997,
+          "end": 10.237,
+          "duration": 0.24,
+          "frame_ahead_trigger": 9.957
+        },
+        {
+          "word": "months",
+          "clean_word": "months",
+          "phonemes": "m\u02c8\u028cn\u03b8s",
+          "start": 10.237,
+          "end": 10.517,
+          "duration": 0.28,
+          "frame_ahead_trigger": 10.197
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 10.517,
+          "end": 10.692,
+          "duration": 0.175,
+          "frame_ahead_trigger": 10.477
+        },
+        {
+          "word": "manual",
+          "clean_word": "manual",
+          "phonemes": "m\u02c8\u00e6nju\u02d0\u0259l",
+          "start": 10.692,
+          "end": 11.172,
+          "duration": 0.48,
+          "frame_ahead_trigger": 10.652
+        },
+        {
+          "word": "effort.",
+          "clean_word": "effort",
+          "phonemes": "\u02c8\u025bf\u025at",
+          "start": 11.172,
+          "end": 11.482,
+          "duration": 0.31,
+          "frame_ahead_trigger": 11.132
+        }
+      ],
+      "audio_duration": 5.36
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "The model treats protein folding like a geometry problem, iteratively refining spatial links between residues.",
+      "visual_focus": "An animated chain of residues adjusting their angles and distances.",
+      "highlight_words": {
+        "iteratively": "#34D399",
+        "geometry": "#34D399"
+      },
+      "svo_action": {
+        "subject": "The model",
+        "action_verb": "refines",
+        "direct_object": "spatial links",
+        "anchor_word": "refining",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "tree_hierarchy",
+        "title": "GEOMETRIC REFINEMENT",
+        "sub": "Iterative constraint satisfaction of residue positions",
+        "accent_color": "#34D399",
+        "params": {
+          "root_label": "Sequence",
+          "optimal_label": "3D Structure",
+          "pruned_label": "Constraint violations"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "tree_hierarchy",
+        "title": "GEOMETRIC REFINEMENT",
+        "sub": "Iterative constraint satisfaction of residue positions",
+        "accent_color": "#34D399",
+        "root_label": "Sequence",
+        "optimal_label": "3D Structure",
+        "pruned_label": "Constraint violations"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 12.11,
+      "end": 18.6,
+      "duration": 6.5,
+      "slot_duration": 6.83,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 12.115,
+          "end": 12.28,
+          "duration": 0.165,
+          "frame_ahead_trigger": 12.075
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 12.28,
+          "end": 12.615,
+          "duration": 0.335,
+          "frame_ahead_trigger": 12.24
+        },
+        {
+          "word": "treats",
+          "clean_word": "treats",
+          "phonemes": "t\u0279\u02c8i\u02d0ts",
+          "start": 12.615,
+          "end": 13.13,
+          "duration": 0.515,
+          "frame_ahead_trigger": 12.575
+        },
+        {
+          "word": "protein",
+          "clean_word": "protein",
+          "phonemes": "p\u0279\u02c8o\u028ati\u02d0n",
+          "start": 13.13,
+          "end": 13.495,
+          "duration": 0.365,
+          "frame_ahead_trigger": 13.09
+        },
+        {
+          "word": "folding",
+          "clean_word": "folding",
+          "phonemes": "f\u02c8o\u028ald\u026a\u014b",
+          "start": 13.495,
+          "end": 14.05,
+          "duration": 0.555,
+          "frame_ahead_trigger": 13.455
+        },
+        {
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "l\u02c8a\u026ak",
+          "start": 14.05,
+          "end": 14.18,
+          "duration": 0.13,
+          "frame_ahead_trigger": 14.01
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 14.18,
+          "end": 14.47,
+          "duration": 0.29,
+          "frame_ahead_trigger": 14.14
+        },
+        {
+          "word": "geometry",
+          "clean_word": "geometry",
+          "phonemes": "d\u0292i\u02c8\u0251\u02d0m\u0259t\u0279i",
+          "start": 14.47,
+          "end": 15.025,
+          "duration": 0.555,
+          "frame_ahead_trigger": 14.43
+        },
+        {
+          "word": "problem,",
+          "clean_word": "problem",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0bl\u0259m",
+          "start": 15.025,
+          "end": 15.63,
+          "duration": 0.605,
+          "frame_ahead_trigger": 14.985
+        },
+        {
+          "word": "iteratively",
+          "clean_word": "iteratively",
+          "phonemes": "\u02c8\u026a\u027e\u025a\u0279\u0259t\u02cc\u026avli",
+          "start": 15.63,
+          "end": 16.27,
+          "duration": 0.64,
+          "frame_ahead_trigger": 15.59
+        },
+        {
+          "word": "refining",
+          "clean_word": "refining",
+          "phonemes": "\u0279\u1d7bf\u02c8a\u026an\u026a\u014b",
+          "start": 16.27,
+          "end": 16.75,
+          "duration": 0.48,
+          "frame_ahead_trigger": 16.23
+        },
+        {
+          "word": "spatial",
+          "clean_word": "spatial",
+          "phonemes": "sp\u02c8e\u026a\u0283\u0259l",
+          "start": 16.75,
+          "end": 17.17,
+          "duration": 0.42,
+          "frame_ahead_trigger": 16.71
+        },
+        {
+          "word": "links",
+          "clean_word": "links",
+          "phonemes": "l\u02c8\u026a\u014bks",
+          "start": 17.17,
+          "end": 17.53,
+          "duration": 0.36,
+          "frame_ahead_trigger": 17.13
+        },
+        {
+          "word": "between",
+          "clean_word": "between",
+          "phonemes": "b\u1d7btw\u02c8i\u02d0n",
+          "start": 17.53,
+          "end": 17.96,
+          "duration": 0.43,
+          "frame_ahead_trigger": 17.49
+        },
+        {
+          "word": "residues.",
+          "clean_word": "residues",
+          "phonemes": "\u0279\u02c8\u025bs\u026ad\u02ccu\u02d0z",
+          "start": 17.96,
+          "end": 18.545,
+          "duration": 0.585,
+          "frame_ahead_trigger": 17.92
+        }
+      ],
+      "audio_duration": 6.5
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "Attention modules capture long range interactions while the Evoformer aligns residue patterns across related species.",
+      "visual_focus": "A matrix shifting weights between distant segments of a protein sequence.",
+      "highlight_words": {
+        "Attention": "#38BDF8",
+        "Evoformer": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Evoformer",
+        "action_verb": "aligns",
+        "direct_object": "residue patterns",
+        "anchor_word": "aligns",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_heatmap_causal",
+        "title": "EVOFORMER ARCHITECTURE",
+        "sub": "A matrix shifting weights between distant segments of a protein",
+        "accent_color": "#F59E0B",
+        "params": {
+          "labels": []
+        },
+        "gallery_family": "heatmap"
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_heatmap_causal",
+        "title": "EVOFORMER ARCHITECTURE",
+        "sub": "A matrix shifting weights between distant segments of a protein",
+        "accent_color": "#F59E0B",
+        "labels": []
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 18.94,
+      "end": 25.84,
+      "duration": 6.91,
+      "slot_duration": 7.32,
+      "word_timings": [
+        {
+          "word": "Attention",
+          "clean_word": "attention",
+          "phonemes": "\u0250t\u02c8\u025bn\u0283\u0259n",
+          "start": 18.943,
+          "end": 19.483,
+          "duration": 0.54,
+          "frame_ahead_trigger": 18.903
+        },
+        {
+          "word": "modules",
+          "clean_word": "modules",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0292u\u02d0lz",
+          "start": 19.483,
+          "end": 19.908,
+          "duration": 0.425,
+          "frame_ahead_trigger": 19.443
+        },
+        {
+          "word": "capture",
+          "clean_word": "capture",
+          "phonemes": "k\u02c8\u00e6pt\u0283\u025a",
+          "start": 19.908,
+          "end": 20.403,
+          "duration": 0.495,
+          "frame_ahead_trigger": 19.868
+        },
+        {
+          "word": "long",
+          "clean_word": "long",
+          "phonemes": "l\u02c8\u0254\u014b",
+          "start": 20.403,
+          "end": 20.668,
+          "duration": 0.265,
+          "frame_ahead_trigger": 20.363
+        },
+        {
+          "word": "range",
+          "clean_word": "range",
+          "phonemes": "\u0279\u02c8e\u026and\u0292",
+          "start": 20.668,
+          "end": 21.113,
+          "duration": 0.445,
+          "frame_ahead_trigger": 20.628
+        },
+        {
+          "word": "interactions",
+          "clean_word": "interactions",
+          "phonemes": "\u02cc\u026ant\u025a\u0279\u02c8\u00e6k\u0283\u0259nz",
+          "start": 21.113,
+          "end": 21.857,
+          "duration": 0.744,
+          "frame_ahead_trigger": 21.073
+        },
+        {
+          "word": "while",
+          "clean_word": "while",
+          "phonemes": "w\u02c8a\u026al",
+          "start": 21.857,
+          "end": 22.173,
+          "duration": 0.316,
+          "frame_ahead_trigger": 21.817
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 22.173,
+          "end": 22.243,
+          "duration": 0.07,
+          "frame_ahead_trigger": 22.133
+        },
+        {
+          "word": "Evoformer",
+          "clean_word": "evoformer",
+          "phonemes": "\u026av\u02c8\u0251\u02d0f\u0254\u02d0\u0279m\u025a",
+          "start": 22.243,
+          "end": 22.923,
+          "duration": 0.68,
+          "frame_ahead_trigger": 22.203
+        },
+        {
+          "word": "aligns",
+          "clean_word": "aligns",
+          "phonemes": "\u0250l\u02c8a\u026anz",
+          "start": 22.923,
+          "end": 23.413,
+          "duration": 0.49,
+          "frame_ahead_trigger": 22.883
+        },
+        {
+          "word": "residue",
+          "clean_word": "residue",
+          "phonemes": "\u0279\u02c8\u025bs\u026ad\u02ccu\u02d0",
+          "start": 23.413,
+          "end": 23.928,
+          "duration": 0.515,
+          "frame_ahead_trigger": 23.373
+        },
+        {
+          "word": "patterns",
+          "clean_word": "patterns",
+          "phonemes": "p\u02c8\u00e6t\u025anz",
+          "start": 23.928,
+          "end": 24.343,
+          "duration": 0.415,
+          "frame_ahead_trigger": 23.888
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 24.343,
+          "end": 24.678,
+          "duration": 0.335,
+          "frame_ahead_trigger": 24.303
+        },
+        {
+          "word": "related",
+          "clean_word": "related",
+          "phonemes": "\u0279\u1d7bl\u02c8e\u026a\u027e\u1d7bd",
+          "start": 24.678,
+          "end": 25.243,
+          "duration": 0.565,
+          "frame_ahead_trigger": 24.638
+        },
+        {
+          "word": "species.",
+          "clean_word": "species",
+          "phonemes": "sp\u02c8i\u02d0si\u02d0z",
+          "start": 25.243,
+          "end": 25.783,
+          "duration": 0.54,
+          "frame_ahead_trigger": 25.203
+        }
+      ],
+      "audio_duration": 6.91
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "This approach enables rapid discovery, accelerating drug design and new enzyme engineering at scale.",
+      "visual_focus": "A grid showing various protein shapes emerging from the database.",
+      "highlight_words": {
+        "accelerating": "#34D399"
+      },
+      "svo_action": {
+        "subject": "AlphaFold 2",
+        "action_verb": "accelerates",
+        "direct_object": "drug design",
+        "anchor_word": "accelerating",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "grid_memory",
+        "title": "PROTEOME SCALE",
+        "sub": "Structure discovery across the protein database",
+        "accent_color": "#34D399",
+        "params": {
+          "grid_title": "Known Protein Database",
+          "active_cell_label": "Predicted Structure",
+          "efficiency_label": "High Throughput"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "grid_memory",
+        "title": "PROTEOME SCALE",
+        "sub": "Structure discovery across the protein database",
+        "accent_color": "#34D399",
+        "grid_title": "Known Protein Database",
+        "active_cell_label": "Predicted Structure",
+        "efficiency_label": "High Throughput"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 26.26,
+      "end": 32.22,
+      "duration": 5.96,
+      "slot_duration": 6.4,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 26.266,
+          "end": 26.501,
+          "duration": 0.235,
+          "frame_ahead_trigger": 26.226
+        },
+        {
+          "word": "approach",
+          "clean_word": "approach",
+          "phonemes": "\u0250p\u0279\u02c8o\u028at\u0283",
+          "start": 26.501,
+          "end": 26.936,
+          "duration": 0.435,
+          "frame_ahead_trigger": 26.461
+        },
+        {
+          "word": "enables",
+          "clean_word": "enables",
+          "phonemes": "\u025bn\u02c8e\u026ab\u0259lz",
+          "start": 26.936,
+          "end": 27.606,
+          "duration": 0.67,
+          "frame_ahead_trigger": 26.896
+        },
+        {
+          "word": "rapid",
+          "clean_word": "rapid",
+          "phonemes": "\u0279\u02c8\u00e6p\u026ad",
+          "start": 27.606,
+          "end": 27.936,
+          "duration": 0.33,
+          "frame_ahead_trigger": 27.566
+        },
+        {
+          "word": "discovery,",
+          "clean_word": "discovery",
+          "phonemes": "d\u026ask\u02c8\u028cv\u025a\u0279i",
+          "start": 27.936,
+          "end": 28.503,
+          "duration": 0.567,
+          "frame_ahead_trigger": 27.896
+        },
+        {
+          "word": "accelerating",
+          "clean_word": "accelerating",
+          "phonemes": "\u0250ks\u02c8\u025bl\u025a\u0279\u02cce\u026a\u027e\u026a\u014b",
+          "start": 28.503,
+          "end": 29.326,
+          "duration": 0.823,
+          "frame_ahead_trigger": 28.463
+        },
+        {
+          "word": "drug",
+          "clean_word": "drug",
+          "phonemes": "d\u0279\u02c8\u028c\u0261",
+          "start": 29.326,
+          "end": 29.721,
+          "duration": 0.395,
+          "frame_ahead_trigger": 29.286
+        },
+        {
+          "word": "design",
+          "clean_word": "design",
+          "phonemes": "d\u026az\u02c8a\u026an",
+          "start": 29.721,
+          "end": 30.075,
+          "duration": 0.354,
+          "frame_ahead_trigger": 29.681
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 30.075,
+          "end": 30.286,
+          "duration": 0.211,
+          "frame_ahead_trigger": 30.035
+        },
+        {
+          "word": "new",
+          "clean_word": "new",
+          "phonemes": "n\u02c8u\u02d0",
+          "start": 30.286,
+          "end": 30.498,
+          "duration": 0.212,
+          "frame_ahead_trigger": 30.246
+        },
+        {
+          "word": "enzyme",
+          "clean_word": "enzyme",
+          "phonemes": "\u02c8\u025bnza\u026am",
+          "start": 30.498,
+          "end": 30.861,
+          "duration": 0.363,
+          "frame_ahead_trigger": 30.458
+        },
+        {
+          "word": "engineering",
+          "clean_word": "engineering",
+          "phonemes": "\u02cc\u025bnd\u0292\u026an\u02c8\u026a\u0279\u026a\u014b",
+          "start": 30.861,
+          "end": 31.616,
+          "duration": 0.755,
+          "frame_ahead_trigger": 30.821
+        },
+        {
+          "word": "at",
+          "clean_word": "at",
+          "phonemes": "\u00e6t",
+          "start": 31.616,
+          "end": 31.731,
+          "duration": 0.115,
+          "frame_ahead_trigger": 31.576
+        },
+        {
+          "word": "scale.",
+          "clean_word": "scale",
+          "phonemes": "sk\u02c8e\u026al",
+          "start": 31.731,
+          "end": 32.131,
+          "duration": 0.4,
+          "frame_ahead_trigger": 31.691
+        }
+      ],
+      "audio_duration": 5.96
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "Mapping 200 million proteins changed structural biology, so how does it fold next?",
+      "visual_focus": "The protein structure from beat one resetting to its initial linear state.",
+      "highlight_words": {
+        "200 million": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "AlphaFold 2",
+        "action_verb": "folds",
+        "direct_object": "proteins",
+        "anchor_word": "fold",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "vector_flow_field",
+        "title": "THE FOLDING LOOP",
+        "sub": "Closing the loop on protein prediction",
+        "accent_color": "#F59E0B",
+        "params": {
+          "field_title": "Folding Trajectory",
+          "source_label": "Linear Sequence",
+          "target_label": "3D Folded Form"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 32.65,
+      "end": 38.05,
+      "duration": 5.39,
+      "slot_duration": 5.49,
+      "word_timings": [
+        {
+          "word": "Mapping",
+          "clean_word": "mapping",
+          "phonemes": "m\u02c8\u00e6p\u026a\u014b",
+          "start": 32.664,
+          "end": 32.964,
+          "duration": 0.3,
+          "frame_ahead_trigger": 32.624
+        },
+        {
+          "word": "200",
+          "clean_word": "200",
+          "phonemes": "t\u02c8u\u02d0h\u02c8\u028cnd\u0279\u026ad",
+          "start": 32.964,
+          "end": 33.614,
+          "duration": 0.65,
+          "frame_ahead_trigger": 32.924
+        },
+        {
+          "word": "million",
+          "clean_word": "million",
+          "phonemes": "m\u02c8\u026ali\u0259n",
+          "start": 33.614,
+          "end": 34.054,
+          "duration": 0.44,
+          "frame_ahead_trigger": 33.574
+        },
+        {
+          "word": "proteins",
+          "clean_word": "proteins",
+          "phonemes": "p\u0279\u02c8o\u028ati\u02d0nz",
+          "start": 34.054,
+          "end": 34.679,
+          "duration": 0.625,
+          "frame_ahead_trigger": 34.014
+        },
+        {
+          "word": "changed",
+          "clean_word": "changed",
+          "phonemes": "t\u0283\u02c8e\u026and\u0292d",
+          "start": 34.679,
+          "end": 35.144,
+          "duration": 0.465,
+          "frame_ahead_trigger": 34.639
+        },
+        {
+          "word": "structural",
+          "clean_word": "structural",
+          "phonemes": "st\u0279\u02c8\u028ckt\u0283\u025a\u0279\u0259l",
+          "start": 35.144,
+          "end": 35.759,
+          "duration": 0.615,
+          "frame_ahead_trigger": 35.104
+        },
+        {
+          "word": "biology,",
+          "clean_word": "biology",
+          "phonemes": "ba\u026a\u02c8\u0251\u02d0l\u0259d\u0292i",
+          "start": 35.759,
+          "end": 36.464,
+          "duration": 0.705,
+          "frame_ahead_trigger": 35.719
+        },
+        {
+          "word": "so",
+          "clean_word": "so",
+          "phonemes": "s\u02c8o\u028a",
+          "start": 36.464,
+          "end": 36.624,
+          "duration": 0.16,
+          "frame_ahead_trigger": 36.424
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 36.624,
+          "end": 36.919,
+          "duration": 0.295,
+          "frame_ahead_trigger": 36.584
+        },
+        {
+          "word": "does",
+          "clean_word": "does",
+          "phonemes": "d\u02c8\u028cz",
+          "start": 36.919,
+          "end": 37.079,
+          "duration": 0.16,
+          "frame_ahead_trigger": 36.879
+        },
+        {
+          "word": "it",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 37.079,
+          "end": 37.249,
+          "duration": 0.17,
+          "frame_ahead_trigger": 37.039
+        },
+        {
+          "word": "fold",
+          "clean_word": "fold",
+          "phonemes": "f\u02c8o\u028ald",
+          "start": 37.249,
+          "end": 37.499,
+          "duration": 0.25,
+          "frame_ahead_trigger": 37.209
+        },
+        {
+          "word": "next?",
+          "clean_word": "next",
+          "phonemes": "n\u02c8\u025bkst",
+          "start": 37.499,
+          "end": 37.939,
+          "duration": 0.44,
+          "frame_ahead_trigger": 37.459
+        }
+      ],
+      "audio_duration": 5.39
+    }
+  ],
+  "packaging": {
+    "subject": "AlphaFold 2",
+    "search_keyword": "AlphaFold 2 explained",
+    "title_candidates": [
+      "Why AlphaFold 2 matters for biology",
+      "AlphaFold 2 vs traditional protein mapping",
+      "How AlphaFold 2 mapped 200 million proteins"
+    ],
+    "on_screen_hook": "Mapping 200 million proteins",
+    "description_first_line": "AlphaFold 2 explained: how this model mapped 200 million proteins to speed up drug discovery.",
+    "takeaway": "AlphaFold 2 uses attention and evolutionary patterns to predict 3D protein structures at scale.",
+    "topic_hashtags": [
+      "#AlphaFold",
+      "#Proteomics",
+      "#DeepLearning"
+    ],
+    "search_phrases": [
+      "how AlphaFold 2 works",
+      "AlphaFold 2 protein folding explained",
+      "what is AlphaFold 2"
+    ],
+    "pinned_comment_question": "Which biological problem do you think this high-throughput mapping will solve first?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "attention_flow",
+    "model_a": "AlphaFold 2",
+    "model_a_specs": [
+      "Deep learning",
+      "200 million proteins",
+      "Attention mechanisms"
+    ],
+    "model_b_specs": [],
+    "divide_title": "AF2 VS LAB EXPERIMENTS",
+    "efficiency_badge": "200M",
+    "bottleneck_title": "MANUAL LABOR",
+    "bottleneck_desc": "Slow lab experimental processes",
+    "solution_title": "GEOMETRIC REFINEMENT",
+    "solution_components": "Evoformer and Attention",
+    "mechanism_title": "EVOFORMER ALIGNMENT"
+  },
+  "script_provider": "gemini",
+  "paper_title": "AlphaFold 2: The Protein Folding Revolution: Part 5 - The Nobel Prize in Chemistry: Mapping 200 Million Known Proteins to Transform Medicine",
+  "topic": "AlphaFold 2: The Protein Folding Revolution: Part 5 - The Nobel Prize in Chemistry: Mapping 200 Million Known Proteins to Transform Medicine",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "metadata.benchmarks",
+      "metadata.model_a_stat",
+      "metadata.payoff_stat",
+      "metadata.scale_metric"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 717
+  },
+  "arxiv_id": "alphafold2_nature_2021",
+  "hook_gating": {
+    "selected_hook": "AlphaFold 2 solved a fifty year old biology challenge by mapping 200 million proteins.",
+    "verdict": 41,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 78,
+      "ADDRESS": 26,
+      "STAKES": 36,
+      "CURIOSITY": 24,
+      "BREVITY": 100
+    },
+    "weakest_property": "CURIOSITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "g_camera_3d_rays",
+      "2": "g_queue_batch_queue",
+      "3": "tree_hierarchy",
+      "4": "g_heatmap_causal",
+      "5": "grid_memory"
+    },
+    "role_layouts": {
+      "hook": "g_camera_3d_rays",
+      "stakes": "g_queue_batch_queue",
+      "key_idea": "tree_hierarchy",
+      "how_it_works": "g_heatmap_causal",
+      "proof": "grid_memory"
+    },
+    "figure_beat": null,
+    "figure_role": null,
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 2531593713,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.15,
+        "pause_after": 0.457,
+        "segments": [
+          {
+            "text": "AlphaFold 2 solved a fifty year old biology challenge by mapping 200 million proteins.",
+            "speed": 1.127,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.107,
+        "pause_after": 0.543,
+        "segments": [
+          {
+            "text": "Previously, lab experiments to determine one protein structure could take months of manual effort.",
+            "speed": 1.107,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.034,
+        "pause_after": 0.338,
+        "segments": [
+          {
+            "text": "The model treats protein folding like a geometry problem, iteratively refining spatial links between residues.",
+            "speed": 1.054,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.101,
+        "pause_after": 0.413,
+        "segments": [
+          {
+            "text": "Attention modules capture long range interactions while the Evoformer aligns residue patterns across related species.",
+            "speed": 1.123,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.067,
+        "pause_after": 0.438,
+        "segments": [
+          {
+            "text": "This approach enables rapid discovery, accelerating drug design and new enzyme engineering at scale.",
+            "speed": 1.067,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.062,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "Mapping 200 million proteins changed structural biology, so how does it fold next?",
+            "speed": 0.979,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 13.7 (target: Grade 9.0), overall score 6.6/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "TU0-_mHY2C4",
+    "shorts_url": "https://youtube.com/shorts/TU0-_mHY2C4",
+    "studio_url": "https://studio.youtube.com/video/TU0-_mHY2C4/edit",
+    "title": "Why AlphaFold 2 matters for biology",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/alphafold_2_protein_folding_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
