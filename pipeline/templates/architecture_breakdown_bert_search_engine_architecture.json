@@ -1,0 +1,1453 @@
+{
+  "id": "bert_search_engine_architecture",
+  "title": "How BERT fixed Google search",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "SEARCH ENGINE ARCHITECTURE",
+  "brief": {
+    "viewer_question": "How did BERT improve Google search ranking for complex conversational queries?",
+    "one_sentence_insight": "BERT uses deep bidirectional transformers to capture context from both left and right directions in text simultaneously.",
+    "surprising_fact": "BERT pushes SQuAD v1.1 test F1 scores to 93.2, which is an improvement of 1.5 points.",
+    "misconception": "Older language models read text linearly, which misses critical context from surrounding words.",
+    "mechanism_steps": [
+      "Input text is tokenized and embedded with position data.",
+      "The transformer processes all tokens simultaneously to build bidirectional context.",
+      "A single output layer fine-tunes these representations for specific ranking tasks."
+    ],
+    "analogy": "Reading a whole sentence at once like a picture rather than one word at a time.",
+    "search_keyword": "BERT explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "BERT changed Google search forever, but how does it actually process your queries?",
+      "visual_focus": "Text input transforming into high-dimensional vectors",
+      "highlight_words": {
+        "BERT": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "BERT model",
+        "action_verb": "processes",
+        "direct_object": "search queries",
+        "anchor_word": "BERT",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_embedding_space_analogy",
+        "title": "VECTOR FLOW FIELD: BERT MODEL",
+        "sub": "Text input transforming into high-dimensional vectors",
+        "accent_color": "#FB7185",
+        "params": {
+          "labels": [
+            "BERT model"
+          ]
+        },
+        "gallery_family": "embedding_space"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 56,
+      "hook_band": "WORKABLE",
+      "hook_formula": "The Question",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_embedding_space_analogy",
+        "title": "VECTOR FLOW FIELD: BERT MODEL",
+        "sub": "Text input transforming into high-dimensional vectors",
+        "accent_color": "#FB7185",
+        "labels": [
+          "BERT model"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 4.17,
+      "duration": 4.17,
+      "slot_duration": 4.63,
+      "word_timings": [
+        {
+          "word": "BERT",
+          "clean_word": "bert",
+          "phonemes": "b\u02c8\u025c\u02d0t",
+          "start": 0.005,
+          "end": 0.285,
+          "duration": 0.28,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "changed",
+          "clean_word": "changed",
+          "phonemes": "t\u0283\u02c8e\u026and\u0292d",
+          "start": 0.285,
+          "end": 0.83,
+          "duration": 0.545,
+          "frame_ahead_trigger": 0.245
+        },
+        {
+          "word": "Google",
+          "clean_word": "google",
+          "phonemes": "\u0261\u02c8u\u02d0\u0261\u0259l",
+          "start": 0.83,
+          "end": 1.065,
+          "duration": 0.235,
+          "frame_ahead_trigger": 0.79
+        },
+        {
+          "word": "search",
+          "clean_word": "search",
+          "phonemes": "s\u02c8\u025c\u02d0t\u0283",
+          "start": 1.065,
+          "end": 1.49,
+          "duration": 0.425,
+          "frame_ahead_trigger": 1.025
+        },
+        {
+          "word": "forever,",
+          "clean_word": "forever",
+          "phonemes": "f\u025a\u0279\u02c8\u025bv\u025a",
+          "start": 1.49,
+          "end": 1.82,
+          "duration": 0.33,
+          "frame_ahead_trigger": 1.45
+        },
+        {
+          "word": "but",
+          "clean_word": "but",
+          "phonemes": "b\u02cc\u028ct",
+          "start": 1.82,
+          "end": 2.1,
+          "duration": 0.28,
+          "frame_ahead_trigger": 1.78
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 2.1,
+          "end": 2.205,
+          "duration": 0.105,
+          "frame_ahead_trigger": 2.06
+        },
+        {
+          "word": "does",
+          "clean_word": "does",
+          "phonemes": "d\u02c8\u028cz",
+          "start": 2.205,
+          "end": 2.5,
+          "duration": 0.295,
+          "frame_ahead_trigger": 2.165
+        },
+        {
+          "word": "it",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 2.5,
+          "end": 2.59,
+          "duration": 0.09,
+          "frame_ahead_trigger": 2.46
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 2.59,
+          "end": 3.05,
+          "duration": 0.46,
+          "frame_ahead_trigger": 2.55
+        },
+        {
+          "word": "process",
+          "clean_word": "process",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0s\u025bs",
+          "start": 3.05,
+          "end": 3.48,
+          "duration": 0.43,
+          "frame_ahead_trigger": 3.01
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 3.48,
+          "end": 3.6,
+          "duration": 0.12,
+          "frame_ahead_trigger": 3.44
+        },
+        {
+          "word": "queries?",
+          "clean_word": "queries",
+          "phonemes": "kw\u02c8i\u0259\u0279\u026az",
+          "start": 3.6,
+          "end": 4.115,
+          "duration": 0.515,
+          "frame_ahead_trigger": 3.56
+        }
+      ],
+      "audio_duration": 4.17
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Old models read text in just one direction, losing the meaning of complex phrases.",
+      "visual_focus": "A linear line vs a bidirectional arrow",
+      "highlight_words": {
+        "one direction": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Old models",
+        "action_verb": "constrain",
+        "direct_object": "language representation",
+        "anchor_word": "direction",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "comparison_side_by_side",
+        "title": "UNI VS BI DIRECTIONAL",
+        "sub": "Comparing standard vs bidirectional processing",
+        "accent_color": "#EF4444",
+        "params": {
+          "col_a_stat": "Limited Context",
+          "col_b_stat": "Full Context",
+          "col_a_title": "Unidirectional",
+          "col_b_title": "Bidirectional"
+        }
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "comparison_side_by_side",
+        "title": "UNI VS BI DIRECTIONAL",
+        "sub": "Comparing standard vs bidirectional processing",
+        "accent_color": "#EF4444",
+        "col_a_title": "Unidirectional",
+        "col_a_stat": "Limited Context",
+        "col_b_title": "Bidirectional",
+        "col_b_stat": "Full Context"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 4.63,
+      "end": 9.16,
+      "duration": 4.53,
+      "slot_duration": 5.04,
+      "word_timings": [
+        {
+          "word": "Old",
+          "clean_word": "old",
+          "phonemes": "\u02c8o\u028ald",
+          "start": 4.645,
+          "end": 4.935,
+          "duration": 0.29,
+          "frame_ahead_trigger": 4.605
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 4.935,
+          "end": 5.47,
+          "duration": 0.535,
+          "frame_ahead_trigger": 4.895
+        },
+        {
+          "word": "read",
+          "clean_word": "read",
+          "phonemes": "\u0279\u02c8i\u02d0d",
+          "start": 5.47,
+          "end": 5.535,
+          "duration": 0.065,
+          "frame_ahead_trigger": 5.43
+        },
+        {
+          "word": "text",
+          "clean_word": "text",
+          "phonemes": "t\u02c8\u025bkst",
+          "start": 5.535,
+          "end": 5.945,
+          "duration": 0.41,
+          "frame_ahead_trigger": 5.495
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 5.945,
+          "end": 6.105,
+          "duration": 0.16,
+          "frame_ahead_trigger": 5.905
+        },
+        {
+          "word": "just",
+          "clean_word": "just",
+          "phonemes": "d\u0292\u02c8\u028cst",
+          "start": 6.105,
+          "end": 6.43,
+          "duration": 0.325,
+          "frame_ahead_trigger": 6.065
+        },
+        {
+          "word": "one",
+          "clean_word": "one",
+          "phonemes": "w\u02cc\u028cn",
+          "start": 6.43,
+          "end": 6.58,
+          "duration": 0.15,
+          "frame_ahead_trigger": 6.39
+        },
+        {
+          "word": "direction,",
+          "clean_word": "direction",
+          "phonemes": "d\u1d7b\u0279\u02c8\u025bk\u0283\u0259n",
+          "start": 6.58,
+          "end": 7.145,
+          "duration": 0.565,
+          "frame_ahead_trigger": 6.54
+        },
+        {
+          "word": "losing",
+          "clean_word": "losing",
+          "phonemes": "l\u02c8u\u02d0z\u026a\u014b",
+          "start": 7.145,
+          "end": 7.54,
+          "duration": 0.395,
+          "frame_ahead_trigger": 7.105
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 7.54,
+          "end": 7.62,
+          "duration": 0.08,
+          "frame_ahead_trigger": 7.5
+        },
+        {
+          "word": "meaning",
+          "clean_word": "meaning",
+          "phonemes": "m\u02c8i\u02d0n\u026a\u014b",
+          "start": 7.62,
+          "end": 7.99,
+          "duration": 0.37,
+          "frame_ahead_trigger": 7.58
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 7.99,
+          "end": 8.122,
+          "duration": 0.132,
+          "frame_ahead_trigger": 7.95
+        },
+        {
+          "word": "complex",
+          "clean_word": "complex",
+          "phonemes": "k\u02c8\u0251\u02d0mpl\u025bks",
+          "start": 8.122,
+          "end": 8.585,
+          "duration": 0.463,
+          "frame_ahead_trigger": 8.082
+        },
+        {
+          "word": "phrases.",
+          "clean_word": "phrases",
+          "phonemes": "f\u0279\u02c8e\u026az\u1d7bz",
+          "start": 8.585,
+          "end": 9.1,
+          "duration": 0.515,
+          "frame_ahead_trigger": 8.545
+        }
+      ],
+      "audio_duration": 4.53
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "BERT uses deep bidirectional transformers to capture context from all directions in every layer.",
+      "visual_focus": "A transformer block with bidirectional arrows",
+      "highlight_words": {
+        "bidirectional": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Transformers",
+        "action_verb": "capture",
+        "direct_object": "semantic meaning",
+        "anchor_word": "bidirectional",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "HOW BERT FIXED GOOGLE: FIGURE",
+        "sub": "A transformer block with bidirectional arrows",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_1_BERT_comparisons.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_1_BERT_comparisons.png",
+          "arxiv_id": "1810.04805",
+          "title": "HOW BERT FIXED GOOGLE: FIGURE",
+          "sub": "A transformer block with bidirectional arrows",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Bert Comparisons",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_1_BERT_comparisons.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_1_BERT_comparisons.png",
+        "arxiv_id": "1810.04805",
+        "title": "HOW BERT FIXED GOOGLE: FIGURE",
+        "sub": "A transformer block with bidirectional arrows",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Bert Comparisons",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 9.68,
+      "end": 15.32,
+      "duration": 5.64,
+      "slot_duration": 5.98,
+      "word_timings": [
+        {
+          "word": "BERT",
+          "clean_word": "bert",
+          "phonemes": "b\u02c8\u025c\u02d0t",
+          "start": 9.684,
+          "end": 9.914,
+          "duration": 0.23,
+          "frame_ahead_trigger": 9.644
+        },
+        {
+          "word": "uses",
+          "clean_word": "uses",
+          "phonemes": "j\u02c8u\u02d0s\u1d7bz",
+          "start": 9.914,
+          "end": 10.359,
+          "duration": 0.445,
+          "frame_ahead_trigger": 9.874
+        },
+        {
+          "word": "deep",
+          "clean_word": "deep",
+          "phonemes": "d\u02c8i\u02d0p",
+          "start": 10.359,
+          "end": 10.639,
+          "duration": 0.28,
+          "frame_ahead_trigger": 10.319
+        },
+        {
+          "word": "bidirectional",
+          "clean_word": "bidirectional",
+          "phonemes": "ba\u026ad\u1d7b\u0279\u02c8\u025bk\u0283\u0259n\u0259l",
+          "start": 10.639,
+          "end": 11.544,
+          "duration": 0.905,
+          "frame_ahead_trigger": 10.599
+        },
+        {
+          "word": "transformers",
+          "clean_word": "transformers",
+          "phonemes": "t\u0279\u00e6nsf\u02c8\u0254\u02d0\u0279m\u025az",
+          "start": 11.544,
+          "end": 12.349,
+          "duration": 0.805,
+          "frame_ahead_trigger": 11.504
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 12.349,
+          "end": 12.469,
+          "duration": 0.12,
+          "frame_ahead_trigger": 12.309
+        },
+        {
+          "word": "capture",
+          "clean_word": "capture",
+          "phonemes": "k\u02c8\u00e6pt\u0283\u025a",
+          "start": 12.469,
+          "end": 12.894,
+          "duration": 0.425,
+          "frame_ahead_trigger": 12.429
+        },
+        {
+          "word": "context",
+          "clean_word": "context",
+          "phonemes": "k\u02c8\u0251\u02d0nt\u025bkst",
+          "start": 12.894,
+          "end": 13.389,
+          "duration": 0.495,
+          "frame_ahead_trigger": 12.854
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 13.389,
+          "end": 13.659,
+          "duration": 0.27,
+          "frame_ahead_trigger": 13.349
+        },
+        {
+          "word": "all",
+          "clean_word": "all",
+          "phonemes": "\u02c8\u0254\u02d0l",
+          "start": 13.659,
+          "end": 13.924,
+          "duration": 0.265,
+          "frame_ahead_trigger": 13.619
+        },
+        {
+          "word": "directions",
+          "clean_word": "directions",
+          "phonemes": "d\u1d7b\u0279\u02c8\u025bk\u0283\u0259nz",
+          "start": 13.924,
+          "end": 14.459,
+          "duration": 0.535,
+          "frame_ahead_trigger": 13.884
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 14.459,
+          "end": 14.649,
+          "duration": 0.19,
+          "frame_ahead_trigger": 14.419
+        },
+        {
+          "word": "every",
+          "clean_word": "every",
+          "phonemes": "\u02c8\u025bv\u0279i",
+          "start": 14.649,
+          "end": 14.914,
+          "duration": 0.265,
+          "frame_ahead_trigger": 14.609
+        },
+        {
+          "word": "layer.",
+          "clean_word": "layer",
+          "phonemes": "l\u02c8e\u026a\u025a",
+          "start": 14.914,
+          "end": 15.219,
+          "duration": 0.305,
+          "frame_ahead_trigger": 14.874
+        }
+      ],
+      "audio_duration": 5.64
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "First, tokens are embedded with position markers. Then, transformers jointly condition on surrounding words.",
+      "visual_focus": "Tokens moving into an embedding matrix",
+      "highlight_words": {
+        "embedded": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Model",
+        "action_verb": "maps",
+        "direct_object": "token embeddings",
+        "anchor_word": "embedded",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_token_conveyor_column",
+        "title": "INPUT REPRESENTATION",
+        "sub": "Tokens moving into an embedding matrix",
+        "accent_color": "#F59E0B",
+        "params": {
+          "labels": [
+            "Model",
+            "First",
+            "tokens",
+            "are",
+            "embedded",
+            "with"
+          ]
+        },
+        "gallery_family": "token_conveyor"
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_token_conveyor_column",
+        "title": "INPUT REPRESENTATION",
+        "sub": "Tokens moving into an embedding matrix",
+        "accent_color": "#F59E0B",
+        "labels": [
+          "Model",
+          "First",
+          "tokens",
+          "are",
+          "embedded",
+          "with"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 15.66,
+      "end": 21.69,
+      "duration": 6.03,
+      "slot_duration": 6.53,
+      "word_timings": [
+        {
+          "word": "First,",
+          "clean_word": "first",
+          "phonemes": "f\u02c8\u025c\u02d0st",
+          "start": 15.66,
+          "end": 15.935,
+          "duration": 0.275,
+          "frame_ahead_trigger": 15.62
+        },
+        {
+          "word": "tokens",
+          "clean_word": "tokens",
+          "phonemes": "t\u02c8o\u028ak\u0259nz",
+          "start": 15.935,
+          "end": 16.54,
+          "duration": 0.605,
+          "frame_ahead_trigger": 15.895
+        },
+        {
+          "word": "are",
+          "clean_word": "are",
+          "phonemes": "\u0251\u02d0\u0279",
+          "start": 16.54,
+          "end": 16.735,
+          "duration": 0.195,
+          "frame_ahead_trigger": 16.5
+        },
+        {
+          "word": "embedded",
+          "clean_word": "embedded",
+          "phonemes": "\u025bmb\u02c8\u025bd\u1d7bd",
+          "start": 16.735,
+          "end": 17.105,
+          "duration": 0.37,
+          "frame_ahead_trigger": 16.695
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 17.105,
+          "end": 17.415,
+          "duration": 0.31,
+          "frame_ahead_trigger": 17.065
+        },
+        {
+          "word": "position",
+          "clean_word": "position",
+          "phonemes": "p\u0259z\u02c8\u026a\u0283\u0259n",
+          "start": 17.415,
+          "end": 17.95,
+          "duration": 0.535,
+          "frame_ahead_trigger": 17.375
+        },
+        {
+          "word": "markers.",
+          "clean_word": "markers",
+          "phonemes": "m\u02c8\u0251\u02d0\u0279k\u025az",
+          "start": 17.95,
+          "end": 18.445,
+          "duration": 0.495,
+          "frame_ahead_trigger": 17.91
+        },
+        {
+          "word": "Then,",
+          "clean_word": "then",
+          "phonemes": "\u00f0\u02c8\u025bn",
+          "start": 18.445,
+          "end": 18.587,
+          "duration": 0.142,
+          "frame_ahead_trigger": 18.405
+        },
+        {
+          "word": "transformers",
+          "clean_word": "transformers",
+          "phonemes": "t\u0279\u00e6nsf\u02c8\u0254\u02d0\u0279m\u025az",
+          "start": 18.587,
+          "end": 19.485,
+          "duration": 0.898,
+          "frame_ahead_trigger": 18.547
+        },
+        {
+          "word": "jointly",
+          "clean_word": "jointly",
+          "phonemes": "d\u0292\u02c8\u0254\u026antli",
+          "start": 19.485,
+          "end": 19.905,
+          "duration": 0.42,
+          "frame_ahead_trigger": 19.445
+        },
+        {
+          "word": "condition",
+          "clean_word": "condition",
+          "phonemes": "k\u0259nd\u02c8\u026a\u0283\u0259n",
+          "start": 19.905,
+          "end": 20.505,
+          "duration": 0.6,
+          "frame_ahead_trigger": 19.865
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 20.505,
+          "end": 20.66,
+          "duration": 0.155,
+          "frame_ahead_trigger": 20.465
+        },
+        {
+          "word": "surrounding",
+          "clean_word": "surrounding",
+          "phonemes": "s\u025a\u0279\u02c8a\u028and\u026a\u014b",
+          "start": 20.66,
+          "end": 21.155,
+          "duration": 0.495,
+          "frame_ahead_trigger": 20.62
+        },
+        {
+          "word": "words.",
+          "clean_word": "words",
+          "phonemes": "w\u02c8\u025c\u02d0dz",
+          "start": 21.155,
+          "end": 21.635,
+          "duration": 0.48,
+          "frame_ahead_trigger": 21.115
+        }
+      ],
+      "audio_duration": 6.03
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "On SQuAD v1.1, the model hits a 93.2 F1 score, beating standard approaches easily.",
+      "visual_focus": "Bar chart comparing BERT to other models",
+      "highlight_words": {
+        "93.2": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "BERT",
+        "action_verb": "beats",
+        "direct_object": "baselines",
+        "anchor_word": "93.2",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN2CDEV",
+        "sub": "Bar chart comparing BERT to other models",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN2CDEV",
+          "sub": "Bar chart comparing BERT to other models",
+          "metric_name": "\\multicolumn2cDev",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "\\bertlarge (Ens.+TriviaQ",
+              "value": 86.2,
+              "display_val": "86.2",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "\\bertlarge (Ensemble)",
+              "value": 85.8,
+              "display_val": "85.8",
+              "is_hero": false,
+              "color": "#A855F7"
+            },
+            {
+              "name": "\\bertlarge (Sgl.+TriviaQ",
+              "value": 84.2,
+              "display_val": "84.2",
+              "is_hero": false,
+              "color": "#EF4444"
+            },
+            {
+              "name": "\\bertlarge (Single)",
+              "value": 84.1,
+              "display_val": "84.1",
+              "is_hero": false,
+              "color": "#F59E0B"
+            }
+          ],
+          "delta_badge": "\u26a1 +0.5% OVER \\BERTLARGE (ENSE"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN2CDEV",
+        "sub": "Bar chart comparing BERT to other models",
+        "metric_name": "\\multicolumn2cDev",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "\\bertlarge (Ens.+TriviaQ",
+            "value": 86.2,
+            "display_val": "86.2",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "\\bertlarge (Ensemble)",
+            "value": 85.8,
+            "display_val": "85.8",
+            "is_hero": false,
+            "color": "#A855F7"
+          },
+          {
+            "name": "\\bertlarge (Sgl.+TriviaQ",
+            "value": 84.2,
+            "display_val": "84.2",
+            "is_hero": false,
+            "color": "#EF4444"
+          },
+          {
+            "name": "\\bertlarge (Single)",
+            "value": 84.1,
+            "display_val": "84.1",
+            "is_hero": false,
+            "color": "#F59E0B"
+          }
+        ],
+        "delta_badge": "\u26a1 +0.5% OVER \\BERTLARGE (ENSE"
+      },
+      "start": 22.19,
+      "end": 29.22,
+      "duration": 7.04,
+      "slot_duration": 7.44,
+      "word_timings": [
+        {
+          "word": "On",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 22.195,
+          "end": 22.315,
+          "duration": 0.12,
+          "frame_ahead_trigger": 22.155
+        },
+        {
+          "word": "SQuAD",
+          "clean_word": "squad",
+          "phonemes": "\u02c8\u025bs k \u02c8\u00e6d",
+          "start": 22.315,
+          "end": 22.945,
+          "duration": 0.63,
+          "frame_ahead_trigger": 22.275
+        },
+        {
+          "word": "v1.1,",
+          "clean_word": "v11",
+          "phonemes": "v\u02c8i\u02d0 \u026al\u02c8\u025bv\u0259n",
+          "start": 22.945,
+          "end": 23.57,
+          "duration": 0.625,
+          "frame_ahead_trigger": 22.905
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 23.57,
+          "end": 23.795,
+          "duration": 0.225,
+          "frame_ahead_trigger": 23.53
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 23.795,
+          "end": 24.24,
+          "duration": 0.445,
+          "frame_ahead_trigger": 23.755
+        },
+        {
+          "word": "hits",
+          "clean_word": "hits",
+          "phonemes": "h\u02c8\u026ats",
+          "start": 24.24,
+          "end": 24.54,
+          "duration": 0.3,
+          "frame_ahead_trigger": 24.2
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 24.54,
+          "end": 24.8,
+          "duration": 0.26,
+          "frame_ahead_trigger": 24.5
+        },
+        {
+          "word": "93.2",
+          "clean_word": "932",
+          "phonemes": "n\u02c8a\u026anh\u02c8\u028cnd\u0279\u026ad \u03b8\u02c8\u025c\u02d0\u027ei t\u02c8u\u02d0",
+          "start": 24.8,
+          "end": 26.38,
+          "duration": 1.58,
+          "frame_ahead_trigger": 24.76
+        },
+        {
+          "word": "F1",
+          "clean_word": "f1",
+          "phonemes": "\u02c8\u025bf w\u02c8\u028cn",
+          "start": 26.38,
+          "end": 26.745,
+          "duration": 0.365,
+          "frame_ahead_trigger": 26.34
+        },
+        {
+          "word": "score,",
+          "clean_word": "score",
+          "phonemes": "sk\u02c8\u0254\u02d0\u0279",
+          "start": 26.745,
+          "end": 27.152,
+          "duration": 0.407,
+          "frame_ahead_trigger": 26.705
+        },
+        {
+          "word": "beating",
+          "clean_word": "beating",
+          "phonemes": "b\u02c8i\u02d0\u027e\u026a\u014b",
+          "start": 27.152,
+          "end": 27.59,
+          "duration": 0.438,
+          "frame_ahead_trigger": 27.112
+        },
+        {
+          "word": "standard",
+          "clean_word": "standard",
+          "phonemes": "st\u02c8\u00e6nd\u025ad",
+          "start": 27.59,
+          "end": 28.12,
+          "duration": 0.53,
+          "frame_ahead_trigger": 27.55
+        },
+        {
+          "word": "approaches",
+          "clean_word": "approaches",
+          "phonemes": "\u0250p\u0279\u02c8o\u028at\u0283\u1d7bz",
+          "start": 28.12,
+          "end": 28.715,
+          "duration": 0.595,
+          "frame_ahead_trigger": 28.08
+        },
+        {
+          "word": "easily.",
+          "clean_word": "easily",
+          "phonemes": "\u02c8i\u02d0zili",
+          "start": 28.715,
+          "end": 29.135,
+          "duration": 0.42,
+          "frame_ahead_trigger": 28.675
+        }
+      ],
+      "audio_duration": 7.04
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how BERT handles the complexity of your daily search queries.",
+      "visual_focus": "Google search bar query animation",
+      "highlight_words": {
+        "BERT": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "BERT",
+        "action_verb": "solves",
+        "direct_object": "search intent",
+        "anchor_word": "BERT",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "SEARCH OPTIMIZATION",
+        "sub": "From text to intent",
+        "accent_color": "#38BDF8",
+        "params": {
+          "input_1_label": "User Query",
+          "input_2_label": "Document Index",
+          "input_3_label": "Contextual Mapping",
+          "fused_label": "Relevant Rank"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 29.63,
+      "end": 33.16,
+      "duration": 3.54,
+      "slot_duration": 3.64,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 29.644,
+          "end": 29.799,
+          "duration": 0.155,
+          "frame_ahead_trigger": 29.604
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 29.799,
+          "end": 29.949,
+          "duration": 0.15,
+          "frame_ahead_trigger": 29.759
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 29.949,
+          "end": 30.229,
+          "duration": 0.28,
+          "frame_ahead_trigger": 29.909
+        },
+        {
+          "word": "BERT",
+          "clean_word": "bert",
+          "phonemes": "b\u02c8\u025c\u02d0t",
+          "start": 30.229,
+          "end": 30.444,
+          "duration": 0.215,
+          "frame_ahead_trigger": 30.189
+        },
+        {
+          "word": "handles",
+          "clean_word": "handles",
+          "phonemes": "h\u02c8\u00e6nd\u0259lz",
+          "start": 30.444,
+          "end": 30.959,
+          "duration": 0.515,
+          "frame_ahead_trigger": 30.404
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 30.959,
+          "end": 31.059,
+          "duration": 0.1,
+          "frame_ahead_trigger": 30.919
+        },
+        {
+          "word": "complexity",
+          "clean_word": "complexity",
+          "phonemes": "k\u0259mpl\u02c8\u025bks\u1d7b\u027ei",
+          "start": 31.059,
+          "end": 31.764,
+          "duration": 0.705,
+          "frame_ahead_trigger": 31.019
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 31.764,
+          "end": 31.827,
+          "duration": 0.063,
+          "frame_ahead_trigger": 31.724
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 31.827,
+          "end": 31.914,
+          "duration": 0.087,
+          "frame_ahead_trigger": 31.787
+        },
+        {
+          "word": "daily",
+          "clean_word": "daily",
+          "phonemes": "d\u02c8e\u026ali",
+          "start": 31.914,
+          "end": 32.319,
+          "duration": 0.405,
+          "frame_ahead_trigger": 31.874
+        },
+        {
+          "word": "search",
+          "clean_word": "search",
+          "phonemes": "s\u02c8\u025c\u02d0t\u0283",
+          "start": 32.319,
+          "end": 32.619,
+          "duration": 0.3,
+          "frame_ahead_trigger": 32.279
+        },
+        {
+          "word": "queries.",
+          "clean_word": "queries",
+          "phonemes": "kw\u02c8i\u0259\u0279\u026az",
+          "start": 32.619,
+          "end": 33.114,
+          "duration": 0.495,
+          "frame_ahead_trigger": 32.579
+        }
+      ],
+      "audio_duration": 3.54
+    }
+  ],
+  "packaging": {
+    "subject": "BERT",
+    "search_keyword": "BERT explained",
+    "title_candidates": [
+      "Why Google uses BERT for search",
+      "BERT vs old search algorithms",
+      "How BERT works in Google search"
+    ],
+    "on_screen_hook": "BERT explained",
+    "description_first_line": "BERT explained: How Google integrated bidirectional transformers to understand complex search queries.",
+    "takeaway": "BERT reads sentences in both directions at once to better understand intent.",
+    "topic_hashtags": [
+      "#BERT",
+      "#NLP",
+      "#GoogleSearch"
+    ],
+    "search_phrases": [
+      "what is BERT model",
+      "how BERT improves search",
+      "BERT architecture explained"
+    ],
+    "pinned_comment_question": "Do you think bidirectional models have reached their limit, or can we go further?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "attention_flow",
+    "model_a": "BERT",
+    "model_a_specs": [
+      "Bidirectional",
+      "Encoder-only",
+      "Pre-trained"
+    ],
+    "model_b": "GPT",
+    "model_b_specs": [
+      "Unidirectional",
+      "Decoder-only",
+      "Generative"
+    ],
+    "divide_title": "BIDIRECTIONAL VS UNIDIRECTIONAL",
+    "model_a_stat": "93.2",
+    "model_a_stat_label": "SQUAD F1",
+    "benchmarks": [
+      {
+        "name": "SQuAD v1.1",
+        "score_a": "93.2",
+        "score_b": null
+      }
+    ],
+    "scale_metric": "80.5",
+    "scale_label": "GLUE SCORE",
+    "bottleneck_title": "DIRECTIONAL LIMITS",
+    "bottleneck_desc": "Unidirectional models miss post-word context.",
+    "solution_title": "BIDIRECTIONAL TRANSFORMERS",
+    "solution_components": "Transformer Encoder layers",
+    "mechanism_title": "TOKEN EMBEDDING",
+    "payoff_stat": "93.2",
+    "payoff_label": "SQUAD F1",
+    "payoff_sub": "Better question answering",
+    "payoff_hero_stat": 93.2,
+    "payoff_hero_label": "BERT",
+    "payoff_delta_badge": "+1.5"
+  },
+  "benchmark_comparison": {
+    "title": "BENCHMARK SHOWDOWN: SQUAD F1",
+    "metric_name": "SQuAD v1.1 Test F1",
+    "unit": "Score",
+    "contestants": [
+      {
+        "name": "BERT",
+        "value": "93.2",
+        "display_val": "93.2",
+        "is_hero": true,
+        "color": "#10B981"
+      }
+    ],
+    "delta_badge": "+1.5",
+    "radar_axes": [
+      "GLUE",
+      "MultiNLI",
+      "SQuAD"
+    ]
+  },
+  "script_provider": "gemini",
+  "paper_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language   Understanding",
+  "authors": [
+    "Jacob Devlin",
+    "Ming-Wei Chang",
+    "Kenton Lee",
+    "Kristina Toutanova"
+  ],
+  "topic": "BERT: Deep Bidirectional Transformers: Part 5 - The Search Engine Transformation: How BERT Rewrote the Architecture of Google Search",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "metadata.efficiency_badge"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 3875
+  },
+  "arxiv_id": "1810.04805",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "BERT_comparisons",
+      "caption": "Bert Comparisons",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/source/BERT_comparisons.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_1_BERT_comparisons.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_1_BERT_comparisons.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "BERT_fine_tune",
+      "caption": "Bert Fine Tune",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/source/BERT_fine_tune.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_2_BERT_fine_tune.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_2_BERT_fine_tune.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "BERT_Overall",
+      "caption": "Bert Overall",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/source/BERT_Overall.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_3_BERT_Overall.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_3_BERT_Overall.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "Input_Emebeddings",
+      "caption": "Input Emebeddings",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/source/Input_Emebeddings.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_4_Input_Emebeddings.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/1810.04805/chalkboard_figures/fig_4_Input_Emebeddings.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "BERT changed Google search forever, but how does it actually process your queries?",
+    "verdict": 56,
+    "band": "WORKABLE",
+    "formula": "The Question",
+    "properties": {
+      "SPECIFICITY": 35,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 93,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "g_embedding_space_analogy",
+      "2": "comparison_side_by_side",
+      "3": "paper_figure",
+      "4": "g_token_conveyor_column",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "g_embedding_space_analogy",
+      "stakes": "comparison_side_by_side",
+      "key_idea": "paper_figure",
+      "how_it_works": "g_token_conveyor_column",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 2949354023,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.143,
+        "pause_after": 0.46,
+        "segments": [
+          {
+            "text": "BERT changed Google search forever, but how does it actually process your queries?",
+            "speed": 1.108,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.11,
+        "pause_after": 0.519,
+        "segments": [
+          {
+            "text": "Old models read text in just one direction, losing the meaning of complex phrases.",
+            "speed": 1.11,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.03,
+        "pause_after": 0.336,
+        "segments": [
+          {
+            "text": "BERT uses deep bidirectional transformers to capture context from all directions in every layer.",
+            "speed": 1.03,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.086,
+        "pause_after": 0.5,
+        "segments": [
+          {
+            "text": "First, tokens are embedded with position markers.",
+            "speed": 1.086,
+            "gap_after": 0.16
+          },
+          {
+            "text": "Then, transformers jointly condition on surrounding words.",
+            "speed": 1.086,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.055,
+        "pause_after": 0.409,
+        "segments": [
+          {
+            "text": "On SQuAD v1.1, the model hits a 93.2 F1 score, beating standard approaches easily.",
+            "speed": 1.034,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.051,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how BERT handles the complexity of your daily search queries.",
+            "speed": 1.019,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders)."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "nCy5A9ogqbQ",
+    "shorts_url": "https://youtube.com/shorts/nCy5A9ogqbQ",
+    "studio_url": "https://studio.youtube.com/video/nCy5A9ogqbQ/edit",
+    "title": "Why Google uses BERT for search",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/bert_search_engine_architecture_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
