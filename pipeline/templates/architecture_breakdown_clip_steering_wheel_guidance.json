@@ -1,0 +1,1451 @@
+{
+  "id": "clip_steering_wheel_guidance",
+  "title": "How CLIP steers AI image generation",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "TEXT GUIDANCE",
+  "brief": {
+    "viewer_question": "How do AI image models use CLIP to understand text prompts?",
+    "one_sentence_insight": "CLIP projects text and images into a shared space where cosine similarity measures how well they match.",
+    "surprising_fact": "CLIP matches ResNet-50 accuracy on ImageNet without using any of the 1.28 million training examples.",
+    "misconception": "CLIP is a generative model, when it is actually an embedding engine for classification and ranking.",
+    "mechanism_steps": [
+      "Process text and image through separate encoders",
+      "Map inputs into a shared multidimensional vector space",
+      "Calculate the cosine similarity between text and image vectors"
+    ],
+    "analogy": "Think of CLIP as a compass needle that points toward the most semantically related images.",
+    "search_keyword": "how CLIP works"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "CLIP embeddings are the invisible steering wheel for your favorite AI image generators today.",
+      "visual_focus": "The word CLIP in large glowing letters on the chalkboard",
+      "highlight_words": {
+        "CLIP": "#38BDF8",
+        "steering wheel": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "CLIP embeddings",
+        "action_verb": "steer",
+        "direct_object": "AI image generator",
+        "anchor_word": "steering",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_embedding_space_nearest",
+        "title": "HOW CLIP STEERS AI: CLIP EMBEDDINGS",
+        "sub": "The word CLIP in large glowing letters on the chalkboard",
+        "accent_color": "#A78BFA",
+        "params": {
+          "labels": [
+            "CLIP embeddings"
+          ]
+        },
+        "gallery_family": "embedding_space"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 55,
+      "hook_band": "WORKABLE",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_embedding_space_nearest",
+        "title": "HOW CLIP STEERS AI: CLIP EMBEDDINGS",
+        "sub": "The word CLIP in large glowing letters on the chalkboard",
+        "accent_color": "#A78BFA",
+        "labels": [
+          "CLIP embeddings"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.04,
+      "duration": 5.04,
+      "slot_duration": 5.49,
+      "word_timings": [
+        {
+          "word": "CLIP",
+          "clean_word": "clip",
+          "phonemes": "kl\u02c8\u026ap",
+          "start": 0.0,
+          "end": 0.27,
+          "duration": 0.27,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "embeddings",
+          "clean_word": "embeddings",
+          "phonemes": "\u025bmb\u02c8\u025bd\u026a\u014bz",
+          "start": 0.27,
+          "end": 0.725,
+          "duration": 0.455,
+          "frame_ahead_trigger": 0.23
+        },
+        {
+          "word": "are",
+          "clean_word": "are",
+          "phonemes": "\u0251\u02d0\u0279",
+          "start": 0.725,
+          "end": 0.99,
+          "duration": 0.265,
+          "frame_ahead_trigger": 0.685
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 0.99,
+          "end": 1.07,
+          "duration": 0.08,
+          "frame_ahead_trigger": 0.95
+        },
+        {
+          "word": "invisible",
+          "clean_word": "invisible",
+          "phonemes": "\u026anv\u02c8\u026az\u1d7bb\u0259l",
+          "start": 1.07,
+          "end": 1.605,
+          "duration": 0.535,
+          "frame_ahead_trigger": 1.03
+        },
+        {
+          "word": "steering",
+          "clean_word": "steering",
+          "phonemes": "st\u02c8\u026a\u0279\u026a\u014b",
+          "start": 1.605,
+          "end": 2.045,
+          "duration": 0.44,
+          "frame_ahead_trigger": 1.565
+        },
+        {
+          "word": "wheel",
+          "clean_word": "wheel",
+          "phonemes": "w\u02c8i\u02d0l",
+          "start": 2.045,
+          "end": 2.302,
+          "duration": 0.257,
+          "frame_ahead_trigger": 2.005
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 2.302,
+          "end": 2.535,
+          "duration": 0.233,
+          "frame_ahead_trigger": 2.262
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 2.535,
+          "end": 2.62,
+          "duration": 0.085,
+          "frame_ahead_trigger": 2.495
+        },
+        {
+          "word": "favorite",
+          "clean_word": "favorite",
+          "phonemes": "f\u02c8e\u026av\u025a\u0279\u1d7bt",
+          "start": 2.62,
+          "end": 3.225,
+          "duration": 0.605,
+          "frame_ahead_trigger": 2.58
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 3.225,
+          "end": 3.537,
+          "duration": 0.312,
+          "frame_ahead_trigger": 3.185
+        },
+        {
+          "word": "image",
+          "clean_word": "image",
+          "phonemes": "\u02c8\u026am\u026ad\u0292",
+          "start": 3.537,
+          "end": 3.93,
+          "duration": 0.393,
+          "frame_ahead_trigger": 3.497
+        },
+        {
+          "word": "generators",
+          "clean_word": "generators",
+          "phonemes": "d\u0292\u02c8\u025bn\u025a\u0279\u02cce\u026a\u027e\u025az",
+          "start": 3.93,
+          "end": 4.63,
+          "duration": 0.7,
+          "frame_ahead_trigger": 3.89
+        },
+        {
+          "word": "today.",
+          "clean_word": "today",
+          "phonemes": "t\u0259d\u02c8e\u026a",
+          "start": 4.63,
+          "end": 4.94,
+          "duration": 0.31,
+          "frame_ahead_trigger": 4.59
+        }
+      ],
+      "audio_duration": 5.04
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Generative models need a way to verify if their noisy pixels actually match user intent.",
+      "visual_focus": "A scattered cloud of pixels needing structure",
+      "highlight_words": {
+        "noisy pixels": "#EF4444",
+        "user intent": "#FFFFFF"
+      },
+      "svo_action": {
+        "subject": "Generative model",
+        "action_verb": "verify",
+        "direct_object": "noise",
+        "anchor_word": "verify",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "optimization_landscape",
+        "title": "THE ALIGNMENT GAP",
+        "sub": "Bridging pixels and language",
+        "accent_color": "#EF4444",
+        "params": {
+          "landscape_title": "Concept Space",
+          "optima_label": "Semantic Match"
+        }
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "optimization_landscape",
+        "title": "THE ALIGNMENT GAP",
+        "sub": "Bridging pixels and language",
+        "accent_color": "#EF4444",
+        "landscape_title": "Concept Space",
+        "optima_label": "Semantic Match"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 5.49,
+      "end": 10.63,
+      "duration": 5.14,
+      "slot_duration": 5.6,
+      "word_timings": [
+        {
+          "word": "Generative",
+          "clean_word": "generative",
+          "phonemes": "d\u0292\u02c8\u025bn\u025a\u0279\u0259t\u02cc\u026av",
+          "start": 5.515,
+          "end": 6.175,
+          "duration": 0.66,
+          "frame_ahead_trigger": 5.475
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 6.175,
+          "end": 6.585,
+          "duration": 0.41,
+          "frame_ahead_trigger": 6.135
+        },
+        {
+          "word": "need",
+          "clean_word": "need",
+          "phonemes": "n\u02c8i\u02d0d",
+          "start": 6.585,
+          "end": 6.87,
+          "duration": 0.285,
+          "frame_ahead_trigger": 6.545
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 6.87,
+          "end": 7.005,
+          "duration": 0.135,
+          "frame_ahead_trigger": 6.83
+        },
+        {
+          "word": "way",
+          "clean_word": "way",
+          "phonemes": "w\u02c8e\u026a",
+          "start": 7.005,
+          "end": 7.285,
+          "duration": 0.28,
+          "frame_ahead_trigger": 6.965
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 7.285,
+          "end": 7.453,
+          "duration": 0.168,
+          "frame_ahead_trigger": 7.245
+        },
+        {
+          "word": "verify",
+          "clean_word": "verify",
+          "phonemes": "v\u02c8\u025b\u0279\u1d7bf\u02cca\u026a",
+          "start": 7.453,
+          "end": 7.99,
+          "duration": 0.537,
+          "frame_ahead_trigger": 7.413
+        },
+        {
+          "word": "if",
+          "clean_word": "if",
+          "phonemes": "\u026af",
+          "start": 7.99,
+          "end": 8.075,
+          "duration": 0.085,
+          "frame_ahead_trigger": 7.95
+        },
+        {
+          "word": "their",
+          "clean_word": "their",
+          "phonemes": "\u00f0\u025b\u0279",
+          "start": 8.075,
+          "end": 8.229,
+          "duration": 0.154,
+          "frame_ahead_trigger": 8.035
+        },
+        {
+          "word": "noisy",
+          "clean_word": "noisy",
+          "phonemes": "n\u02c8\u0254\u026azi",
+          "start": 8.229,
+          "end": 8.535,
+          "duration": 0.306,
+          "frame_ahead_trigger": 8.189
+        },
+        {
+          "word": "pixels",
+          "clean_word": "pixels",
+          "phonemes": "p\u02c8\u026aks\u0259lz",
+          "start": 8.535,
+          "end": 8.955,
+          "duration": 0.42,
+          "frame_ahead_trigger": 8.495
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 8.955,
+          "end": 9.58,
+          "duration": 0.625,
+          "frame_ahead_trigger": 8.915
+        },
+        {
+          "word": "match",
+          "clean_word": "match",
+          "phonemes": "m\u02c8\u00e6t\u0283",
+          "start": 9.58,
+          "end": 9.815,
+          "duration": 0.235,
+          "frame_ahead_trigger": 9.54
+        },
+        {
+          "word": "user",
+          "clean_word": "user",
+          "phonemes": "j\u02c8u\u02d0z\u025a",
+          "start": 9.815,
+          "end": 10.19,
+          "duration": 0.375,
+          "frame_ahead_trigger": 9.775
+        },
+        {
+          "word": "intent.",
+          "clean_word": "intent",
+          "phonemes": "\u026ant\u02c8\u025bnt",
+          "start": 10.19,
+          "end": 10.555,
+          "duration": 0.365,
+          "frame_ahead_trigger": 10.15
+        }
+      ],
+      "audio_duration": 5.14
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "CLIP creates a shared map where text descriptions and images occupy the exact same location.",
+      "visual_focus": "Two converging paths on a grid",
+      "highlight_words": {
+        "shared map": "#34D399",
+        "same location": "#34D399"
+      },
+      "svo_action": {
+        "subject": "CLIP",
+        "action_verb": "projects",
+        "direct_object": "data",
+        "anchor_word": "shared",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "HOW CLIP STEERS AI IMAGE: FIGURE",
+        "sub": "Two converging paths on a grid",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_zs-clip-vs-imagenet-robustness-plot.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_zs-clip-vs-imagenet-robustness-plot.png",
+          "arxiv_id": "2103.00020",
+          "title": "HOW CLIP STEERS AI IMAGE: FIGURE",
+          "sub": "Two converging paths on a grid",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Zs-Clip-Vs-Imagenet-Robustness-Plot",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_zs-clip-vs-imagenet-robustness-plot.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_zs-clip-vs-imagenet-robustness-plot.png",
+        "arxiv_id": "2103.00020",
+        "title": "HOW CLIP STEERS AI IMAGE: FIGURE",
+        "sub": "Two converging paths on a grid",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Zs-Clip-Vs-Imagenet-Robustness-Plot",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 11.09,
+      "end": 16.66,
+      "duration": 5.57,
+      "slot_duration": 5.87,
+      "word_timings": [
+        {
+          "word": "CLIP",
+          "clean_word": "clip",
+          "phonemes": "kl\u02c8\u026ap",
+          "start": 11.09,
+          "end": 11.315,
+          "duration": 0.225,
+          "frame_ahead_trigger": 11.05
+        },
+        {
+          "word": "creates",
+          "clean_word": "creates",
+          "phonemes": "k\u0279i\u02d0\u02c8e\u026ats",
+          "start": 11.315,
+          "end": 11.89,
+          "duration": 0.575,
+          "frame_ahead_trigger": 11.275
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 11.89,
+          "end": 12.105,
+          "duration": 0.215,
+          "frame_ahead_trigger": 11.85
+        },
+        {
+          "word": "shared",
+          "clean_word": "shared",
+          "phonemes": "\u0283\u02c8\u025b\u0279d",
+          "start": 12.105,
+          "end": 12.383,
+          "duration": 0.278,
+          "frame_ahead_trigger": 12.065
+        },
+        {
+          "word": "map",
+          "clean_word": "map",
+          "phonemes": "m\u02c8\u00e6p",
+          "start": 12.383,
+          "end": 12.618,
+          "duration": 0.235,
+          "frame_ahead_trigger": 12.343
+        },
+        {
+          "word": "where",
+          "clean_word": "where",
+          "phonemes": "w\u02c8\u025b\u0279",
+          "start": 12.618,
+          "end": 12.91,
+          "duration": 0.292,
+          "frame_ahead_trigger": 12.578
+        },
+        {
+          "word": "text",
+          "clean_word": "text",
+          "phonemes": "t\u02c8\u025bkst",
+          "start": 12.91,
+          "end": 13.21,
+          "duration": 0.3,
+          "frame_ahead_trigger": 12.87
+        },
+        {
+          "word": "descriptions",
+          "clean_word": "descriptions",
+          "phonemes": "d\u1d7bsk\u0279\u02c8\u026ap\u0283\u0259nz",
+          "start": 13.21,
+          "end": 13.835,
+          "duration": 0.625,
+          "frame_ahead_trigger": 13.17
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 13.835,
+          "end": 14.0,
+          "duration": 0.165,
+          "frame_ahead_trigger": 13.795
+        },
+        {
+          "word": "images",
+          "clean_word": "images",
+          "phonemes": "\u02c8\u026am\u026ad\u0292\u1d7bz",
+          "start": 14.0,
+          "end": 14.565,
+          "duration": 0.565,
+          "frame_ahead_trigger": 13.96
+        },
+        {
+          "word": "occupy",
+          "clean_word": "occupy",
+          "phonemes": "\u02c8\u0251\u02d0kj\u028ap\u02cca\u026a",
+          "start": 14.565,
+          "end": 15.085,
+          "duration": 0.52,
+          "frame_ahead_trigger": 14.525
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 15.085,
+          "end": 15.275,
+          "duration": 0.19,
+          "frame_ahead_trigger": 15.045
+        },
+        {
+          "word": "exact",
+          "clean_word": "exact",
+          "phonemes": "\u025b\u0261z\u02c8\u00e6kt",
+          "start": 15.275,
+          "end": 15.605,
+          "duration": 0.33,
+          "frame_ahead_trigger": 15.235
+        },
+        {
+          "word": "same",
+          "clean_word": "same",
+          "phonemes": "s\u02c8e\u026am",
+          "start": 15.605,
+          "end": 16.0,
+          "duration": 0.395,
+          "frame_ahead_trigger": 15.565
+        },
+        {
+          "word": "location.",
+          "clean_word": "location",
+          "phonemes": "lo\u028ak\u02c8e\u026a\u0283\u0259n",
+          "start": 16.0,
+          "end": 16.555,
+          "duration": 0.555,
+          "frame_ahead_trigger": 15.96
+        }
+      ],
+      "audio_duration": 5.57
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "The model uses cosine similarity to measure the alignment between a prompt and generated output.",
+      "visual_focus": "A vector pointing toward a matching image",
+      "highlight_words": {
+        "cosine similarity": "#F59E0B",
+        "alignment": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "CLIP",
+        "action_verb": "calculates",
+        "direct_object": "similarity",
+        "anchor_word": "measure",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "attention_prism_refraction",
+        "title": "VECTOR SIMILARITY",
+        "sub": "Calculating match scores",
+        "accent_color": "#F59E0B",
+        "params": {
+          "token_label": "Prompt Vector",
+          "matrix_title": "Similarity Score"
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "attention_prism_refraction",
+        "title": "VECTOR SIMILARITY",
+        "sub": "Calculating match scores",
+        "accent_color": "#F59E0B",
+        "token_label": "Prompt Vector",
+        "matrix_title": "Similarity Score"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 16.96,
+      "end": 22.43,
+      "duration": 5.46,
+      "slot_duration": 5.96,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 16.965,
+          "end": 17.075,
+          "duration": 0.11,
+          "frame_ahead_trigger": 16.925
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 17.075,
+          "end": 17.4,
+          "duration": 0.325,
+          "frame_ahead_trigger": 17.035
+        },
+        {
+          "word": "uses",
+          "clean_word": "uses",
+          "phonemes": "j\u02c8u\u02d0s\u1d7bz",
+          "start": 17.4,
+          "end": 17.83,
+          "duration": 0.43,
+          "frame_ahead_trigger": 17.36
+        },
+        {
+          "word": "cosine",
+          "clean_word": "cosine",
+          "phonemes": "k\u02c8o\u028asa\u026an",
+          "start": 17.83,
+          "end": 18.305,
+          "duration": 0.475,
+          "frame_ahead_trigger": 17.79
+        },
+        {
+          "word": "similarity",
+          "clean_word": "similarity",
+          "phonemes": "s\u02cc\u026am\u026al\u02c8\u00e6\u0279\u1d7b\u027ei",
+          "start": 18.305,
+          "end": 18.835,
+          "duration": 0.53,
+          "frame_ahead_trigger": 18.265
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 18.835,
+          "end": 19.106,
+          "duration": 0.271,
+          "frame_ahead_trigger": 18.795
+        },
+        {
+          "word": "measure",
+          "clean_word": "measure",
+          "phonemes": "m\u02c8\u025b\u0292\u025a",
+          "start": 19.106,
+          "end": 19.4,
+          "duration": 0.294,
+          "frame_ahead_trigger": 19.066
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 19.4,
+          "end": 19.57,
+          "duration": 0.17,
+          "frame_ahead_trigger": 19.36
+        },
+        {
+          "word": "alignment",
+          "clean_word": "alignment",
+          "phonemes": "\u0250l\u02c8a\u026anm\u0259nt",
+          "start": 19.57,
+          "end": 20.02,
+          "duration": 0.45,
+          "frame_ahead_trigger": 19.53
+        },
+        {
+          "word": "between",
+          "clean_word": "between",
+          "phonemes": "b\u1d7btw\u02c8i\u02d0n",
+          "start": 20.02,
+          "end": 20.5,
+          "duration": 0.48,
+          "frame_ahead_trigger": 19.98
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 20.5,
+          "end": 20.61,
+          "duration": 0.11,
+          "frame_ahead_trigger": 20.46
+        },
+        {
+          "word": "prompt",
+          "clean_word": "prompt",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0mpt",
+          "start": 20.61,
+          "end": 21.08,
+          "duration": 0.47,
+          "frame_ahead_trigger": 20.57
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 21.08,
+          "end": 21.26,
+          "duration": 0.18,
+          "frame_ahead_trigger": 21.04
+        },
+        {
+          "word": "generated",
+          "clean_word": "generated",
+          "phonemes": "d\u0292\u02c8\u025bn\u025a\u0279\u02cce\u026a\u027e\u1d7bd",
+          "start": 21.26,
+          "end": 21.975,
+          "duration": 0.715,
+          "frame_ahead_trigger": 21.22
+        },
+        {
+          "word": "output.",
+          "clean_word": "output",
+          "phonemes": "\u02c8a\u028atp\u028at",
+          "start": 21.975,
+          "end": 22.345,
+          "duration": 0.37,
+          "frame_ahead_trigger": 21.935
+        }
+      ],
+      "audio_duration": 5.46
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "This method learns representations that beat specialized classifiers without using a single labeled training image.",
+      "visual_focus": "Comparison bars showing CLIP performance",
+      "highlight_words": {
+        "beat": "#34D399",
+        "zero": "#34D399"
+      },
+      "svo_action": {
+        "subject": "CLIP",
+        "action_verb": "surpasses",
+        "direct_object": "baseline",
+        "anchor_word": "beat",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "g_gauge_dial",
+        "title": "LAYERED VIEW: CLIP",
+        "sub": "Comparison bars showing CLIP performance",
+        "accent_color": "#F59E0B",
+        "params": {
+          "labels": [
+            "CLIP"
+          ]
+        },
+        "gallery_family": "gauge"
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_gauge_dial",
+        "title": "LAYERED VIEW: CLIP",
+        "sub": "Comparison bars showing CLIP performance",
+        "accent_color": "#F59E0B",
+        "labels": [
+          "CLIP"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 22.92,
+      "end": 29.23,
+      "duration": 6.31,
+      "slot_duration": 6.72,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 22.926,
+          "end": 23.056,
+          "duration": 0.13,
+          "frame_ahead_trigger": 22.886
+        },
+        {
+          "word": "method",
+          "clean_word": "method",
+          "phonemes": "m\u02c8\u025b\u03b8\u0259d",
+          "start": 23.056,
+          "end": 23.371,
+          "duration": 0.315,
+          "frame_ahead_trigger": 23.016
+        },
+        {
+          "word": "learns",
+          "clean_word": "learns",
+          "phonemes": "l\u02c8\u025c\u02d0nz",
+          "start": 23.371,
+          "end": 23.741,
+          "duration": 0.37,
+          "frame_ahead_trigger": 23.331
+        },
+        {
+          "word": "representations",
+          "clean_word": "representations",
+          "phonemes": "\u0279\u02cc\u025bp\u0279\u1d7bz\u02c8\u025bnt\u02c8e\u026a\u0283\u0259nz",
+          "start": 23.741,
+          "end": 24.756,
+          "duration": 1.015,
+          "frame_ahead_trigger": 23.701
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 24.756,
+          "end": 25.121,
+          "duration": 0.365,
+          "frame_ahead_trigger": 24.716
+        },
+        {
+          "word": "beat",
+          "clean_word": "beat",
+          "phonemes": "b\u02c8i\u02d0t",
+          "start": 25.121,
+          "end": 25.286,
+          "duration": 0.165,
+          "frame_ahead_trigger": 25.081
+        },
+        {
+          "word": "specialized",
+          "clean_word": "specialized",
+          "phonemes": "sp\u02c8\u025b\u0283\u0259l\u02cca\u026azd",
+          "start": 25.286,
+          "end": 25.876,
+          "duration": 0.59,
+          "frame_ahead_trigger": 25.246
+        },
+        {
+          "word": "classifiers",
+          "clean_word": "classifiers",
+          "phonemes": "kl\u02c8\u00e6s\u026af\u02cca\u026a\u025az",
+          "start": 25.876,
+          "end": 26.571,
+          "duration": 0.695,
+          "frame_ahead_trigger": 25.836
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 26.571,
+          "end": 27.056,
+          "duration": 0.485,
+          "frame_ahead_trigger": 26.531
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 27.056,
+          "end": 27.386,
+          "duration": 0.33,
+          "frame_ahead_trigger": 27.016
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 27.386,
+          "end": 27.596,
+          "duration": 0.21,
+          "frame_ahead_trigger": 27.346
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 27.596,
+          "end": 28.011,
+          "duration": 0.415,
+          "frame_ahead_trigger": 27.556
+        },
+        {
+          "word": "labeled",
+          "clean_word": "labeled",
+          "phonemes": "l\u02c8e\u026ab\u0259ld",
+          "start": 28.011,
+          "end": 28.391,
+          "duration": 0.38,
+          "frame_ahead_trigger": 27.971
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 28.391,
+          "end": 28.786,
+          "duration": 0.395,
+          "frame_ahead_trigger": 28.351
+        },
+        {
+          "word": "image.",
+          "clean_word": "image",
+          "phonemes": "\u02c8\u026am\u026ad\u0292",
+          "start": 28.786,
+          "end": 29.166,
+          "duration": 0.38,
+          "frame_ahead_trigger": 28.746
+        }
+      ],
+      "audio_duration": 6.31
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how CLIP embeddings effectively act as the AI steering wheel for imagery.",
+      "visual_focus": "The steering wheel icon fading back to CLIP text",
+      "highlight_words": {
+        "steering wheel": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Embeddings",
+        "action_verb": "guide",
+        "direct_object": "pixels",
+        "anchor_word": "steering",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "THE GUIDING ENGINE",
+        "sub": "Connecting text to visuals",
+        "accent_color": "#38BDF8",
+        "params": {
+          "input_1_label": "Prompt",
+          "input_2_label": "CLIP",
+          "input_3_label": "Image",
+          "fused_label": "Matched Output"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 29.64,
+      "end": 34.16,
+      "duration": 4.51,
+      "slot_duration": 4.61,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 29.655,
+          "end": 29.88,
+          "duration": 0.225,
+          "frame_ahead_trigger": 29.615
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 29.88,
+          "end": 29.945,
+          "duration": 0.065,
+          "frame_ahead_trigger": 29.84
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 29.945,
+          "end": 30.24,
+          "duration": 0.295,
+          "frame_ahead_trigger": 29.905
+        },
+        {
+          "word": "CLIP",
+          "clean_word": "clip",
+          "phonemes": "kl\u02c8\u026ap",
+          "start": 30.24,
+          "end": 30.565,
+          "duration": 0.325,
+          "frame_ahead_trigger": 30.2
+        },
+        {
+          "word": "embeddings",
+          "clean_word": "embeddings",
+          "phonemes": "\u025bmb\u02c8\u025bd\u026a\u014bz",
+          "start": 30.565,
+          "end": 31.11,
+          "duration": 0.545,
+          "frame_ahead_trigger": 30.525
+        },
+        {
+          "word": "effectively",
+          "clean_word": "effectively",
+          "phonemes": "\u026af\u02c8\u025bkt\u026avli",
+          "start": 31.11,
+          "end": 31.685,
+          "duration": 0.575,
+          "frame_ahead_trigger": 31.07
+        },
+        {
+          "word": "act",
+          "clean_word": "act",
+          "phonemes": "\u02c8\u00e6kt",
+          "start": 31.685,
+          "end": 32.04,
+          "duration": 0.355,
+          "frame_ahead_trigger": 31.645
+        },
+        {
+          "word": "as",
+          "clean_word": "as",
+          "phonemes": "\u00e6z",
+          "start": 32.04,
+          "end": 32.105,
+          "duration": 0.065,
+          "frame_ahead_trigger": 32.0
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 32.105,
+          "end": 32.18,
+          "duration": 0.075,
+          "frame_ahead_trigger": 32.065
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 32.18,
+          "end": 32.595,
+          "duration": 0.415,
+          "frame_ahead_trigger": 32.14
+        },
+        {
+          "word": "steering",
+          "clean_word": "steering",
+          "phonemes": "st\u02c8\u026a\u0279\u026a\u014b",
+          "start": 32.595,
+          "end": 33.02,
+          "duration": 0.425,
+          "frame_ahead_trigger": 32.555
+        },
+        {
+          "word": "wheel",
+          "clean_word": "wheel",
+          "phonemes": "w\u02c8i\u02d0l",
+          "start": 33.02,
+          "end": 33.22,
+          "duration": 0.2,
+          "frame_ahead_trigger": 32.98
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 33.22,
+          "end": 33.54,
+          "duration": 0.32,
+          "frame_ahead_trigger": 33.18
+        },
+        {
+          "word": "imagery.",
+          "clean_word": "imagery",
+          "phonemes": "\u02c8\u026am\u026ad\u0292\u0279i",
+          "start": 33.54,
+          "end": 34.065,
+          "duration": 0.525,
+          "frame_ahead_trigger": 33.5
+        }
+      ],
+      "audio_duration": 4.51
+    }
+  ],
+  "packaging": {
+    "subject": "CLIP",
+    "search_keyword": "how CLIP works",
+    "title_candidates": [
+      "Why CLIP powers AI image generation",
+      "CLIP vs standard image classification",
+      "How CLIP embeddings guide AI models"
+    ],
+    "on_screen_hook": "AI's STEERING WHEEL",
+    "description_first_line": "Learn how CLIP works to guide diffusion models by aligning text and image embeddings in shared space.",
+    "takeaway": "CLIP uses cosine similarity to bridge the gap between human language prompts and generated pixel outputs.",
+    "topic_hashtags": [
+      "#CLIP",
+      "#ComputerVision",
+      "#MachineLearning"
+    ],
+    "search_phrases": [
+      "how CLIP works",
+      "what are CLIP embeddings",
+      "CLIP contrastive learning explained",
+      "how DALL-E uses CLIP"
+    ],
+    "pinned_comment_question": "Do you think we can use this same shared space logic for 3D generation?"
+  },
+  "math_formulas": [
+    {
+      "beat_id": 4,
+      "latex": "$similarity = \\frac{A \\cdot B}{\\|A\\| \\|B\\|}$",
+      "filename": "clip_steering_wheel_guidance_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "A",
+          "label": "Text Vector"
+        },
+        {
+          "term": "B",
+          "label": "Image Vector"
+        }
+      ],
+      "svg_filename": "clip_steering_wheel_guidance_beat4_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "attention_flow",
+    "model_a": "CLIP",
+    "model_a_specs": [
+      "400 million pairs",
+      "zero-shot transfer",
+      "contrastive objective"
+    ],
+    "model_b": "ResNet-50",
+    "model_b_specs": [
+      "1.28 million labels",
+      "fully supervised",
+      "fixed categories"
+    ],
+    "divide_title": "CONTRASTIVE LEARNING VS SUPERVISED",
+    "efficiency_badge": "0 TRAINING LABELS",
+    "scale_metric": "400",
+    "scale_label": "MILLION IMAGE TEXT PAIRS",
+    "bottleneck_title": "THE ALIGNMENT GAP",
+    "bottleneck_desc": "Pixel noise lacks semantic grounding",
+    "solution_title": "SEMANTIC EMBEDDING SPACE",
+    "solution_components": "Text and Image Encoders",
+    "mechanism_title": "COSINE SIMILARITY GUIDANCE",
+    "payoff_delta_badge": "SAME ACCURACY",
+    "challenger": "CLIP",
+    "incumbent": "ResNet-50"
+  },
+  "script_provider": "gemini",
+  "paper_title": "Learning Transferable Visual Models From Natural Language Supervision",
+  "authors": [
+    "Alec Radford",
+    "Jong Wook Kim",
+    "Chris Hallacy",
+    "Aditya Ramesh",
+    "Gabriel Goh"
+  ],
+  "topic": "CLIP: Contrastive Language-Image Pretraining: Part 5 - The Text-to-Image Steering Wheel: The Guiding Engine Behind DALL-E, Stable Diffusion and Midjourney",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.contestants",
+      "benchmark_comparison",
+      "metadata.benchmarks",
+      "metadata.model_a_stat",
+      "metadata.model_b_stat",
+      "metadata.payoff_base_stat",
+      "metadata.payoff_hero_stat",
+      "metadata.payoff_stat"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 5226
+  },
+  "arxiv_id": "2103.00020",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "zs-clip-vs-imagenet-robustness-plot",
+      "caption": "Zs-Clip-Vs-Imagenet-Robustness-Plot",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/source/zs-clip-vs-imagenet-robustness-plot.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_zs-clip-vs-imagenet-robustness-plot.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_1_zs-clip-vs-imagenet-robustness-plot.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "fs-clip-vs-imagenet-robustness-plot",
+      "caption": "Fs-Clip-Vs-Imagenet-Robustness-Plot",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/source/fs-clip-vs-imagenet-robustness-plot.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_2_fs-clip-vs-imagenet-robustness-plot.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_2_fs-clip-vs-imagenet-robustness-plot.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "zs-clip-vs-imagenet-robustness-datasets",
+      "caption": "Zs-Clip-Vs-Imagenet-Robustness-Datasets",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/source/zs-clip-vs-imagenet-robustness-datasets.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_3_zs-clip-vs-imagenet-robustness-datasets.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_3_zs-clip-vs-imagenet-robustness-datasets.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "main-diagrams",
+      "caption": "Main-Diagrams",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/source/main-diagrams.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_4_main-diagrams.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_4_main-diagrams.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "linear-probes-transfer",
+      "caption": "Linear-Probes-Transfer",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/source/linear-probes-transfer.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_5_linear-probes-transfer.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2103.00020/chalkboard_figures/fig_5_linear-probes-transfer.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "CLIP embeddings are the invisible steering wheel for your favorite AI image generators today.",
+    "verdict": 55,
+    "band": "WORKABLE",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 40,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "g_embedding_space_nearest",
+      "2": "optimization_landscape",
+      "3": "paper_figure",
+      "4": "attention_prism_refraction",
+      "5": "g_gauge_dial"
+    },
+    "role_layouts": {
+      "hook": "g_embedding_space_nearest",
+      "stakes": "optimization_landscape",
+      "key_idea": "paper_figure",
+      "how_it_works": "attention_prism_refraction",
+      "proof": "g_gauge_dial"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 3916276632,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.159,
+        "pause_after": 0.44,
+        "segments": [
+          {
+            "text": "CLIP embeddings are the invisible steering wheel for your favorite AI image generators today.",
+            "speed": 1.159,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.13,
+        "pause_after": 0.46,
+        "segments": [
+          {
+            "text": "Generative models need a way to verify if their noisy pixels actually match user intent.",
+            "speed": 1.152,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.046,
+        "pause_after": 0.305,
+        "segments": [
+          {
+            "text": "CLIP creates a shared map where text descriptions and images occupy the exact same location.",
+            "speed": 1.067,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.084,
+        "pause_after": 0.491,
+        "segments": [
+          {
+            "text": "The model uses cosine similarity to measure the alignment between a prompt and generated output.",
+            "speed": 1.106,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.05,
+        "pause_after": 0.414,
+        "segments": [
+          {
+            "text": "This method learns representations that beat specialized classifiers without using a single labeled training image.",
+            "speed": 1.071,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.068,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how CLIP embeddings effectively act as the AI steering wheel for imagery.",
+            "speed": 1.036,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 12.0 (target: Grade 9.0), overall score 7.7/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "6_SCZWDVeA8",
+    "shorts_url": "https://youtube.com/shorts/6_SCZWDVeA8",
+    "studio_url": "https://studio.youtube.com/video/6_SCZWDVeA8/edit",
+    "title": "Why CLIP powers AI image generation",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/clip_steering_wheel_guidance_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
