@@ -1,0 +1,1429 @@
+{
+  "id": "lora_democratization_fine_tuning",
+  "title": "How LoRA changed custom AI training",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "EFFICIENT ADAPTATION",
+  "brief": {
+    "viewer_question": "How can I fine-tune massive AI models without needing a supercomputer?",
+    "one_sentence_insight": "LoRA freezes pre-trained weights and injects small, trainable rank-decomposition matrices to update model parameters efficiently.",
+    "surprising_fact": "LoRA reduces the number of trainable parameters by 10,000 times compared to full fine-tuning.",
+    "misconception": "Full fine-tuning is required for high performance on specific tasks.",
+    "mechanism_steps": [
+      "Freeze all weights in the original model layers.",
+      "Inject two smaller low-rank matrices into each layer.",
+      "Train only these small matrices during fine-tuning."
+    ],
+    "analogy": "Like adding a small sticky note to a textbook instead of rewriting the entire volume.",
+    "search_keyword": "LoRA explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "LoRA explained, the secret to fine-tuning huge models on your home hardware.",
+      "visual_focus": "A glowing LoRA label appearing over a generic LLM stack.",
+      "highlight_words": {
+        "LoRA": "#38BDF8",
+        "huge models": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "LoRA",
+        "action_verb": "appears",
+        "direct_object": "LLM stack",
+        "anchor_word": "LoRA",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "layer_stack",
+        "title": "LAYERED COMPOSITION: LORA",
+        "sub": "A glowing LoRA label appearing over a generic LLM stack.",
+        "accent_color": "#38BDF8",
+        "bottom_layer": "L1: LORA INPUTS",
+        "top_layer": "L3: LLM STACK OUTPUT"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 35,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "layer_stack",
+        "title": "LAYERED COMPOSITION: LORA",
+        "sub": "A glowing LoRA label appearing over a generic LLM stack.",
+        "accent_color": "#38BDF8",
+        "bottom_layer": "L1: LORA INPUTS",
+        "top_layer": "L3: LLM STACK OUTPUT",
+        "mid_layer": "appears"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 4.58,
+      "duration": 4.58,
+      "slot_duration": 4.98,
+      "word_timings": [
+        {
+          "word": "LoRA",
+          "clean_word": "lora",
+          "phonemes": "l\u02c8o\u028a \u0279\u02c8\u0251\u02d0",
+          "start": 0.005,
+          "end": 0.59,
+          "duration": 0.585,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "explained,",
+          "clean_word": "explained",
+          "phonemes": "\u025bkspl\u02c8e\u026and",
+          "start": 0.59,
+          "end": 1.095,
+          "duration": 0.505,
+          "frame_ahead_trigger": 0.55
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 1.095,
+          "end": 1.21,
+          "duration": 0.115,
+          "frame_ahead_trigger": 1.055
+        },
+        {
+          "word": "secret",
+          "clean_word": "secret",
+          "phonemes": "s\u02c8i\u02d0k\u0279\u1d7bt",
+          "start": 1.21,
+          "end": 1.635,
+          "duration": 0.425,
+          "frame_ahead_trigger": 1.17
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 1.635,
+          "end": 1.845,
+          "duration": 0.21,
+          "frame_ahead_trigger": 1.595
+        },
+        {
+          "word": "fine-tuning",
+          "clean_word": "finetuning",
+          "phonemes": "f\u02c8a\u026antu\u02d0n\u026a\u014b",
+          "start": 1.845,
+          "end": 2.455,
+          "duration": 0.61,
+          "frame_ahead_trigger": 1.805
+        },
+        {
+          "word": "huge",
+          "clean_word": "huge",
+          "phonemes": "hj\u02c8u\u02d0d\u0292",
+          "start": 2.455,
+          "end": 2.805,
+          "duration": 0.35,
+          "frame_ahead_trigger": 2.415
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 2.805,
+          "end": 3.36,
+          "duration": 0.555,
+          "frame_ahead_trigger": 2.765
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 3.36,
+          "end": 3.505,
+          "duration": 0.145,
+          "frame_ahead_trigger": 3.32
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 3.505,
+          "end": 3.61,
+          "duration": 0.105,
+          "frame_ahead_trigger": 3.465
+        },
+        {
+          "word": "home",
+          "clean_word": "home",
+          "phonemes": "h\u02c8o\u028am",
+          "start": 3.61,
+          "end": 4.04,
+          "duration": 0.43,
+          "frame_ahead_trigger": 3.57
+        },
+        {
+          "word": "hardware.",
+          "clean_word": "hardware",
+          "phonemes": "h\u02c8\u0251\u02d0\u0279dw\u025b\u0279",
+          "start": 4.04,
+          "end": 4.48,
+          "duration": 0.44,
+          "frame_ahead_trigger": 4.0
+        }
+      ],
+      "audio_duration": 4.58
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Full fine-tuning requires updating every single parameter, making giant models far too expensive.",
+      "visual_focus": "A massive matrix structure collapsing under its own weight.",
+      "highlight_words": {
+        "expensive": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Fine-tuning",
+        "action_verb": "strains",
+        "direct_object": "GPU memory",
+        "anchor_word": "expensive",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "g_heatmap_sparse",
+        "title": "THE FULL TUNING BURDEN",
+        "sub": "A massive matrix structure collapsing under its own weight.",
+        "accent_color": "#34D399",
+        "params": {
+          "labels": []
+        },
+        "gallery_family": "heatmap"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_heatmap_sparse",
+        "title": "THE FULL TUNING BURDEN",
+        "sub": "A massive matrix structure collapsing under its own weight.",
+        "accent_color": "#34D399",
+        "labels": []
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 4.98,
+      "end": 10.71,
+      "duration": 5.72,
+      "slot_duration": 6.28,
+      "word_timings": [
+        {
+          "word": "Full",
+          "clean_word": "full",
+          "phonemes": "f\u02c8\u028al",
+          "start": 5.006,
+          "end": 5.221,
+          "duration": 0.215,
+          "frame_ahead_trigger": 4.966
+        },
+        {
+          "word": "fine-tuning",
+          "clean_word": "finetuning",
+          "phonemes": "f\u02c8a\u026antu\u02d0n\u026a\u014b",
+          "start": 5.221,
+          "end": 5.931,
+          "duration": 0.71,
+          "frame_ahead_trigger": 5.181
+        },
+        {
+          "word": "requires",
+          "clean_word": "requires",
+          "phonemes": "\u0279\u1d7bkw\u02c8a\u026a\u025az",
+          "start": 5.931,
+          "end": 6.316,
+          "duration": 0.385,
+          "frame_ahead_trigger": 5.891
+        },
+        {
+          "word": "updating",
+          "clean_word": "updating",
+          "phonemes": "\u028cpd\u02c8e\u026a\u027e\u026a\u014b",
+          "start": 6.316,
+          "end": 6.991,
+          "duration": 0.675,
+          "frame_ahead_trigger": 6.276
+        },
+        {
+          "word": "every",
+          "clean_word": "every",
+          "phonemes": "\u02c8\u025bv\u0279i",
+          "start": 6.991,
+          "end": 7.206,
+          "duration": 0.215,
+          "frame_ahead_trigger": 6.951
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 7.206,
+          "end": 7.619,
+          "duration": 0.413,
+          "frame_ahead_trigger": 7.166
+        },
+        {
+          "word": "parameter,",
+          "clean_word": "parameter",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025a",
+          "start": 7.619,
+          "end": 8.142,
+          "duration": 0.523,
+          "frame_ahead_trigger": 7.579
+        },
+        {
+          "word": "making",
+          "clean_word": "making",
+          "phonemes": "m\u02c8e\u026ak\u026a\u014b",
+          "start": 8.142,
+          "end": 8.501,
+          "duration": 0.359,
+          "frame_ahead_trigger": 8.102
+        },
+        {
+          "word": "giant",
+          "clean_word": "giant",
+          "phonemes": "d\u0292\u02c8a\u026a\u0259nt",
+          "start": 8.501,
+          "end": 9.041,
+          "duration": 0.54,
+          "frame_ahead_trigger": 8.461
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 9.041,
+          "end": 9.526,
+          "duration": 0.485,
+          "frame_ahead_trigger": 9.001
+        },
+        {
+          "word": "far",
+          "clean_word": "far",
+          "phonemes": "f\u02c8\u0251\u02d0\u0279",
+          "start": 9.526,
+          "end": 9.831,
+          "duration": 0.305,
+          "frame_ahead_trigger": 9.486
+        },
+        {
+          "word": "too",
+          "clean_word": "too",
+          "phonemes": "t\u02c8u\u02d0",
+          "start": 9.831,
+          "end": 9.986,
+          "duration": 0.155,
+          "frame_ahead_trigger": 9.791
+        },
+        {
+          "word": "expensive.",
+          "clean_word": "expensive",
+          "phonemes": "\u025bksp\u02c8\u025bns\u026av",
+          "start": 9.986,
+          "end": 10.581,
+          "duration": 0.595,
+          "frame_ahead_trigger": 9.946
+        }
+      ],
+      "audio_duration": 5.72
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "LoRA fixes this by freezing pre-trained weights and training tiny adapter matrices instead.",
+      "visual_focus": "Original model becoming static while two small matrices emerge.",
+      "highlight_words": {
+        "freezing": "#34D399",
+        "tiny": "#34D399"
+      },
+      "svo_action": {
+        "subject": "LoRA",
+        "action_verb": "injects",
+        "direct_object": "trainable adapters",
+        "anchor_word": "adapters",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "HOW LORA CHANGED CUSTOM: FIGURE",
+        "sub": "Original model becoming static while two small matrices emerge.",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_1_figure1.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_1_figure1.png",
+          "arxiv_id": "2106.09685",
+          "title": "HOW LORA CHANGED CUSTOM: FIGURE",
+          "sub": "Original model becoming static while two small matrices emerge.",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Figure1",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_1_figure1.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_1_figure1.png",
+        "arxiv_id": "2106.09685",
+        "title": "HOW LORA CHANGED CUSTOM: FIGURE",
+        "sub": "Original model becoming static while two small matrices emerge.",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Figure1",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 11.26,
+      "end": 17.12,
+      "duration": 5.87,
+      "slot_duration": 6.19,
+      "word_timings": [
+        {
+          "word": "LoRA",
+          "clean_word": "lora",
+          "phonemes": "l\u02c8o\u028a \u0279\u02c8\u0251\u02d0",
+          "start": 11.273,
+          "end": 11.839,
+          "duration": 0.566,
+          "frame_ahead_trigger": 11.233
+        },
+        {
+          "word": "fixes",
+          "clean_word": "fixes",
+          "phonemes": "f\u02c8\u026aks\u1d7bz",
+          "start": 11.839,
+          "end": 12.28,
+          "duration": 0.44,
+          "frame_ahead_trigger": 11.799
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 12.28,
+          "end": 12.618,
+          "duration": 0.338,
+          "frame_ahead_trigger": 12.24
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 12.618,
+          "end": 12.868,
+          "duration": 0.25,
+          "frame_ahead_trigger": 12.578
+        },
+        {
+          "word": "freezing",
+          "clean_word": "freezing",
+          "phonemes": "f\u0279\u02c8i\u02d0z\u026a\u014b",
+          "start": 12.868,
+          "end": 13.263,
+          "duration": 0.395,
+          "frame_ahead_trigger": 12.828
+        },
+        {
+          "word": "pre-trained",
+          "clean_word": "pretrained",
+          "phonemes": "p\u0279\u026at\u0279\u02c8e\u026and",
+          "start": 13.263,
+          "end": 13.863,
+          "duration": 0.6,
+          "frame_ahead_trigger": 13.223
+        },
+        {
+          "word": "weights",
+          "clean_word": "weights",
+          "phonemes": "w\u02c8e\u026ats",
+          "start": 13.863,
+          "end": 14.293,
+          "duration": 0.43,
+          "frame_ahead_trigger": 13.823
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 14.293,
+          "end": 14.548,
+          "duration": 0.255,
+          "frame_ahead_trigger": 14.253
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 14.548,
+          "end": 14.928,
+          "duration": 0.38,
+          "frame_ahead_trigger": 14.508
+        },
+        {
+          "word": "tiny",
+          "clean_word": "tiny",
+          "phonemes": "t\u02c8a\u026ani",
+          "start": 14.928,
+          "end": 15.388,
+          "duration": 0.46,
+          "frame_ahead_trigger": 14.888
+        },
+        {
+          "word": "adapter",
+          "clean_word": "adapter",
+          "phonemes": "\u0250d\u02c8\u00e6pt\u025a",
+          "start": 15.388,
+          "end": 15.793,
+          "duration": 0.405,
+          "frame_ahead_trigger": 15.348
+        },
+        {
+          "word": "matrices",
+          "clean_word": "matrices",
+          "phonemes": "m\u02c8e\u026at\u0279\u026as\u02cci\u02d0z",
+          "start": 15.793,
+          "end": 16.583,
+          "duration": 0.79,
+          "frame_ahead_trigger": 15.753
+        },
+        {
+          "word": "instead.",
+          "clean_word": "instead",
+          "phonemes": "\u026anst\u02c8\u025bd",
+          "start": 16.583,
+          "end": 16.998,
+          "duration": 0.415,
+          "frame_ahead_trigger": 16.543
+        }
+      ],
+      "audio_duration": 5.87
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "These low-rank matrices project inputs into a smaller dimension, updating only that tiny fraction.",
+      "visual_focus": "Data flowing through the original weight and the new side-path.",
+      "highlight_words": {
+        "low-rank": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Matrix multiplication",
+        "action_verb": "projects",
+        "direct_object": "data",
+        "anchor_word": "project",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "neural_activation_wave",
+        "title": "RE-PARAMETRIZATION",
+        "sub": "Injecting trainable rank decomposition matrices",
+        "accent_color": "#F59E0B",
+        "params": {
+          "input_label": "Input data",
+          "hidden_label": "Frozen base",
+          "output_label": "Adapter output"
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "neural_activation_wave",
+        "title": "RE-PARAMETRIZATION",
+        "sub": "Injecting trainable rank decomposition matrices",
+        "accent_color": "#F59E0B",
+        "input_label": "Input data",
+        "hidden_label": "Frozen base",
+        "output_label": "Adapter output"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 17.45,
+      "end": 23.39,
+      "duration": 5.94,
+      "slot_duration": 6.4,
+      "word_timings": [
+        {
+          "word": "These",
+          "clean_word": "these",
+          "phonemes": "\u00f0\u02c8i\u02d0z",
+          "start": 17.462,
+          "end": 17.652,
+          "duration": 0.19,
+          "frame_ahead_trigger": 17.422
+        },
+        {
+          "word": "low-rank",
+          "clean_word": "lowrank",
+          "phonemes": "l\u02c8o\u028a\u0279\u00e6\u014bk",
+          "start": 17.652,
+          "end": 18.182,
+          "duration": 0.53,
+          "frame_ahead_trigger": 17.612
+        },
+        {
+          "word": "matrices",
+          "clean_word": "matrices",
+          "phonemes": "m\u02c8e\u026at\u0279\u026as\u02cci\u02d0z",
+          "start": 18.182,
+          "end": 18.987,
+          "duration": 0.805,
+          "frame_ahead_trigger": 18.142
+        },
+        {
+          "word": "project",
+          "clean_word": "project",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0d\u0292\u025bkt",
+          "start": 18.987,
+          "end": 19.542,
+          "duration": 0.555,
+          "frame_ahead_trigger": 18.947
+        },
+        {
+          "word": "inputs",
+          "clean_word": "inputs",
+          "phonemes": "\u02c8\u026anp\u028ats",
+          "start": 19.542,
+          "end": 19.872,
+          "duration": 0.33,
+          "frame_ahead_trigger": 19.502
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 19.872,
+          "end": 20.177,
+          "duration": 0.305,
+          "frame_ahead_trigger": 19.832
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 20.177,
+          "end": 20.387,
+          "duration": 0.21,
+          "frame_ahead_trigger": 20.137
+        },
+        {
+          "word": "smaller",
+          "clean_word": "smaller",
+          "phonemes": "sm\u02c8\u0254\u02d0l\u025a",
+          "start": 20.387,
+          "end": 20.802,
+          "duration": 0.415,
+          "frame_ahead_trigger": 20.347
+        },
+        {
+          "word": "dimension,",
+          "clean_word": "dimension",
+          "phonemes": "d\u1d7bm\u02c8\u025bn\u0283\u0259n",
+          "start": 20.802,
+          "end": 21.402,
+          "duration": 0.6,
+          "frame_ahead_trigger": 20.762
+        },
+        {
+          "word": "updating",
+          "clean_word": "updating",
+          "phonemes": "\u028cpd\u02c8e\u026a\u027e\u026a\u014b",
+          "start": 21.402,
+          "end": 21.887,
+          "duration": 0.485,
+          "frame_ahead_trigger": 21.362
+        },
+        {
+          "word": "only",
+          "clean_word": "only",
+          "phonemes": "\u02c8o\u028anli",
+          "start": 21.887,
+          "end": 22.237,
+          "duration": 0.35,
+          "frame_ahead_trigger": 21.847
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 22.237,
+          "end": 22.422,
+          "duration": 0.185,
+          "frame_ahead_trigger": 22.197
+        },
+        {
+          "word": "tiny",
+          "clean_word": "tiny",
+          "phonemes": "t\u02c8a\u026ani",
+          "start": 22.422,
+          "end": 22.852,
+          "duration": 0.43,
+          "frame_ahead_trigger": 22.382
+        },
+        {
+          "word": "fraction.",
+          "clean_word": "fraction",
+          "phonemes": "f\u0279\u02c8\u00e6k\u0283\u0259n",
+          "start": 22.852,
+          "end": 23.272,
+          "duration": 0.42,
+          "frame_ahead_trigger": 22.812
+        }
+      ],
+      "audio_duration": 5.94
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "This method reduces GPU memory requirements by 3 times while matching performance accuracy.",
+      "visual_focus": "A bar chart comparing memory usage of full fine-tuning versus LoRA.",
+      "highlight_words": {
+        "3 times": "#34D399"
+      },
+      "svo_action": {
+        "subject": "LoRA",
+        "action_verb": "beats",
+        "direct_object": "baselines",
+        "anchor_word": "accuracy",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: MEMORY USAGE",
+        "sub": "A bar chart comparing memory usage of full",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: MEMORY USAGE",
+          "sub": "A bar chart comparing memory usage of full",
+          "metric_name": "GPU Memory",
+          "unit": "Reduction factor",
+          "contestants": [
+            {
+              "name": "LoRA",
+              "value": 3.0,
+              "display_val": "3x less memory",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "Full Fine-Tuning",
+              "value": 1.0,
+              "display_val": "Baseline",
+              "is_hero": false,
+              "color": "#EF4444"
+            }
+          ],
+          "delta_badge": "3x reduction"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: MEMORY USAGE",
+        "sub": "A bar chart comparing memory usage of full",
+        "metric_name": "GPU Memory",
+        "unit": "Reduction factor",
+        "contestants": [
+          {
+            "name": "LoRA",
+            "value": 3.0,
+            "display_val": "3x less memory",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "Full Fine-Tuning",
+            "value": 1.0,
+            "display_val": "Baseline",
+            "is_hero": false,
+            "color": "#EF4444"
+          }
+        ],
+        "delta_badge": "3x reduction"
+      },
+      "start": 23.85,
+      "end": 29.71,
+      "duration": 5.87,
+      "slot_duration": 6.29,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 23.859,
+          "end": 24.184,
+          "duration": 0.325,
+          "frame_ahead_trigger": 23.819
+        },
+        {
+          "word": "method",
+          "clean_word": "method",
+          "phonemes": "m\u02c8\u025b\u03b8\u0259d",
+          "start": 24.184,
+          "end": 24.519,
+          "duration": 0.335,
+          "frame_ahead_trigger": 24.144
+        },
+        {
+          "word": "reduces",
+          "clean_word": "reduces",
+          "phonemes": "\u0279\u1d7bd\u02c8u\u02d0s\u1d7bz",
+          "start": 24.519,
+          "end": 24.944,
+          "duration": 0.425,
+          "frame_ahead_trigger": 24.479
+        },
+        {
+          "word": "GPU",
+          "clean_word": "gpu",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
+          "start": 24.944,
+          "end": 25.649,
+          "duration": 0.705,
+          "frame_ahead_trigger": 24.904
+        },
+        {
+          "word": "memory",
+          "clean_word": "memory",
+          "phonemes": "m\u02c8\u025bm\u025a\u0279i",
+          "start": 25.649,
+          "end": 26.059,
+          "duration": 0.41,
+          "frame_ahead_trigger": 25.609
+        },
+        {
+          "word": "requirements",
+          "clean_word": "requirements",
+          "phonemes": "\u0279\u1d7bkw\u02c8a\u026a\u025am\u0259nts",
+          "start": 26.059,
+          "end": 26.829,
+          "duration": 0.77,
+          "frame_ahead_trigger": 26.019
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 26.829,
+          "end": 27.064,
+          "duration": 0.235,
+          "frame_ahead_trigger": 26.789
+        },
+        {
+          "word": "3",
+          "clean_word": "3",
+          "phonemes": "\u03b8\u0279\u02c8i\u02d0",
+          "start": 27.064,
+          "end": 27.474,
+          "duration": 0.41,
+          "frame_ahead_trigger": 27.024
+        },
+        {
+          "word": "times",
+          "clean_word": "times",
+          "phonemes": "t\u02c8a\u026amz",
+          "start": 27.474,
+          "end": 27.869,
+          "duration": 0.395,
+          "frame_ahead_trigger": 27.434
+        },
+        {
+          "word": "while",
+          "clean_word": "while",
+          "phonemes": "w\u02c8a\u026al",
+          "start": 27.869,
+          "end": 28.009,
+          "duration": 0.14,
+          "frame_ahead_trigger": 27.829
+        },
+        {
+          "word": "matching",
+          "clean_word": "matching",
+          "phonemes": "m\u02c8\u00e6t\u0283\u026a\u014b",
+          "start": 28.009,
+          "end": 28.484,
+          "duration": 0.475,
+          "frame_ahead_trigger": 27.969
+        },
+        {
+          "word": "performance",
+          "clean_word": "performance",
+          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279m\u0259ns",
+          "start": 28.484,
+          "end": 29.079,
+          "duration": 0.595,
+          "frame_ahead_trigger": 28.444
+        },
+        {
+          "word": "accuracy.",
+          "clean_word": "accuracy",
+          "phonemes": "\u02c8\u00e6kj\u028a\u0279\u0259si",
+          "start": 29.079,
+          "end": 29.629,
+          "duration": 0.55,
+          "frame_ahead_trigger": 29.039
+        }
+      ],
+      "audio_duration": 5.87
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how you train massive models without needing expensive server grade hardware.",
+      "visual_focus": "The loop resetting back to the initial LoRA diagram.",
+      "highlight_words": {
+        "train": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Developers",
+        "action_verb": "scale",
+        "direct_object": "AI capacity",
+        "anchor_word": "train",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "pipeline_stages",
+        "title": "EFFICIENT FINE-TUNING",
+        "sub": "Scaling AI for everyone",
+        "accent_color": "#34D399",
+        "params": {
+          "stage_1_label": "Freeze model",
+          "stage_1_sub": "Weights fixed",
+          "stage_2_label": "Insert LoRA",
+          "stage_2_sub": "Low-rank only",
+          "stage_3_label": "Train",
+          "stage_3_sub": "Lightweight"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 30.14,
+      "end": 34.7,
+      "duration": 4.56,
+      "slot_duration": 4.66,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 30.152,
+          "end": 30.357,
+          "duration": 0.205,
+          "frame_ahead_trigger": 30.112
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 30.357,
+          "end": 30.494,
+          "duration": 0.137,
+          "frame_ahead_trigger": 30.317
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 30.494,
+          "end": 30.727,
+          "duration": 0.233,
+          "frame_ahead_trigger": 30.454
+        },
+        {
+          "word": "you",
+          "clean_word": "you",
+          "phonemes": "ju\u02d0",
+          "start": 30.727,
+          "end": 30.987,
+          "duration": 0.26,
+          "frame_ahead_trigger": 30.687
+        },
+        {
+          "word": "train",
+          "clean_word": "train",
+          "phonemes": "t\u0279\u02c8e\u026an",
+          "start": 30.987,
+          "end": 31.312,
+          "duration": 0.325,
+          "frame_ahead_trigger": 30.947
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 31.312,
+          "end": 31.492,
+          "duration": 0.18,
+          "frame_ahead_trigger": 31.272
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 31.492,
+          "end": 31.942,
+          "duration": 0.45,
+          "frame_ahead_trigger": 31.452
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 31.942,
+          "end": 32.487,
+          "duration": 0.545,
+          "frame_ahead_trigger": 31.902
+        },
+        {
+          "word": "needing",
+          "clean_word": "needing",
+          "phonemes": "n\u02c8i\u02d0d\u026a\u014b",
+          "start": 32.487,
+          "end": 32.852,
+          "duration": 0.365,
+          "frame_ahead_trigger": 32.447
+        },
+        {
+          "word": "expensive",
+          "clean_word": "expensive",
+          "phonemes": "\u025bksp\u02c8\u025bns\u026av",
+          "start": 32.852,
+          "end": 33.377,
+          "duration": 0.525,
+          "frame_ahead_trigger": 32.812
+        },
+        {
+          "word": "server",
+          "clean_word": "server",
+          "phonemes": "s\u02c8\u025c\u02d0v\u025a",
+          "start": 33.377,
+          "end": 33.692,
+          "duration": 0.315,
+          "frame_ahead_trigger": 33.337
+        },
+        {
+          "word": "grade",
+          "clean_word": "grade",
+          "phonemes": "\u0261\u0279\u02c8e\u026ad",
+          "start": 33.692,
+          "end": 34.157,
+          "duration": 0.465,
+          "frame_ahead_trigger": 33.652
+        },
+        {
+          "word": "hardware.",
+          "clean_word": "hardware",
+          "phonemes": "h\u02c8\u0251\u02d0\u0279dw\u025b\u0279",
+          "start": 34.157,
+          "end": 34.602,
+          "duration": 0.445,
+          "frame_ahead_trigger": 34.117
+        }
+      ],
+      "audio_duration": 4.56
+    }
+  ],
+  "packaging": {
+    "subject": "LoRA",
+    "search_keyword": "LoRA explained",
+    "title_candidates": [
+      "Why LoRA is better than full fine-tuning",
+      "LoRA vs full fine-tuning: Efficiency guide",
+      "How to train LLMs on consumer GPUs"
+    ],
+    "on_screen_hook": "Fine-tune AI cheaper",
+    "description_first_line": "Learn how LoRA explained the path to training massive language models on single GPUs by using rank-decomposition matrices.",
+    "takeaway": "LoRA enables efficient fine-tuning by only training small matrices rather than the entire massive model.",
+    "topic_hashtags": [
+      "#LoRA",
+      "#FineTuning",
+      "#LLM"
+    ],
+    "search_phrases": [
+      "what is LoRA",
+      "LoRA fine-tuning tutorial",
+      "how to train LLM on GPU",
+      "LoRA explained"
+    ],
+    "pinned_comment_question": "What is the biggest barrier you face when trying to fine-tune your own AI models?"
+  },
+  "math_formulas": [
+    {
+      "beat_id": 4,
+      "latex": "$W = W_{0} + BA$",
+      "filename": "lora_democratization_fine_tuning_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "W",
+          "label": "Trained weights"
+        },
+        {
+          "term": "BA",
+          "label": "Low-rank matrices"
+        }
+      ],
+      "svg_filename": "lora_democratization_fine_tuning_beat4_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "neural_routing",
+    "model_a": "LoRA",
+    "model_a_specs": [
+      "Low-rank adaptation",
+      "Freezes pretrained weights",
+      "Zero inference latency"
+    ],
+    "model_b": "Full Fine-Tuning",
+    "model_b_specs": [
+      "Updates all parameters",
+      "Expensive compute",
+      "High storage cost"
+    ],
+    "divide_title": "ADAPTATION EFFICIENCY",
+    "model_a_stat": "3",
+    "model_a_stat_label": "MEMORY REDUCTION",
+    "model_b_stat": "1",
+    "model_b_stat_label": "BASELINE",
+    "efficiency_badge": "10,000x FEWER PARAMS",
+    "benchmarks": [
+      {
+        "name": "WikiSQL",
+        "score_a": "LoRA superior",
+        "score_b": "Full FT"
+      }
+    ],
+    "scale_metric": "10,000",
+    "scale_label": "PARAMETER REDUCTION",
+    "bottleneck_title": "THE COMPUTE BOTTLE",
+    "bottleneck_desc": "Updating 175B weights is too costly",
+    "solution_title": "ADAPTER INJECTION",
+    "solution_components": "Low-rank rank matrices",
+    "mechanism_title": "LOW RANK PROJECTION",
+    "payoff_stat": "3",
+    "payoff_label": "MEMORY SAVINGS",
+    "payoff_sub": "No latency increase",
+    "payoff_hero_stat": "3",
+    "payoff_hero_label": "LoRA",
+    "payoff_base_stat": "1",
+    "payoff_base_label": "Baseline",
+    "payoff_delta_badge": "3x MORE EFFICIENT",
+    "challenger": "LoRA",
+    "incumbent": "Full Fine-Tuning"
+  },
+  "benchmark_comparison": {
+    "title": "BENCHMARK SHOWDOWN: MEMORY USAGE",
+    "metric_name": "GPU Memory",
+    "unit": "Reduction factor",
+    "contestants": [
+      {
+        "name": "LoRA",
+        "value": "3",
+        "display_val": "3x less memory",
+        "is_hero": true,
+        "color": "#10B981"
+      },
+      {
+        "name": "Full Fine-Tuning",
+        "value": "1",
+        "display_val": "Baseline",
+        "is_hero": false,
+        "color": "#EF4444"
+      }
+    ],
+    "delta_badge": "3x reduction",
+    "radar_axes": [
+      "Training throughput",
+      "Memory requirement",
+      "Model quality"
+    ]
+  },
+  "script_provider": "gemini",
+  "paper_title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "authors": [
+    "Edward J. Hu",
+    "Yelong Shen",
+    "Phillip Wallis",
+    "Zeyuan Allen-Zhu",
+    "Yuanzhi Li"
+  ],
+  "topic": "LoRA: Low-Rank Adaptation of Large Language Models: Part 5 - The Open-Source Fine-Tuning Boom: How LoRA Empowered Millions to Train LLMs on Consumer Hardware",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 5374
+  },
+  "arxiv_id": "2106.09685",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "figure1",
+      "caption": "Figure1",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/source/figures/figure1.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_1_figure1.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_1_figure1.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "latency",
+      "caption": "Latency",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/source/figures/latency.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_2_latency.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_2_latency.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "qv8_qv64",
+      "caption": "Qv8 Qv64",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/source/figures/qv8_qv64.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_3_qv8_qv64.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_3_qv8_qv64.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "qv8_qv64_more_layers",
+      "caption": "Qv8 Qv64 More Layers",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/source/figures/qv8_qv64_more_layers.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_4_qv8_qv64_more_layers.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_4_qv8_qv64_more_layers.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "UA_across_random_seeds_more_layers",
+      "caption": "Ua Across Random Seeds More Layers",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/source/figures/UA_across_random_seeds_more_layers.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_5_UA_across_random_seeds_more_layers.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2106.09685/chalkboard_figures/fig_5_UA_across_random_seeds_more_layers.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "LoRA explained, the secret to fine-tuning huge models on your home hardware.",
+    "verdict": 35,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 2,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "LoRA",
+        "model_a_score": "3",
+        "model_b_name": "Full Fine-Tuning",
+        "model_b_score": "1",
+        "delta_label": "10,000x FEWER PARAMS"
+      }
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "layer_stack",
+      "2": "g_heatmap_sparse",
+      "3": "paper_figure",
+      "4": "neural_activation_wave",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "layer_stack",
+      "stakes": "g_heatmap_sparse",
+      "key_idea": "paper_figure",
+      "how_it_works": "neural_activation_wave",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 3095114974,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.138,
+        "pause_after": 0.406,
+        "segments": [
+          {
+            "text": "LoRA explained, the secret to fine-tuning huge models on your home hardware.",
+            "speed": 1.138,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.125,
+        "pause_after": 0.552,
+        "segments": [
+          {
+            "text": "Full fine-tuning requires updating every single parameter, making giant models far too expensive.",
+            "speed": 1.125,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.021,
+        "pause_after": 0.324,
+        "segments": [
+          {
+            "text": "LoRA fixes this by freezing pre-trained weights and training tiny adapter matrices instead.",
+            "speed": 1.021,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.076,
+        "pause_after": 0.462,
+        "segments": [
+          {
+            "text": "These low-rank matrices project inputs into a smaller dimension, updating only that tiny fraction.",
+            "speed": 1.076,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.052,
+        "pause_after": 0.428,
+        "segments": [
+          {
+            "text": "This method reduces GPU memory requirements by 3 times while matching performance accuracy.",
+            "speed": 1.031,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.057,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how you train massive models without needing expensive server grade hardware.",
+            "speed": 1.026,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 11.7 (target: Grade 9.0), overall score 7.5/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "ChGMfgEVp78",
+    "shorts_url": "https://youtube.com/shorts/ChGMfgEVp78",
+    "studio_url": "https://studio.youtube.com/video/ChGMfgEVp78/edit",
+    "title": "Why LoRA is better than full fine-tuning",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/lora_democratization_fine_tuning_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
