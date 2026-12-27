@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-27 | **Timestamp:** 2026-12-27 02:47:59 UTC
+**Date:** 2026-12-27 | **Timestamp:** 2026-12-27 06:25:30 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: LoRA: Low-Rank Adaptation of Large Language Models: Part 5 - The Open-Source Fine-Tuning Boom: How LoRA Empowered Millions to Train LLMs on Consumer Hardware
-- **Topic Queue Part:** `goat_lora_part_5` (arXiv: [2106.09685](https://arxiv.org/abs/2106.09685))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/ChGMfgEVp78](https://youtube.com/shorts/ChGMfgEVp78) (`ChGMfgEVp78`)
-- **High-CTR Poster:** [lora_democratization_fine_tuning_poster.png](public/thumbnails/lora_democratization_fine_tuning_poster.png)
+### Reel 1: Chinchilla: Compute-Optimal Large Language Models: Part 5 - The Blueprint for Llama and Mistral: How Chinchilla Shaped Modern Open-Weights AI
+- **Topic Queue Part:** `goat_chinchilla_part_5` (arXiv: [2203.15556](https://arxiv.org/abs/2203.15556))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/TEtcmNw9uC8](https://youtube.com/shorts/TEtcmNw9uC8) (`TEtcmNw9uC8`)
+- **High-CTR Poster:** [chinchilla_scaling_blueprint_poster.png](public/thumbnails/chinchilla_scaling_blueprint_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `architecture_breakdown`
-- **Editorial Hook:** *GOAT Papers: LoRA: Low-Rank Adaptation of Large Language Models Mini-Series 5/5: LoRA: Low-Rank Adaptation of Large Language Models: Part 5 - The Open-Source Fine-Tuning Boom: How LoRA Empowered Millions to Train LLMs on Consumer Hardware*
-- **Everyday Analogy:** *How LoRA and QLoRA democratized custom AI fine-tuning, allowing developers to adapt 70B models on modest single-GPU workstations.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_lora_democratization_fine_tuning_architecture_breakdown.mp4`
+- **Editorial Hook:** *GOAT Papers: Chinchilla: Compute-Optimal Large Language Models Mini-Series 5/5: Chinchilla: Compute-Optimal Large Language Models: Part 5 - The Blueprint for Llama and Mistral: How Chinchilla Shaped Modern Open-Weights AI*
+- **Everyday Analogy:** *How Meta and Mistral adopted Chinchilla scaling principles to train over-tokenized compact models (Llama 1, 2, 3), sparking the open-source LLM revolution.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_chinchilla_scaling_blueprint_architecture_breakdown.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs

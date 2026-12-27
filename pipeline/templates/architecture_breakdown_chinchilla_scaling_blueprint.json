@@ -1,0 +1,1518 @@
+{
+  "id": "chinchilla_scaling_blueprint",
+  "title": "Why Chinchilla scaling changed modern LLMs",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "COMPUTE OPTIMALITY",
+  "brief": {
+    "viewer_question": "How did the Chinchilla paper lead to the trend of smaller, better-performing models like Llama?",
+    "one_sentence_insight": "For optimal training, model size and training tokens should scale equally: double parameters, double data.",
+    "surprising_fact": "Current large language models are significantly undertrained due to focusing only on scaling parameters.",
+    "misconception": "Bigger models are always better, regardless of the amount of training data provided.",
+    "mechanism_steps": [
+      "Select a compute budget for the total number of training FLOPs.",
+      "Calculate the optimal model size and token count ratio.",
+      "Train smaller models on much larger datasets than previously thought optimal."
+    ],
+    "analogy": "Treating a language model like a student: you cannot make them smarter just by growing their brain without giving them more books to read.",
+    "search_keyword": "Chinchilla scaling laws"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "Why are modern AI models shrinking while their performance keeps hitting record highs?",
+      "visual_focus": "Text scaling",
+      "highlight_words": {
+        "shrinking": "#EF4444",
+        "record highs": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Model size",
+        "action_verb": "shrinks",
+        "direct_object": "performance graph",
+        "anchor_word": "shrinking",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "g_graph_net_communities",
+        "title": "THE COMPUTE PARADOX",
+        "sub": "Text scaling",
+        "accent_color": "#38BDF8",
+        "params": {
+          "labels": [
+            "Model size",
+            "shrinking",
+            "record highs",
+            "performance graph",
+            "shrinks"
+          ]
+        },
+        "gallery_family": "graph_net"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 55,
+      "hook_band": "WORKABLE",
+      "hook_formula": "The Question",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_graph_net_communities",
+        "title": "THE COMPUTE PARADOX",
+        "sub": "Text scaling",
+        "accent_color": "#38BDF8",
+        "labels": [
+          "Model size",
+          "shrinking",
+          "record highs",
+          "performance graph",
+          "shrinks"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 4.47,
+      "duration": 4.47,
+      "slot_duration": 4.93,
+      "word_timings": [
+        {
+          "word": "Why",
+          "clean_word": "why",
+          "phonemes": "w\u02c8a\u026a",
+          "start": 0.01,
+          "end": 0.26,
+          "duration": 0.25,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "are",
+          "clean_word": "are",
+          "phonemes": "\u0251\u02d0\u0279",
+          "start": 0.26,
+          "end": 0.41,
+          "duration": 0.15,
+          "frame_ahead_trigger": 0.22
+        },
+        {
+          "word": "modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 0.41,
+          "end": 0.84,
+          "duration": 0.43,
+          "frame_ahead_trigger": 0.37
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 0.84,
+          "end": 1.11,
+          "duration": 0.27,
+          "frame_ahead_trigger": 0.8
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 1.11,
+          "end": 1.585,
+          "duration": 0.475,
+          "frame_ahead_trigger": 1.07
+        },
+        {
+          "word": "shrinking",
+          "clean_word": "shrinking",
+          "phonemes": "\u0283\u0279\u02c8\u026a\u014bk\u026a\u014b",
+          "start": 1.585,
+          "end": 2.045,
+          "duration": 0.46,
+          "frame_ahead_trigger": 1.545
+        },
+        {
+          "word": "while",
+          "clean_word": "while",
+          "phonemes": "w\u02c8a\u026al",
+          "start": 2.045,
+          "end": 2.37,
+          "duration": 0.325,
+          "frame_ahead_trigger": 2.005
+        },
+        {
+          "word": "their",
+          "clean_word": "their",
+          "phonemes": "\u00f0\u025b\u0279",
+          "start": 2.37,
+          "end": 2.505,
+          "duration": 0.135,
+          "frame_ahead_trigger": 2.33
+        },
+        {
+          "word": "performance",
+          "clean_word": "performance",
+          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279m\u0259ns",
+          "start": 2.505,
+          "end": 3.06,
+          "duration": 0.555,
+          "frame_ahead_trigger": 2.465
+        },
+        {
+          "word": "keeps",
+          "clean_word": "keeps",
+          "phonemes": "k\u02c8i\u02d0ps",
+          "start": 3.06,
+          "end": 3.45,
+          "duration": 0.39,
+          "frame_ahead_trigger": 3.02
+        },
+        {
+          "word": "hitting",
+          "clean_word": "hitting",
+          "phonemes": "h\u02c8\u026a\u027e\u026a\u014b",
+          "start": 3.45,
+          "end": 3.785,
+          "duration": 0.335,
+          "frame_ahead_trigger": 3.41
+        },
+        {
+          "word": "record",
+          "clean_word": "record",
+          "phonemes": "\u0279\u02c8\u025bk\u025ad",
+          "start": 3.785,
+          "end": 4.137,
+          "duration": 0.352,
+          "frame_ahead_trigger": 3.745
+        },
+        {
+          "word": "highs?",
+          "clean_word": "highs",
+          "phonemes": "h\u02c8a\u026az",
+          "start": 4.137,
+          "end": 4.42,
+          "duration": 0.283,
+          "frame_ahead_trigger": 4.097
+        }
+      ],
+      "audio_duration": 4.47
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Before this research, teams built massive models but starved them of the training data needed.",
+      "visual_focus": "Comparison of model size and data",
+      "highlight_words": {
+        "massive": "#EF4444",
+        "starved": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Large model",
+        "action_verb": "starves",
+        "direct_object": "training data",
+        "anchor_word": "starved",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "comparison_side_by_side",
+        "title": "THE PRE-CHINCHILLA ERA",
+        "sub": "Scaling parameters without scaling data",
+        "accent_color": "#EF4444",
+        "params": {
+          "col_a_stat": "Massive Parameters",
+          "col_b_stat": "Limited Tokens",
+          "col_a_specs": [
+            "Low efficiency",
+            "High cost"
+          ],
+          "col_b_specs": [
+            "Undertrained",
+            "Poor scaling"
+          ],
+          "col_a_title": "Old Approach",
+          "col_b_title": "Reality"
+        }
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "comparison_side_by_side",
+        "title": "THE PRE-CHINCHILLA ERA",
+        "sub": "Scaling parameters without scaling data",
+        "accent_color": "#EF4444",
+        "col_a_title": "Old Approach",
+        "col_a_stat": "Massive Parameters",
+        "col_b_title": "Reality",
+        "col_b_stat": "Limited Tokens",
+        "col_a_specs": [
+          "Low efficiency",
+          "High cost"
+        ],
+        "col_b_specs": [
+          "Undertrained",
+          "Poor scaling"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 4.93,
+      "end": 9.73,
+      "duration": 4.8,
+      "slot_duration": 5.33,
+      "word_timings": [
+        {
+          "word": "Before",
+          "clean_word": "before",
+          "phonemes": "b\u1d7bf\u02c8\u0254\u02d0\u0279",
+          "start": 4.935,
+          "end": 5.37,
+          "duration": 0.435,
+          "frame_ahead_trigger": 4.895
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 5.37,
+          "end": 5.485,
+          "duration": 0.115,
+          "frame_ahead_trigger": 5.33
+        },
+        {
+          "word": "research,",
+          "clean_word": "research",
+          "phonemes": "\u0279\u1d7bs\u02c8\u025c\u02d0t\u0283",
+          "start": 5.485,
+          "end": 5.98,
+          "duration": 0.495,
+          "frame_ahead_trigger": 5.445
+        },
+        {
+          "word": "teams",
+          "clean_word": "teams",
+          "phonemes": "t\u02c8i\u02d0mz",
+          "start": 5.98,
+          "end": 6.395,
+          "duration": 0.415,
+          "frame_ahead_trigger": 5.94
+        },
+        {
+          "word": "built",
+          "clean_word": "built",
+          "phonemes": "b\u02c8\u026alt",
+          "start": 6.395,
+          "end": 6.53,
+          "duration": 0.135,
+          "frame_ahead_trigger": 6.355
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 6.53,
+          "end": 6.965,
+          "duration": 0.435,
+          "frame_ahead_trigger": 6.49
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 6.965,
+          "end": 7.405,
+          "duration": 0.44,
+          "frame_ahead_trigger": 6.925
+        },
+        {
+          "word": "but",
+          "clean_word": "but",
+          "phonemes": "b\u02cc\u028ct",
+          "start": 7.405,
+          "end": 7.69,
+          "duration": 0.285,
+          "frame_ahead_trigger": 7.365
+        },
+        {
+          "word": "starved",
+          "clean_word": "starved",
+          "phonemes": "st\u02c8\u0251\u02d0\u0279vd",
+          "start": 7.69,
+          "end": 8.02,
+          "duration": 0.33,
+          "frame_ahead_trigger": 7.65
+        },
+        {
+          "word": "them",
+          "clean_word": "them",
+          "phonemes": "\u00f0\u02cc\u025bm",
+          "start": 8.02,
+          "end": 8.28,
+          "duration": 0.26,
+          "frame_ahead_trigger": 7.98
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 8.28,
+          "end": 8.345,
+          "duration": 0.065,
+          "frame_ahead_trigger": 8.24
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 8.345,
+          "end": 8.42,
+          "duration": 0.075,
+          "frame_ahead_trigger": 8.305
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 8.42,
+          "end": 8.895,
+          "duration": 0.475,
+          "frame_ahead_trigger": 8.38
+        },
+        {
+          "word": "data",
+          "clean_word": "data",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259",
+          "start": 8.895,
+          "end": 9.215,
+          "duration": 0.32,
+          "frame_ahead_trigger": 8.855
+        },
+        {
+          "word": "needed.",
+          "clean_word": "needed",
+          "phonemes": "n\u02c8i\u02d0d\u1d7bd",
+          "start": 9.215,
+          "end": 9.61,
+          "duration": 0.395,
+          "frame_ahead_trigger": 9.175
+        }
+      ],
+      "audio_duration": 4.8
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "Chinchilla proves that for compute optimal training, model parameters and tokens must scale equally.",
+      "visual_focus": "Symmetry in scaling",
+      "highlight_words": {
+        "scale equally": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Parameters",
+        "action_verb": "balances",
+        "direct_object": "Training tokens",
+        "anchor_word": "equally",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "WHY CHINCHILLA SCALING: FIGURE",
+        "sub": "Symmetry in scaling",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_1_approach_3_v2.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_1_approach_3_v2.png",
+          "arxiv_id": "2203.15556",
+          "title": "WHY CHINCHILLA SCALING: FIGURE",
+          "sub": "Symmetry in scaling",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Approach 3 V2",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_1_approach_3_v2.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_1_approach_3_v2.png",
+        "arxiv_id": "2203.15556",
+        "title": "WHY CHINCHILLA SCALING: FIGURE",
+        "sub": "Symmetry in scaling",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Approach 3 V2",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 10.26,
+      "end": 15.9,
+      "duration": 5.63,
+      "slot_duration": 5.99,
+      "word_timings": [
+        {
+          "word": "Chinchilla",
+          "clean_word": "chinchilla",
+          "phonemes": "t\u0283\u026ant\u0283\u02c8\u026al\u0259",
+          "start": 10.275,
+          "end": 10.745,
+          "duration": 0.47,
+          "frame_ahead_trigger": 10.235
+        },
+        {
+          "word": "proves",
+          "clean_word": "proves",
+          "phonemes": "p\u0279\u02c8u\u02d0vz",
+          "start": 10.745,
+          "end": 11.345,
+          "duration": 0.6,
+          "frame_ahead_trigger": 10.705
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 11.345,
+          "end": 11.525,
+          "duration": 0.18,
+          "frame_ahead_trigger": 11.305
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 11.525,
+          "end": 11.695,
+          "duration": 0.17,
+          "frame_ahead_trigger": 11.485
+        },
+        {
+          "word": "compute",
+          "clean_word": "compute",
+          "phonemes": "k\u0259mpj\u02c8u\u02d0t",
+          "start": 11.695,
+          "end": 12.22,
+          "duration": 0.525,
+          "frame_ahead_trigger": 11.655
+        },
+        {
+          "word": "optimal",
+          "clean_word": "optimal",
+          "phonemes": "\u02c8\u0251\u02d0pt\u026am\u0259l",
+          "start": 12.22,
+          "end": 12.595,
+          "duration": 0.375,
+          "frame_ahead_trigger": 12.18
+        },
+        {
+          "word": "training,",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 12.595,
+          "end": 13.2,
+          "duration": 0.605,
+          "frame_ahead_trigger": 12.555
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 13.2,
+          "end": 13.57,
+          "duration": 0.37,
+          "frame_ahead_trigger": 13.16
+        },
+        {
+          "word": "parameters",
+          "clean_word": "parameters",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025az",
+          "start": 13.57,
+          "end": 14.125,
+          "duration": 0.555,
+          "frame_ahead_trigger": 13.53
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 14.125,
+          "end": 14.305,
+          "duration": 0.18,
+          "frame_ahead_trigger": 14.085
+        },
+        {
+          "word": "tokens",
+          "clean_word": "tokens",
+          "phonemes": "t\u02c8o\u028ak\u0259nz",
+          "start": 14.305,
+          "end": 14.835,
+          "duration": 0.53,
+          "frame_ahead_trigger": 14.265
+        },
+        {
+          "word": "must",
+          "clean_word": "must",
+          "phonemes": "m\u02c8\u028cst",
+          "start": 14.835,
+          "end": 14.99,
+          "duration": 0.155,
+          "frame_ahead_trigger": 14.795
+        },
+        {
+          "word": "scale",
+          "clean_word": "scale",
+          "phonemes": "sk\u02c8e\u026al",
+          "start": 14.99,
+          "end": 15.43,
+          "duration": 0.44,
+          "frame_ahead_trigger": 14.95
+        },
+        {
+          "word": "equally.",
+          "clean_word": "equally",
+          "phonemes": "\u02c8i\u02d0kw\u0259li",
+          "start": 15.43,
+          "end": 15.81,
+          "duration": 0.38,
+          "frame_ahead_trigger": 15.39
+        }
+      ],
+      "audio_duration": 5.63
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "Researchers train models across various sizes, finding the loss valley where FLOPs match data exposure.",
+      "visual_focus": "Loss surface valley",
+      "highlight_words": {
+        "loss valley": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Loss curve",
+        "action_verb": "finds",
+        "direct_object": "optimal valley",
+        "anchor_word": "valley",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_trend_curve_scaling",
+        "title": "FINDING THE VALLEY",
+        "sub": "Loss surface valley",
+        "accent_color": "#A78BFA",
+        "params": {
+          "labels": [
+            "Loss curve"
+          ]
+        },
+        "gallery_family": "trend_curve"
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_trend_curve_scaling",
+        "title": "FINDING THE VALLEY",
+        "sub": "Loss surface valley",
+        "accent_color": "#A78BFA",
+        "labels": [
+          "Loss curve"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 16.25,
+      "end": 22.06,
+      "duration": 5.8,
+      "slot_duration": 6.27,
+      "word_timings": [
+        {
+          "word": "Researchers",
+          "clean_word": "researchers",
+          "phonemes": "\u0279\u1d7bs\u02c8\u025c\u02d0t\u0283\u025az",
+          "start": 16.261,
+          "end": 16.816,
+          "duration": 0.555,
+          "frame_ahead_trigger": 16.221
+        },
+        {
+          "word": "train",
+          "clean_word": "train",
+          "phonemes": "t\u0279\u02c8e\u026an",
+          "start": 16.816,
+          "end": 17.211,
+          "duration": 0.395,
+          "frame_ahead_trigger": 16.776
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 17.211,
+          "end": 17.806,
+          "duration": 0.595,
+          "frame_ahead_trigger": 17.171
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 17.806,
+          "end": 18.146,
+          "duration": 0.34,
+          "frame_ahead_trigger": 17.766
+        },
+        {
+          "word": "various",
+          "clean_word": "various",
+          "phonemes": "v\u02c8\u025b\u0279i\u0259s",
+          "start": 18.146,
+          "end": 18.491,
+          "duration": 0.345,
+          "frame_ahead_trigger": 18.106
+        },
+        {
+          "word": "sizes,",
+          "clean_word": "sizes",
+          "phonemes": "s\u02c8a\u026az\u1d7bz",
+          "start": 18.491,
+          "end": 18.992,
+          "duration": 0.501,
+          "frame_ahead_trigger": 18.451
+        },
+        {
+          "word": "finding",
+          "clean_word": "finding",
+          "phonemes": "f\u02c8a\u026and\u026a\u014b",
+          "start": 18.992,
+          "end": 19.526,
+          "duration": 0.534,
+          "frame_ahead_trigger": 18.952
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 19.526,
+          "end": 19.599,
+          "duration": 0.073,
+          "frame_ahead_trigger": 19.486
+        },
+        {
+          "word": "loss",
+          "clean_word": "loss",
+          "phonemes": "l\u02c8\u0254s",
+          "start": 19.599,
+          "end": 19.846,
+          "duration": 0.247,
+          "frame_ahead_trigger": 19.559
+        },
+        {
+          "word": "valley",
+          "clean_word": "valley",
+          "phonemes": "v\u02c8\u00e6li",
+          "start": 19.846,
+          "end": 20.221,
+          "duration": 0.375,
+          "frame_ahead_trigger": 19.806
+        },
+        {
+          "word": "where",
+          "clean_word": "where",
+          "phonemes": "w\u02c8\u025b\u0279",
+          "start": 20.221,
+          "end": 20.386,
+          "duration": 0.165,
+          "frame_ahead_trigger": 20.181
+        },
+        {
+          "word": "FLOPs",
+          "clean_word": "flops",
+          "phonemes": "fl\u02c8\u0251\u02d0p",
+          "start": 20.386,
+          "end": 20.721,
+          "duration": 0.335,
+          "frame_ahead_trigger": 20.346
+        },
+        {
+          "word": "match",
+          "clean_word": "match",
+          "phonemes": "m\u02c8\u00e6t\u0283",
+          "start": 20.721,
+          "end": 21.001,
+          "duration": 0.28,
+          "frame_ahead_trigger": 20.681
+        },
+        {
+          "word": "data",
+          "clean_word": "data",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259",
+          "start": 21.001,
+          "end": 21.461,
+          "duration": 0.46,
+          "frame_ahead_trigger": 20.961
+        },
+        {
+          "word": "exposure.",
+          "clean_word": "exposure",
+          "phonemes": "\u025bksp\u02c8o\u028a\u0292\u025a",
+          "start": 21.461,
+          "end": 21.966,
+          "duration": 0.505,
+          "frame_ahead_trigger": 21.421
+        }
+      ],
+      "audio_duration": 5.8
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "Chinchilla reached a state of the art 67.5% accuracy on MMLU, significantly beating larger models.",
+      "visual_focus": "Benchmark bar chart",
+      "highlight_words": {
+        "67.5%": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Chinchilla",
+        "action_verb": "outperforms",
+        "direct_object": "Gopher",
+        "anchor_word": "beating",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: SIZE (\\# PARAMETERS)",
+        "sub": "Benchmark bar chart",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: SIZE (\\# PARAMETERS)",
+          "sub": "Benchmark bar chart",
+          "metric_name": "Size (\\# Parameters)",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "\\mtnlg \\citepnlg530b",
+              "value": 530.0,
+              "display_val": "530.0",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "\\gopher \\citeprae2021gop",
+              "value": 280.0,
+              "display_val": "280.0",
+              "is_hero": false,
+              "color": "#A855F7"
+            },
+            {
+              "name": "Jurassic \\citepjurassic",
+              "value": 178.0,
+              "display_val": "178.0",
+              "is_hero": false,
+              "color": "#F59E0B"
+            },
+            {
+              "name": "GPT-3 \\citepgpt3",
+              "value": 175.0,
+              "display_val": "175.0",
+              "is_hero": false,
+              "color": "#38BDF8"
+            }
+          ],
+          "delta_badge": "\u26a1 +89.3% OVER \\GOPHER \\CITEPRA"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: SIZE (\\# PARAMETERS)",
+        "sub": "Benchmark bar chart",
+        "metric_name": "Size (\\# Parameters)",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "\\mtnlg \\citepnlg530b",
+            "value": 530.0,
+            "display_val": "530.0",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "\\gopher \\citeprae2021gop",
+            "value": 280.0,
+            "display_val": "280.0",
+            "is_hero": false,
+            "color": "#A855F7"
+          },
+          {
+            "name": "Jurassic \\citepjurassic",
+            "value": 178.0,
+            "display_val": "178.0",
+            "is_hero": false,
+            "color": "#F59E0B"
+          },
+          {
+            "name": "GPT-3 \\citepgpt3",
+            "value": 175.0,
+            "display_val": "175.0",
+            "is_hero": false,
+            "color": "#38BDF8"
+          }
+        ],
+        "delta_badge": "\u26a1 +89.3% OVER \\GOPHER \\CITEPRA"
+      },
+      "start": 22.52,
+      "end": 30.04,
+      "duration": 7.51,
+      "slot_duration": 7.91,
+      "word_timings": [
+        {
+          "word": "Chinchilla",
+          "clean_word": "chinchilla",
+          "phonemes": "t\u0283\u026ant\u0283\u02c8\u026al\u0259",
+          "start": 22.538,
+          "end": 23.198,
+          "duration": 0.66,
+          "frame_ahead_trigger": 22.498
+        },
+        {
+          "word": "reached",
+          "clean_word": "reached",
+          "phonemes": "\u0279\u02c8i\u02d0t\u0283t",
+          "start": 23.198,
+          "end": 23.498,
+          "duration": 0.3,
+          "frame_ahead_trigger": 23.158
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 23.498,
+          "end": 23.693,
+          "duration": 0.195,
+          "frame_ahead_trigger": 23.458
+        },
+        {
+          "word": "state",
+          "clean_word": "state",
+          "phonemes": "st\u02c8e\u026at",
+          "start": 23.693,
+          "end": 24.087,
+          "duration": 0.394,
+          "frame_ahead_trigger": 23.653
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 24.087,
+          "end": 24.228,
+          "duration": 0.141,
+          "frame_ahead_trigger": 24.047
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 24.228,
+          "end": 24.325,
+          "duration": 0.097,
+          "frame_ahead_trigger": 24.188
+        },
+        {
+          "word": "art",
+          "clean_word": "art",
+          "phonemes": "\u02c8\u0251\u02d0\u0279t",
+          "start": 24.325,
+          "end": 24.653,
+          "duration": 0.328,
+          "frame_ahead_trigger": 24.285
+        },
+        {
+          "word": "67.5%",
+          "clean_word": "675",
+          "phonemes": "s\u02c8\u026aksh\u02c8\u028cnd\u0279\u026ad s\u02c8\u025bv\u0259nti f\u02c8a\u026av",
+          "start": 24.653,
+          "end": 26.243,
+          "duration": 1.59,
+          "frame_ahead_trigger": 24.613
+        },
+        {
+          "word": "accuracy",
+          "clean_word": "accuracy",
+          "phonemes": "\u02c8\u00e6kj\u028a\u0279\u0259si",
+          "start": 26.243,
+          "end": 26.823,
+          "duration": 0.58,
+          "frame_ahead_trigger": 26.203
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 26.823,
+          "end": 26.933,
+          "duration": 0.11,
+          "frame_ahead_trigger": 26.783
+        },
+        {
+          "word": "MMLU,",
+          "clean_word": "mmlu",
+          "phonemes": "\u02cc\u025bm\u02cc\u025bm\u02cc\u025blj\u02c8u\u02d0",
+          "start": 26.933,
+          "end": 27.779,
+          "duration": 0.846,
+          "frame_ahead_trigger": 26.893
+        },
+        {
+          "word": "significantly",
+          "clean_word": "significantly",
+          "phonemes": "s\u026a\u0261n\u02c8\u026af\u026ak\u0259ntli",
+          "start": 27.779,
+          "end": 28.538,
+          "duration": 0.759,
+          "frame_ahead_trigger": 27.739
+        },
+        {
+          "word": "beating",
+          "clean_word": "beating",
+          "phonemes": "b\u02c8i\u02d0\u027e\u026a\u014b",
+          "start": 28.538,
+          "end": 29.018,
+          "duration": 0.48,
+          "frame_ahead_trigger": 28.498
+        },
+        {
+          "word": "larger",
+          "clean_word": "larger",
+          "phonemes": "l\u02c8\u0251\u02d0\u0279d\u0292\u025a",
+          "start": 29.018,
+          "end": 29.468,
+          "duration": 0.45,
+          "frame_ahead_trigger": 28.978
+        },
+        {
+          "word": "models.",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 29.468,
+          "end": 29.983,
+          "duration": 0.515,
+          "frame_ahead_trigger": 29.428
+        }
+      ],
+      "audio_duration": 7.51
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "By balancing data and size, we build smarter models that use less compute.",
+      "visual_focus": "Summary loop",
+      "highlight_words": {
+        "less compute": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Engineers",
+        "action_verb": "adopt",
+        "direct_object": "scaling laws",
+        "anchor_word": "balancing",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "THE FUTURE OF LLMS",
+        "sub": "Efficient scaling for open source",
+        "accent_color": "#34D399",
+        "params": {
+          "input_1_label": "Optimal Parameters",
+          "input_2_label": "Optimal Data",
+          "input_3_label": "Compute Budget",
+          "fused_label": "Compact Models"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 30.43,
+      "end": 34.82,
+      "duration": 4.38,
+      "slot_duration": 4.48,
+      "word_timings": [
+        {
+          "word": "By",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 30.445,
+          "end": 30.595,
+          "duration": 0.15,
+          "frame_ahead_trigger": 30.405
+        },
+        {
+          "word": "balancing",
+          "clean_word": "balancing",
+          "phonemes": "b\u02c8\u00e6l\u0259ns\u026a\u014b",
+          "start": 30.595,
+          "end": 31.135,
+          "duration": 0.54,
+          "frame_ahead_trigger": 30.555
+        },
+        {
+          "word": "data",
+          "clean_word": "data",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259",
+          "start": 31.135,
+          "end": 31.56,
+          "duration": 0.425,
+          "frame_ahead_trigger": 31.095
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 31.56,
+          "end": 31.635,
+          "duration": 0.075,
+          "frame_ahead_trigger": 31.52
+        },
+        {
+          "word": "size,",
+          "clean_word": "size",
+          "phonemes": "s\u02c8a\u026az",
+          "start": 31.635,
+          "end": 31.975,
+          "duration": 0.34,
+          "frame_ahead_trigger": 31.595
+        },
+        {
+          "word": "we",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 31.975,
+          "end": 32.179,
+          "duration": 0.204,
+          "frame_ahead_trigger": 31.935
+        },
+        {
+          "word": "build",
+          "clean_word": "build",
+          "phonemes": "b\u02c8\u026ald",
+          "start": 32.179,
+          "end": 32.52,
+          "duration": 0.341,
+          "frame_ahead_trigger": 32.139
+        },
+        {
+          "word": "smarter",
+          "clean_word": "smarter",
+          "phonemes": "sm\u02c8\u0251\u02d0\u0279\u027e\u025a",
+          "start": 32.52,
+          "end": 32.87,
+          "duration": 0.35,
+          "frame_ahead_trigger": 32.48
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 32.87,
+          "end": 33.415,
+          "duration": 0.545,
+          "frame_ahead_trigger": 32.83
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 33.415,
+          "end": 33.635,
+          "duration": 0.22,
+          "frame_ahead_trigger": 33.375
+        },
+        {
+          "word": "use",
+          "clean_word": "use",
+          "phonemes": "j\u02c8u\u02d0s",
+          "start": 33.635,
+          "end": 33.99,
+          "duration": 0.355,
+          "frame_ahead_trigger": 33.595
+        },
+        {
+          "word": "less",
+          "clean_word": "less",
+          "phonemes": "l\u02c8\u025bs",
+          "start": 33.99,
+          "end": 34.145,
+          "duration": 0.155,
+          "frame_ahead_trigger": 33.95
+        },
+        {
+          "word": "compute.",
+          "clean_word": "compute",
+          "phonemes": "k\u0259mpj\u02c8u\u02d0t",
+          "start": 34.145,
+          "end": 34.665,
+          "duration": 0.52,
+          "frame_ahead_trigger": 34.105
+        }
+      ],
+      "audio_duration": 4.38
+    }
+  ],
+  "packaging": {
+    "subject": "Chinchilla",
+    "search_keyword": "Chinchilla scaling laws",
+    "title_candidates": [
+      "Why Chinchilla changed LLM training",
+      "Chinchilla vs Gopher: The scaling shift",
+      "How Chinchilla shaped Llama models"
+    ],
+    "on_screen_hook": "COMPUTE OPTIMAL AI",
+    "description_first_line": "Chinchilla scaling laws explain why modern open-weights LLMs are smaller and trained on more data.",
+    "takeaway": "To build a better model with fixed compute, double your tokens every time you double parameters.",
+    "topic_hashtags": [
+      "#ChinchillaScaling",
+      "#LLMArchitecture"
+    ],
+    "search_phrases": [
+      "what is chinchilla scaling",
+      "chinchilla compute optimal llm",
+      "why are models getting smaller"
+    ],
+    "pinned_comment_question": "Do you think we have reached the limit of data efficiency, or can we go even smaller?"
+  },
+  "math_formulas": [
+    {
+      "beat_id": 4,
+      "latex": "$L(N, D) \\approx \\left( \\frac{A}{N^\\alpha} + \\frac{B}{D^\\beta} \\right)$",
+      "filename": "chinchilla_scaling_blueprint_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "N",
+          "label": "Parameters"
+        },
+        {
+          "term": "D",
+          "label": "Tokens"
+        }
+      ],
+      "svg_filename": "chinchilla_scaling_blueprint_beat4_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "neural_routing",
+    "model_a": "Chinchilla",
+    "model_a_specs": [
+      "70B parameters",
+      "Compute optimal",
+      "Dense transformer"
+    ],
+    "model_b": "Gopher",
+    "model_b_specs": [
+      "280B parameters",
+      "Larger scale",
+      "Undertrained"
+    ],
+    "divide_title": "CHINCHILLA VS GOPHER",
+    "model_a_stat": "67.5",
+    "model_a_stat_label": "MMLU ACCURACY",
+    "efficiency_badge": "7% GAIN",
+    "scale_metric": "70B",
+    "scale_label": "PARAMETERS",
+    "bottleneck_title": "UNDER-TRAINED MODELS",
+    "bottleneck_desc": "Models were large but data-starved.",
+    "solution_title": "SCALING EQUALLY",
+    "solution_components": "Parameters and Tokens",
+    "mechanism_title": "FLOP BUDGETING",
+    "payoff_stat": "67.5",
+    "payoff_label": "MMLU",
+    "payoff_sub": "State of the art accuracy",
+    "payoff_hero_stat": 67.5,
+    "payoff_hero_label": "Chinchilla",
+    "payoff_delta_badge": "+7%",
+    "challenger": "Chinchilla",
+    "incumbent": "Gopher"
+  },
+  "script_provider": "gemini",
+  "paper_title": "Training Compute-Optimal Large Language Models",
+  "authors": [
+    "Jordan Hoffmann",
+    "Sebastian Borgeaud",
+    "Arthur Mensch",
+    "Elena Buchatskaya",
+    "Trevor Cai"
+  ],
+  "topic": "Chinchilla: Compute-Optimal Large Language Models: Part 5 - The Blueprint for Llama and Mistral: How Chinchilla Shaped Modern Open-Weights AI",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.contestants",
+      "benchmark_comparison",
+      "metadata.benchmarks",
+      "metadata.model_b_stat",
+      "metadata.payoff_base_stat"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 6813
+  },
+  "arxiv_id": "2203.15556",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "approach_3_v2",
+      "caption": "Approach 3 V2",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/source/figures/approach_3_v2.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_1_approach_3_v2.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_1_approach_3_v2.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "ablate_v1",
+      "caption": "Ablate V1",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/source/figures/ablate_v1.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_2_ablate_v1.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_2_ablate_v1.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "cosine_v2",
+      "caption": "Cosine V2",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/source/figures/cosine_v2.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_3_cosine_v2.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_3_cosine_v2.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "isoflop_7",
+      "caption": "Isoflop 7",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/source/figures/isoflop_7.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_4_isoflop_7.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_4_isoflop_7.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "bigbench_2",
+      "caption": "Bigbench 2",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/source/figures/bigbench_2.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_5_bigbench_2.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2203.15556/chalkboard_figures/fig_5_bigbench_2.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Why are modern AI models shrinking while their performance keeps hitting record highs?",
+    "verdict": 55,
+    "band": "WORKABLE",
+    "formula": "The Question",
+    "properties": {
+      "SPECIFICITY": 40,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "Chinchilla",
+        "model_a_score": "67.5",
+        "model_b_name": "Gopher",
+        "model_b_score": "45%",
+        "delta_label": "7% GAIN"
+      }
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "g_graph_net_communities",
+      "2": "comparison_side_by_side",
+      "3": "paper_figure",
+      "4": "g_trend_curve_scaling",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "g_graph_net_communities",
+      "stakes": "comparison_side_by_side",
+      "key_idea": "paper_figure",
+      "how_it_works": "g_trend_curve_scaling",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 1956636549,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.146,
+        "pause_after": 0.46,
+        "segments": [
+          {
+            "text": "Why are modern AI models shrinking while their performance keeps hitting record highs?",
+            "speed": 1.111,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.097,
+        "pause_after": 0.53,
+        "segments": [
+          {
+            "text": "Before this research, teams built massive models but starved them of the training data needed.",
+            "speed": 1.119,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.043,
+        "pause_after": 0.351,
+        "segments": [
+          {
+            "text": "Chinchilla proves that for compute optimal training, model parameters and tokens must scale equally.",
+            "speed": 1.043,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.094,
+        "pause_after": 0.467,
+        "segments": [
+          {
+            "text": "Researchers train models across various sizes, finding the loss valley where FLOPs match data exposure.",
+            "speed": 1.116,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.045,
+        "pause_after": 0.397,
+        "segments": [
+          {
+            "text": "Chinchilla reached a state of the art 67.5% accuracy on MMLU, significantly beating larger models.",
+            "speed": 1.045,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.04,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "By balancing data and size, we build smarter models that use less compute.",
+            "speed": 1.009,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script contains 1 heavy jargon term(s): flops, overall score 7.9/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "TEtcmNw9uC8",
+    "shorts_url": "https://youtube.com/shorts/TEtcmNw9uC8",
+    "studio_url": "https://studio.youtube.com/video/TEtcmNw9uC8/edit",
+    "title": "Why Chinchilla changed LLM training",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/chinchilla_scaling_blueprint_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
