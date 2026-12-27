@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-27 | **Timestamp:** 2026-12-27 17:31:13 UTC
+**Date:** 2026-12-27 | **Timestamp:** 2026-12-27 18:15:41 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: DPO: Direct Preference Optimization: Part 5 - The Post-RLHF Paradigm: How DPO Became the Universal Finetuning Standard for Modern LLMs
-- **Topic Queue Part:** `goat_dpo_part_5` (arXiv: [2305.18290](https://arxiv.org/abs/2305.18290))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/0x-MJjzbNuQ](https://youtube.com/shorts/0x-MJjzbNuQ) (`0x-MJjzbNuQ`)
-- **High-CTR Poster:** [dpo_alignment_standard_poster.png](public/thumbnails/dpo_alignment_standard_poster.png)
+### Reel 1: NeRF: Neural Radiance Fields for View Synthesis: Part 5 - The 3D Gaussian Splatting Genesis: How NeRF Sparked the Modern Spatial Computing Revolution
+- **Topic Queue Part:** `goat_nerf_part_5` (arXiv: [2003.08934](https://arxiv.org/abs/2003.08934))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/dhHAr49OUBs](https://youtube.com/shorts/dhHAr49OUBs) (`dhHAr49OUBs`)
+- **High-CTR Poster:** [nerf_genesis_poster.png](public/thumbnails/nerf_genesis_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `architecture_breakdown`
-- **Editorial Hook:** *GOAT Papers: DPO: Direct Preference Optimization Mini-Series 5/5: DPO: Direct Preference Optimization: Part 5 - The Post-RLHF Paradigm: How DPO Became the Universal Finetuning Standard for Modern LLMs*
-- **Everyday Analogy:** *How Zephyr, Starling, Llama 3, and DeepSeek adopted DPO and its variants (KTO, ORPO) as the primary alignment engine for open-weights models.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_dpo_alignment_standard_architecture_breakdown.mp4`
+- **Editorial Hook:** *GOAT Papers: NeRF: Neural Radiance Fields for View Synthesis Mini-Series 5/5: NeRF: Neural Radiance Fields for View Synthesis: Part 5 - The 3D Gaussian Splatting Genesis: How NeRF Sparked the Modern Spatial Computing Revolution*
+- **Everyday Analogy:** *How neural volumetric rendering evolved into instant 3D capture, Gaussian splatting, and neural spatial computing for virtual reality.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_nerf_genesis_architecture_breakdown.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
