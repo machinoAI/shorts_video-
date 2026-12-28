@@ -1,18 +1,19 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-28 | **Timestamp:** 2026-12-28 03:12:31 UTC
+**Date:** 2026-12-28 | **Timestamp:** 2026-12-28 07:20:12 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: DeepSeekMath: Pushing the Limits of Mathematical Reasoning
-- **Topic Queue Part:** `deepseekmath_2402_03300` (arXiv: [2402.03300](https://arxiv.org/abs/2402.03300))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/bo-KwYzMIdg](https://youtube.com/shorts/bo-KwYzMIdg) (`bo-KwYzMIdg`)
-- **High-CTR Poster:** [deepseekmath_reasoning_poster.png](public/thumbnails/deepseekmath_reasoning_poster.png)
-- **✅ Publish gate:** passed
+### Reel 1: Self-Discover: LLMs Compose Their Own Reasoning Structures
+- **Topic Queue Part:** `self_discover_2402_03620` (arXiv: [2402.03620](https://arxiv.org/abs/2402.03620))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/JxDJFFB4rOA](https://youtube.com/shorts/JxDJFFB4rOA) (`JxDJFFB4rOA`)
+- **High-CTR Poster:** [self-discover_llms_compose_their_own_reasoning_structures_poster.png](public/thumbnails/self-discover_llms_compose_their_own_reasoning_structures_poster.png)
+- **⛔ Publish gate: HELD for review** (uploaded private, not cross-posted)
+  - Script came from the deterministic fallback (all LLM providers failed).
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `architecture_breakdown`
-- **Editorial Hook:** *New AI Research Papers 1/1: DeepSeekMath: Pushing the Limits of Mathematical Reasoning*
-- **Everyday Analogy:** *How reinforcement learning and mathematical data push open language models toward stronger problem solving.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_deepseekmath_reasoning_architecture_breakdown.mp4`
+- **Editorial Hook:** *New AI Research Papers 1/1: Self-Discover: LLMs Compose Their Own Reasoning Structures*
+- **Everyday Analogy:** *How models choose and compose reasoning strategies instead of following one fixed chain of thought.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_self-discover_llms_compose_their_own_reasoning_structures_architecture_breakdown.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
