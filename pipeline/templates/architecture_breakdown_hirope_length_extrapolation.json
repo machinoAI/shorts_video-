@@ -1,0 +1,1462 @@
+{
+  "id": "hirope_length_extrapolation",
+  "title": "Fixing LLM context limits with code structure",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "CONTEXT WINDOW",
+  "brief": {
+    "viewer_question": "How can LLMs handle code longer than their training context length?",
+    "one_sentence_insight": "HiRoPE maps tokens into a hierarchical structure, allowing models to process code much longer than their training limit.",
+    "surprising_fact": "HiRoPE enables inference at lengths exponentially greater than the original training context length.",
+    "misconception": "Position encoding must treat code as plain flat text instead of using its inherent hierarchical structure.",
+    "mechanism_steps": [
+      "Decompose positions into token-level and function-level components.",
+      "Apply rotary position embeddings across these hierarchy dimensions.",
+      "Use a sliding window to maintain stability over long sequences."
+    ],
+    "analogy": "Like using a library catalog system instead of searching every single book on the floor.",
+    "search_keyword": "HiRoPE explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "HiRoPE allows LLMs to understand code much longer than their original training limit.",
+      "visual_focus": "A long scroll of code failing to load into a small window box.",
+      "highlight_words": {
+        "HiRoPE": "#34D399",
+        "longer": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "HiRoPE",
+        "action_verb": "expands",
+        "direct_object": "context window",
+        "anchor_word": "longer",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "g_context_window_chat",
+        "title": "CONTEXT LIMITS",
+        "sub": "A long scroll of code failing to load into a small window box.",
+        "accent_color": "#A78BFA",
+        "params": {
+          "labels": [
+            "HiRoPE"
+          ]
+        },
+        "gallery_family": "context_window"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 55,
+      "hook_band": "WORKABLE",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_context_window_chat",
+        "title": "CONTEXT LIMITS",
+        "sub": "A long scroll of code failing to load into a small window box.",
+        "accent_color": "#A78BFA",
+        "labels": [
+          "HiRoPE"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.33,
+      "duration": 5.33,
+      "slot_duration": 5.79,
+      "word_timings": [
+        {
+          "word": "HiRoPE",
+          "clean_word": "hirope",
+          "phonemes": "h\u02c8a\u026a \u0279\u02c8o\u028a p\u02c8i\u02d0",
+          "start": 0.02,
+          "end": 0.785,
+          "duration": 0.765,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "allows",
+          "clean_word": "allows",
+          "phonemes": "\u0250l\u02c8a\u028az",
+          "start": 0.785,
+          "end": 1.198,
+          "duration": 0.413,
+          "frame_ahead_trigger": 0.745
+        },
+        {
+          "word": "LLMs",
+          "clean_word": "llms",
+          "phonemes": "\u02cc\u025bl\u02cc\u025bl\u02c8\u025bm",
+          "start": 1.198,
+          "end": 1.735,
+          "duration": 0.537,
+          "frame_ahead_trigger": 1.158
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 1.735,
+          "end": 1.905,
+          "duration": 0.17,
+          "frame_ahead_trigger": 1.695
+        },
+        {
+          "word": "understand",
+          "clean_word": "understand",
+          "phonemes": "\u02cc\u028cnd\u025ast\u02c8\u00e6nd",
+          "start": 1.905,
+          "end": 2.53,
+          "duration": 0.625,
+          "frame_ahead_trigger": 1.865
+        },
+        {
+          "word": "code",
+          "clean_word": "code",
+          "phonemes": "k\u02c8o\u028ad",
+          "start": 2.53,
+          "end": 2.846,
+          "duration": 0.316,
+          "frame_ahead_trigger": 2.49
+        },
+        {
+          "word": "much",
+          "clean_word": "much",
+          "phonemes": "m\u02c8\u028ct\u0283",
+          "start": 2.846,
+          "end": 3.07,
+          "duration": 0.224,
+          "frame_ahead_trigger": 2.806
+        },
+        {
+          "word": "longer",
+          "clean_word": "longer",
+          "phonemes": "l\u02c8\u0254\u014b\u0261\u025a",
+          "start": 3.07,
+          "end": 3.485,
+          "duration": 0.415,
+          "frame_ahead_trigger": 3.03
+        },
+        {
+          "word": "than",
+          "clean_word": "than",
+          "phonemes": "\u00f0\u0250n",
+          "start": 3.485,
+          "end": 3.575,
+          "duration": 0.09,
+          "frame_ahead_trigger": 3.445
+        },
+        {
+          "word": "their",
+          "clean_word": "their",
+          "phonemes": "\u00f0\u025b\u0279",
+          "start": 3.575,
+          "end": 3.855,
+          "duration": 0.28,
+          "frame_ahead_trigger": 3.535
+        },
+        {
+          "word": "original",
+          "clean_word": "original",
+          "phonemes": "\u025a\u0279\u02c8\u026ad\u0292\u026an\u0259l",
+          "start": 3.855,
+          "end": 4.445,
+          "duration": 0.59,
+          "frame_ahead_trigger": 3.815
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 4.445,
+          "end": 4.94,
+          "duration": 0.495,
+          "frame_ahead_trigger": 4.405
+        },
+        {
+          "word": "limit.",
+          "clean_word": "limit",
+          "phonemes": "l\u02c8\u026am\u026at",
+          "start": 4.94,
+          "end": 5.26,
+          "duration": 0.32,
+          "frame_ahead_trigger": 4.9
+        }
+      ],
+      "audio_duration": 5.33
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Current models treat code like plain text, hitting a hard wall when files grow.",
+      "visual_focus": "Code being flattened into a single, unorganized line of tokens.",
+      "highlight_words": {
+        "plain text": "#EF4444",
+        "hard wall": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "LLMs",
+        "action_verb": "flatten",
+        "direct_object": "code structure",
+        "anchor_word": "wall",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "barrier_separation",
+        "title": "FLAT REPRESENTATION",
+        "sub": "Ignoring the logic of software syntax",
+        "accent_color": "#EF4444",
+        "params": {
+          "stream_a_label": "Raw Tokens",
+          "stream_b_label": "Hierarchical Logic",
+          "barrier_label": "Loss of Context",
+          "barrier_sub": "Flat encoding"
+        }
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "barrier_separation",
+        "title": "FLAT REPRESENTATION",
+        "sub": "Ignoring the logic of software syntax",
+        "accent_color": "#EF4444",
+        "stream_a_label": "Raw Tokens",
+        "stream_b_label": "Hierarchical Logic",
+        "barrier_label": "Loss of Context",
+        "barrier_sub": "Flat encoding"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 5.79,
+      "end": 9.97,
+      "duration": 4.17,
+      "slot_duration": 4.71,
+      "word_timings": [
+        {
+          "word": "Current",
+          "clean_word": "current",
+          "phonemes": "k\u02c8\u025c\u02d0\u0279\u0259nt",
+          "start": 5.791,
+          "end": 6.181,
+          "duration": 0.39,
+          "frame_ahead_trigger": 5.751
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 6.181,
+          "end": 6.611,
+          "duration": 0.43,
+          "frame_ahead_trigger": 6.141
+        },
+        {
+          "word": "treat",
+          "clean_word": "treat",
+          "phonemes": "t\u0279\u02c8i\u02d0t",
+          "start": 6.611,
+          "end": 6.951,
+          "duration": 0.34,
+          "frame_ahead_trigger": 6.571
+        },
+        {
+          "word": "code",
+          "clean_word": "code",
+          "phonemes": "k\u02c8o\u028ad",
+          "start": 6.951,
+          "end": 7.131,
+          "duration": 0.18,
+          "frame_ahead_trigger": 6.911
+        },
+        {
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "l\u02c8a\u026ak",
+          "start": 7.131,
+          "end": 7.451,
+          "duration": 0.32,
+          "frame_ahead_trigger": 7.091
+        },
+        {
+          "word": "plain",
+          "clean_word": "plain",
+          "phonemes": "pl\u02c8e\u026an",
+          "start": 7.451,
+          "end": 7.666,
+          "duration": 0.215,
+          "frame_ahead_trigger": 7.411
+        },
+        {
+          "word": "text,",
+          "clean_word": "text",
+          "phonemes": "t\u02c8\u025bkst",
+          "start": 7.666,
+          "end": 8.086,
+          "duration": 0.42,
+          "frame_ahead_trigger": 7.626
+        },
+        {
+          "word": "hitting",
+          "clean_word": "hitting",
+          "phonemes": "h\u02c8\u026a\u027e\u026a\u014b",
+          "start": 8.086,
+          "end": 8.381,
+          "duration": 0.295,
+          "frame_ahead_trigger": 8.046
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 8.381,
+          "end": 8.516,
+          "duration": 0.135,
+          "frame_ahead_trigger": 8.341
+        },
+        {
+          "word": "hard",
+          "clean_word": "hard",
+          "phonemes": "h\u02c8\u0251\u02d0\u0279d",
+          "start": 8.516,
+          "end": 8.849,
+          "duration": 0.333,
+          "frame_ahead_trigger": 8.476
+        },
+        {
+          "word": "wall",
+          "clean_word": "wall",
+          "phonemes": "w\u02c8\u0254\u02d0l",
+          "start": 8.849,
+          "end": 9.206,
+          "duration": 0.357,
+          "frame_ahead_trigger": 8.809
+        },
+        {
+          "word": "when",
+          "clean_word": "when",
+          "phonemes": "w\u02cc\u025bn",
+          "start": 9.206,
+          "end": 9.316,
+          "duration": 0.11,
+          "frame_ahead_trigger": 9.166
+        },
+        {
+          "word": "files",
+          "clean_word": "files",
+          "phonemes": "f\u02c8a\u026alz",
+          "start": 9.316,
+          "end": 9.596,
+          "duration": 0.28,
+          "frame_ahead_trigger": 9.276
+        },
+        {
+          "word": "grow.",
+          "clean_word": "grow",
+          "phonemes": "\u0261\u0279\u02c8o\u028a",
+          "start": 9.596,
+          "end": 9.886,
+          "duration": 0.29,
+          "frame_ahead_trigger": 9.556
+        }
+      ],
+      "audio_duration": 4.17
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "HiRoPE treats code as a nested hierarchy, similar to how human programmers navigate software.",
+      "visual_focus": "An abstract syntax tree appearing above a stream of code tokens.",
+      "highlight_words": {
+        "nested hierarchy": "#38BDF8",
+        "human programmers": "#FFFFFF"
+      },
+      "svo_action": {
+        "subject": "HiRoPE",
+        "action_verb": "maps",
+        "direct_object": "tokens to hierarchy",
+        "anchor_word": "hierarchy",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "FIXING LLM CONTEXT: FIGURE",
+        "sub": "An abstract syntax tree appearing above a stream of code tokens.",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_1_method.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_1_method.png",
+          "arxiv_id": "2403.19115",
+          "title": "FIXING LLM CONTEXT: FIGURE",
+          "sub": "An abstract syntax tree appearing above a stream of code tokens.",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Method",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_1_method.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_1_method.png",
+        "arxiv_id": "2403.19115",
+        "title": "FIXING LLM CONTEXT: FIGURE",
+        "sub": "An abstract syntax tree appearing above a stream of code tokens.",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Method",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 10.5,
+      "end": 16.56,
+      "duration": 6.07,
+      "slot_duration": 6.39,
+      "word_timings": [
+        {
+          "word": "HiRoPE",
+          "clean_word": "hirope",
+          "phonemes": "h\u02c8a\u026a \u0279\u02c8o\u028a p\u02c8i\u02d0",
+          "start": 10.517,
+          "end": 11.317,
+          "duration": 0.8,
+          "frame_ahead_trigger": 10.477
+        },
+        {
+          "word": "treats",
+          "clean_word": "treats",
+          "phonemes": "t\u0279\u02c8i\u02d0ts",
+          "start": 11.317,
+          "end": 11.782,
+          "duration": 0.465,
+          "frame_ahead_trigger": 11.277
+        },
+        {
+          "word": "code",
+          "clean_word": "code",
+          "phonemes": "k\u02c8o\u028ad",
+          "start": 11.782,
+          "end": 12.064,
+          "duration": 0.282,
+          "frame_ahead_trigger": 11.742
+        },
+        {
+          "word": "as",
+          "clean_word": "as",
+          "phonemes": "\u00e6z",
+          "start": 12.064,
+          "end": 12.242,
+          "duration": 0.178,
+          "frame_ahead_trigger": 12.024
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 12.242,
+          "end": 12.372,
+          "duration": 0.13,
+          "frame_ahead_trigger": 12.202
+        },
+        {
+          "word": "nested",
+          "clean_word": "nested",
+          "phonemes": "n\u02c8\u025bst\u1d7bd",
+          "start": 12.372,
+          "end": 12.812,
+          "duration": 0.44,
+          "frame_ahead_trigger": 12.332
+        },
+        {
+          "word": "hierarchy,",
+          "clean_word": "hierarchy",
+          "phonemes": "h\u02c8a\u026a\u025a\u0279\u0251\u02d0\u0279ki",
+          "start": 12.812,
+          "end": 13.433,
+          "duration": 0.621,
+          "frame_ahead_trigger": 12.772
+        },
+        {
+          "word": "similar",
+          "clean_word": "similar",
+          "phonemes": "s\u02c8\u026am\u026al\u025a",
+          "start": 13.433,
+          "end": 13.797,
+          "duration": 0.365,
+          "frame_ahead_trigger": 13.393
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 13.797,
+          "end": 14.067,
+          "duration": 0.27,
+          "frame_ahead_trigger": 13.757
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 14.067,
+          "end": 14.297,
+          "duration": 0.23,
+          "frame_ahead_trigger": 14.027
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 14.297,
+          "end": 14.782,
+          "duration": 0.485,
+          "frame_ahead_trigger": 14.257
+        },
+        {
+          "word": "programmers",
+          "clean_word": "programmers",
+          "phonemes": "p\u0279\u02c8o\u028a\u0261\u0279\u00e6m\u025az",
+          "start": 14.782,
+          "end": 15.392,
+          "duration": 0.61,
+          "frame_ahead_trigger": 14.742
+        },
+        {
+          "word": "navigate",
+          "clean_word": "navigate",
+          "phonemes": "n\u02c8\u00e6v\u026a\u0261\u02cce\u026at",
+          "start": 15.392,
+          "end": 16.012,
+          "duration": 0.62,
+          "frame_ahead_trigger": 15.352
+        },
+        {
+          "word": "software.",
+          "clean_word": "software",
+          "phonemes": "s\u02c8\u0254ftw\u025b\u0279",
+          "start": 16.012,
+          "end": 16.467,
+          "duration": 0.455,
+          "frame_ahead_trigger": 15.972
+        }
+      ],
+      "audio_duration": 6.07
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "We split positions into function-level and token-level components, then rotate them for better precision.",
+      "visual_focus": "Tokens rotating into different dimensions based on their hierarchy level.",
+      "highlight_words": {
+        "rotate": "#F59E0B",
+        "precision": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Embeddings",
+        "action_verb": "rotate",
+        "direct_object": "positional vectors",
+        "anchor_word": "rotate",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "g_token_conveyor_ring",
+        "title": "HIERARCHICAL ROTATION",
+        "sub": "Tokens rotating into different dimensions based on their hierarchy",
+        "accent_color": "#34D399",
+        "params": {
+          "labels": [
+            "Embeddings",
+            "then",
+            "rotate",
+            "them",
+            "for",
+            "better"
+          ]
+        },
+        "gallery_family": "token_conveyor"
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_token_conveyor_ring",
+        "title": "HIERARCHICAL ROTATION",
+        "sub": "Tokens rotating into different dimensions based on their hierarchy",
+        "accent_color": "#34D399",
+        "labels": [
+          "Embeddings",
+          "then",
+          "rotate",
+          "them",
+          "for",
+          "better"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 16.88,
+      "end": 22.59,
+      "duration": 5.71,
+      "slot_duration": 6.12,
+      "word_timings": [
+        {
+          "word": "We",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 16.893,
+          "end": 17.093,
+          "duration": 0.2,
+          "frame_ahead_trigger": 16.853
+        },
+        {
+          "word": "split",
+          "clean_word": "split",
+          "phonemes": "spl\u02c8\u026at",
+          "start": 17.093,
+          "end": 17.418,
+          "duration": 0.325,
+          "frame_ahead_trigger": 17.053
+        },
+        {
+          "word": "positions",
+          "clean_word": "positions",
+          "phonemes": "p\u0259z\u02c8\u026a\u0283\u0259nz",
+          "start": 17.418,
+          "end": 17.913,
+          "duration": 0.495,
+          "frame_ahead_trigger": 17.378
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 17.913,
+          "end": 18.233,
+          "duration": 0.32,
+          "frame_ahead_trigger": 17.873
+        },
+        {
+          "word": "function-level",
+          "clean_word": "functionlevel",
+          "phonemes": "f\u02c8\u028c\u014bk\u0283\u0259nl\u02cc\u025bv\u0259l",
+          "start": 18.233,
+          "end": 18.978,
+          "duration": 0.745,
+          "frame_ahead_trigger": 18.193
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 18.978,
+          "end": 19.148,
+          "duration": 0.17,
+          "frame_ahead_trigger": 18.938
+        },
+        {
+          "word": "token-level",
+          "clean_word": "tokenlevel",
+          "phonemes": "t\u02c8o\u028ak\u0259nl\u02cc\u025bv\u0259l",
+          "start": 19.148,
+          "end": 19.888,
+          "duration": 0.74,
+          "frame_ahead_trigger": 19.108
+        },
+        {
+          "word": "components,",
+          "clean_word": "components",
+          "phonemes": "k\u0259mp\u02c8o\u028an\u0259nts",
+          "start": 19.888,
+          "end": 20.603,
+          "duration": 0.715,
+          "frame_ahead_trigger": 19.848
+        },
+        {
+          "word": "then",
+          "clean_word": "then",
+          "phonemes": "\u00f0\u02c8\u025bn",
+          "start": 20.603,
+          "end": 20.763,
+          "duration": 0.16,
+          "frame_ahead_trigger": 20.563
+        },
+        {
+          "word": "rotate",
+          "clean_word": "rotate",
+          "phonemes": "\u0279o\u028at\u02c8e\u026at",
+          "start": 20.763,
+          "end": 21.348,
+          "duration": 0.585,
+          "frame_ahead_trigger": 20.723
+        },
+        {
+          "word": "them",
+          "clean_word": "them",
+          "phonemes": "\u00f0\u02cc\u025bm",
+          "start": 21.348,
+          "end": 21.563,
+          "duration": 0.215,
+          "frame_ahead_trigger": 21.308
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 21.563,
+          "end": 21.723,
+          "duration": 0.16,
+          "frame_ahead_trigger": 21.523
+        },
+        {
+          "word": "better",
+          "clean_word": "better",
+          "phonemes": "b\u02c8\u025b\u027e\u025a",
+          "start": 21.723,
+          "end": 22.033,
+          "duration": 0.31,
+          "frame_ahead_trigger": 21.683
+        },
+        {
+          "word": "precision.",
+          "clean_word": "precision",
+          "phonemes": "p\u0279\u026as\u02c8\u026a\u0292\u0259n",
+          "start": 22.033,
+          "end": 22.488,
+          "duration": 0.455,
+          "frame_ahead_trigger": 21.993
+        }
+      ],
+      "audio_duration": 5.71
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "This method enables stable inference at lengths significantly beyond the original pre-trained model capability.",
+      "visual_focus": "A chart showing model performance staying stable as sequence length increases.",
+      "highlight_words": {
+        "stable inference": "#34D399",
+        "significantly beyond": "#34D399"
+      },
+      "svo_action": {
+        "subject": "HiRoPE",
+        "action_verb": "maintains",
+        "direct_object": "performance",
+        "anchor_word": "stable",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: LLAMA-2",
+        "sub": "A chart showing model performance staying stable",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: LLAMA-2",
+          "sub": "A chart showing model performance staying stable",
+          "metric_name": "LLaMA-2",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "Vocab Size",
+              "value": 32000.0,
+              "display_val": "32,000.0",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "L_pretrain",
+              "value": 4096.0,
+              "display_val": "4,096.0",
+              "is_hero": false,
+              "color": "#38BDF8"
+            },
+            {
+              "name": "Hidden Size",
+              "value": 4096.0,
+              "display_val": "4,096.0",
+              "is_hero": false,
+              "color": "#A855F7"
+            },
+            {
+              "name": "RoPE Dim",
+              "value": 128.0,
+              "display_val": "128.0",
+              "is_hero": false,
+              "color": "#10B981"
+            }
+          ],
+          "delta_badge": "\u26a1 +681.2% OVER L_PRETRAIN"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: LLAMA-2",
+        "sub": "A chart showing model performance staying stable",
+        "metric_name": "LLaMA-2",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "Vocab Size",
+            "value": 32000.0,
+            "display_val": "32,000.0",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "L_pretrain",
+            "value": 4096.0,
+            "display_val": "4,096.0",
+            "is_hero": false,
+            "color": "#38BDF8"
+          },
+          {
+            "name": "Hidden Size",
+            "value": 4096.0,
+            "display_val": "4,096.0",
+            "is_hero": false,
+            "color": "#A855F7"
+          },
+          {
+            "name": "RoPE Dim",
+            "value": 128.0,
+            "display_val": "128.0",
+            "is_hero": false,
+            "color": "#10B981"
+          }
+        ],
+        "delta_badge": "\u26a1 +681.2% OVER L_PRETRAIN"
+      },
+      "start": 23.0,
+      "end": 29.27,
+      "duration": 6.27,
+      "slot_duration": 6.71,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 23.01,
+          "end": 23.33,
+          "duration": 0.32,
+          "frame_ahead_trigger": 22.97
+        },
+        {
+          "word": "method",
+          "clean_word": "method",
+          "phonemes": "m\u02c8\u025b\u03b8\u0259d",
+          "start": 23.33,
+          "end": 23.587,
+          "duration": 0.257,
+          "frame_ahead_trigger": 23.29
+        },
+        {
+          "word": "enables",
+          "clean_word": "enables",
+          "phonemes": "\u025bn\u02c8e\u026ab\u0259lz",
+          "start": 23.587,
+          "end": 24.085,
+          "duration": 0.498,
+          "frame_ahead_trigger": 23.547
+        },
+        {
+          "word": "stable",
+          "clean_word": "stable",
+          "phonemes": "st\u02c8e\u026ab\u0259l",
+          "start": 24.085,
+          "end": 24.62,
+          "duration": 0.535,
+          "frame_ahead_trigger": 24.045
+        },
+        {
+          "word": "inference",
+          "clean_word": "inference",
+          "phonemes": "\u02c8\u026anf\u025a\u0279\u0259ns",
+          "start": 24.62,
+          "end": 24.975,
+          "duration": 0.355,
+          "frame_ahead_trigger": 24.58
+        },
+        {
+          "word": "at",
+          "clean_word": "at",
+          "phonemes": "\u00e6t",
+          "start": 24.975,
+          "end": 25.275,
+          "duration": 0.3,
+          "frame_ahead_trigger": 24.935
+        },
+        {
+          "word": "lengths",
+          "clean_word": "lengths",
+          "phonemes": "l\u02c8\u025b\u014b\u03b8s",
+          "start": 25.275,
+          "end": 25.547,
+          "duration": 0.272,
+          "frame_ahead_trigger": 25.235
+        },
+        {
+          "word": "significantly",
+          "clean_word": "significantly",
+          "phonemes": "s\u026a\u0261n\u02c8\u026af\u026ak\u0259ntli",
+          "start": 25.547,
+          "end": 26.31,
+          "duration": 0.763,
+          "frame_ahead_trigger": 25.507
+        },
+        {
+          "word": "beyond",
+          "clean_word": "beyond",
+          "phonemes": "b\u1d7bj\u02c8\u0254nd",
+          "start": 26.31,
+          "end": 26.758,
+          "duration": 0.448,
+          "frame_ahead_trigger": 26.27
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 26.758,
+          "end": 26.95,
+          "duration": 0.192,
+          "frame_ahead_trigger": 26.718
+        },
+        {
+          "word": "original",
+          "clean_word": "original",
+          "phonemes": "\u025a\u0279\u02c8\u026ad\u0292\u026an\u0259l",
+          "start": 26.95,
+          "end": 27.405,
+          "duration": 0.455,
+          "frame_ahead_trigger": 26.91
+        },
+        {
+          "word": "pre-trained",
+          "clean_word": "pretrained",
+          "phonemes": "p\u0279\u026at\u0279\u02c8e\u026and",
+          "start": 27.405,
+          "end": 28.027,
+          "duration": 0.622,
+          "frame_ahead_trigger": 27.365
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 28.027,
+          "end": 28.46,
+          "duration": 0.433,
+          "frame_ahead_trigger": 27.987
+        },
+        {
+          "word": "capability.",
+          "clean_word": "capability",
+          "phonemes": "k\u02cce\u026ap\u0259b\u02c8\u026al\u1d7b\u027ei",
+          "start": 28.46,
+          "end": 29.18,
+          "duration": 0.72,
+          "frame_ahead_trigger": 28.42
+        }
+      ],
+      "audio_duration": 6.27
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is why HiRoPE lets LLMs understand code much longer than their training limit.",
+      "visual_focus": "The original code scroll now fitting perfectly into the context window.",
+      "highlight_words": {
+        "HiRoPE": "#34D399",
+        "longer": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "HiRoPE",
+        "action_verb": "unlocks",
+        "direct_object": "long code",
+        "anchor_word": "longer",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "HIROPE SUMMARY",
+        "sub": "Hierarchical position embedding works",
+        "accent_color": "#34D399",
+        "params": {}
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 29.71,
+      "end": 35.39,
+      "duration": 5.68,
+      "slot_duration": 5.78,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 29.724,
+          "end": 29.974,
+          "duration": 0.25,
+          "frame_ahead_trigger": 29.684
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 29.974,
+          "end": 30.113,
+          "duration": 0.139,
+          "frame_ahead_trigger": 29.934
+        },
+        {
+          "word": "why",
+          "clean_word": "why",
+          "phonemes": "w\u02c8a\u026a",
+          "start": 30.113,
+          "end": 30.399,
+          "duration": 0.286,
+          "frame_ahead_trigger": 30.073
+        },
+        {
+          "word": "HiRoPE",
+          "clean_word": "hirope",
+          "phonemes": "h\u02c8a\u026a \u0279\u02c8o\u028a p\u02c8i\u02d0",
+          "start": 30.399,
+          "end": 31.281,
+          "duration": 0.882,
+          "frame_ahead_trigger": 30.359
+        },
+        {
+          "word": "lets",
+          "clean_word": "lets",
+          "phonemes": "l\u02c8\u025bts",
+          "start": 31.281,
+          "end": 31.606,
+          "duration": 0.324,
+          "frame_ahead_trigger": 31.241
+        },
+        {
+          "word": "LLMs",
+          "clean_word": "llms",
+          "phonemes": "\u02cc\u025bl\u02cc\u025bl\u02c8\u025bm",
+          "start": 31.606,
+          "end": 32.189,
+          "duration": 0.583,
+          "frame_ahead_trigger": 31.566
+        },
+        {
+          "word": "understand",
+          "clean_word": "understand",
+          "phonemes": "\u02cc\u028cnd\u025ast\u02c8\u00e6nd",
+          "start": 32.189,
+          "end": 32.884,
+          "duration": 0.695,
+          "frame_ahead_trigger": 32.149
+        },
+        {
+          "word": "code",
+          "clean_word": "code",
+          "phonemes": "k\u02c8o\u028ad",
+          "start": 32.884,
+          "end": 33.329,
+          "duration": 0.445,
+          "frame_ahead_trigger": 32.844
+        },
+        {
+          "word": "much",
+          "clean_word": "much",
+          "phonemes": "m\u02c8\u028ct\u0283",
+          "start": 33.329,
+          "end": 33.552,
+          "duration": 0.223,
+          "frame_ahead_trigger": 33.289
+        },
+        {
+          "word": "longer",
+          "clean_word": "longer",
+          "phonemes": "l\u02c8\u0254\u014b\u0261\u025a",
+          "start": 33.552,
+          "end": 33.954,
+          "duration": 0.402,
+          "frame_ahead_trigger": 33.512
+        },
+        {
+          "word": "than",
+          "clean_word": "than",
+          "phonemes": "\u00f0\u0250n",
+          "start": 33.954,
+          "end": 34.159,
+          "duration": 0.205,
+          "frame_ahead_trigger": 33.914
+        },
+        {
+          "word": "their",
+          "clean_word": "their",
+          "phonemes": "\u00f0\u025b\u0279",
+          "start": 34.159,
+          "end": 34.349,
+          "duration": 0.19,
+          "frame_ahead_trigger": 34.119
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 34.349,
+          "end": 34.794,
+          "duration": 0.445,
+          "frame_ahead_trigger": 34.309
+        },
+        {
+          "word": "limit.",
+          "clean_word": "limit",
+          "phonemes": "l\u02c8\u026am\u026at",
+          "start": 34.794,
+          "end": 35.239,
+          "duration": 0.445,
+          "frame_ahead_trigger": 34.754
+        }
+      ],
+      "audio_duration": 5.68
+    }
+  ],
+  "packaging": {
+    "subject": "HiRoPE",
+    "search_keyword": "HiRoPE explained",
+    "title_candidates": [
+      "Why HiRoPE expands LLM context length",
+      "HiRoPE vs traditional rotary embeddings",
+      "How to process code longer than training limits"
+    ],
+    "on_screen_hook": "EXTEND LLM CONTEXT",
+    "description_first_line": "HiRoPE explained: Learn how hierarchical position embeddings allow LLMs to understand code sequences longer than their training context.",
+    "takeaway": "By embedding hierarchical code structure, HiRoPE allows LLMs to handle sequences much longer than their original training window.",
+    "topic_hashtags": [
+      "#HiRoPE",
+      "#LLM",
+      "#CodeGeneration"
+    ],
+    "search_phrases": [
+      "HiRoPE paper explained",
+      "LLM context extension",
+      "Hierarchical Rotary Position Embedding",
+      "how LLMs process long code"
+    ],
+    "pinned_comment_question": "Do you think hierarchical positional encoding is better than fine-tuning for long context?"
+  },
+  "math_formulas": [
+    {
+      "beat_id": 4,
+      "latex": "$R(i, j) = \\mathrm{Rot}(i) \\oplus \\mathrm{Rot}(j)$",
+      "filename": "hirope_length_extrapolation_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "R(i, j)",
+          "label": "Hierarchical Position"
+        }
+      ],
+      "svg_filename": "hirope_length_extrapolation_beat4_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "attention_flow",
+    "model_a": "HiRoPE",
+    "model_a_specs": [
+      "Hierarchical encoding",
+      "Training free",
+      "Position extrapolation"
+    ],
+    "model_b": "Standard RoPE",
+    "model_b_specs": [
+      "Flat encoding",
+      "Length limited",
+      "Out of distribution"
+    ],
+    "divide_title": "HIROPE VS STANDARD",
+    "bottleneck_title": "FLAT POSITION LIMIT",
+    "bottleneck_desc": "Standard RoPE fails on long sequences",
+    "solution_title": "HIERARCHICAL POSITIONING",
+    "solution_components": "Structure-aware rotary embedding",
+    "mechanism_title": "HIERARCHICAL ROTATION",
+    "payoff_sub": "Stable long code inference achieved",
+    "payoff_hero_label": "HiRoPE",
+    "payoff_base_label": "Standard"
+  },
+  "script_provider": "gemini",
+  "paper_title": "HiRoPE: Length Extrapolation for Code Models",
+  "authors": [
+    "Kechi Zhang",
+    "Ge Li",
+    "Huangzhao Zhang",
+    "Zhi Jin"
+  ],
+  "topic": "Quiet-STaR: Teaching Language Models to Think Before Speaking",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "metadata.benchmarks"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 4200
+  },
+  "arxiv_id": "2403.19115",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "method",
+      "caption": "Method",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/source/figure/method.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_1_method.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_1_method.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "shortLLM_four",
+      "caption": "Shortllm Four",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/source/figure/shortLLM_four.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_2_shortLLM_four.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_2_shortLLM_four.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "ablation",
+      "caption": "Ablation",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/source/figure/ablation.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_3_ablation.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_3_ablation.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "shortLLM_one",
+      "caption": "Shortllm One",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/source/figure/shortLLM_one.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_4_shortLLM_one.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_4_shortLLM_one.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "motivation",
+      "caption": "Motivation",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/source/figure/motivation.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_5_motivation.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2403.19115/chalkboard_figures/fig_5_motivation.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "HiRoPE allows LLMs to understand code much longer than their original training limit.",
+    "verdict": 55,
+    "band": "WORKABLE",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 40,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "g_context_window_chat",
+      "2": "barrier_separation",
+      "3": "paper_figure",
+      "4": "g_token_conveyor_ring",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "g_context_window_chat",
+      "stakes": "barrier_separation",
+      "key_idea": "paper_figure",
+      "how_it_works": "g_token_conveyor_ring",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 3215004192,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.151,
+        "pause_after": 0.456,
+        "segments": [
+          {
+            "text": "HiRoPE allows LLMs to understand code much longer than their original training limit.",
+            "speed": 1.151,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.114,
+        "pause_after": 0.531,
+        "segments": [
+          {
+            "text": "Current models treat code like plain text, hitting a hard wall when files grow.",
+            "speed": 1.114,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.034,
+        "pause_after": 0.321,
+        "segments": [
+          {
+            "text": "HiRoPE treats code as a nested hierarchy, similar to how human programmers navigate software.",
+            "speed": 1.034,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.076,
+        "pause_after": 0.407,
+        "segments": [
+          {
+            "text": "We split positions into function-level and token-level components, then rotate them for better precision.",
+            "speed": 1.076,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.061,
+        "pause_after": 0.439,
+        "segments": [
+          {
+            "text": "This method enables stable inference at lengths significantly beyond the original pre-trained model capability.",
+            "speed": 1.061,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.039,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is why HiRoPE lets LLMs understand code much longer than their training limit.",
+            "speed": 1.008,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script overall score 7.6/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "iBSP8YxEcK8",
+    "shorts_url": "https://youtube.com/shorts/iBSP8YxEcK8",
+    "studio_url": "https://studio.youtube.com/video/iBSP8YxEcK8/edit",
+    "title": "Why HiRoPE expands LLM context length",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/hirope_length_extrapolation_poster.png",
+    "custom_thumbnail_set": true
+  }
+}

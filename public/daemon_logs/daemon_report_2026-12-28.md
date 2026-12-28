@@ -1,19 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-28 | **Timestamp:** 2026-12-28 07:20:12 UTC
+**Date:** 2026-12-28 | **Timestamp:** 2026-12-28 21:42:06 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: Self-Discover: LLMs Compose Their Own Reasoning Structures
-- **Topic Queue Part:** `self_discover_2402_03620` (arXiv: [2402.03620](https://arxiv.org/abs/2402.03620))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/JxDJFFB4rOA](https://youtube.com/shorts/JxDJFFB4rOA) (`JxDJFFB4rOA`)
-- **High-CTR Poster:** [self-discover_llms_compose_their_own_reasoning_structures_poster.png](public/thumbnails/self-discover_llms_compose_their_own_reasoning_structures_poster.png)
-- **⛔ Publish gate: HELD for review** (uploaded private, not cross-posted)
-  - Script came from the deterministic fallback (all LLM providers failed).
+### Reel 1: Quiet-STaR: Teaching Language Models to Think Before Speaking
+- **Topic Queue Part:** `quiet_star_2403_19115` (arXiv: [2403.19115](https://arxiv.org/abs/2403.19115))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/iBSP8YxEcK8](https://youtube.com/shorts/iBSP8YxEcK8) (`iBSP8YxEcK8`)
+- **High-CTR Poster:** [hirope_length_extrapolation_poster.png](public/thumbnails/hirope_length_extrapolation_poster.png)
+- **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `architecture_breakdown`
-- **Editorial Hook:** *New AI Research Papers 1/1: Self-Discover: LLMs Compose Their Own Reasoning Structures*
-- **Everyday Analogy:** *How models choose and compose reasoning strategies instead of following one fixed chain of thought.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_self-discover_llms_compose_their_own_reasoning_structures_architecture_breakdown.mp4`
+- **Editorial Hook:** *New AI Research Papers 1/1: Quiet-STaR: Teaching Language Models to Think Before Speaking*
+- **Everyday Analogy:** *How hidden intermediate thoughts can improve prediction before a model commits to visible text.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_hirope_length_extrapolation_architecture_breakdown.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
