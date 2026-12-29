@@ -1,0 +1,1333 @@
+{
+  "id": "tora_reasoning_tools",
+  "title": "How LLMs use tools for math",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "algorithmic_search",
+  "hook_tag": "REASONING AGENTS",
+  "brief": {
+    "viewer_question": "How does ToRA integrate natural language reasoning with calculator tools to solve math problems?",
+    "one_sentence_insight": "ToRA models interleave natural language reasoning steps with code execution to solve complex, multi-step mathematical problems reliably.",
+    "surprising_fact": "Standard LLMs often struggle with multi-step arithmetic, yet ToRA achieves higher accuracy by treating code as a core reasoning tool.",
+    "misconception": "Thinking that LLMs solve math purely through token prediction without verification or external computational tools.",
+    "mechanism_steps": [
+      "The agent generates a chain-of-thought reasoning step",
+      "The system detects a request to compute a value",
+      "An external tool executes code and returns the result"
+    ],
+    "analogy": "A student using a scratchpad for messy notes and a calculator for final calculations.",
+    "search_keyword": "ToRA explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "ToRA improves math scores by blending natural language with precise calculator code execution.",
+      "visual_focus": "Text animation of ToRA acronym with math symbols floating around.",
+      "highlight_words": {
+        "ToRA": "#34D399"
+      },
+      "svo_action": {
+        "subject": "ToRA",
+        "action_verb": "blends",
+        "direct_object": "language and code",
+        "anchor_word": "blending",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_tool_use_sandbox",
+        "title": "WHAT IT COMBINES: TORA",
+        "sub": "Text animation of ToRA acronym with math symbols floating around.",
+        "accent_color": "#38BDF8",
+        "params": {
+          "labels": [
+            "ToRA"
+          ]
+        },
+        "gallery_family": "tool_use"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 34,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_tool_use_sandbox",
+        "title": "WHAT IT COMBINES: TORA",
+        "sub": "Text animation of ToRA acronym with math symbols floating around.",
+        "accent_color": "#38BDF8",
+        "labels": [
+          "ToRA"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.5,
+      "duration": 5.5,
+      "slot_duration": 5.91,
+      "word_timings": [
+        {
+          "word": "ToRA",
+          "clean_word": "tora",
+          "phonemes": "t\u0259 \u0279\u02c8\u0251\u02d0",
+          "start": 0.025,
+          "end": 0.495,
+          "duration": 0.47,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "improves",
+          "clean_word": "improves",
+          "phonemes": "\u026amp\u0279\u02c8u\u02d0vz",
+          "start": 0.495,
+          "end": 1.005,
+          "duration": 0.51,
+          "frame_ahead_trigger": 0.455
+        },
+        {
+          "word": "math",
+          "clean_word": "math",
+          "phonemes": "m\u02c8\u00e6\u03b8",
+          "start": 1.005,
+          "end": 1.113,
+          "duration": 0.108,
+          "frame_ahead_trigger": 0.965
+        },
+        {
+          "word": "scores",
+          "clean_word": "scores",
+          "phonemes": "sk\u02c8\u0254\u02d0\u0279z",
+          "start": 1.113,
+          "end": 1.4,
+          "duration": 0.287,
+          "frame_ahead_trigger": 1.073
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 1.4,
+          "end": 1.75,
+          "duration": 0.35,
+          "frame_ahead_trigger": 1.36
+        },
+        {
+          "word": "blending",
+          "clean_word": "blending",
+          "phonemes": "bl\u02c8\u025bnd\u026a\u014b",
+          "start": 1.75,
+          "end": 2.145,
+          "duration": 0.395,
+          "frame_ahead_trigger": 1.71
+        },
+        {
+          "word": "natural",
+          "clean_word": "natural",
+          "phonemes": "n\u02c8\u00e6t\u0283\u025a\u0279\u0259l",
+          "start": 2.145,
+          "end": 2.705,
+          "duration": 0.56,
+          "frame_ahead_trigger": 2.105
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 2.705,
+          "end": 3.08,
+          "duration": 0.375,
+          "frame_ahead_trigger": 2.665
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 3.08,
+          "end": 3.289,
+          "duration": 0.209,
+          "frame_ahead_trigger": 3.04
+        },
+        {
+          "word": "precise",
+          "clean_word": "precise",
+          "phonemes": "p\u0279\u026as\u02c8a\u026as",
+          "start": 3.289,
+          "end": 3.71,
+          "duration": 0.421,
+          "frame_ahead_trigger": 3.249
+        },
+        {
+          "word": "calculator",
+          "clean_word": "calculator",
+          "phonemes": "k\u02c8\u00e6lkj\u028al\u02cce\u026a\u027e\u025a",
+          "start": 3.71,
+          "end": 4.395,
+          "duration": 0.685,
+          "frame_ahead_trigger": 3.67
+        },
+        {
+          "word": "code",
+          "clean_word": "code",
+          "phonemes": "k\u02c8o\u028ad",
+          "start": 4.395,
+          "end": 4.61,
+          "duration": 0.215,
+          "frame_ahead_trigger": 4.355
+        },
+        {
+          "word": "execution.",
+          "clean_word": "execution",
+          "phonemes": "\u02cc\u025bks\u026akj\u02c8u\u02d0\u0283\u0259n",
+          "start": 4.61,
+          "end": 5.41,
+          "duration": 0.8,
+          "frame_ahead_trigger": 4.57
+        }
+      ],
+      "audio_duration": 5.5
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Large models often hallucinate calculations when forced to solve complex math problems entirely internally.",
+      "visual_focus": "A split screen showing a broken calculation vs a successful path.",
+      "highlight_words": {
+        "hallucinate": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Large models",
+        "action_verb": "hallucinate",
+        "direct_object": "calculations",
+        "anchor_word": "hallucinate",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "g_before_after_sideways",
+        "title": "THE CALCULATION BOTTLENECK",
+        "sub": "A split screen showing a broken calculation vs a successful path.",
+        "accent_color": "#34D399",
+        "params": {
+          "labels": [
+            "Large models"
+          ]
+        },
+        "gallery_family": "before_after"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_before_after_sideways",
+        "title": "THE CALCULATION BOTTLENECK",
+        "sub": "A split screen showing a broken calculation vs a successful path.",
+        "accent_color": "#34D399",
+        "labels": [
+          "Large models"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 5.91,
+      "end": 12.14,
+      "duration": 6.24,
+      "slot_duration": 6.77,
+      "word_timings": [
+        {
+          "word": "Large",
+          "clean_word": "large",
+          "phonemes": "l\u02c8\u0251\u02d0\u0279d\u0292",
+          "start": 5.917,
+          "end": 6.367,
+          "duration": 0.45,
+          "frame_ahead_trigger": 5.877
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 6.367,
+          "end": 6.667,
+          "duration": 0.3,
+          "frame_ahead_trigger": 6.327
+        },
+        {
+          "word": "often",
+          "clean_word": "often",
+          "phonemes": "\u02c8\u0254f\u0259n",
+          "start": 6.667,
+          "end": 7.087,
+          "duration": 0.42,
+          "frame_ahead_trigger": 6.627
+        },
+        {
+          "word": "hallucinate",
+          "clean_word": "hallucinate",
+          "phonemes": "h\u0250l\u02c8u\u02d0s\u1d7bn\u02cce\u026at",
+          "start": 7.087,
+          "end": 7.682,
+          "duration": 0.595,
+          "frame_ahead_trigger": 7.047
+        },
+        {
+          "word": "calculations",
+          "clean_word": "calculations",
+          "phonemes": "k\u02cc\u00e6lkj\u028al\u02c8e\u026a\u0283\u0259nz",
+          "start": 7.682,
+          "end": 8.497,
+          "duration": 0.815,
+          "frame_ahead_trigger": 7.642
+        },
+        {
+          "word": "when",
+          "clean_word": "when",
+          "phonemes": "w\u02cc\u025bn",
+          "start": 8.497,
+          "end": 8.822,
+          "duration": 0.325,
+          "frame_ahead_trigger": 8.457
+        },
+        {
+          "word": "forced",
+          "clean_word": "forced",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279st",
+          "start": 8.822,
+          "end": 9.222,
+          "duration": 0.4,
+          "frame_ahead_trigger": 8.782
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 9.222,
+          "end": 9.287,
+          "duration": 0.065,
+          "frame_ahead_trigger": 9.182
+        },
+        {
+          "word": "solve",
+          "clean_word": "solve",
+          "phonemes": "s\u02c8\u0251\u02d0lv",
+          "start": 9.287,
+          "end": 9.587,
+          "duration": 0.3,
+          "frame_ahead_trigger": 9.247
+        },
+        {
+          "word": "complex",
+          "clean_word": "complex",
+          "phonemes": "k\u02c8\u0251\u02d0mpl\u025bks",
+          "start": 9.587,
+          "end": 10.235,
+          "duration": 0.648,
+          "frame_ahead_trigger": 9.547
+        },
+        {
+          "word": "math",
+          "clean_word": "math",
+          "phonemes": "m\u02c8\u00e6\u03b8",
+          "start": 10.235,
+          "end": 10.442,
+          "duration": 0.207,
+          "frame_ahead_trigger": 10.195
+        },
+        {
+          "word": "problems",
+          "clean_word": "problems",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0bl\u0259mz",
+          "start": 10.442,
+          "end": 11.057,
+          "duration": 0.615,
+          "frame_ahead_trigger": 10.402
+        },
+        {
+          "word": "entirely",
+          "clean_word": "entirely",
+          "phonemes": "\u025bnt\u02c8a\u026a\u025ali",
+          "start": 11.057,
+          "end": 11.522,
+          "duration": 0.465,
+          "frame_ahead_trigger": 11.017
+        },
+        {
+          "word": "internally.",
+          "clean_word": "internally",
+          "phonemes": "\u026ant\u02c8\u025c\u02d0n\u0259li",
+          "start": 11.522,
+          "end": 12.062,
+          "duration": 0.54,
+          "frame_ahead_trigger": 11.482
+        }
+      ],
+      "audio_duration": 6.24
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "The core insight is treating code as a reasoning tool within the model's step-by-step process.",
+      "visual_focus": "Flow diagram showing reasoning steps interlaced with code blocks.",
+      "highlight_words": {
+        "code": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "System",
+        "action_verb": "interlaces",
+        "direct_object": "code",
+        "anchor_word": "code",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_chevrons_converge",
+        "title": "INTERLEAVED REASONING",
+        "sub": "Flow diagram showing reasoning steps interlaced with code blocks.",
+        "accent_color": "#F59E0B",
+        "params": {
+          "labels": [
+            "System",
+            "code",
+            "interlaces"
+          ]
+        },
+        "gallery_family": "chevrons"
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_chevrons_converge",
+        "title": "INTERLEAVED REASONING",
+        "sub": "Flow diagram showing reasoning steps interlaced with code blocks.",
+        "accent_color": "#F59E0B",
+        "labels": [
+          "System",
+          "code",
+          "interlaces"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 12.68,
+      "end": 17.85,
+      "duration": 5.17,
+      "slot_duration": 5.54,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 12.684,
+          "end": 12.759,
+          "duration": 0.075,
+          "frame_ahead_trigger": 12.644
+        },
+        {
+          "word": "core",
+          "clean_word": "core",
+          "phonemes": "k\u02c8\u0254\u02d0\u0279",
+          "start": 12.759,
+          "end": 13.184,
+          "duration": 0.425,
+          "frame_ahead_trigger": 12.719
+        },
+        {
+          "word": "insight",
+          "clean_word": "insight",
+          "phonemes": "\u02c8\u026ansa\u026at",
+          "start": 13.184,
+          "end": 13.484,
+          "duration": 0.3,
+          "frame_ahead_trigger": 13.144
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 13.484,
+          "end": 13.674,
+          "duration": 0.19,
+          "frame_ahead_trigger": 13.444
+        },
+        {
+          "word": "treating",
+          "clean_word": "treating",
+          "phonemes": "t\u0279\u02c8i\u02d0\u027e\u026a\u014b",
+          "start": 13.674,
+          "end": 14.069,
+          "duration": 0.395,
+          "frame_ahead_trigger": 13.634
+        },
+        {
+          "word": "code",
+          "clean_word": "code",
+          "phonemes": "k\u02c8o\u028ad",
+          "start": 14.069,
+          "end": 14.448,
+          "duration": 0.379,
+          "frame_ahead_trigger": 14.029
+        },
+        {
+          "word": "as",
+          "clean_word": "as",
+          "phonemes": "\u00e6z",
+          "start": 14.448,
+          "end": 14.57,
+          "duration": 0.122,
+          "frame_ahead_trigger": 14.408
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 14.57,
+          "end": 14.749,
+          "duration": 0.179,
+          "frame_ahead_trigger": 14.53
+        },
+        {
+          "word": "reasoning",
+          "clean_word": "reasoning",
+          "phonemes": "\u0279\u02c8i\u02d0z\u0259n\u026a\u014b",
+          "start": 14.749,
+          "end": 15.399,
+          "duration": 0.65,
+          "frame_ahead_trigger": 14.709
+        },
+        {
+          "word": "tool",
+          "clean_word": "tool",
+          "phonemes": "t\u02c8u\u02d0l",
+          "start": 15.399,
+          "end": 15.604,
+          "duration": 0.205,
+          "frame_ahead_trigger": 15.359
+        },
+        {
+          "word": "within",
+          "clean_word": "within",
+          "phonemes": "w\u026a\u00f0\u02c8\u026an",
+          "start": 15.604,
+          "end": 15.934,
+          "duration": 0.33,
+          "frame_ahead_trigger": 15.564
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 15.934,
+          "end": 16.149,
+          "duration": 0.215,
+          "frame_ahead_trigger": 15.894
+        },
+        {
+          "word": "model's",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 16.149,
+          "end": 16.554,
+          "duration": 0.405,
+          "frame_ahead_trigger": 16.109
+        },
+        {
+          "word": "step-by-step",
+          "clean_word": "stepbystep",
+          "phonemes": "st\u02c8\u025bpb\u026ast\u02cc\u025bp",
+          "start": 16.554,
+          "end": 17.307,
+          "duration": 0.753,
+          "frame_ahead_trigger": 16.514
+        },
+        {
+          "word": "process.",
+          "clean_word": "process",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0s\u025bs",
+          "start": 17.307,
+          "end": 17.794,
+          "duration": 0.487,
+          "frame_ahead_trigger": 17.267
+        }
+      ],
+      "audio_duration": 5.17
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "The agent writes code, the system executes it, then feeds the output back for reasoning.",
+      "visual_focus": "Arrows showing code output returning to the reasoning chain.",
+      "highlight_words": {
+        "executes": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "System",
+        "action_verb": "executes",
+        "direct_object": "code",
+        "anchor_word": "executes",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "vector_flow_field",
+        "title": "EXECUTION CYCLE",
+        "sub": "Code results driving further reasoning",
+        "accent_color": "#F59E0B",
+        "params": {
+          "field_title": "Code Logic Flow",
+          "source_label": "Code Block",
+          "target_label": "Reasoning Step",
+          "stream_formula": " "
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "vector_flow_field",
+        "title": "EXECUTION CYCLE",
+        "sub": "Code results driving further reasoning",
+        "accent_color": "#F59E0B",
+        "field_title": "Code Logic Flow",
+        "source_label": "Code Block",
+        "target_label": "Reasoning Step",
+        "stream_formula": " "
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 18.21,
+      "end": 23.06,
+      "duration": 4.85,
+      "slot_duration": 5.31,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 18.225,
+          "end": 18.305,
+          "duration": 0.08,
+          "frame_ahead_trigger": 18.185
+        },
+        {
+          "word": "agent",
+          "clean_word": "agent",
+          "phonemes": "\u02c8e\u026ad\u0292\u0259nt",
+          "start": 18.305,
+          "end": 18.9,
+          "duration": 0.595,
+          "frame_ahead_trigger": 18.265
+        },
+        {
+          "word": "writes",
+          "clean_word": "writes",
+          "phonemes": "\u0279\u02c8a\u026ats",
+          "start": 18.9,
+          "end": 19.171,
+          "duration": 0.271,
+          "frame_ahead_trigger": 18.86
+        },
+        {
+          "word": "code,",
+          "clean_word": "code",
+          "phonemes": "k\u02c8o\u028ad",
+          "start": 19.171,
+          "end": 19.54,
+          "duration": 0.369,
+          "frame_ahead_trigger": 19.131
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 19.54,
+          "end": 19.585,
+          "duration": 0.045,
+          "frame_ahead_trigger": 19.5
+        },
+        {
+          "word": "system",
+          "clean_word": "system",
+          "phonemes": "s\u02c8\u026ast\u0259m",
+          "start": 19.585,
+          "end": 20.025,
+          "duration": 0.44,
+          "frame_ahead_trigger": 19.545
+        },
+        {
+          "word": "executes",
+          "clean_word": "executes",
+          "phonemes": "\u02c8\u025bks\u1d7bkj\u02ccu\u02d0ts",
+          "start": 20.025,
+          "end": 20.708,
+          "duration": 0.683,
+          "frame_ahead_trigger": 19.985
+        },
+        {
+          "word": "it,",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 20.708,
+          "end": 20.826,
+          "duration": 0.118,
+          "frame_ahead_trigger": 20.668
+        },
+        {
+          "word": "then",
+          "clean_word": "then",
+          "phonemes": "\u00f0\u02c8\u025bn",
+          "start": 20.826,
+          "end": 20.99,
+          "duration": 0.163,
+          "frame_ahead_trigger": 20.787
+        },
+        {
+          "word": "feeds",
+          "clean_word": "feeds",
+          "phonemes": "f\u02c8i\u02d0dz",
+          "start": 20.99,
+          "end": 21.445,
+          "duration": 0.455,
+          "frame_ahead_trigger": 20.95
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 21.445,
+          "end": 21.52,
+          "duration": 0.075,
+          "frame_ahead_trigger": 21.405
+        },
+        {
+          "word": "output",
+          "clean_word": "output",
+          "phonemes": "\u02c8a\u028atp\u028at",
+          "start": 21.52,
+          "end": 21.88,
+          "duration": 0.36,
+          "frame_ahead_trigger": 21.48
+        },
+        {
+          "word": "back",
+          "clean_word": "back",
+          "phonemes": "b\u02c8\u00e6k",
+          "start": 21.88,
+          "end": 22.105,
+          "duration": 0.225,
+          "frame_ahead_trigger": 21.84
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 22.105,
+          "end": 22.325,
+          "duration": 0.22,
+          "frame_ahead_trigger": 22.065
+        },
+        {
+          "word": "reasoning.",
+          "clean_word": "reasoning",
+          "phonemes": "\u0279\u02c8i\u02d0z\u0259n\u026a\u014b",
+          "start": 22.325,
+          "end": 22.955,
+          "duration": 0.63,
+          "frame_ahead_trigger": 22.285
+        }
+      ],
+      "audio_duration": 4.85
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "Using tools allows the model to reliably compute complex results beyond standard training data limits.",
+      "visual_focus": "A graph showing accuracy rising with tool integration.",
+      "highlight_words": {
+        "reliably": "#34D399"
+      },
+      "svo_action": {
+        "subject": "ToRA",
+        "action_verb": "improves",
+        "direct_object": "accuracy",
+        "anchor_word": "reliably",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "layer_stack",
+        "title": "ACCURACY GAINS",
+        "sub": "Tool-integrated reasoning performance",
+        "accent_color": "#34D399",
+        "params": {
+          "bottom_layer": "Language Only",
+          "mid_layer": "CoT",
+          "top_layer": "ToRA Tool Access"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "layer_stack",
+        "title": "ACCURACY GAINS",
+        "sub": "Tool-integrated reasoning performance",
+        "accent_color": "#34D399",
+        "bottom_layer": "Language Only",
+        "mid_layer": "CoT",
+        "top_layer": "ToRA Tool Access"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 23.53,
+      "end": 29.7,
+      "duration": 6.17,
+      "slot_duration": 6.62,
+      "word_timings": [
+        {
+          "word": "Using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 23.539,
+          "end": 23.974,
+          "duration": 0.435,
+          "frame_ahead_trigger": 23.499
+        },
+        {
+          "word": "tools",
+          "clean_word": "tools",
+          "phonemes": "t\u02c8u\u02d0lz",
+          "start": 23.974,
+          "end": 24.274,
+          "duration": 0.3,
+          "frame_ahead_trigger": 23.934
+        },
+        {
+          "word": "allows",
+          "clean_word": "allows",
+          "phonemes": "\u0250l\u02c8a\u028az",
+          "start": 24.274,
+          "end": 24.654,
+          "duration": 0.38,
+          "frame_ahead_trigger": 24.234
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 24.654,
+          "end": 24.784,
+          "duration": 0.13,
+          "frame_ahead_trigger": 24.614
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 24.784,
+          "end": 25.234,
+          "duration": 0.45,
+          "frame_ahead_trigger": 24.744
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 25.234,
+          "end": 25.369,
+          "duration": 0.135,
+          "frame_ahead_trigger": 25.194
+        },
+        {
+          "word": "reliably",
+          "clean_word": "reliably",
+          "phonemes": "\u0279\u1d7bl\u02c8a\u026a\u0259bli",
+          "start": 25.369,
+          "end": 25.964,
+          "duration": 0.595,
+          "frame_ahead_trigger": 25.329
+        },
+        {
+          "word": "compute",
+          "clean_word": "compute",
+          "phonemes": "k\u0259mpj\u02c8u\u02d0t",
+          "start": 25.964,
+          "end": 26.384,
+          "duration": 0.42,
+          "frame_ahead_trigger": 25.924
+        },
+        {
+          "word": "complex",
+          "clean_word": "complex",
+          "phonemes": "k\u02c8\u0251\u02d0mpl\u025bks",
+          "start": 26.384,
+          "end": 27.034,
+          "duration": 0.65,
+          "frame_ahead_trigger": 26.344
+        },
+        {
+          "word": "results",
+          "clean_word": "results",
+          "phonemes": "\u0279\u026az\u02c8\u028clts",
+          "start": 27.034,
+          "end": 27.531,
+          "duration": 0.497,
+          "frame_ahead_trigger": 26.994
+        },
+        {
+          "word": "beyond",
+          "clean_word": "beyond",
+          "phonemes": "b\u1d7bj\u02c8\u0254nd",
+          "start": 27.531,
+          "end": 28.054,
+          "duration": 0.523,
+          "frame_ahead_trigger": 27.491
+        },
+        {
+          "word": "standard",
+          "clean_word": "standard",
+          "phonemes": "st\u02c8\u00e6nd\u025ad",
+          "start": 28.054,
+          "end": 28.469,
+          "duration": 0.415,
+          "frame_ahead_trigger": 28.014
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 28.469,
+          "end": 28.909,
+          "duration": 0.44,
+          "frame_ahead_trigger": 28.429
+        },
+        {
+          "word": "data",
+          "clean_word": "data",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259",
+          "start": 28.909,
+          "end": 29.239,
+          "duration": 0.33,
+          "frame_ahead_trigger": 28.869
+        },
+        {
+          "word": "limits.",
+          "clean_word": "limits",
+          "phonemes": "l\u02c8\u026am\u026ats",
+          "start": 29.239,
+          "end": 29.644,
+          "duration": 0.405,
+          "frame_ahead_trigger": 29.199
+        }
+      ],
+      "audio_duration": 6.17
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how ToRA bridges the gap with tools for accurate reasoning results.",
+      "visual_focus": "The loop returns to the start animation.",
+      "highlight_words": {
+        "ToRA": "#34D399"
+      },
+      "svo_action": {
+        "subject": "ToRA",
+        "action_verb": "bridges",
+        "direct_object": "gap",
+        "anchor_word": "ToRA",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "grid_memory",
+        "title": "REASONING SUCCESS",
+        "sub": "Consistent performance through tools",
+        "accent_color": "#34D399",
+        "params": {
+          "grid_title": "Model Performance",
+          "active_cell_label": "Tool Assisted",
+          "efficiency_label": "High"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 30.15,
+      "end": 34.4,
+      "duration": 4.25,
+      "slot_duration": 4.34,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 30.166,
+          "end": 30.391,
+          "duration": 0.225,
+          "frame_ahead_trigger": 30.126
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 30.391,
+          "end": 30.561,
+          "duration": 0.17,
+          "frame_ahead_trigger": 30.351
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 30.561,
+          "end": 30.771,
+          "duration": 0.21,
+          "frame_ahead_trigger": 30.521
+        },
+        {
+          "word": "ToRA",
+          "clean_word": "tora",
+          "phonemes": "t\u0259 \u0279\u02c8\u0251\u02d0",
+          "start": 30.771,
+          "end": 31.196,
+          "duration": 0.425,
+          "frame_ahead_trigger": 30.731
+        },
+        {
+          "word": "bridges",
+          "clean_word": "bridges",
+          "phonemes": "b\u0279\u02c8\u026ad\u0292\u1d7bz",
+          "start": 31.196,
+          "end": 31.771,
+          "duration": 0.575,
+          "frame_ahead_trigger": 31.156
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 31.771,
+          "end": 31.802,
+          "duration": 0.031,
+          "frame_ahead_trigger": 31.731
+        },
+        {
+          "word": "gap",
+          "clean_word": "gap",
+          "phonemes": "\u0261\u02c8\u00e6p",
+          "start": 31.802,
+          "end": 32.111,
+          "duration": 0.309,
+          "frame_ahead_trigger": 31.762
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 32.111,
+          "end": 32.321,
+          "duration": 0.21,
+          "frame_ahead_trigger": 32.071
+        },
+        {
+          "word": "tools",
+          "clean_word": "tools",
+          "phonemes": "t\u02c8u\u02d0lz",
+          "start": 32.321,
+          "end": 32.691,
+          "duration": 0.37,
+          "frame_ahead_trigger": 32.281
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 32.691,
+          "end": 32.851,
+          "duration": 0.16,
+          "frame_ahead_trigger": 32.651
+        },
+        {
+          "word": "accurate",
+          "clean_word": "accurate",
+          "phonemes": "\u02c8\u00e6kj\u028a\u0279\u0259t",
+          "start": 32.851,
+          "end": 33.386,
+          "duration": 0.535,
+          "frame_ahead_trigger": 32.811
+        },
+        {
+          "word": "reasoning",
+          "clean_word": "reasoning",
+          "phonemes": "\u0279\u02c8i\u02d0z\u0259n\u026a\u014b",
+          "start": 33.386,
+          "end": 33.796,
+          "duration": 0.41,
+          "frame_ahead_trigger": 33.346
+        },
+        {
+          "word": "results.",
+          "clean_word": "results",
+          "phonemes": "\u0279\u026az\u02c8\u028clts",
+          "start": 33.796,
+          "end": 34.346,
+          "duration": 0.55,
+          "frame_ahead_trigger": 33.756
+        }
+      ],
+      "audio_duration": 4.25
+    }
+  ],
+  "packaging": {
+    "subject": "ToRA",
+    "search_keyword": "ToRA explained",
+    "title_candidates": [
+      "Why ToRA uses code for math",
+      "ToRA vs pure reasoning models",
+      "How ToRA models solve math"
+    ],
+    "on_screen_hook": "ToRA reasoning explained",
+    "description_first_line": "ToRA explained: how agents use code tools to solve complex math problems.",
+    "takeaway": "ToRA interweaves code execution with reasoning to fix LLM calculation errors.",
+    "topic_hashtags": [
+      "#LLM",
+      "#AIResearch",
+      "#ToRA"
+    ],
+    "search_phrases": [
+      "ToRA model architecture",
+      "Tool-Integrated Reasoning",
+      "LLM calculator integration"
+    ],
+    "pinned_comment_question": "What other tasks could benefit from this tool-integrated reasoning approach?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "reasoning_tree",
+    "model_a": "ToRA",
+    "model_a_specs": [
+      "Tool integration",
+      "Code execution",
+      "Interleaved logic"
+    ],
+    "model_b_specs": [],
+    "divide_title": "REASONING VS TOOLS",
+    "bottleneck_title": "CALCULATION ERRORS",
+    "bottleneck_desc": "LLMs failing at multi-step math",
+    "solution_title": "TOOL INTEGRATION",
+    "solution_components": "Code + Reasoning",
+    "mechanism_title": "INTERLEAVED EXECUTION"
+  },
+  "script_provider": "gemini",
+  "paper_title": "Coloring and density theorems for configurations of a given volume",
+  "authors": [
+    "Kova\u010d, Vjekoslav"
+  ],
+  "topic": "ToRA: Tool-Integrated Reasoning for Mathematics",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "metadata.benchmarks"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 3764
+  },
+  "arxiv_id": "2309.09973",
+  "hook_gating": {
+    "selected_hook": "ToRA improves math scores by blending natural language with precise calculator code execution.",
+    "verdict": 34,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 34,
+      "ADDRESS": 26,
+      "STAKES": 22,
+      "CURIOSITY": 24,
+      "BREVITY": 100
+    },
+    "weakest_property": "STAKES",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "search_tree",
+      "entity_type": "search_tree",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    },
+    {
+      "entity_id": "branch_bound_laser",
+      "entity_type": "branch_bound",
+      "z_index": 12,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "g_tool_use_sandbox",
+      "2": "g_before_after_sideways",
+      "3": "g_chevrons_converge",
+      "4": "vector_flow_field",
+      "5": "layer_stack"
+    },
+    "role_layouts": {
+      "hook": "g_tool_use_sandbox",
+      "stakes": "g_before_after_sideways",
+      "key_idea": "g_chevrons_converge",
+      "how_it_works": "vector_flow_field",
+      "proof": "layer_stack"
+    },
+    "figure_beat": null,
+    "figure_role": null,
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 3471695249,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.182,
+        "pause_after": 0.402,
+        "segments": [
+          {
+            "text": "ToRA improves math scores by blending natural language with precise calculator code execution.",
+            "speed": 1.182,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.136,
+        "pause_after": 0.537,
+        "segments": [
+          {
+            "text": "Large models often hallucinate calculations when forced to solve complex math problems entirely internally.",
+            "speed": 1.136,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.039,
+        "pause_after": 0.361,
+        "segments": [
+          {
+            "text": "The core insight is treating code as a reasoning tool within the model's step-by-step process.",
+            "speed": 1.059,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.092,
+        "pause_after": 0.464,
+        "segments": [
+          {
+            "text": "The agent writes code, the system executes it, then feeds the output back for reasoning.",
+            "speed": 1.114,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.059,
+        "pause_after": 0.447,
+        "segments": [
+          {
+            "text": "Using tools allows the model to reliably compute complex results beyond standard training data limits.",
+            "speed": 1.08,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.06,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how ToRA bridges the gap with tools for accurate reasoning results.",
+            "speed": 1.028,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 11.9 (target: Grade 9.0), overall score 7.1/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "1pJE0jZinw4",
+    "shorts_url": "https://youtube.com/shorts/1pJE0jZinw4",
+    "studio_url": "https://studio.youtube.com/video/1pJE0jZinw4/edit",
+    "title": "ToRA vs pure reasoning models",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/tora_reasoning_tools_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
