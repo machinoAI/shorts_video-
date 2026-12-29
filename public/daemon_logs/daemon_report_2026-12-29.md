@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-29 | **Timestamp:** 2026-12-29 19:05:24 UTC
+**Date:** 2026-12-29 | **Timestamp:** 2026-12-29 20:51:43 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: WizardMath: Open Mathematical Reasoning Models
-- **Topic Queue Part:** `wizardmath_2308_09583` (arXiv: [2308.09583](https://arxiv.org/abs/2308.09583))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/V8csj-aGw64](https://youtube.com/shorts/V8csj-aGw64) (`V8csj-aGw64`)
-- **High-CTR Poster:** [wizardmath_reasoning_models_poster.png](public/thumbnails/wizardmath_reasoning_models_poster.png)
+### Reel 1: The Llama 3 Herd of Models
+- **Topic Queue Part:** `llama3_2407_21783` (arXiv: [2407.21783](https://arxiv.org/abs/2407.21783))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/Hgb1CuB0y_E](https://youtube.com/shorts/Hgb1CuB0y_E) (`Hgb1CuB0y_E`)
+- **High-CTR Poster:** [llama_3_herd_design_poster.png](public/thumbnails/llama_3_herd_design_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `architecture_breakdown`
-- **Editorial Hook:** *New AI Research Papers 1/1: WizardMath: Open Mathematical Reasoning Models*
-- **Everyday Analogy:** *How instruction evolution and reinforcement learning improve open math models.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_wizardmath_reasoning_models_architecture_breakdown.mp4`
+- **Editorial Hook:** *New AI Research Papers 1/1: The Llama 3 Herd of Models*
+- **Everyday Analogy:** *What data, scaling, and post-training choices made Llama 3 a major open-model release.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_llama_3_herd_design_architecture_breakdown.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
