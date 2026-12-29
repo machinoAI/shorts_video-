@@ -1,0 +1,1371 @@
+{
+  "id": "math_shepherd_process_supervision",
+  "title": "Math-Shepherd: Auto Process Rewards for LLMs",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "AUTO REWARD",
+  "brief": {
+    "viewer_question": "How can we train a step-by-step math verifier without human labels?",
+    "one_sentence_insight": "Math-Shepherd automatically generates step-level rewards by checking if later steps fix earlier errors.",
+    "surprising_fact": "The method uses the model's own future steps to label its past steps, removing the need for human annotation.",
+    "misconception": "Process reward models require expensive human annotation for every single step of a solution.",
+    "mechanism_steps": [
+      "Generate multiple solution paths for a math problem.",
+      "Check if a step's error is corrected in subsequent steps to assign a reward.",
+      "Use these automatic rewards to train the verifier and reinforce the LLM."
+    ],
+    "analogy": "Like a teacher grading a draft by seeing if the student fixes mistakes in the final version.",
+    "search_keyword": "Math-Shepherd process reward"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "Math-Shepherd trains math verifiers without a single human label.",
+      "visual_focus": "A large 'HUMAN LABEL' stamp is crossed out with a red X.",
+      "highlight_words": {
+        "Math-Shepherd": "#38BDF8",
+        "without": "#EF4444",
+        "human label": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Math-Shepherd",
+        "action_verb": "eliminates",
+        "direct_object": "human annotation",
+        "anchor_word": "without",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "g_dataset_deck",
+        "title": "NO HUMAN LABELS",
+        "sub": "A large 'HUMAN LABEL' stamp is crossed out with a red X.",
+        "accent_color": "#38BDF8",
+        "params": {
+          "labels": [
+            "Math-Shepherd"
+          ]
+        },
+        "gallery_family": "dataset"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 34,
+      "hook_band": "WEAK",
+      "hook_formula": "The Impossible Claim",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_dataset_deck",
+        "title": "NO HUMAN LABELS",
+        "sub": "A large 'HUMAN LABEL' stamp is crossed out with a red X.",
+        "accent_color": "#38BDF8",
+        "labels": [
+          "Math-Shepherd"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 3.56,
+      "duration": 3.56,
+      "slot_duration": 3.99,
+      "word_timings": [
+        {
+          "word": "Math-Shepherd",
+          "clean_word": "mathshepherd",
+          "phonemes": "m\u02c8\u00e6\u03b8 \u0283\u02c8\u025bp\u025ad",
+          "start": 0.01,
+          "end": 0.595,
+          "duration": 0.585,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "trains",
+          "clean_word": "trains",
+          "phonemes": "t\u0279\u02c8e\u026anz",
+          "start": 0.595,
+          "end": 0.895,
+          "duration": 0.3,
+          "frame_ahead_trigger": 0.555
+        },
+        {
+          "word": "math",
+          "clean_word": "math",
+          "phonemes": "m\u02c8\u00e6\u03b8",
+          "start": 0.895,
+          "end": 1.165,
+          "duration": 0.27,
+          "frame_ahead_trigger": 0.855
+        },
+        {
+          "word": "verifiers",
+          "clean_word": "verifiers",
+          "phonemes": "v\u02c8\u025b\u0279\u026af\u02cca\u026a\u025az",
+          "start": 1.165,
+          "end": 1.805,
+          "duration": 0.64,
+          "frame_ahead_trigger": 1.125
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 1.805,
+          "end": 2.125,
+          "duration": 0.32,
+          "frame_ahead_trigger": 1.765
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 2.125,
+          "end": 2.36,
+          "duration": 0.235,
+          "frame_ahead_trigger": 2.085
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 2.36,
+          "end": 2.71,
+          "duration": 0.35,
+          "frame_ahead_trigger": 2.32
+        },
+        {
+          "word": "human",
+          "clean_word": "human",
+          "phonemes": "hj\u02c8u\u02d0m\u0259n",
+          "start": 2.71,
+          "end": 3.145,
+          "duration": 0.435,
+          "frame_ahead_trigger": 2.67
+        },
+        {
+          "word": "label.",
+          "clean_word": "label",
+          "phonemes": "l\u02c8e\u026ab\u0259l",
+          "start": 3.145,
+          "end": 3.495,
+          "duration": 0.35,
+          "frame_ahead_trigger": 3.105
+        }
+      ],
+      "audio_duration": 3.56
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Old methods need humans to grade every step. That is slow and expensive for scaling.",
+      "visual_focus": "A queue of human graders is shown, moving slowly, with a clock ticking fast.",
+      "highlight_words": {
+        "humans": "#EF4444",
+        "slow": "#EF4444",
+        "expensive": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Old Methods",
+        "action_verb": "require",
+        "direct_object": "manual grading",
+        "anchor_word": "humans",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "g_spotlight_grid_pick",
+        "title": "MANUAL BOTTLENECK",
+        "sub": "A queue of human graders is shown, moving slowly, with a clock ticking",
+        "accent_color": "#34D399",
+        "params": {
+          "labels": [
+            "Old Methods"
+          ]
+        },
+        "gallery_family": "spotlight"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_spotlight_grid_pick",
+        "title": "MANUAL BOTTLENECK",
+        "sub": "A queue of human graders is shown, moving slowly, with a clock ticking",
+        "accent_color": "#34D399",
+        "labels": [
+          "Old Methods"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 3.99,
+      "end": 8.42,
+      "duration": 4.43,
+      "slot_duration": 4.89,
+      "word_timings": [
+        {
+          "word": "Old",
+          "clean_word": "old",
+          "phonemes": "\u02c8o\u028ald",
+          "start": 3.999,
+          "end": 4.169,
+          "duration": 0.17,
+          "frame_ahead_trigger": 3.959
+        },
+        {
+          "word": "methods",
+          "clean_word": "methods",
+          "phonemes": "m\u02c8\u025b\u03b8\u0259dz",
+          "start": 4.169,
+          "end": 4.609,
+          "duration": 0.44,
+          "frame_ahead_trigger": 4.129
+        },
+        {
+          "word": "need",
+          "clean_word": "need",
+          "phonemes": "n\u02c8i\u02d0d",
+          "start": 4.609,
+          "end": 4.924,
+          "duration": 0.315,
+          "frame_ahead_trigger": 4.569
+        },
+        {
+          "word": "humans",
+          "clean_word": "humans",
+          "phonemes": "hj\u02c8u\u02d0m\u0259nz",
+          "start": 4.924,
+          "end": 5.424,
+          "duration": 0.5,
+          "frame_ahead_trigger": 4.884
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 5.424,
+          "end": 5.553,
+          "duration": 0.129,
+          "frame_ahead_trigger": 5.384
+        },
+        {
+          "word": "grade",
+          "clean_word": "grade",
+          "phonemes": "\u0261\u0279\u02c8e\u026ad",
+          "start": 5.553,
+          "end": 5.899,
+          "duration": 0.346,
+          "frame_ahead_trigger": 5.513
+        },
+        {
+          "word": "every",
+          "clean_word": "every",
+          "phonemes": "\u02c8\u025bv\u0279i",
+          "start": 5.899,
+          "end": 6.139,
+          "duration": 0.24,
+          "frame_ahead_trigger": 5.859
+        },
+        {
+          "word": "step.",
+          "clean_word": "step",
+          "phonemes": "st\u02c8\u025bp",
+          "start": 6.139,
+          "end": 6.499,
+          "duration": 0.36,
+          "frame_ahead_trigger": 6.099
+        },
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 6.499,
+          "end": 6.594,
+          "duration": 0.095,
+          "frame_ahead_trigger": 6.459
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 6.594,
+          "end": 6.684,
+          "duration": 0.09,
+          "frame_ahead_trigger": 6.554
+        },
+        {
+          "word": "slow",
+          "clean_word": "slow",
+          "phonemes": "sl\u02c8o\u028a",
+          "start": 6.684,
+          "end": 7.059,
+          "duration": 0.375,
+          "frame_ahead_trigger": 6.644
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 7.059,
+          "end": 7.164,
+          "duration": 0.105,
+          "frame_ahead_trigger": 7.019
+        },
+        {
+          "word": "expensive",
+          "clean_word": "expensive",
+          "phonemes": "\u025bksp\u02c8\u025bns\u026av",
+          "start": 7.164,
+          "end": 7.764,
+          "duration": 0.6,
+          "frame_ahead_trigger": 7.124
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 7.764,
+          "end": 7.884,
+          "duration": 0.12,
+          "frame_ahead_trigger": 7.724
+        },
+        {
+          "word": "scaling.",
+          "clean_word": "scaling",
+          "phonemes": "sk\u02c8e\u026al\u026a\u014b",
+          "start": 7.884,
+          "end": 8.339,
+          "duration": 0.455,
+          "frame_ahead_trigger": 7.844
+        }
+      ],
+      "audio_duration": 4.43
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "So how do we get step rewards? We let the model check its own future steps.",
+      "visual_focus": "A question mark transforms into a self-checking loop icon.",
+      "highlight_words": {
+        "step rewards": "#34D399",
+        "own future steps": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Model",
+        "action_verb": "checks",
+        "direct_object": "future steps",
+        "anchor_word": "future",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "SELF-VERIFICATION",
+        "sub": "Using future context to label past steps",
+        "accent_color": "#38BDF8",
+        "params": {
+          "input_1_label": "Step 1",
+          "input_2_label": "Step 2",
+          "input_3_label": "Final Answer",
+          "fused_label": "Reward Signal"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "convergence_funnel",
+        "title": "SELF-VERIFICATION",
+        "sub": "Using future context to label past steps",
+        "accent_color": "#38BDF8",
+        "input_1_label": "Step 1",
+        "input_2_label": "Step 2",
+        "input_3_label": "Final Answer",
+        "fused_label": "Reward Signal"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 8.88,
+      "end": 13.2,
+      "duration": 4.32,
+      "slot_duration": 4.69,
+      "word_timings": [
+        {
+          "word": "So",
+          "clean_word": "so",
+          "phonemes": "s\u02c8o\u028a",
+          "start": 8.898,
+          "end": 9.163,
+          "duration": 0.265,
+          "frame_ahead_trigger": 8.858
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 9.163,
+          "end": 9.398,
+          "duration": 0.235,
+          "frame_ahead_trigger": 9.123
+        },
+        {
+          "word": "do",
+          "clean_word": "do",
+          "phonemes": "d\u02c8u\u02d0",
+          "start": 9.398,
+          "end": 9.523,
+          "duration": 0.125,
+          "frame_ahead_trigger": 9.358
+        },
+        {
+          "word": "we",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 9.523,
+          "end": 9.798,
+          "duration": 0.275,
+          "frame_ahead_trigger": 9.483
+        },
+        {
+          "word": "get",
+          "clean_word": "get",
+          "phonemes": "\u0261\u02c8\u025bt",
+          "start": 9.798,
+          "end": 9.953,
+          "duration": 0.155,
+          "frame_ahead_trigger": 9.758
+        },
+        {
+          "word": "step",
+          "clean_word": "step",
+          "phonemes": "st\u02c8\u025bp",
+          "start": 9.953,
+          "end": 10.153,
+          "duration": 0.2,
+          "frame_ahead_trigger": 9.913
+        },
+        {
+          "word": "rewards?",
+          "clean_word": "rewards",
+          "phonemes": "\u0279\u1d7bw\u02c8\u0254\u02d0\u0279dz",
+          "start": 10.153,
+          "end": 10.764,
+          "duration": 0.611,
+          "frame_ahead_trigger": 10.113
+        },
+        {
+          "word": "We",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 10.764,
+          "end": 11.013,
+          "duration": 0.249,
+          "frame_ahead_trigger": 10.724
+        },
+        {
+          "word": "let",
+          "clean_word": "let",
+          "phonemes": "l\u02c8\u025bt",
+          "start": 11.013,
+          "end": 11.148,
+          "duration": 0.135,
+          "frame_ahead_trigger": 10.973
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 11.148,
+          "end": 11.293,
+          "duration": 0.145,
+          "frame_ahead_trigger": 11.108
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 11.293,
+          "end": 11.608,
+          "duration": 0.315,
+          "frame_ahead_trigger": 11.253
+        },
+        {
+          "word": "check",
+          "clean_word": "check",
+          "phonemes": "t\u0283\u02c8\u025bk",
+          "start": 11.608,
+          "end": 11.968,
+          "duration": 0.36,
+          "frame_ahead_trigger": 11.568
+        },
+        {
+          "word": "its",
+          "clean_word": "its",
+          "phonemes": "\u026ats",
+          "start": 11.968,
+          "end": 12.063,
+          "duration": 0.095,
+          "frame_ahead_trigger": 11.928
+        },
+        {
+          "word": "own",
+          "clean_word": "own",
+          "phonemes": "\u02c8o\u028an",
+          "start": 12.063,
+          "end": 12.358,
+          "duration": 0.295,
+          "frame_ahead_trigger": 12.023
+        },
+        {
+          "word": "future",
+          "clean_word": "future",
+          "phonemes": "fj\u02c8u\u02d0t\u0283\u025a",
+          "start": 12.358,
+          "end": 12.818,
+          "duration": 0.46,
+          "frame_ahead_trigger": 12.318
+        },
+        {
+          "word": "steps.",
+          "clean_word": "steps",
+          "phonemes": "st\u02c8\u025bps",
+          "start": 12.818,
+          "end": 13.138,
+          "duration": 0.32,
+          "frame_ahead_trigger": 12.778
+        }
+      ],
+      "audio_duration": 4.32
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "It generates many paths. If a later step fixes an error, the earlier step gets a high score.",
+      "visual_focus": "Multiple paths branch out. A red error in Step 1 turns green when Step 2 corrects it.",
+      "highlight_words": {
+        "generates": "#38BDF8",
+        "fixes": "#34D399",
+        "high score": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Verifier",
+        "action_verb": "scores",
+        "direct_object": "earlier step",
+        "anchor_word": "score",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "MATH-SHEPHERD: FIGURE",
+        "sub": "Multiple paths branch out. A red error in Step 1 turns green when",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_1_quality_acc.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_1_quality_acc.png",
+          "arxiv_id": "2312.08935",
+          "title": "MATH-SHEPHERD: FIGURE",
+          "sub": "Multiple paths branch out. A red error in Step 1 turns green when",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Quality Acc",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_1_quality_acc.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_1_quality_acc.png",
+        "arxiv_id": "2312.08935",
+        "title": "MATH-SHEPHERD: FIGURE",
+        "sub": "Multiple paths branch out. A red error in Step 1 turns green when",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Quality Acc",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 13.57,
+      "end": 18.6,
+      "duration": 5.03,
+      "slot_duration": 5.5,
+      "word_timings": [
+        {
+          "word": "It",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 13.57,
+          "end": 13.67,
+          "duration": 0.1,
+          "frame_ahead_trigger": 13.53
+        },
+        {
+          "word": "generates",
+          "clean_word": "generates",
+          "phonemes": "d\u0292\u02c8\u025bn\u025a\u0279\u02cce\u026ats",
+          "start": 13.67,
+          "end": 14.37,
+          "duration": 0.7,
+          "frame_ahead_trigger": 13.63
+        },
+        {
+          "word": "many",
+          "clean_word": "many",
+          "phonemes": "m\u02c8\u025bni",
+          "start": 14.37,
+          "end": 14.686,
+          "duration": 0.316,
+          "frame_ahead_trigger": 14.33
+        },
+        {
+          "word": "paths.",
+          "clean_word": "paths",
+          "phonemes": "p\u02c8\u00e6\u03b8s",
+          "start": 14.686,
+          "end": 14.98,
+          "duration": 0.294,
+          "frame_ahead_trigger": 14.646
+        },
+        {
+          "word": "If",
+          "clean_word": "if",
+          "phonemes": "\u026af",
+          "start": 14.98,
+          "end": 15.16,
+          "duration": 0.18,
+          "frame_ahead_trigger": 14.94
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 15.16,
+          "end": 15.235,
+          "duration": 0.075,
+          "frame_ahead_trigger": 15.12
+        },
+        {
+          "word": "later",
+          "clean_word": "later",
+          "phonemes": "l\u02c8e\u026a\u027e\u025a",
+          "start": 15.235,
+          "end": 15.655,
+          "duration": 0.42,
+          "frame_ahead_trigger": 15.195
+        },
+        {
+          "word": "step",
+          "clean_word": "step",
+          "phonemes": "st\u02c8\u025bp",
+          "start": 15.655,
+          "end": 16.005,
+          "duration": 0.35,
+          "frame_ahead_trigger": 15.615
+        },
+        {
+          "word": "fixes",
+          "clean_word": "fixes",
+          "phonemes": "f\u02c8\u026aks\u1d7bz",
+          "start": 16.005,
+          "end": 16.24,
+          "duration": 0.235,
+          "frame_ahead_trigger": 15.965
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "\u00e6n",
+          "start": 16.24,
+          "end": 16.449,
+          "duration": 0.209,
+          "frame_ahead_trigger": 16.2
+        },
+        {
+          "word": "error,",
+          "clean_word": "error",
+          "phonemes": "\u02c8\u025b\u0279\u025a",
+          "start": 16.449,
+          "end": 16.684,
+          "duration": 0.235,
+          "frame_ahead_trigger": 16.409
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 16.684,
+          "end": 16.815,
+          "duration": 0.131,
+          "frame_ahead_trigger": 16.644
+        },
+        {
+          "word": "earlier",
+          "clean_word": "earlier",
+          "phonemes": "\u02c8\u025c\u02d0l\u026a\u025a",
+          "start": 16.815,
+          "end": 17.11,
+          "duration": 0.295,
+          "frame_ahead_trigger": 16.775
+        },
+        {
+          "word": "step",
+          "clean_word": "step",
+          "phonemes": "st\u02c8\u025bp",
+          "start": 17.11,
+          "end": 17.355,
+          "duration": 0.245,
+          "frame_ahead_trigger": 17.07
+        },
+        {
+          "word": "gets",
+          "clean_word": "gets",
+          "phonemes": "\u0261\u02c8\u025bts",
+          "start": 17.355,
+          "end": 17.72,
+          "duration": 0.365,
+          "frame_ahead_trigger": 17.315
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 17.72,
+          "end": 17.86,
+          "duration": 0.14,
+          "frame_ahead_trigger": 17.68
+        },
+        {
+          "word": "high",
+          "clean_word": "high",
+          "phonemes": "h\u02c8a\u026a",
+          "start": 17.86,
+          "end": 18.11,
+          "duration": 0.25,
+          "frame_ahead_trigger": 17.82
+        },
+        {
+          "word": "score.",
+          "clean_word": "score",
+          "phonemes": "sk\u02c8\u0254\u02d0\u0279",
+          "start": 18.11,
+          "end": 18.505,
+          "duration": 0.395,
+          "frame_ahead_trigger": 18.07
+        }
+      ],
+      "audio_duration": 5.03
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "This boosts Mistral-7B accuracy from 77.9 to 84.1 percent on GSM8K.",
+      "visual_focus": "A bar chart rises from 77.9 to 84.1, highlighting the gain.",
+      "highlight_words": {
+        "Mistral-7B": "#38BDF8",
+        "77.9": "#EF4444",
+        "84.1": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Math-Shepherd",
+        "action_verb": "improves",
+        "direct_object": "accuracy",
+        "anchor_word": "boosts",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: GSM8K",
+        "sub": "A bar chart rises from 77.9 to 84.1,",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: GSM8K",
+          "sub": "A bar chart rises from 77.9 to 84.1,",
+          "metric_name": "GSM8K",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "",
+              "value": 93.3,
+              "display_val": "93.3",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "",
+              "value": 93.2,
+              "display_val": "93.2",
+              "is_hero": false,
+              "color": "#A855F7"
+            },
+            {
+              "name": "",
+              "value": 92.6,
+              "display_val": "92.6",
+              "is_hero": false,
+              "color": "#38BDF8"
+            },
+            {
+              "name": "",
+              "value": 92.5,
+              "display_val": "92.5",
+              "is_hero": false,
+              "color": "#EF4444"
+            }
+          ],
+          "delta_badge": "\u26a1 +0.1% OVER "
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: GSM8K",
+        "sub": "A bar chart rises from 77.9 to 84.1,",
+        "metric_name": "GSM8K",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "",
+            "value": 93.3,
+            "display_val": "93.3",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "",
+            "value": 93.2,
+            "display_val": "93.2",
+            "is_hero": false,
+            "color": "#A855F7"
+          },
+          {
+            "name": "",
+            "value": 92.6,
+            "display_val": "92.6",
+            "is_hero": false,
+            "color": "#38BDF8"
+          },
+          {
+            "name": "",
+            "value": 92.5,
+            "display_val": "92.5",
+            "is_hero": false,
+            "color": "#EF4444"
+          }
+        ],
+        "delta_badge": "\u26a1 +0.1% OVER "
+      },
+      "start": 19.07,
+      "end": 26.23,
+      "duration": 7.16,
+      "slot_duration": 7.58,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 19.075,
+          "end": 19.22,
+          "duration": 0.145,
+          "frame_ahead_trigger": 19.035
+        },
+        {
+          "word": "boosts",
+          "clean_word": "boosts",
+          "phonemes": "b\u02c8u\u02d0sts",
+          "start": 19.22,
+          "end": 19.6,
+          "duration": 0.38,
+          "frame_ahead_trigger": 19.18
+        },
+        {
+          "word": "Mistral-7B",
+          "clean_word": "mistral7b",
+          "phonemes": "m\u02c8\u026ast\u0279\u0259l s\u02c8\u025bv\u0259n b\u02c8i\u02d0",
+          "start": 19.6,
+          "end": 20.76,
+          "duration": 1.16,
+          "frame_ahead_trigger": 19.56
+        },
+        {
+          "word": "accuracy",
+          "clean_word": "accuracy",
+          "phonemes": "\u02c8\u00e6kj\u028a\u0279\u0259si",
+          "start": 20.76,
+          "end": 21.225,
+          "duration": 0.465,
+          "frame_ahead_trigger": 20.72
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 21.225,
+          "end": 21.385,
+          "duration": 0.16,
+          "frame_ahead_trigger": 21.185
+        },
+        {
+          "word": "77.9",
+          "clean_word": "779",
+          "phonemes": "s\u02c8\u025bv\u0259nh\u02c8\u028cnd\u0279\u026ad s\u02c8\u025bv\u0259nti n\u02c8a\u026an",
+          "start": 21.385,
+          "end": 23.055,
+          "duration": 1.67,
+          "frame_ahead_trigger": 21.345
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 23.055,
+          "end": 23.125,
+          "duration": 0.07,
+          "frame_ahead_trigger": 23.015
+        },
+        {
+          "word": "84.1",
+          "clean_word": "841",
+          "phonemes": "\u02c8e\u026ath\u02c8\u028cnd\u0279\u026ad f\u02c8\u0254\u02d0\u0279\u027ei w\u02c8\u028cn",
+          "start": 23.125,
+          "end": 24.35,
+          "duration": 1.225,
+          "frame_ahead_trigger": 23.085
+        },
+        {
+          "word": "percent",
+          "clean_word": "percent",
+          "phonemes": "p\u025as\u02c8\u025bnt",
+          "start": 24.35,
+          "end": 24.85,
+          "duration": 0.5,
+          "frame_ahead_trigger": 24.31
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 24.85,
+          "end": 25.025,
+          "duration": 0.175,
+          "frame_ahead_trigger": 24.81
+        },
+        {
+          "word": "GSM8K.",
+          "clean_word": "gsm8k",
+          "phonemes": "d\u0292\u02cci\u02d0\u02cc\u025bs\u02c8\u025bm \u02c8e\u026at k\u02c8e\u026a",
+          "start": 25.025,
+          "end": 26.11,
+          "duration": 1.085,
+          "frame_ahead_trigger": 24.985
+        }
+      ],
+      "audio_duration": 7.16
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "No humans needed. Just smart, automatic step-by-step verification.",
+      "visual_focus": "The 'HUMAN LABEL' stamp from Beat 1 is fully erased, leaving a clean checkmark.",
+      "highlight_words": {
+        "No humans": "#34D399",
+        "automatic": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Neural Kernel",
+        "action_verb": "optimizes",
+        "direct_object": "Hardware Latency",
+        "anchor_word": "No",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "THE PARADIGM SHIFT",
+        "sub": "Closing Outro & Continuity",
+        "accent_color": "#38BDF8",
+        "params": {
+          "label": "Active Component"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 26.65,
+      "end": 31.0,
+      "duration": 4.36,
+      "slot_duration": 4.46,
+      "word_timings": [
+        {
+          "word": "No",
+          "clean_word": "no",
+          "phonemes": "n\u02c8o\u028a",
+          "start": 26.659,
+          "end": 26.924,
+          "duration": 0.265,
+          "frame_ahead_trigger": 26.619
+        },
+        {
+          "word": "humans",
+          "clean_word": "humans",
+          "phonemes": "hj\u02c8u\u02d0m\u0259nz",
+          "start": 26.924,
+          "end": 27.349,
+          "duration": 0.425,
+          "frame_ahead_trigger": 26.884
+        },
+        {
+          "word": "needed.",
+          "clean_word": "needed",
+          "phonemes": "n\u02c8i\u02d0d\u1d7bd",
+          "start": 27.349,
+          "end": 27.878,
+          "duration": 0.529,
+          "frame_ahead_trigger": 27.309
+        },
+        {
+          "word": "Just",
+          "clean_word": "just",
+          "phonemes": "d\u0292\u02c8\u028cst",
+          "start": 27.878,
+          "end": 28.194,
+          "duration": 0.316,
+          "frame_ahead_trigger": 27.838
+        },
+        {
+          "word": "smart,",
+          "clean_word": "smart",
+          "phonemes": "sm\u02c8\u0251\u02d0\u0279t",
+          "start": 28.194,
+          "end": 28.67,
+          "duration": 0.476,
+          "frame_ahead_trigger": 28.154
+        },
+        {
+          "word": "automatic",
+          "clean_word": "automatic",
+          "phonemes": "\u02cc\u0254\u02d0\u027e\u0259m\u02c8\u00e6\u027e\u026ak",
+          "start": 28.67,
+          "end": 29.369,
+          "duration": 0.699,
+          "frame_ahead_trigger": 28.63
+        },
+        {
+          "word": "step-by-step",
+          "clean_word": "stepbystep",
+          "phonemes": "st\u02c8\u025bpb\u026ast\u02cc\u025bp",
+          "start": 29.369,
+          "end": 30.139,
+          "duration": 0.77,
+          "frame_ahead_trigger": 29.329
+        },
+        {
+          "word": "verification.",
+          "clean_word": "verification",
+          "phonemes": "v\u02cc\u025b\u0279\u026af\u026ak\u02c8e\u026a\u0283\u0259n",
+          "start": 30.139,
+          "end": 30.924,
+          "duration": 0.785,
+          "frame_ahead_trigger": 30.099
+        }
+      ],
+      "audio_duration": 4.36
+    }
+  ],
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 15.0,
+      "sound_type": "laser",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 25.0,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "hardware_memory_hierarchy"
+  },
+  "script_provider": "groq",
+  "paper_title": "Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human   Annotations",
+  "authors": [
+    "Peiyi Wang",
+    "Lei Li",
+    "Zhihong Shao",
+    "R. X. Xu",
+    "Damai Dai"
+  ],
+  "topic": "Math-Shepherd: Verifying LLM Reasoning without Human Labels",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.contestants",
+      "beats[5].visual_blueprint.params.delta_badge"
+    ],
+    "ungrounded_narration_numbers": [
+      {
+        "beat_id": 5,
+        "numbers": [
+          "84.1"
+        ],
+        "text": "This boosts Mistral-7B accuracy from 77.9 to 84.1 percent on GSM8K."
+      }
+    ],
+    "leaked_example_values": [],
+    "grounding_source_chars": 5163
+  },
+  "arxiv_id": "2312.08935",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "quality_acc",
+      "caption": "Quality Acc",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/source/fig/quality_acc.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_1_quality_acc.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_1_quality_acc.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "main_math",
+      "caption": "Main Math",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/source/fig/main_math.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_2_main_math.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_2_main_math.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "PRM",
+      "caption": "Prm",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/source/fig/PRM.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_3_PRM.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_3_PRM.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "G-7B-RM-7B",
+      "caption": "G-7B-Rm-7B",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/source/fig/G-7B-RM-7B.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_4_G-7B-RM-7B.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_4_G-7B-RM-7B.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "introMATH",
+      "caption": "Intromath",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/source/fig/introMATH.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_5_introMATH.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2312.08935/chalkboard_figures/fig_5_introMATH.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Math-Shepherd trains math verifiers without a single human label.",
+    "verdict": 34,
+    "band": "WEAK",
+    "formula": "The Impossible Claim",
+    "properties": {
+      "SPECIFICITY": 34,
+      "ADDRESS": 26,
+      "STAKES": 22,
+      "CURIOSITY": 24,
+      "BREVITY": 100
+    },
+    "weakest_property": "STAKES",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "Contender A",
+        "model_a_score": "95%",
+        "model_b_name": "Baseline",
+        "model_b_score": "45%",
+        "delta_label": "+50% Efficiency"
+      }
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "g_dataset_deck",
+      "2": "g_spotlight_grid_pick",
+      "3": "convergence_funnel",
+      "4": "paper_figure",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "g_dataset_deck",
+      "stakes": "g_spotlight_grid_pick",
+      "key_idea": "convergence_funnel",
+      "how_it_works": "paper_figure",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 4,
+    "figure_role": "how_it_works",
+    "code_beat": 3
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 3873948499,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.174,
+        "pause_after": 0.424,
+        "segments": [
+          {
+            "text": "Math-Shepherd trains math verifiers without a single human label.",
+            "speed": 1.174,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.132,
+        "pause_after": 0.459,
+        "segments": [
+          {
+            "text": "Old methods need humans to grade every step.",
+            "speed": 1.132,
+            "gap_after": 0.16
+          },
+          {
+            "text": "That is slow and expensive for scaling.",
+            "speed": 1.132,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.035,
+        "pause_after": 0.367,
+        "segments": [
+          {
+            "text": "So how do we get step rewards?",
+            "speed": 1.004,
+            "gap_after": 0.34
+          },
+          {
+            "text": "We let the model check its own future steps.",
+            "speed": 1.035,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.111,
+        "pause_after": 0.47,
+        "segments": [
+          {
+            "text": "It generates many paths.",
+            "speed": 1.066,
+            "gap_after": 0.16
+          },
+          {
+            "text": "If a later step fixes an error, the earlier step gets a high score.",
+            "speed": 1.111,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.066,
+        "pause_after": 0.424,
+        "segments": [
+          {
+            "text": "This boosts Mistral-7B accuracy from 77.9 to 84.1 percent on GSM8K.",
+            "speed": 1.044,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.071,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "No humans needed.",
+            "speed": 1.028,
+            "gap_after": 0.16
+          },
+          {
+            "text": "Just smart, automatic step-by-step verification.",
+            "speed": 0.998,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "hold",
+    "reasons": [
+      "Beat 5 narration states numbers not found in the paper material: 84.1."
+    ],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders)."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "private",
+      "cross_post": false,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "ykMM5SLYSHo",
+    "shorts_url": "https://youtube.com/shorts/ykMM5SLYSHo",
+    "studio_url": "https://studio.youtube.com/video/ykMM5SLYSHo/edit",
+    "title": "Math-Shepherd: Auto Process Rewards for LLMs",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/math_shepherd_process_supervision_poster.png",
+    "custom_thumbnail_set": true
+  }
+}

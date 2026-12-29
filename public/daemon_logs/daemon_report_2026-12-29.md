@@ -1,0 +1,23 @@
+# 🤖 machinoAI — Daily Shorts Production Report
+**Date:** 2026-12-29 | **Timestamp:** 2026-12-29 04:53:00 UTC
+**Total Reels Produced:** 1 / 1
+
+### Reel 1: Math-Shepherd: Verifying LLM Reasoning without Human Labels
+- **Topic Queue Part:** `math_shepherd_2312_08935` (arXiv: [2312.08935](https://arxiv.org/abs/2312.08935))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/ykMM5SLYSHo](https://youtube.com/shorts/ykMM5SLYSHo) (`ykMM5SLYSHo`)
+- **High-CTR Poster:** [math_shepherd_process_supervision_poster.png](public/thumbnails/math_shepherd_process_supervision_poster.png)
+- **⛔ Publish gate: HELD for review** (uploaded private, not cross-posted)
+  - Beat 5 narration states numbers not found in the paper material: 84.1.
+- **Content Pillar:** `queue`
+- **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
+- **Category:** `architecture_breakdown`
+- **Editorial Hook:** *New AI Research Papers 1/1: Math-Shepherd: Verifying LLM Reasoning without Human Labels*
+- **Everyday Analogy:** *How process supervision can be generated and used to reinforce mathematical reasoning.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_math_shepherd_process_supervision_architecture_breakdown.mp4`
+- **Resolution:** `1440x2560 @ 60fps`
+
+## 🎬 Production & Broadcast Specs
+- **Master Resolution:** 1440x2560 (2K QHD Vertical)
+- **Framerate:** 60 FPS
+- **Codec Profile:** High-Tier VP09/AV01 Compatible (CRF 15, BT.709)
+- **YouTube Upload Privacy:** `public`
