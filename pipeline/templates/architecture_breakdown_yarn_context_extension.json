@@ -1,0 +1,1438 @@
+{
+  "id": "yarn_context_extension",
+  "title": "How YaRN expands AI context windows",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "CONTEXT WINDOW",
+  "brief": {
+    "viewer_question": "How does YaRN turn small models into long-context models without full retraining?",
+    "one_sentence_insight": "YaRN uses frequency-dependent scaling on rotary embeddings to let models attend to longer sequences than they were trained on.",
+    "surprising_fact": "YaRN requires 10 times fewer tokens and 2.5 times fewer training steps than previous extension methods.",
+    "misconception": "Models do not need to be retrained on massive datasets to handle significantly longer context windows.",
+    "mechanism_steps": [
+      "Identify the frequency dimensions of rotary position embeddings.",
+      "Apply different scaling factors to specific rotation frequencies.",
+      "Interpolate between short-training and long-context positional encodings."
+    ],
+    "analogy": "It is like using a multi-focal lens that helps your eyes shift focus between near text and far horizons.",
+    "search_keyword": "YaRN context extension"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "Why do large language models crash when you give them massive input files?",
+      "visual_focus": "A model icon overflowing with a long document stream.",
+      "highlight_words": {
+        "large language models": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Input stream",
+        "action_verb": "overflows",
+        "direct_object": "model memory",
+        "anchor_word": "crash",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "g_retrieval_lookup",
+        "title": "CONTEXT WINDOW LIMITS",
+        "sub": "A model icon overflowing with a long document stream.",
+        "accent_color": "#F59E0B",
+        "params": {
+          "labels": [
+            "Input stream"
+          ]
+        },
+        "gallery_family": "retrieval"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 44,
+      "hook_band": "WEAK",
+      "hook_formula": "The Question",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_retrieval_lookup",
+        "title": "CONTEXT WINDOW LIMITS",
+        "sub": "A model icon overflowing with a long document stream.",
+        "accent_color": "#F59E0B",
+        "labels": [
+          "Input stream"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 4.06,
+      "duration": 4.06,
+      "slot_duration": 4.52,
+      "word_timings": [
+        {
+          "word": "Why",
+          "clean_word": "why",
+          "phonemes": "w\u02c8a\u026a",
+          "start": 0.01,
+          "end": 0.2,
+          "duration": 0.19,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "do",
+          "clean_word": "do",
+          "phonemes": "d\u02c8u\u02d0",
+          "start": 0.2,
+          "end": 0.54,
+          "duration": 0.34,
+          "frame_ahead_trigger": 0.16
+        },
+        {
+          "word": "large",
+          "clean_word": "large",
+          "phonemes": "l\u02c8\u0251\u02d0\u0279d\u0292",
+          "start": 0.54,
+          "end": 0.91,
+          "duration": 0.37,
+          "frame_ahead_trigger": 0.5
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 0.91,
+          "end": 1.38,
+          "duration": 0.47,
+          "frame_ahead_trigger": 0.87
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 1.38,
+          "end": 1.785,
+          "duration": 0.405,
+          "frame_ahead_trigger": 1.34
+        },
+        {
+          "word": "crash",
+          "clean_word": "crash",
+          "phonemes": "k\u0279\u02c8\u00e6\u0283",
+          "start": 1.785,
+          "end": 2.155,
+          "duration": 0.37,
+          "frame_ahead_trigger": 1.745
+        },
+        {
+          "word": "when",
+          "clean_word": "when",
+          "phonemes": "w\u02cc\u025bn",
+          "start": 2.155,
+          "end": 2.37,
+          "duration": 0.215,
+          "frame_ahead_trigger": 2.115
+        },
+        {
+          "word": "you",
+          "clean_word": "you",
+          "phonemes": "ju\u02d0",
+          "start": 2.37,
+          "end": 2.49,
+          "duration": 0.12,
+          "frame_ahead_trigger": 2.33
+        },
+        {
+          "word": "give",
+          "clean_word": "give",
+          "phonemes": "\u0261\u02c8\u026av",
+          "start": 2.49,
+          "end": 2.753,
+          "duration": 0.263,
+          "frame_ahead_trigger": 2.45
+        },
+        {
+          "word": "them",
+          "clean_word": "them",
+          "phonemes": "\u00f0\u02cc\u025bm",
+          "start": 2.753,
+          "end": 2.98,
+          "duration": 0.227,
+          "frame_ahead_trigger": 2.713
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 2.98,
+          "end": 3.31,
+          "duration": 0.33,
+          "frame_ahead_trigger": 2.94
+        },
+        {
+          "word": "input",
+          "clean_word": "input",
+          "phonemes": "\u02c8\u026anp\u028at",
+          "start": 3.31,
+          "end": 3.667,
+          "duration": 0.357,
+          "frame_ahead_trigger": 3.27
+        },
+        {
+          "word": "files?",
+          "clean_word": "files",
+          "phonemes": "f\u02c8a\u026alz",
+          "start": 3.667,
+          "end": 4.01,
+          "duration": 0.343,
+          "frame_ahead_trigger": 3.627
+        }
+      ],
+      "audio_duration": 4.06
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Existing methods just stretch positional data uniformly, which breaks the model's internal coordinate logic.",
+      "visual_focus": "Uniform stretching of coordinate axes showing distortion.",
+      "highlight_words": {
+        "stretch": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Uniform scaling",
+        "action_verb": "distorts",
+        "direct_object": "positional embeddings",
+        "anchor_word": "stretch",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_embedding_space_clusters",
+        "title": "THE INTERPOLATION TRAP",
+        "sub": "Uniform stretching of coordinate axes showing distortion.",
+        "accent_color": "#A78BFA",
+        "params": {
+          "labels": [
+            "Uniform scaling"
+          ]
+        },
+        "gallery_family": "embedding_space"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_embedding_space_clusters",
+        "title": "THE INTERPOLATION TRAP",
+        "sub": "Uniform stretching of coordinate axes showing distortion.",
+        "accent_color": "#A78BFA",
+        "labels": [
+          "Uniform scaling"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 4.52,
+      "end": 10.53,
+      "duration": 6.0,
+      "slot_duration": 6.51,
+      "word_timings": [
+        {
+          "word": "Existing",
+          "clean_word": "existing",
+          "phonemes": "\u025b\u0261z\u02c8\u026ast\u026a\u014b",
+          "start": 4.525,
+          "end": 4.895,
+          "duration": 0.37,
+          "frame_ahead_trigger": 4.485
+        },
+        {
+          "word": "methods",
+          "clean_word": "methods",
+          "phonemes": "m\u02c8\u025b\u03b8\u0259dz",
+          "start": 4.895,
+          "end": 5.37,
+          "duration": 0.475,
+          "frame_ahead_trigger": 4.855
+        },
+        {
+          "word": "just",
+          "clean_word": "just",
+          "phonemes": "d\u0292\u02c8\u028cst",
+          "start": 5.37,
+          "end": 5.7,
+          "duration": 0.33,
+          "frame_ahead_trigger": 5.33
+        },
+        {
+          "word": "stretch",
+          "clean_word": "stretch",
+          "phonemes": "st\u0279\u02c8\u025bt\u0283",
+          "start": 5.7,
+          "end": 6.125,
+          "duration": 0.425,
+          "frame_ahead_trigger": 5.66
+        },
+        {
+          "word": "positional",
+          "clean_word": "positional",
+          "phonemes": "p\u0259z\u02c8\u026a\u0283\u0259n\u0259l",
+          "start": 6.125,
+          "end": 6.7,
+          "duration": 0.575,
+          "frame_ahead_trigger": 6.085
+        },
+        {
+          "word": "data",
+          "clean_word": "data",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259",
+          "start": 6.7,
+          "end": 6.955,
+          "duration": 0.255,
+          "frame_ahead_trigger": 6.66
+        },
+        {
+          "word": "uniformly,",
+          "clean_word": "uniformly",
+          "phonemes": "j\u02c8u\u02d0n\u026af\u02cc\u0254\u02d0\u0279mli",
+          "start": 6.955,
+          "end": 7.673,
+          "duration": 0.718,
+          "frame_ahead_trigger": 6.915
+        },
+        {
+          "word": "which",
+          "clean_word": "which",
+          "phonemes": "w\u02c8\u026at\u0283",
+          "start": 7.673,
+          "end": 7.915,
+          "duration": 0.242,
+          "frame_ahead_trigger": 7.633
+        },
+        {
+          "word": "breaks",
+          "clean_word": "breaks",
+          "phonemes": "b\u0279\u02c8e\u026aks",
+          "start": 7.915,
+          "end": 8.315,
+          "duration": 0.4,
+          "frame_ahead_trigger": 7.875
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 8.315,
+          "end": 8.405,
+          "duration": 0.09,
+          "frame_ahead_trigger": 8.275
+        },
+        {
+          "word": "model's",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 8.405,
+          "end": 8.815,
+          "duration": 0.41,
+          "frame_ahead_trigger": 8.365
+        },
+        {
+          "word": "internal",
+          "clean_word": "internal",
+          "phonemes": "\u026ant\u02c8\u025c\u02d0n\u0259l",
+          "start": 8.815,
+          "end": 9.39,
+          "duration": 0.575,
+          "frame_ahead_trigger": 8.775
+        },
+        {
+          "word": "coordinate",
+          "clean_word": "coordinate",
+          "phonemes": "ko\u028a\u02c8\u0254\u02d0\u0279d\u1d7bn\u0259t",
+          "start": 9.39,
+          "end": 9.92,
+          "duration": 0.53,
+          "frame_ahead_trigger": 9.35
+        },
+        {
+          "word": "logic.",
+          "clean_word": "logic",
+          "phonemes": "l\u02c8\u0251\u02d0d\u0292\u026ak",
+          "start": 9.92,
+          "end": 10.395,
+          "duration": 0.475,
+          "frame_ahead_trigger": 9.88
+        }
+      ],
+      "audio_duration": 6.0
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "YaRN works by applying frequency dependent scaling to your model's rotary position embeddings instead.",
+      "visual_focus": "A spectrum of frequencies being adjusted independently.",
+      "highlight_words": {
+        "frequency dependent scaling": "#34D399"
+      },
+      "svo_action": {
+        "subject": "YaRN",
+        "action_verb": "scales",
+        "direct_object": "rotary embeddings",
+        "anchor_word": "scaling",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "HOW YARN EXPANDS AI: FIGURE",
+        "sub": "A spectrum of frequencies being adjusted independently.",
+        "params": {
+          "svg_path": null,
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/chalkboard_figures/fig_1_method_summary.png",
+          "arxiv_id": "2309.00071",
+          "title": "HOW YARN EXPANDS AI: FIGURE",
+          "sub": "A spectrum of frequencies being adjusted independently.",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Method Summary",
+          "preferred_renderer": "raster"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": null,
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/chalkboard_figures/fig_1_method_summary.png",
+        "arxiv_id": "2309.00071",
+        "title": "HOW YARN EXPANDS AI: FIGURE",
+        "sub": "A spectrum of frequencies being adjusted independently.",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Method Summary",
+        "preferred_renderer": "raster"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 11.04,
+      "end": 17.25,
+      "duration": 6.21,
+      "slot_duration": 6.56,
+      "word_timings": [
+        {
+          "word": "YaRN",
+          "clean_word": "yarn",
+          "phonemes": "j\u0250 \u02cc\u0251\u02d0\u0279\u0279\u02c8\u025bn",
+          "start": 11.046,
+          "end": 11.691,
+          "duration": 0.645,
+          "frame_ahead_trigger": 11.006
+        },
+        {
+          "word": "works",
+          "clean_word": "works",
+          "phonemes": "w\u02c8\u025c\u02d0ks",
+          "start": 11.691,
+          "end": 12.021,
+          "duration": 0.33,
+          "frame_ahead_trigger": 11.651
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 12.021,
+          "end": 12.256,
+          "duration": 0.235,
+          "frame_ahead_trigger": 11.981
+        },
+        {
+          "word": "applying",
+          "clean_word": "applying",
+          "phonemes": "\u0250pl\u02c8a\u026a\u026a\u014b",
+          "start": 12.256,
+          "end": 12.756,
+          "duration": 0.5,
+          "frame_ahead_trigger": 12.216
+        },
+        {
+          "word": "frequency",
+          "clean_word": "frequency",
+          "phonemes": "f\u0279\u02c8i\u02d0kw\u0259nsi",
+          "start": 12.756,
+          "end": 13.351,
+          "duration": 0.595,
+          "frame_ahead_trigger": 12.716
+        },
+        {
+          "word": "dependent",
+          "clean_word": "dependent",
+          "phonemes": "d\u1d7bp\u02c8\u025bnd\u0259nt",
+          "start": 13.351,
+          "end": 13.969,
+          "duration": 0.618,
+          "frame_ahead_trigger": 13.311
+        },
+        {
+          "word": "scaling",
+          "clean_word": "scaling",
+          "phonemes": "sk\u02c8e\u026al\u026a\u014b",
+          "start": 13.969,
+          "end": 14.521,
+          "duration": 0.552,
+          "frame_ahead_trigger": 13.929
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 14.521,
+          "end": 14.612,
+          "duration": 0.091,
+          "frame_ahead_trigger": 14.481
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 14.612,
+          "end": 14.746,
+          "duration": 0.134,
+          "frame_ahead_trigger": 14.572
+        },
+        {
+          "word": "model's",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 14.746,
+          "end": 15.176,
+          "duration": 0.43,
+          "frame_ahead_trigger": 14.706
+        },
+        {
+          "word": "rotary",
+          "clean_word": "rotary",
+          "phonemes": "\u0279\u02c8o\u028a\u027e\u025a\u0279i",
+          "start": 15.176,
+          "end": 15.746,
+          "duration": 0.57,
+          "frame_ahead_trigger": 15.136
+        },
+        {
+          "word": "position",
+          "clean_word": "position",
+          "phonemes": "p\u0259z\u02c8\u026a\u0283\u0259n",
+          "start": 15.746,
+          "end": 16.216,
+          "duration": 0.47,
+          "frame_ahead_trigger": 15.706
+        },
+        {
+          "word": "embeddings",
+          "clean_word": "embeddings",
+          "phonemes": "\u025bmb\u02c8\u025bd\u026a\u014bz",
+          "start": 16.216,
+          "end": 16.711,
+          "duration": 0.495,
+          "frame_ahead_trigger": 16.176
+        },
+        {
+          "word": "instead.",
+          "clean_word": "instead",
+          "phonemes": "\u026anst\u02c8\u025bd",
+          "start": 16.711,
+          "end": 17.126,
+          "duration": 0.415,
+          "frame_ahead_trigger": 16.671
+        }
+      ],
+      "audio_duration": 6.21
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "Low frequencies get small adjustments, while high frequencies get larger shifts to maintain structural integrity.",
+      "visual_focus": "Two distinct paths for high and low frequency signals.",
+      "highlight_words": {
+        "low frequencies": "#38BDF8",
+        "high frequencies": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "YaRN",
+        "action_verb": "routes",
+        "direct_object": "frequency signals",
+        "anchor_word": "shifts",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_wave_signal_spectrum",
+        "title": "FREQUENCY PATHWAYS",
+        "sub": "Two distinct paths for high and low frequency signals.",
+        "accent_color": "#38BDF8",
+        "params": {
+          "labels": []
+        },
+        "gallery_family": "wave_signal"
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_wave_signal_spectrum",
+        "title": "FREQUENCY PATHWAYS",
+        "sub": "Two distinct paths for high and low frequency signals.",
+        "accent_color": "#38BDF8",
+        "labels": []
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 17.6,
+      "end": 23.84,
+      "duration": 6.25,
+      "slot_duration": 6.71,
+      "word_timings": [
+        {
+          "word": "Low",
+          "clean_word": "low",
+          "phonemes": "l\u02c8o\u028a",
+          "start": 17.606,
+          "end": 17.871,
+          "duration": 0.265,
+          "frame_ahead_trigger": 17.566
+        },
+        {
+          "word": "frequencies",
+          "clean_word": "frequencies",
+          "phonemes": "f\u0279\u02c8i\u02d0kw\u0259nsiz",
+          "start": 17.871,
+          "end": 18.471,
+          "duration": 0.6,
+          "frame_ahead_trigger": 17.831
+        },
+        {
+          "word": "get",
+          "clean_word": "get",
+          "phonemes": "\u0261\u02c8\u025bt",
+          "start": 18.471,
+          "end": 18.751,
+          "duration": 0.28,
+          "frame_ahead_trigger": 18.431
+        },
+        {
+          "word": "small",
+          "clean_word": "small",
+          "phonemes": "sm\u02c8\u0254\u02d0l",
+          "start": 18.751,
+          "end": 18.981,
+          "duration": 0.23,
+          "frame_ahead_trigger": 18.711
+        },
+        {
+          "word": "adjustments,",
+          "clean_word": "adjustments",
+          "phonemes": "\u0250d\u0292\u02c8\u028cstm\u0259nts",
+          "start": 18.981,
+          "end": 19.711,
+          "duration": 0.73,
+          "frame_ahead_trigger": 18.941
+        },
+        {
+          "word": "while",
+          "clean_word": "while",
+          "phonemes": "w\u02c8a\u026al",
+          "start": 19.711,
+          "end": 20.026,
+          "duration": 0.315,
+          "frame_ahead_trigger": 19.671
+        },
+        {
+          "word": "high",
+          "clean_word": "high",
+          "phonemes": "h\u02c8a\u026a",
+          "start": 20.026,
+          "end": 20.201,
+          "duration": 0.175,
+          "frame_ahead_trigger": 19.986
+        },
+        {
+          "word": "frequencies",
+          "clean_word": "frequencies",
+          "phonemes": "f\u0279\u02c8i\u02d0kw\u0259nsiz",
+          "start": 20.201,
+          "end": 20.851,
+          "duration": 0.65,
+          "frame_ahead_trigger": 20.161
+        },
+        {
+          "word": "get",
+          "clean_word": "get",
+          "phonemes": "\u0261\u02c8\u025bt",
+          "start": 20.851,
+          "end": 21.121,
+          "duration": 0.27,
+          "frame_ahead_trigger": 20.811
+        },
+        {
+          "word": "larger",
+          "clean_word": "larger",
+          "phonemes": "l\u02c8\u0251\u02d0\u0279d\u0292\u025a",
+          "start": 21.121,
+          "end": 21.541,
+          "duration": 0.42,
+          "frame_ahead_trigger": 21.081
+        },
+        {
+          "word": "shifts",
+          "clean_word": "shifts",
+          "phonemes": "\u0283\u02c8\u026afts",
+          "start": 21.541,
+          "end": 21.786,
+          "duration": 0.245,
+          "frame_ahead_trigger": 21.501
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 21.786,
+          "end": 22.091,
+          "duration": 0.305,
+          "frame_ahead_trigger": 21.746
+        },
+        {
+          "word": "maintain",
+          "clean_word": "maintain",
+          "phonemes": "me\u026ant\u02c8e\u026an",
+          "start": 22.091,
+          "end": 22.537,
+          "duration": 0.446,
+          "frame_ahead_trigger": 22.051
+        },
+        {
+          "word": "structural",
+          "clean_word": "structural",
+          "phonemes": "st\u0279\u02c8\u028ckt\u0283\u025a\u0279\u0259l",
+          "start": 22.537,
+          "end": 23.221,
+          "duration": 0.684,
+          "frame_ahead_trigger": 22.497
+        },
+        {
+          "word": "integrity.",
+          "clean_word": "integrity",
+          "phonemes": "\u026ant\u02c8\u025b\u0261\u0279\u1d7b\u027ei",
+          "start": 23.221,
+          "end": 23.756,
+          "duration": 0.535,
+          "frame_ahead_trigger": 23.181
+        }
+      ],
+      "audio_duration": 6.25
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "This approach achieves long context results with 10 times less data and faster training.",
+      "visual_focus": "Comparative chart showing high efficiency.",
+      "highlight_words": {
+        "10 times": "#34D399"
+      },
+      "svo_action": {
+        "subject": "YaRN",
+        "action_verb": "surpasses",
+        "direct_object": "prior methods",
+        "anchor_word": "achieves",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: DATA EFFICIENCY",
+        "sub": "Comparative chart showing high efficiency.",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: DATA EFFICIENCY",
+          "sub": "Comparative chart showing high efficiency.",
+          "metric_name": "Data Efficiency",
+          "unit": "x training cost",
+          "contestants": [
+            {
+              "name": "YaRN",
+              "value": 1.0,
+              "display_val": "1x",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "Prior Methods",
+              "value": 10.0,
+              "display_val": "10x",
+              "is_hero": false,
+              "color": "#EF4444"
+            }
+          ],
+          "delta_badge": "10x reduction"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: DATA EFFICIENCY",
+        "sub": "Comparative chart showing high efficiency.",
+        "metric_name": "Data Efficiency",
+        "unit": "x training cost",
+        "contestants": [
+          {
+            "name": "YaRN",
+            "value": 1.0,
+            "display_val": "1x",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "Prior Methods",
+            "value": 10.0,
+            "display_val": "10x",
+            "is_hero": false,
+            "color": "#EF4444"
+          }
+        ],
+        "delta_badge": "10x reduction"
+      },
+      "start": 24.31,
+      "end": 29.43,
+      "duration": 5.12,
+      "slot_duration": 5.55,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 24.316,
+          "end": 24.566,
+          "duration": 0.25,
+          "frame_ahead_trigger": 24.276
+        },
+        {
+          "word": "approach",
+          "clean_word": "approach",
+          "phonemes": "\u0250p\u0279\u02c8o\u028at\u0283",
+          "start": 24.566,
+          "end": 25.031,
+          "duration": 0.465,
+          "frame_ahead_trigger": 24.526
+        },
+        {
+          "word": "achieves",
+          "clean_word": "achieves",
+          "phonemes": "\u0250t\u0283\u02c8i\u02d0vz",
+          "start": 25.031,
+          "end": 25.601,
+          "duration": 0.57,
+          "frame_ahead_trigger": 24.991
+        },
+        {
+          "word": "long",
+          "clean_word": "long",
+          "phonemes": "l\u02c8\u0254\u014b",
+          "start": 25.601,
+          "end": 25.706,
+          "duration": 0.105,
+          "frame_ahead_trigger": 25.561
+        },
+        {
+          "word": "context",
+          "clean_word": "context",
+          "phonemes": "k\u02c8\u0251\u02d0nt\u025bkst",
+          "start": 25.706,
+          "end": 26.386,
+          "duration": 0.68,
+          "frame_ahead_trigger": 25.666
+        },
+        {
+          "word": "results",
+          "clean_word": "results",
+          "phonemes": "\u0279\u026az\u02c8\u028clts",
+          "start": 26.386,
+          "end": 26.916,
+          "duration": 0.53,
+          "frame_ahead_trigger": 26.346
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 26.916,
+          "end": 27.081,
+          "duration": 0.165,
+          "frame_ahead_trigger": 26.876
+        },
+        {
+          "word": "10",
+          "clean_word": "10",
+          "phonemes": "t\u02c8\u025bn",
+          "start": 27.081,
+          "end": 27.366,
+          "duration": 0.285,
+          "frame_ahead_trigger": 27.041
+        },
+        {
+          "word": "times",
+          "clean_word": "times",
+          "phonemes": "t\u02c8a\u026amz",
+          "start": 27.366,
+          "end": 27.696,
+          "duration": 0.33,
+          "frame_ahead_trigger": 27.326
+        },
+        {
+          "word": "less",
+          "clean_word": "less",
+          "phonemes": "l\u02c8\u025bs",
+          "start": 27.696,
+          "end": 27.956,
+          "duration": 0.26,
+          "frame_ahead_trigger": 27.656
+        },
+        {
+          "word": "data",
+          "clean_word": "data",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259",
+          "start": 27.956,
+          "end": 28.287,
+          "duration": 0.331,
+          "frame_ahead_trigger": 27.916
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 28.287,
+          "end": 28.411,
+          "duration": 0.124,
+          "frame_ahead_trigger": 28.247
+        },
+        {
+          "word": "faster",
+          "clean_word": "faster",
+          "phonemes": "f\u02c8\u00e6st\u025a",
+          "start": 28.411,
+          "end": 28.831,
+          "duration": 0.42,
+          "frame_ahead_trigger": 28.371
+        },
+        {
+          "word": "training.",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 28.831,
+          "end": 29.326,
+          "duration": 0.495,
+          "frame_ahead_trigger": 28.791
+        }
+      ],
+      "audio_duration": 5.12
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "Now your models can handle massive inputs without needing to retrain everything.",
+      "visual_focus": "Large context window expanding seamlessly.",
+      "highlight_words": {
+        "massive inputs": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Model",
+        "action_verb": "expands",
+        "direct_object": "context memory",
+        "anchor_word": "handle",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "EFFICIENT EXTENSION",
+        "sub": "Long context, low cost",
+        "accent_color": "#34D399",
+        "params": {
+          "input_1_label": "Training",
+          "input_2_label": "Interpolation",
+          "input_3_label": "Scaling",
+          "fused_label": "Long Context"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 29.85,
+      "end": 34.21,
+      "duration": 4.36,
+      "slot_duration": 4.46,
+      "word_timings": [
+        {
+          "word": "Now",
+          "clean_word": "now",
+          "phonemes": "n\u02c8a\u028a",
+          "start": 29.864,
+          "end": 30.154,
+          "duration": 0.29,
+          "frame_ahead_trigger": 29.824
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 30.154,
+          "end": 30.264,
+          "duration": 0.11,
+          "frame_ahead_trigger": 30.114
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 30.264,
+          "end": 30.734,
+          "duration": 0.47,
+          "frame_ahead_trigger": 30.224
+        },
+        {
+          "word": "can",
+          "clean_word": "can",
+          "phonemes": "k\u02c8\u00e6n",
+          "start": 30.734,
+          "end": 31.044,
+          "duration": 0.31,
+          "frame_ahead_trigger": 30.694
+        },
+        {
+          "word": "handle",
+          "clean_word": "handle",
+          "phonemes": "h\u02c8\u00e6nd\u0259l",
+          "start": 31.044,
+          "end": 31.439,
+          "duration": 0.395,
+          "frame_ahead_trigger": 31.004
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 31.439,
+          "end": 31.624,
+          "duration": 0.185,
+          "frame_ahead_trigger": 31.399
+        },
+        {
+          "word": "inputs",
+          "clean_word": "inputs",
+          "phonemes": "\u02c8\u026anp\u028ats",
+          "start": 31.624,
+          "end": 32.009,
+          "duration": 0.385,
+          "frame_ahead_trigger": 31.584
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 32.009,
+          "end": 32.479,
+          "duration": 0.47,
+          "frame_ahead_trigger": 31.969
+        },
+        {
+          "word": "needing",
+          "clean_word": "needing",
+          "phonemes": "n\u02c8i\u02d0d\u026a\u014b",
+          "start": 32.479,
+          "end": 32.914,
+          "duration": 0.435,
+          "frame_ahead_trigger": 32.439
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 32.914,
+          "end": 33.124,
+          "duration": 0.21,
+          "frame_ahead_trigger": 32.874
+        },
+        {
+          "word": "retrain",
+          "clean_word": "retrain",
+          "phonemes": "\u0279\u1d7bt\u0279\u02c8e\u026an",
+          "start": 33.124,
+          "end": 33.629,
+          "duration": 0.505,
+          "frame_ahead_trigger": 33.084
+        },
+        {
+          "word": "everything.",
+          "clean_word": "everything",
+          "phonemes": "\u02c8\u025bv\u0279\u026a\u03b8\u02cc\u026a\u014b",
+          "start": 33.629,
+          "end": 34.094,
+          "duration": 0.465,
+          "frame_ahead_trigger": 33.589
+        }
+      ],
+      "audio_duration": 4.36
+    }
+  ],
+  "packaging": {
+    "subject": "YaRN",
+    "search_keyword": "YaRN context extension",
+    "title_candidates": [
+      "Why YaRN is better for long context",
+      "YaRN vs standard position interpolation",
+      "How to extend context windows with YaRN"
+    ],
+    "on_screen_hook": "EXTEND CONTEXT WINDOWS",
+    "description_first_line": "YaRN context extension uses frequency-dependent scaling to expand large language models with 10x less data.",
+    "takeaway": "YaRN scales rotary embeddings based on frequency to extend context windows efficiently without full retraining.",
+    "topic_hashtags": [
+      "#LLM",
+      "#MachineLearning",
+      "#Transformers"
+    ],
+    "search_phrases": [
+      "YaRN paper explained",
+      "extend LLM context window",
+      "rotary position embedding scaling"
+    ],
+    "pinned_comment_question": "What is the longest document you've tried to feed into an LLM recently?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "attention_flow",
+    "model_a": "YaRN",
+    "model_a_specs": [
+      "Frequency dependent scaling",
+      "RoPE extension",
+      "10x less data"
+    ],
+    "model_b": "Position Interpolation",
+    "model_b_specs": [
+      "Uniform scaling",
+      "Standard RoPE",
+      "Higher training requirements"
+    ],
+    "divide_title": "YARN VS INTERPOLATION",
+    "model_a_stat": "10",
+    "model_a_stat_label": "DATA EFFICIENCY",
+    "model_b_stat": "1",
+    "model_b_stat_label": "BASELINE",
+    "efficiency_badge": "10x efficiency",
+    "benchmarks": [
+      {
+        "name": "Data Efficiency",
+        "score_a": "10x",
+        "score_b": "1x"
+      }
+    ],
+    "scale_metric": "64k",
+    "scale_label": "CONTEXT SIZE",
+    "bottleneck_title": "THE INTERPOLATION TRAP",
+    "bottleneck_desc": "Uniform stretching causes loss of internal logic",
+    "solution_title": "YARN FREQUENCY SCALING",
+    "solution_components": "Selective embedding adjustment",
+    "mechanism_title": "ROTARY EMBEDDING SHIFT",
+    "payoff_stat": "10",
+    "payoff_label": "TOKENS SAVED",
+    "payoff_sub": "Better extrapolation with less fine-tuning",
+    "payoff_hero_stat": "1",
+    "payoff_hero_label": "YaRN",
+    "payoff_base_stat": "10",
+    "payoff_base_label": "Prior Methods",
+    "payoff_delta_badge": "10x reduction"
+  },
+  "benchmark_comparison": {
+    "title": "BENCHMARK SHOWDOWN: DATA EFFICIENCY",
+    "metric_name": "Data Efficiency",
+    "unit": "x training cost",
+    "contestants": [
+      {
+        "name": "YaRN",
+        "value": 1,
+        "display_val": "1x",
+        "is_hero": true,
+        "color": "#10B981"
+      },
+      {
+        "name": "Prior Methods",
+        "value": 10,
+        "display_val": "10x",
+        "is_hero": false,
+        "color": "#EF4444"
+      }
+    ],
+    "delta_badge": "10x reduction",
+    "radar_axes": [
+      "Context Length",
+      "Training Steps",
+      "Data Tokens"
+    ]
+  },
+  "script_provider": "gemini",
+  "paper_title": "YaRN: Efficient Context Window Extension of Large Language Models",
+  "authors": [
+    "Bowen Peng",
+    "Jeffrey Quesnelle",
+    "Honglu Fan",
+    "Enrico Shippole"
+  ],
+  "topic": "YaRN: Extending Context Windows Efficiently",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 5109
+  },
+  "arxiv_id": "2309.00071",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "method_summary",
+      "caption": "Method Summary",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/source/charts/method_summary.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/chalkboard_figures/fig_1_method_summary.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 140
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "proofpile-long-small.csv",
+      "caption": "Proofpile-Long-Small.Csv",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/source/proofpile-long-small.csv.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/chalkboard_figures/fig_2_proofpile-long-small.csv.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/chalkboard_figures/fig_2_proofpile-long-small.csv.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 60
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "mscale_vs_ppl_argmin",
+      "caption": "Mscale Vs Ppl Argmin",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/source/charts/mscale_vs_ppl_argmin.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/chalkboard_figures/fig_3_mscale_vs_ppl_argmin.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 50
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "ppl_32k",
+      "caption": "Ppl 32K",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/source/charts/ppl_32k.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/chalkboard_figures/fig_4_ppl_32k.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 50
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "mscale_vs_ppl_o",
+      "caption": "Mscale Vs Ppl O",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/source/charts/mscale_vs_ppl_o.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.00071/chalkboard_figures/fig_5_mscale_vs_ppl_o.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 50
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Why do large language models crash when you give them massive input files?",
+    "verdict": 44,
+    "band": "WEAK",
+    "formula": "The Question",
+    "properties": {
+      "SPECIFICITY": 18,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "g_retrieval_lookup",
+      "2": "g_embedding_space_clusters",
+      "3": "paper_figure",
+      "4": "g_wave_signal_spectrum",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "g_retrieval_lookup",
+      "stakes": "g_embedding_space_clusters",
+      "key_idea": "paper_figure",
+      "how_it_works": "g_wave_signal_spectrum",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 2027619771,
+    "base_speed": 1.08,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.145,
+        "pause_after": 0.465,
+        "segments": [
+          {
+            "text": "Why do large language models crash when you give them massive input files?",
+            "speed": 1.111,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.098,
+        "pause_after": 0.506,
+        "segments": [
+          {
+            "text": "Existing methods just stretch positional data uniformly, which breaks the model's internal coordinate logic.",
+            "speed": 1.098,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.006,
+        "pause_after": 0.345,
+        "segments": [
+          {
+            "text": "YaRN works by applying frequency dependent scaling to your model's rotary position embeddings instead.",
+            "speed": 1.006,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.075,
+        "pause_after": 0.465,
+        "segments": [
+          {
+            "text": "Low frequencies get small adjustments, while high frequencies get larger shifts to maintain structural integrity.",
+            "speed": 1.096,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.036,
+        "pause_after": 0.423,
+        "segments": [
+          {
+            "text": "This approach achieves long context results with 10 times less data and faster training.",
+            "speed": 1.015,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.052,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "Now your models can handle massive inputs without needing to retrain everything.",
+            "speed": 1.021,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 11.5 (target: Grade 9.0), overall score 7.5/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "W50Fn_h97HQ",
+    "shorts_url": "https://youtube.com/shorts/W50Fn_h97HQ",
+    "studio_url": "https://studio.youtube.com/video/W50Fn_h97HQ/edit",
+    "title": "Why YaRN is better for long context",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/yarn_context_extension_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
