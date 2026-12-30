@@ -1,0 +1,1472 @@
+{
+  "id": "longlora_efficient_finetuning",
+  "title": "Making long-context LLMs cheaper with LongLoRA",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "COST SAVINGS",
+  "brief": {
+    "viewer_question": "How can I fine-tune LLMs for long contexts without needing massive GPU resources?",
+    "one_sentence_insight": "LongLoRA uses shifted sparse attention to reduce computational costs while retaining standard attention architecture for stable inference.",
+    "surprising_fact": "Training on 8192 context length requires 16 times the computational cost of 2048 context length.",
+    "misconception": "Full fine-tuning is required for effective long context extension.",
+    "mechanism_steps": [
+      "Split feature heads into two separate chunks.",
+      "Shift tokens in one chunk by half the group size.",
+      "Reshape groups into a single batch dimension for sparse attention."
+    ],
+    "analogy": "Like rearranging a long train into parallel short tracks to avoid a massive traffic jam.",
+    "search_keyword": "LongLoRA explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "LongLoRA explains how to extend LLM context sizes without breaking your GPU budget.",
+      "visual_focus": "Text bubble showing 16x compute cost with a large red cross.",
+      "highlight_words": {
+        "LongLoRA": "#34D399",
+        "context": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "LongLoRA",
+        "action_verb": "expands",
+        "direct_object": "model context",
+        "anchor_word": "context",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "layer_stack",
+        "title": "LAYERED VIEW: LONGLORA",
+        "sub": "Text bubble showing 16x compute cost with a large red cross.",
+        "accent_color": "#38BDF8",
+        "bottom_layer": "L1: LONGLORA",
+        "mid_layer": "L2: EXPANDS",
+        "top_layer": "L3: MODEL CONTEXT"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 58,
+      "hook_band": "WORKABLE",
+      "hook_formula": "The Impossible Claim",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "layer_stack",
+        "title": "LAYERED VIEW: LONGLORA",
+        "sub": "Text bubble showing 16x compute cost with a large red cross.",
+        "accent_color": "#38BDF8",
+        "bottom_layer": "L1: LONGLORA",
+        "mid_layer": "L2: EXPANDS",
+        "top_layer": "L3: MODEL CONTEXT"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.79,
+      "duration": 5.79,
+      "slot_duration": 6.17,
+      "word_timings": [
+        {
+          "word": "LongLoRA",
+          "clean_word": "longlora",
+          "phonemes": "l\u02c8\u0254\u014b l\u02c8o\u028a \u02cc\u0251\u02d0\u0279\u0279\u02c8e\u026a",
+          "start": 0.01,
+          "end": 0.96,
+          "duration": 0.95,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "explains",
+          "clean_word": "explains",
+          "phonemes": "\u025bkspl\u02c8e\u026anz",
+          "start": 0.96,
+          "end": 1.435,
+          "duration": 0.475,
+          "frame_ahead_trigger": 0.92
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 1.435,
+          "end": 1.735,
+          "duration": 0.3,
+          "frame_ahead_trigger": 1.395
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 1.735,
+          "end": 1.86,
+          "duration": 0.125,
+          "frame_ahead_trigger": 1.695
+        },
+        {
+          "word": "extend",
+          "clean_word": "extend",
+          "phonemes": "\u025bkst\u02c8\u025bnd",
+          "start": 1.86,
+          "end": 2.365,
+          "duration": 0.505,
+          "frame_ahead_trigger": 1.82
+        },
+        {
+          "word": "LLM",
+          "clean_word": "llm",
+          "phonemes": "\u02cc\u025bl\u02cc\u025bl\u02c8\u025bm",
+          "start": 2.365,
+          "end": 2.77,
+          "duration": 0.405,
+          "frame_ahead_trigger": 2.325
+        },
+        {
+          "word": "context",
+          "clean_word": "context",
+          "phonemes": "k\u02c8\u0251\u02d0nt\u025bkst",
+          "start": 2.77,
+          "end": 3.325,
+          "duration": 0.555,
+          "frame_ahead_trigger": 2.73
+        },
+        {
+          "word": "sizes",
+          "clean_word": "sizes",
+          "phonemes": "s\u02c8a\u026az\u1d7bz",
+          "start": 3.325,
+          "end": 3.725,
+          "duration": 0.4,
+          "frame_ahead_trigger": 3.285
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 3.725,
+          "end": 4.11,
+          "duration": 0.385,
+          "frame_ahead_trigger": 3.685
+        },
+        {
+          "word": "breaking",
+          "clean_word": "breaking",
+          "phonemes": "b\u0279\u02c8e\u026ak\u026a\u014b",
+          "start": 4.11,
+          "end": 4.57,
+          "duration": 0.46,
+          "frame_ahead_trigger": 4.07
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 4.57,
+          "end": 4.645,
+          "duration": 0.075,
+          "frame_ahead_trigger": 4.53
+        },
+        {
+          "word": "GPU",
+          "clean_word": "gpu",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
+          "start": 4.645,
+          "end": 5.41,
+          "duration": 0.765,
+          "frame_ahead_trigger": 4.605
+        },
+        {
+          "word": "budget.",
+          "clean_word": "budget",
+          "phonemes": "b\u02c8\u028cd\u0292\u026at",
+          "start": 5.41,
+          "end": 5.71,
+          "duration": 0.3,
+          "frame_ahead_trigger": 5.37
+        }
+      ],
+      "audio_duration": 5.79
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Extending context from two thousand to eight thousand tokens normally demands sixteen times more compute.",
+      "visual_focus": "Two vertical lines showing compute growth vs token length.",
+      "highlight_words": {
+        "sixteen times": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Standard attention",
+        "action_verb": "drains",
+        "direct_object": "GPU resources",
+        "anchor_word": "compute",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_token_conveyor_row",
+        "title": "THE COMPUTE BOTTLE NECK",
+        "sub": "Two vertical lines showing compute growth vs token length.",
+        "accent_color": "#FB7185",
+        "params": {
+          "labels": [
+            "Standard attention",
+            "Extending",
+            "context",
+            "from",
+            "two",
+            "thousand"
+          ]
+        },
+        "gallery_family": "token_conveyor"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_token_conveyor_row",
+        "title": "THE COMPUTE BOTTLE NECK",
+        "sub": "Two vertical lines showing compute growth vs token length.",
+        "accent_color": "#FB7185",
+        "labels": [
+          "Standard attention",
+          "Extending",
+          "context",
+          "from",
+          "two",
+          "thousand"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 6.17,
+      "end": 12.02,
+      "duration": 5.86,
+      "slot_duration": 6.34,
+      "word_timings": [
+        {
+          "word": "Extending",
+          "clean_word": "extending",
+          "phonemes": "\u025bkst\u02c8\u025bnd\u026a\u014b",
+          "start": 6.168,
+          "end": 6.638,
+          "duration": 0.47,
+          "frame_ahead_trigger": 6.128
+        },
+        {
+          "word": "context",
+          "clean_word": "context",
+          "phonemes": "k\u02c8\u0251\u02d0nt\u025bkst",
+          "start": 6.638,
+          "end": 7.233,
+          "duration": 0.595,
+          "frame_ahead_trigger": 6.598
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 7.233,
+          "end": 7.488,
+          "duration": 0.255,
+          "frame_ahead_trigger": 7.193
+        },
+        {
+          "word": "two",
+          "clean_word": "two",
+          "phonemes": "t\u02c8u\u02d0",
+          "start": 7.488,
+          "end": 7.678,
+          "duration": 0.19,
+          "frame_ahead_trigger": 7.448
+        },
+        {
+          "word": "thousand",
+          "clean_word": "thousand",
+          "phonemes": "\u03b8\u02c8a\u028az\u0259nd",
+          "start": 7.678,
+          "end": 8.228,
+          "duration": 0.55,
+          "frame_ahead_trigger": 7.638
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 8.228,
+          "end": 8.333,
+          "duration": 0.105,
+          "frame_ahead_trigger": 8.188
+        },
+        {
+          "word": "eight",
+          "clean_word": "eight",
+          "phonemes": "\u02c8e\u026at",
+          "start": 8.333,
+          "end": 8.598,
+          "duration": 0.265,
+          "frame_ahead_trigger": 8.293
+        },
+        {
+          "word": "thousand",
+          "clean_word": "thousand",
+          "phonemes": "\u03b8\u02c8a\u028az\u0259nd",
+          "start": 8.598,
+          "end": 8.988,
+          "duration": 0.39,
+          "frame_ahead_trigger": 8.558
+        },
+        {
+          "word": "tokens",
+          "clean_word": "tokens",
+          "phonemes": "t\u02c8o\u028ak\u0259nz",
+          "start": 8.988,
+          "end": 9.41,
+          "duration": 0.422,
+          "frame_ahead_trigger": 8.948
+        },
+        {
+          "word": "normally",
+          "clean_word": "normally",
+          "phonemes": "n\u02c8\u0254\u02d0\u0279m\u0259li",
+          "start": 9.41,
+          "end": 9.948,
+          "duration": 0.538,
+          "frame_ahead_trigger": 9.37
+        },
+        {
+          "word": "demands",
+          "clean_word": "demands",
+          "phonemes": "d\u1d7bm\u02c8\u00e6ndz",
+          "start": 9.948,
+          "end": 10.344,
+          "duration": 0.396,
+          "frame_ahead_trigger": 9.908
+        },
+        {
+          "word": "sixteen",
+          "clean_word": "sixteen",
+          "phonemes": "s\u02c8\u026aksti\u02d0n",
+          "start": 10.344,
+          "end": 10.793,
+          "duration": 0.449,
+          "frame_ahead_trigger": 10.304
+        },
+        {
+          "word": "times",
+          "clean_word": "times",
+          "phonemes": "t\u02c8a\u026amz",
+          "start": 10.793,
+          "end": 11.169,
+          "duration": 0.376,
+          "frame_ahead_trigger": 10.753
+        },
+        {
+          "word": "more",
+          "clean_word": "more",
+          "phonemes": "m\u02c8\u0254\u02d0\u0279",
+          "start": 11.169,
+          "end": 11.358,
+          "duration": 0.189,
+          "frame_ahead_trigger": 11.129
+        },
+        {
+          "word": "compute.",
+          "clean_word": "compute",
+          "phonemes": "k\u0259mpj\u02c8u\u02d0t",
+          "start": 11.358,
+          "end": 11.938,
+          "duration": 0.58,
+          "frame_ahead_trigger": 11.318
+        }
+      ],
+      "audio_duration": 5.86
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "LongLoRA uses sparse attention during training to mirror dense performance with much lower overhead.",
+      "visual_focus": "Animation showing dense grid turning into sparse shifting blocks.",
+      "highlight_words": {
+        "sparse attention": "#34D399"
+      },
+      "svo_action": {
+        "subject": "LongLoRA",
+        "action_verb": "approximates",
+        "direct_object": "dense attention",
+        "anchor_word": "sparse",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "MAKING LONG-CONTEXT LLMS: FIGURE",
+        "sub": "Animation showing dense grid turning into sparse shifting blocks.",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_3_Attention-variants.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_3_Attention-variants.png",
+          "arxiv_id": "2309.12307",
+          "title": "MAKING LONG-CONTEXT LLMS: FIGURE",
+          "sub": "Animation showing dense grid turning into sparse shifting blocks.",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Attention-Variants",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_3_Attention-variants.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_3_Attention-variants.png",
+        "arxiv_id": "2309.12307",
+        "title": "MAKING LONG-CONTEXT LLMS: FIGURE",
+        "sub": "Animation showing dense grid turning into sparse shifting blocks.",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Attention-Variants",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 12.51,
+      "end": 18.8,
+      "duration": 6.29,
+      "slot_duration": 6.6,
+      "word_timings": [
+        {
+          "word": "LongLoRA",
+          "clean_word": "longlora",
+          "phonemes": "l\u02c8\u0254\u014b l\u02c8o\u028a \u02cc\u0251\u02d0\u0279\u0279\u02c8e\u026a",
+          "start": 12.522,
+          "end": 13.619,
+          "duration": 1.097,
+          "frame_ahead_trigger": 12.482
+        },
+        {
+          "word": "uses",
+          "clean_word": "uses",
+          "phonemes": "j\u02c8u\u02d0s\u1d7bz",
+          "start": 13.619,
+          "end": 14.087,
+          "duration": 0.468,
+          "frame_ahead_trigger": 13.579
+        },
+        {
+          "word": "sparse",
+          "clean_word": "sparse",
+          "phonemes": "sp\u02c8\u0251\u02d0\u0279s",
+          "start": 14.087,
+          "end": 14.452,
+          "duration": 0.365,
+          "frame_ahead_trigger": 14.047
+        },
+        {
+          "word": "attention",
+          "clean_word": "attention",
+          "phonemes": "\u0250t\u02c8\u025bn\u0283\u0259n",
+          "start": 14.452,
+          "end": 14.892,
+          "duration": 0.44,
+          "frame_ahead_trigger": 14.412
+        },
+        {
+          "word": "during",
+          "clean_word": "during",
+          "phonemes": "d\u02c8\u028a\u0279\u0279\u026a\u014b",
+          "start": 14.892,
+          "end": 15.377,
+          "duration": 0.485,
+          "frame_ahead_trigger": 14.852
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 15.377,
+          "end": 15.867,
+          "duration": 0.49,
+          "frame_ahead_trigger": 15.337
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 15.867,
+          "end": 15.982,
+          "duration": 0.115,
+          "frame_ahead_trigger": 15.827
+        },
+        {
+          "word": "mirror",
+          "clean_word": "mirror",
+          "phonemes": "m\u02c8\u026a\u0279\u025a",
+          "start": 15.982,
+          "end": 16.372,
+          "duration": 0.39,
+          "frame_ahead_trigger": 15.942
+        },
+        {
+          "word": "dense",
+          "clean_word": "dense",
+          "phonemes": "d\u02c8\u025bns",
+          "start": 16.372,
+          "end": 16.677,
+          "duration": 0.305,
+          "frame_ahead_trigger": 16.332
+        },
+        {
+          "word": "performance",
+          "clean_word": "performance",
+          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279m\u0259ns",
+          "start": 16.677,
+          "end": 17.336,
+          "duration": 0.659,
+          "frame_ahead_trigger": 16.637
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 17.336,
+          "end": 17.472,
+          "duration": 0.136,
+          "frame_ahead_trigger": 17.296
+        },
+        {
+          "word": "much",
+          "clean_word": "much",
+          "phonemes": "m\u02c8\u028ct\u0283",
+          "start": 17.472,
+          "end": 17.782,
+          "duration": 0.31,
+          "frame_ahead_trigger": 17.432
+        },
+        {
+          "word": "lower",
+          "clean_word": "lower",
+          "phonemes": "l\u02c8o\u028a\u025a",
+          "start": 17.782,
+          "end": 18.097,
+          "duration": 0.315,
+          "frame_ahead_trigger": 17.742
+        },
+        {
+          "word": "overhead.",
+          "clean_word": "overhead",
+          "phonemes": "\u02cco\u028av\u025ah\u02c8\u025bd",
+          "start": 18.097,
+          "end": 18.677,
+          "duration": 0.58,
+          "frame_ahead_trigger": 18.057
+        }
+      ],
+      "audio_duration": 6.29
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "It splits heads, shifts token groups by half, and performs sparse training in two lines.",
+      "visual_focus": "Three boxes labeled Split, Shift, and Reshape with data flowing between them.",
+      "highlight_words": {
+        "shifts": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Shifted Sparse Attention",
+        "action_verb": "reorders",
+        "direct_object": "token features",
+        "anchor_word": "shifts",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "g_dataset_synthetic",
+        "title": "SHIFTED SPARSE ATTENTION",
+        "sub": "Three boxes labeled Split, Shift, and Reshape with data flowing",
+        "accent_color": "#34D399",
+        "params": {
+          "labels": [
+            "Shifted Sparse"
+          ]
+        },
+        "gallery_family": "dataset"
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_dataset_synthetic",
+        "title": "SHIFTED SPARSE ATTENTION",
+        "sub": "Three boxes labeled Split, Shift, and Reshape with data flowing",
+        "accent_color": "#34D399",
+        "labels": [
+          "Shifted Sparse"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 19.11,
+      "end": 23.66,
+      "duration": 4.55,
+      "slot_duration": 4.98,
+      "word_timings": [
+        {
+          "word": "It",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 19.11,
+          "end": 19.175,
+          "duration": 0.065,
+          "frame_ahead_trigger": 19.07
+        },
+        {
+          "word": "splits",
+          "clean_word": "splits",
+          "phonemes": "spl\u02c8\u026ats",
+          "start": 19.175,
+          "end": 19.515,
+          "duration": 0.34,
+          "frame_ahead_trigger": 19.135
+        },
+        {
+          "word": "heads,",
+          "clean_word": "heads",
+          "phonemes": "h\u02c8\u025bdz",
+          "start": 19.515,
+          "end": 19.77,
+          "duration": 0.255,
+          "frame_ahead_trigger": 19.475
+        },
+        {
+          "word": "shifts",
+          "clean_word": "shifts",
+          "phonemes": "\u0283\u02c8\u026afts",
+          "start": 19.77,
+          "end": 20.29,
+          "duration": 0.52,
+          "frame_ahead_trigger": 19.73
+        },
+        {
+          "word": "token",
+          "clean_word": "token",
+          "phonemes": "t\u02c8o\u028ak\u0259n",
+          "start": 20.29,
+          "end": 20.59,
+          "duration": 0.3,
+          "frame_ahead_trigger": 20.25
+        },
+        {
+          "word": "groups",
+          "clean_word": "groups",
+          "phonemes": "\u0261\u0279\u02c8u\u02d0ps",
+          "start": 20.59,
+          "end": 20.95,
+          "duration": 0.36,
+          "frame_ahead_trigger": 20.55
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 20.95,
+          "end": 21.255,
+          "duration": 0.305,
+          "frame_ahead_trigger": 20.91
+        },
+        {
+          "word": "half,",
+          "clean_word": "half",
+          "phonemes": "h\u02c8\u00e6f",
+          "start": 21.255,
+          "end": 21.415,
+          "duration": 0.16,
+          "frame_ahead_trigger": 21.215
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 21.415,
+          "end": 21.59,
+          "duration": 0.175,
+          "frame_ahead_trigger": 21.375
+        },
+        {
+          "word": "performs",
+          "clean_word": "performs",
+          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279mz",
+          "start": 21.59,
+          "end": 22.065,
+          "duration": 0.475,
+          "frame_ahead_trigger": 21.55
+        },
+        {
+          "word": "sparse",
+          "clean_word": "sparse",
+          "phonemes": "sp\u02c8\u0251\u02d0\u0279s",
+          "start": 22.065,
+          "end": 22.53,
+          "duration": 0.465,
+          "frame_ahead_trigger": 22.025
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 22.53,
+          "end": 22.82,
+          "duration": 0.29,
+          "frame_ahead_trigger": 22.49
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 22.82,
+          "end": 22.975,
+          "duration": 0.155,
+          "frame_ahead_trigger": 22.78
+        },
+        {
+          "word": "two",
+          "clean_word": "two",
+          "phonemes": "t\u02c8u\u02d0",
+          "start": 22.975,
+          "end": 23.281,
+          "duration": 0.306,
+          "frame_ahead_trigger": 22.935
+        },
+        {
+          "word": "lines.",
+          "clean_word": "lines",
+          "phonemes": "l\u02c8a\u026anz",
+          "start": 23.281,
+          "end": 23.61,
+          "duration": 0.329,
+          "frame_ahead_trigger": 23.241
+        }
+      ],
+      "audio_duration": 4.55
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "LongLoRA achieves similar accuracy to full fine-tuning while improving training speed by 1.8 times.",
+      "visual_focus": "Bar chart comparing speed of vanilla LoRA and LongLoRA.",
+      "highlight_words": {
+        "1.8 times": "#34D399"
+      },
+      "svo_action": {
+        "subject": "LongLoRA",
+        "action_verb": "outperforms",
+        "direct_object": "LoRA training",
+        "anchor_word": "speed",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: TRAINING SPEED",
+        "sub": "Bar chart comparing speed of vanilla LoRA and LongLoRA.",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: TRAINING SPEED",
+          "sub": "Bar chart comparing speed of vanilla LoRA and LongLoRA.",
+          "metric_name": "Training Speed",
+          "unit": "x",
+          "contestants": [
+            {
+              "name": "LongLoRA",
+              "value": 1.8,
+              "display_val": "1.8x",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "LoRA",
+              "value": 1.0,
+              "display_val": "1.0x",
+              "is_hero": false,
+              "color": "#EF4444"
+            }
+          ],
+          "delta_badge": "1.8x"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: TRAINING SPEED",
+        "sub": "Bar chart comparing speed of vanilla LoRA and LongLoRA.",
+        "metric_name": "Training Speed",
+        "unit": "x",
+        "contestants": [
+          {
+            "name": "LongLoRA",
+            "value": 1.8,
+            "display_val": "1.8x",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "LoRA",
+            "value": 1.0,
+            "display_val": "1.0x",
+            "is_hero": false,
+            "color": "#EF4444"
+          }
+        ],
+        "delta_badge": "1.8x"
+      },
+      "start": 24.09,
+      "end": 31.26,
+      "duration": 7.17,
+      "slot_duration": 7.54,
+      "word_timings": [
+        {
+          "word": "LongLoRA",
+          "clean_word": "longlora",
+          "phonemes": "l\u02c8\u0254\u014b l\u02c8o\u028a \u02cc\u0251\u02d0\u0279\u0279\u02c8e\u026a",
+          "start": 24.104,
+          "end": 25.309,
+          "duration": 1.205,
+          "frame_ahead_trigger": 24.064
+        },
+        {
+          "word": "achieves",
+          "clean_word": "achieves",
+          "phonemes": "\u0250t\u0283\u02c8i\u02d0vz",
+          "start": 25.309,
+          "end": 25.834,
+          "duration": 0.525,
+          "frame_ahead_trigger": 25.269
+        },
+        {
+          "word": "similar",
+          "clean_word": "similar",
+          "phonemes": "s\u02c8\u026am\u026al\u025a",
+          "start": 25.834,
+          "end": 26.289,
+          "duration": 0.455,
+          "frame_ahead_trigger": 25.794
+        },
+        {
+          "word": "accuracy",
+          "clean_word": "accuracy",
+          "phonemes": "\u02c8\u00e6kj\u028a\u0279\u0259si",
+          "start": 26.289,
+          "end": 26.884,
+          "duration": 0.595,
+          "frame_ahead_trigger": 26.249
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 26.884,
+          "end": 27.159,
+          "duration": 0.275,
+          "frame_ahead_trigger": 26.844
+        },
+        {
+          "word": "full",
+          "clean_word": "full",
+          "phonemes": "f\u02c8\u028al",
+          "start": 27.159,
+          "end": 27.444,
+          "duration": 0.285,
+          "frame_ahead_trigger": 27.119
+        },
+        {
+          "word": "fine-tuning",
+          "clean_word": "finetuning",
+          "phonemes": "f\u02c8a\u026antu\u02d0n\u026a\u014b",
+          "start": 27.444,
+          "end": 28.184,
+          "duration": 0.74,
+          "frame_ahead_trigger": 27.404
+        },
+        {
+          "word": "while",
+          "clean_word": "while",
+          "phonemes": "w\u02c8a\u026al",
+          "start": 28.184,
+          "end": 28.444,
+          "duration": 0.26,
+          "frame_ahead_trigger": 28.144
+        },
+        {
+          "word": "improving",
+          "clean_word": "improving",
+          "phonemes": "\u026amp\u0279\u02c8u\u02d0v\u026a\u014b",
+          "start": 28.444,
+          "end": 29.179,
+          "duration": 0.735,
+          "frame_ahead_trigger": 28.404
+        },
+        {
+          "word": "training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 29.179,
+          "end": 29.734,
+          "duration": 0.555,
+          "frame_ahead_trigger": 29.139
+        },
+        {
+          "word": "speed",
+          "clean_word": "speed",
+          "phonemes": "sp\u02c8i\u02d0d",
+          "start": 29.734,
+          "end": 30.149,
+          "duration": 0.415,
+          "frame_ahead_trigger": 29.694
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 30.149,
+          "end": 30.459,
+          "duration": 0.31,
+          "frame_ahead_trigger": 30.109
+        },
+        {
+          "word": "1.8",
+          "clean_word": "18",
+          "phonemes": "\u02c8e\u026ati\u02d0n",
+          "start": 30.459,
+          "end": 30.812,
+          "duration": 0.353,
+          "frame_ahead_trigger": 30.419
+        },
+        {
+          "word": "times.",
+          "clean_word": "times",
+          "phonemes": "t\u02c8a\u026amz",
+          "start": 30.812,
+          "end": 31.214,
+          "duration": 0.402,
+          "frame_ahead_trigger": 30.772
+        }
+      ],
+      "audio_duration": 7.17
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how you scale context while keeping your original attention architecture perfectly intact.",
+      "visual_focus": "Cycle arrow indicating the process loops back to the start.",
+      "highlight_words": {
+        "scale": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Architectural design",
+        "action_verb": "retains",
+        "direct_object": "model structure",
+        "anchor_word": "architecture",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "EFFICIENT SCALING",
+        "sub": "Closing the loop on context extension",
+        "accent_color": "#38BDF8",
+        "params": {
+          "input_1_label": "Training",
+          "input_2_label": "Sparse",
+          "input_3_label": "Shift",
+          "fused_label": "Long-Context LLM"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 31.63,
+      "end": 37.04,
+      "duration": 5.42,
+      "slot_duration": 5.51,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 31.637,
+          "end": 31.872,
+          "duration": 0.235,
+          "frame_ahead_trigger": 31.597
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 31.872,
+          "end": 31.977,
+          "duration": 0.105,
+          "frame_ahead_trigger": 31.832
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 31.977,
+          "end": 32.237,
+          "duration": 0.26,
+          "frame_ahead_trigger": 31.937
+        },
+        {
+          "word": "you",
+          "clean_word": "you",
+          "phonemes": "ju\u02d0",
+          "start": 32.237,
+          "end": 32.337,
+          "duration": 0.1,
+          "frame_ahead_trigger": 32.197
+        },
+        {
+          "word": "scale",
+          "clean_word": "scale",
+          "phonemes": "sk\u02c8e\u026al",
+          "start": 32.337,
+          "end": 32.713,
+          "duration": 0.376,
+          "frame_ahead_trigger": 32.297
+        },
+        {
+          "word": "context",
+          "clean_word": "context",
+          "phonemes": "k\u02c8\u0251\u02d0nt\u025bkst",
+          "start": 32.713,
+          "end": 33.279,
+          "duration": 0.566,
+          "frame_ahead_trigger": 32.673
+        },
+        {
+          "word": "while",
+          "clean_word": "while",
+          "phonemes": "w\u02c8a\u026al",
+          "start": 33.279,
+          "end": 33.492,
+          "duration": 0.213,
+          "frame_ahead_trigger": 33.239
+        },
+        {
+          "word": "keeping",
+          "clean_word": "keeping",
+          "phonemes": "k\u02c8i\u02d0p\u026a\u014b",
+          "start": 33.492,
+          "end": 33.962,
+          "duration": 0.47,
+          "frame_ahead_trigger": 33.452
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 33.962,
+          "end": 34.129,
+          "duration": 0.167,
+          "frame_ahead_trigger": 33.922
+        },
+        {
+          "word": "original",
+          "clean_word": "original",
+          "phonemes": "\u025a\u0279\u02c8\u026ad\u0292\u026an\u0259l",
+          "start": 34.129,
+          "end": 34.722,
+          "duration": 0.593,
+          "frame_ahead_trigger": 34.089
+        },
+        {
+          "word": "attention",
+          "clean_word": "attention",
+          "phonemes": "\u0250t\u02c8\u025bn\u0283\u0259n",
+          "start": 34.722,
+          "end": 35.127,
+          "duration": 0.405,
+          "frame_ahead_trigger": 34.682
+        },
+        {
+          "word": "architecture",
+          "clean_word": "architecture",
+          "phonemes": "\u02c8\u0251\u02d0\u0279k\u026at\u02cc\u025bkt\u0283\u025a",
+          "start": 35.127,
+          "end": 35.872,
+          "duration": 0.745,
+          "frame_ahead_trigger": 35.087
+        },
+        {
+          "word": "perfectly",
+          "clean_word": "perfectly",
+          "phonemes": "p\u02c8\u025c\u02d0f\u025bktli",
+          "start": 35.872,
+          "end": 36.442,
+          "duration": 0.57,
+          "frame_ahead_trigger": 35.832
+        },
+        {
+          "word": "intact.",
+          "clean_word": "intact",
+          "phonemes": "\u026ant\u02c8\u00e6kt",
+          "start": 36.442,
+          "end": 36.847,
+          "duration": 0.405,
+          "frame_ahead_trigger": 36.402
+        }
+      ],
+      "audio_duration": 5.42
+    }
+  ],
+  "packaging": {
+    "subject": "LongLoRA",
+    "search_keyword": "LongLoRA explained",
+    "title_candidates": [
+      "Why scale context with LongLoRA?",
+      "LongLoRA vs full fine-tuning",
+      "How LongLoRA works for long context"
+    ],
+    "on_screen_hook": "LongLoRA context scaling",
+    "description_first_line": "LongLoRA explained: how sparse attention helps you train long-context LLMs without breaking your GPU budget.",
+    "takeaway": "LongLoRA uses shifted sparse attention to reduce training costs while keeping standard attention during inference.",
+    "topic_hashtags": [
+      "#LongLoRA",
+      "#LLM",
+      "#FineTuning"
+    ],
+    "search_phrases": [
+      "LongLoRA tutorial",
+      "efficient LLM fine-tuning",
+      "sparse attention LLM"
+    ],
+    "pinned_comment_question": "What is the longest context length you have tried to train in your own projects?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "attention_flow",
+    "model_a": "LongLoRA",
+    "model_a_specs": [
+      "7B to 70B models",
+      "Shifted Sparse Attention",
+      "Efficient training"
+    ],
+    "model_b": "Full Fine-tuning",
+    "model_b_specs": [
+      "Expensive compute",
+      "High memory cost",
+      "Standard attention"
+    ],
+    "divide_title": "EFFICIENCY GAINS",
+    "model_a_stat": "1.8",
+    "model_a_stat_label": "TRAINING SPEED",
+    "model_b_stat": "1.0",
+    "model_b_stat_label": "BASE SPEED",
+    "efficiency_badge": "1.8x speedup",
+    "benchmarks": [
+      {
+        "name": "Training Speed",
+        "score_a": "1.8x",
+        "score_b": "1.0x"
+      }
+    ],
+    "scale_metric": "8192",
+    "scale_label": "CONTEXT TOKENS",
+    "bottleneck_title": "COMPUTE COSTS",
+    "bottleneck_desc": "High memory and compute usage",
+    "solution_title": "SHIFTED SPARSE ATTENTION",
+    "solution_components": "Split, Shift, Reshape",
+    "mechanism_title": "S2-ATTENTION",
+    "payoff_stat": "1.8",
+    "payoff_label": "SPEEDUP",
+    "payoff_sub": "Compared to standard training",
+    "payoff_hero_stat": 1.8,
+    "payoff_hero_label": "LongLoRA",
+    "payoff_base_stat": 1.0,
+    "payoff_base_label": "LoRA",
+    "payoff_delta_badge": "1.8x"
+  },
+  "benchmark_comparison": {
+    "title": "BENCHMARK SHOWDOWN: TRAINING SPEED",
+    "metric_name": "Training Speed",
+    "unit": "x",
+    "contestants": [
+      {
+        "name": "LongLoRA",
+        "value": "1.8",
+        "display_val": "1.8x",
+        "is_hero": true,
+        "color": "#10B981"
+      },
+      {
+        "name": "LoRA",
+        "value": "1.0",
+        "display_val": "1.0x",
+        "is_hero": false,
+        "color": "#EF4444"
+      }
+    ],
+    "delta_badge": "1.8x",
+    "radar_axes": []
+  },
+  "script_provider": "gemini",
+  "paper_title": "LongLoRA: Efficient Fine-tuning of Long-Context Large Language Models",
+  "authors": [
+    "Yukang Chen",
+    "Shengju Qian",
+    "Haotian Tang",
+    "Xin Lai",
+    "Zhijian Liu"
+  ],
+  "topic": "LongLoRA: Efficient Long-Context Fine-Tuning",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 5111
+  },
+  "arxiv_id": "2309.12307",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "Efficiency-comparison2",
+      "caption": "Efficiency-Comparison2",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/source/figures/Efficiency-comparison2.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_1_Efficiency-comparison2.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_1_Efficiency-comparison2.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "passkey-retrieval-revision",
+      "caption": "Passkey-Retrieval-Revision",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/source/figures/passkey-retrieval-revision.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_2_passkey-retrieval-revision.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_2_passkey-retrieval-revision.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "Attention-variants",
+      "caption": "Attention-Variants",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/source/figures/Attention-variants.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_3_Attention-variants.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_3_Attention-variants.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "demo-book",
+      "caption": "Demo-Book",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/source/figures/demo-book.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_4_demo-book.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_4_demo-book.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "demo-paper",
+      "caption": "Demo-Paper",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/source/figures/demo-paper.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_5_demo-paper.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.12307/chalkboard_figures/fig_5_demo-paper.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "LongLoRA explains how to extend LLM context sizes without breaking your GPU budget.",
+    "verdict": 58,
+    "band": "WORKABLE",
+    "formula": "The Impossible Claim",
+    "properties": {
+      "SPECIFICITY": 46,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "layer_stack",
+      "2": "g_token_conveyor_row",
+      "3": "paper_figure",
+      "4": "g_dataset_synthetic",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "layer_stack",
+      "stakes": "g_token_conveyor_row",
+      "key_idea": "paper_figure",
+      "how_it_works": "g_dataset_synthetic",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 3516358992,
+    "base_speed": 1.08,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.106,
+        "pause_after": 0.373,
+        "segments": [
+          {
+            "text": "LongLoRA explains how to extend LLM context sizes without breaking your GPU budget.",
+            "speed": 1.106,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.093,
+        "pause_after": 0.489,
+        "segments": [
+          {
+            "text": "Extending context from two thousand to eight thousand tokens normally demands sixteen times more compute.",
+            "speed": 1.115,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 0.995,
+        "pause_after": 0.313,
+        "segments": [
+          {
+            "text": "LongLoRA uses sparse attention during training to mirror dense performance with much lower overhead.",
+            "speed": 0.995,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.067,
+        "pause_after": 0.424,
+        "segments": [
+          {
+            "text": "It splits heads, shifts token groups by half, and performs sparse training in two lines.",
+            "speed": 1.088,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.02,
+        "pause_after": 0.363,
+        "segments": [
+          {
+            "text": "LongLoRA achieves similar accuracy to full fine-tuning while improving training speed by 1.8 times.",
+            "speed": 1.0,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.033,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how you scale context while keeping your original attention architecture perfectly intact.",
+            "speed": 1.002,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders)."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "M-JOPQ0h0vs",
+    "shorts_url": "https://youtube.com/shorts/M-JOPQ0h0vs",
+    "studio_url": "https://studio.youtube.com/video/M-JOPQ0h0vs/edit",
+    "title": "LongLoRA vs full fine-tuning",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/longlora_efficient_finetuning_poster.png",
+    "custom_thumbnail_set": true
+  }
+}

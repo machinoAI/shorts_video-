@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-30 | **Timestamp:** 2026-12-30 07:07:18 UTC
+**Date:** 2026-12-30 | **Timestamp:** 2026-12-30 18:43:47 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: Qwen2.5 Technical Report
-- **Topic Queue Part:** `qwen25_2412_15115` (arXiv: [2412.15115](https://arxiv.org/abs/2412.15115))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/uYZI81J4-M0](https://youtube.com/shorts/uYZI81J4-M0) (`uYZI81J4-M0`)
-- **High-CTR Poster:** [qwen25_architecture_breakdown_poster.png](public/thumbnails/qwen25_architecture_breakdown_poster.png)
+### Reel 1: LongLoRA: Efficient Long-Context Fine-Tuning
+- **Topic Queue Part:** `longlora_2309_12307` (arXiv: [2309.12307](https://arxiv.org/abs/2309.12307))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/M-JOPQ0h0vs](https://youtube.com/shorts/M-JOPQ0h0vs) (`M-JOPQ0h0vs`)
+- **High-CTR Poster:** [longlora_efficient_finetuning_poster.png](public/thumbnails/longlora_efficient_finetuning_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `architecture_breakdown`
-- **Editorial Hook:** *New AI Research Papers 1/1: Qwen2.5 Technical Report*
-- **Everyday Analogy:** *How a broad open model family balances coding, math, multilingual ability, and deployment size.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_qwen25_architecture_breakdown_architecture_breakdown.mp4`
+- **Editorial Hook:** *New AI Research Papers 1/1: LongLoRA: Efficient Long-Context Fine-Tuning*
+- **Everyday Analogy:** *How shifted sparse attention makes long-context adaptation cheaper.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_longlora_efficient_finetuning_architecture_breakdown.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
