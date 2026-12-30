@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-30 | **Timestamp:** 2026-12-30 03:43:47 UTC
+**Date:** 2026-12-30 | **Timestamp:** 2026-12-30 07:07:18 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: The Llama 3.1 Herd of Models
-- **Topic Queue Part:** `llama31_2407_10671` (arXiv: [2407.10671](https://arxiv.org/abs/2407.10671))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/CirLF3graA4](https://youtube.com/shorts/CirLF3graA4) (`CirLF3graA4`)
-- **High-CTR Poster:** [qwen2_technical_report_poster.png](public/thumbnails/qwen2_technical_report_poster.png)
+### Reel 1: Qwen2.5 Technical Report
+- **Topic Queue Part:** `qwen25_2412_15115` (arXiv: [2412.15115](https://arxiv.org/abs/2412.15115))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/uYZI81J4-M0](https://youtube.com/shorts/uYZI81J4-M0) (`uYZI81J4-M0`)
+- **High-CTR Poster:** [qwen25_architecture_breakdown_poster.png](public/thumbnails/qwen25_architecture_breakdown_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
 - **Category:** `architecture_breakdown`
-- **Editorial Hook:** *New AI Research Papers 1/1: The Llama 3.1 Herd of Models*
-- **Everyday Analogy:** *How long context, synthetic data, and large-scale training extend the Llama family.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_qwen2_technical_report_architecture_breakdown.mp4`
+- **Editorial Hook:** *New AI Research Papers 1/1: Qwen2.5 Technical Report*
+- **Everyday Analogy:** *How a broad open model family balances coding, math, multilingual ability, and deployment size.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_qwen25_architecture_breakdown_architecture_breakdown.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
