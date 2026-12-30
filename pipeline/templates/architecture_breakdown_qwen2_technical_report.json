@@ -1,0 +1,1341 @@
+{
+  "id": "qwen2_technical_report",
+  "title": "How Qwen2 scales to 72 billion parameters",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "QWEN2 ARCHITECTURE",
+  "brief": {
+    "viewer_question": "How does Qwen2 scale across such a massive range of parameters?",
+    "one_sentence_insight": "Qwen2 uses a flexible transformer architecture with dense and mixture-of-experts models to match proprietary model performance.",
+    "surprising_fact": "The 57 billion parameter model uses only 14 billion parameters for each active token.",
+    "misconception": "Large models are always dense, but Qwen2 uses mixture-of-experts for efficiency.",
+    "mechanism_steps": [
+      "The transformer processes inputs through either dense layers or mixture-of-experts blocks.",
+      "The expert router selects specific sub-networks for each token to process.",
+      "Weights are optimized to maintain high performance across multiple languages and tasks."
+    ],
+    "analogy": "A restaurant where instead of one chef doing everything, a manager routes orders to specialists.",
+    "search_keyword": "Qwen2 architecture explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "Qwen2 models scale from 0.5 to 72 billion parameters with surprising efficiency.",
+      "visual_focus": "Text scaling from small to large dots",
+      "highlight_words": {
+        "Qwen2": "#34D399",
+        "72 billion": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Model architecture",
+        "action_verb": "expands",
+        "direct_object": "parameter range",
+        "anchor_word": "scale",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "grid_memory",
+        "title": "MODEL SCALING RANGE",
+        "sub": "Parameters grow while maintaining performance",
+        "accent_color": "#38BDF8",
+        "params": {
+          "grid_title": "MODEL PARAMETER SIZES",
+          "active_cell_label": "72B Flagship",
+          "efficiency_label": "0.5B Efficient"
+        }
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 41,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "grid_memory",
+        "title": "MODEL SCALING RANGE",
+        "sub": "Parameters grow while maintaining performance",
+        "accent_color": "#38BDF8",
+        "grid_title": "MODEL PARAMETER SIZES",
+        "active_cell_label": "72B Flagship",
+        "efficiency_label": "0.5B Efficient"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 6.01,
+      "duration": 6.01,
+      "slot_duration": 6.46,
+      "word_timings": [
+        {
+          "word": "Qwen2",
+          "clean_word": "qwen2",
+          "phonemes": "kj\u02c8u\u02d0w\u02c8\u025bn t\u02c8u\u02d0",
+          "start": 0.0,
+          "end": 0.78,
+          "duration": 0.78,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 0.78,
+          "end": 1.385,
+          "duration": 0.605,
+          "frame_ahead_trigger": 0.74
+        },
+        {
+          "word": "scale",
+          "clean_word": "scale",
+          "phonemes": "sk\u02c8e\u026al",
+          "start": 1.385,
+          "end": 1.725,
+          "duration": 0.34,
+          "frame_ahead_trigger": 1.345
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 1.725,
+          "end": 1.98,
+          "duration": 0.255,
+          "frame_ahead_trigger": 1.685
+        },
+        {
+          "word": "0.5",
+          "clean_word": "05",
+          "phonemes": "z\u02c8i\u0259\u0279o\u028a f\u02c8a\u026av",
+          "start": 1.98,
+          "end": 2.671,
+          "duration": 0.691,
+          "frame_ahead_trigger": 1.94
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 2.671,
+          "end": 2.849,
+          "duration": 0.178,
+          "frame_ahead_trigger": 2.631
+        },
+        {
+          "word": "72",
+          "clean_word": "72",
+          "phonemes": "s\u02c8\u025bv\u0259nti t\u02c8u\u02d0",
+          "start": 2.849,
+          "end": 3.625,
+          "duration": 0.776,
+          "frame_ahead_trigger": 2.809
+        },
+        {
+          "word": "billion",
+          "clean_word": "billion",
+          "phonemes": "b\u02c8\u026ali\u0259n",
+          "start": 3.625,
+          "end": 3.975,
+          "duration": 0.35,
+          "frame_ahead_trigger": 3.585
+        },
+        {
+          "word": "parameters",
+          "clean_word": "parameters",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025az",
+          "start": 3.975,
+          "end": 4.72,
+          "duration": 0.745,
+          "frame_ahead_trigger": 3.935
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 4.72,
+          "end": 4.815,
+          "duration": 0.095,
+          "frame_ahead_trigger": 4.68
+        },
+        {
+          "word": "surprising",
+          "clean_word": "surprising",
+          "phonemes": "s\u025ap\u0279\u02c8a\u026az\u026a\u014b",
+          "start": 4.815,
+          "end": 5.335,
+          "duration": 0.52,
+          "frame_ahead_trigger": 4.775
+        },
+        {
+          "word": "efficiency.",
+          "clean_word": "efficiency",
+          "phonemes": "\u026af\u02c8\u026a\u0283\u0259nsi",
+          "start": 5.335,
+          "end": 5.935,
+          "duration": 0.6,
+          "frame_ahead_trigger": 5.295
+        }
+      ],
+      "audio_duration": 6.01
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Traditional dense models consume massive compute resources to handle complex reasoning tasks effectively.",
+      "visual_focus": "Slow dense blocks filling memory",
+      "highlight_words": {
+        "dense": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Dense weights",
+        "action_verb": "bottleneck",
+        "direct_object": "compute resources",
+        "anchor_word": "dense",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_neural_layers_residual",
+        "title": "DENSE MODEL LIMITATIONS",
+        "sub": "Slow dense blocks filling memory",
+        "accent_color": "#FB7185",
+        "params": {
+          "labels": [
+            "Dense weights"
+          ]
+        },
+        "gallery_family": "neural_layers"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_neural_layers_residual",
+        "title": "DENSE MODEL LIMITATIONS",
+        "sub": "Slow dense blocks filling memory",
+        "accent_color": "#FB7185",
+        "labels": [
+          "Dense weights"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 6.46,
+      "end": 12.36,
+      "duration": 5.89,
+      "slot_duration": 6.43,
+      "word_timings": [
+        {
+          "word": "Traditional",
+          "clean_word": "traditional",
+          "phonemes": "t\u0279\u0250d\u02c8\u026a\u0283\u0259n\u0259l",
+          "start": 6.465,
+          "end": 7.16,
+          "duration": 0.695,
+          "frame_ahead_trigger": 6.425
+        },
+        {
+          "word": "dense",
+          "clean_word": "dense",
+          "phonemes": "d\u02c8\u025bns",
+          "start": 7.16,
+          "end": 7.445,
+          "duration": 0.285,
+          "frame_ahead_trigger": 7.12
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 7.445,
+          "end": 7.88,
+          "duration": 0.435,
+          "frame_ahead_trigger": 7.405
+        },
+        {
+          "word": "consume",
+          "clean_word": "consume",
+          "phonemes": "k\u0259ns\u02c8u\u02d0m",
+          "start": 7.88,
+          "end": 8.286,
+          "duration": 0.406,
+          "frame_ahead_trigger": 7.84
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 8.286,
+          "end": 8.615,
+          "duration": 0.329,
+          "frame_ahead_trigger": 8.246
+        },
+        {
+          "word": "compute",
+          "clean_word": "compute",
+          "phonemes": "k\u0259mpj\u02c8u\u02d0t",
+          "start": 8.615,
+          "end": 9.095,
+          "duration": 0.48,
+          "frame_ahead_trigger": 8.575
+        },
+        {
+          "word": "resources",
+          "clean_word": "resources",
+          "phonemes": "\u0279\u1d7bs\u02c8\u0254\u02d0\u0279s\u1d7bz",
+          "start": 9.095,
+          "end": 9.709,
+          "duration": 0.614,
+          "frame_ahead_trigger": 9.055
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 9.709,
+          "end": 9.915,
+          "duration": 0.206,
+          "frame_ahead_trigger": 9.669
+        },
+        {
+          "word": "handle",
+          "clean_word": "handle",
+          "phonemes": "h\u02c8\u00e6nd\u0259l",
+          "start": 9.915,
+          "end": 10.34,
+          "duration": 0.425,
+          "frame_ahead_trigger": 9.875
+        },
+        {
+          "word": "complex",
+          "clean_word": "complex",
+          "phonemes": "k\u02c8\u0251\u02d0mpl\u025bks",
+          "start": 10.34,
+          "end": 10.84,
+          "duration": 0.5,
+          "frame_ahead_trigger": 10.3
+        },
+        {
+          "word": "reasoning",
+          "clean_word": "reasoning",
+          "phonemes": "\u0279\u02c8i\u02d0z\u0259n\u026a\u014b",
+          "start": 10.84,
+          "end": 11.28,
+          "duration": 0.44,
+          "frame_ahead_trigger": 10.8
+        },
+        {
+          "word": "tasks",
+          "clean_word": "tasks",
+          "phonemes": "t\u02c8\u00e6sks",
+          "start": 11.28,
+          "end": 11.625,
+          "duration": 0.345,
+          "frame_ahead_trigger": 11.24
+        },
+        {
+          "word": "effectively.",
+          "clean_word": "effectively",
+          "phonemes": "\u026af\u02c8\u025bkt\u026avli",
+          "start": 11.625,
+          "end": 12.27,
+          "duration": 0.645,
+          "frame_ahead_trigger": 11.585
+        }
+      ],
+      "audio_duration": 5.89
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "Qwen2 uses a mixture of experts to route tokens to specific specialized layers.",
+      "visual_focus": "Tokens splitting into expert paths",
+      "highlight_words": {
+        "mixture of experts": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Router",
+        "action_verb": "routes",
+        "direct_object": "tokens",
+        "anchor_word": "route",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "split_flow",
+        "title": "MIXTURE OF EXPERTS",
+        "sub": "Routing tokens for efficiency",
+        "accent_color": "#34D399",
+        "params": {
+          "input_label": "Tokens",
+          "router_label": "Expert Router",
+          "branch_a_label": "Expert A",
+          "branch_a_sub": "Specific Task",
+          "branch_b_label": "Expert B",
+          "branch_b_sub": "Language Specialist"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "split_flow",
+        "title": "MIXTURE OF EXPERTS",
+        "sub": "Routing tokens for efficiency",
+        "accent_color": "#34D399",
+        "input_label": "Tokens",
+        "router_label": "Expert Router",
+        "branch_a_label": "Expert A",
+        "branch_a_sub": "Specific Task",
+        "branch_b_label": "Expert B",
+        "branch_b_sub": "Language Specialist"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 12.9,
+      "end": 18.15,
+      "duration": 5.25,
+      "slot_duration": 5.63,
+      "word_timings": [
+        {
+          "word": "Qwen2",
+          "clean_word": "qwen2",
+          "phonemes": "kj\u02c8u\u02d0w\u02c8\u025bn t\u02c8u\u02d0",
+          "start": 12.897,
+          "end": 13.713,
+          "duration": 0.816,
+          "frame_ahead_trigger": 12.857
+        },
+        {
+          "word": "uses",
+          "clean_word": "uses",
+          "phonemes": "j\u02c8u\u02d0s\u1d7bz",
+          "start": 13.713,
+          "end": 14.122,
+          "duration": 0.409,
+          "frame_ahead_trigger": 13.673
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 14.122,
+          "end": 14.222,
+          "duration": 0.1,
+          "frame_ahead_trigger": 14.082
+        },
+        {
+          "word": "mixture",
+          "clean_word": "mixture",
+          "phonemes": "m\u02c8\u026akst\u0283\u025a",
+          "start": 14.222,
+          "end": 14.792,
+          "duration": 0.57,
+          "frame_ahead_trigger": 14.182
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 14.792,
+          "end": 14.927,
+          "duration": 0.135,
+          "frame_ahead_trigger": 14.752
+        },
+        {
+          "word": "experts",
+          "clean_word": "experts",
+          "phonemes": "\u02c8\u025bksp\u025c\u02d0ts",
+          "start": 14.927,
+          "end": 15.352,
+          "duration": 0.425,
+          "frame_ahead_trigger": 14.887
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 15.352,
+          "end": 15.579,
+          "duration": 0.227,
+          "frame_ahead_trigger": 15.312
+        },
+        {
+          "word": "route",
+          "clean_word": "route",
+          "phonemes": "\u0279\u02c8a\u028at",
+          "start": 15.579,
+          "end": 15.922,
+          "duration": 0.343,
+          "frame_ahead_trigger": 15.539
+        },
+        {
+          "word": "tokens",
+          "clean_word": "tokens",
+          "phonemes": "t\u02c8o\u028ak\u0259nz",
+          "start": 15.922,
+          "end": 16.337,
+          "duration": 0.415,
+          "frame_ahead_trigger": 15.882
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 16.337,
+          "end": 16.547,
+          "duration": 0.21,
+          "frame_ahead_trigger": 16.297
+        },
+        {
+          "word": "specific",
+          "clean_word": "specific",
+          "phonemes": "sp\u0259s\u02c8\u026af\u026ak",
+          "start": 16.547,
+          "end": 17.027,
+          "duration": 0.48,
+          "frame_ahead_trigger": 16.507
+        },
+        {
+          "word": "specialized",
+          "clean_word": "specialized",
+          "phonemes": "sp\u02c8\u025b\u0283\u0259l\u02cca\u026azd",
+          "start": 17.027,
+          "end": 17.737,
+          "duration": 0.71,
+          "frame_ahead_trigger": 16.987
+        },
+        {
+          "word": "layers.",
+          "clean_word": "layers",
+          "phonemes": "l\u02c8e\u026a\u025az",
+          "start": 17.737,
+          "end": 18.087,
+          "duration": 0.35,
+          "frame_ahead_trigger": 17.697
+        }
+      ],
+      "audio_duration": 5.25
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "The 57 billion parameter model activates only 14 billion parameters per token processed.",
+      "visual_focus": "Highlighting 14B active out of 57B",
+      "highlight_words": {
+        "14 billion": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Active weights",
+        "action_verb": "prunes",
+        "direct_object": "total parameters",
+        "anchor_word": "activates",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "HOW QWEN2 SCALES TO 72: FIGURE",
+        "sub": "Highlighting 14B active out of 57B",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2407.10671/chalkboard_figures/fig_1_needle_in_haystack.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2407.10671/chalkboard_figures/fig_1_needle_in_haystack.png",
+          "arxiv_id": "2407.10671",
+          "title": "HOW QWEN2 SCALES TO 72: FIGURE",
+          "sub": "Highlighting 14B active out of 57B",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Needle In Haystack",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2407.10671/chalkboard_figures/fig_1_needle_in_haystack.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2407.10671/chalkboard_figures/fig_1_needle_in_haystack.png",
+        "arxiv_id": "2407.10671",
+        "title": "HOW QWEN2 SCALES TO 72: FIGURE",
+        "sub": "Highlighting 14B active out of 57B",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Needle In Haystack",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 18.53,
+      "end": 24.27,
+      "duration": 5.74,
+      "slot_duration": 6.22,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 18.54,
+          "end": 18.64,
+          "duration": 0.1,
+          "frame_ahead_trigger": 18.5
+        },
+        {
+          "word": "57",
+          "clean_word": "57",
+          "phonemes": "f\u02c8\u026afti s\u02c8\u025bv\u0259n",
+          "start": 18.64,
+          "end": 19.44,
+          "duration": 0.8,
+          "frame_ahead_trigger": 18.6
+        },
+        {
+          "word": "billion",
+          "clean_word": "billion",
+          "phonemes": "b\u02c8\u026ali\u0259n",
+          "start": 19.44,
+          "end": 19.665,
+          "duration": 0.225,
+          "frame_ahead_trigger": 19.4
+        },
+        {
+          "word": "parameter",
+          "clean_word": "parameter",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025a",
+          "start": 19.665,
+          "end": 20.32,
+          "duration": 0.655,
+          "frame_ahead_trigger": 19.625
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 20.32,
+          "end": 20.74,
+          "duration": 0.42,
+          "frame_ahead_trigger": 20.28
+        },
+        {
+          "word": "activates",
+          "clean_word": "activates",
+          "phonemes": "\u02c8\u00e6kt\u1d7bv\u02cce\u026ats",
+          "start": 20.74,
+          "end": 21.215,
+          "duration": 0.475,
+          "frame_ahead_trigger": 20.7
+        },
+        {
+          "word": "only",
+          "clean_word": "only",
+          "phonemes": "\u02c8o\u028anli",
+          "start": 21.215,
+          "end": 21.6,
+          "duration": 0.385,
+          "frame_ahead_trigger": 21.175
+        },
+        {
+          "word": "14",
+          "clean_word": "14",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279ti\u02d0n",
+          "start": 21.6,
+          "end": 22.19,
+          "duration": 0.59,
+          "frame_ahead_trigger": 21.56
+        },
+        {
+          "word": "billion",
+          "clean_word": "billion",
+          "phonemes": "b\u02c8\u026ali\u0259n",
+          "start": 22.19,
+          "end": 22.415,
+          "duration": 0.225,
+          "frame_ahead_trigger": 22.15
+        },
+        {
+          "word": "parameters",
+          "clean_word": "parameters",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025az",
+          "start": 22.415,
+          "end": 23.02,
+          "duration": 0.605,
+          "frame_ahead_trigger": 22.375
+        },
+        {
+          "word": "per",
+          "clean_word": "per",
+          "phonemes": "p\u025c\u02d0",
+          "start": 23.02,
+          "end": 23.26,
+          "duration": 0.24,
+          "frame_ahead_trigger": 22.98
+        },
+        {
+          "word": "token",
+          "clean_word": "token",
+          "phonemes": "t\u02c8o\u028ak\u0259n",
+          "start": 23.26,
+          "end": 23.605,
+          "duration": 0.345,
+          "frame_ahead_trigger": 23.22
+        },
+        {
+          "word": "processed.",
+          "clean_word": "processed",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0s\u025bst",
+          "start": 23.605,
+          "end": 24.16,
+          "duration": 0.555,
+          "frame_ahead_trigger": 23.565
+        }
+      ],
+      "audio_duration": 5.74
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "The flagship 72 billion model hits 84.2 on the MMLU language understanding benchmark.",
+      "visual_focus": "Score rising to 84.2",
+      "highlight_words": {
+        "84.2": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "72B Model",
+        "action_verb": "reaches",
+        "direct_object": "benchmark score",
+        "anchor_word": "84.2",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: MIXTRAL-8X22B",
+        "sub": "Score rising to 84.2",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: MIXTRAL-8X22B",
+          "sub": "Score rising to 84.2",
+          "metric_name": "Mixtral-8x22B",
+          "unit": "x",
+          "contestants": [
+            {
+              "name": "HellaSwag",
+              "value": 88.7,
+              "display_val": "88.7 x",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "Winogrande",
+              "value": 85.0,
+              "display_val": "85.0 x",
+              "is_hero": false,
+              "color": "#38BDF8"
+            },
+            {
+              "name": "GSM8K",
+              "value": 83.7,
+              "display_val": "83.7 x",
+              "is_hero": false,
+              "color": "#A855F7"
+            },
+            {
+              "name": "BBH",
+              "value": 78.9,
+              "display_val": "78.9 x",
+              "is_hero": false,
+              "color": "#EF4444"
+            }
+          ],
+          "delta_badge": "\u26a1 +4.4% OVER WINOGRANDE"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: MIXTRAL-8X22B",
+        "sub": "Score rising to 84.2",
+        "metric_name": "Mixtral-8x22B",
+        "unit": "x",
+        "contestants": [
+          {
+            "name": "HellaSwag",
+            "value": 88.7,
+            "display_val": "88.7 x",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "Winogrande",
+            "value": 85.0,
+            "display_val": "85.0 x",
+            "is_hero": false,
+            "color": "#38BDF8"
+          },
+          {
+            "name": "GSM8K",
+            "value": 83.7,
+            "display_val": "83.7 x",
+            "is_hero": false,
+            "color": "#A855F7"
+          },
+          {
+            "name": "BBH",
+            "value": 78.9,
+            "display_val": "78.9 x",
+            "is_hero": false,
+            "color": "#EF4444"
+          }
+        ],
+        "delta_badge": "\u26a1 +4.4% OVER WINOGRANDE"
+      },
+      "start": 24.75,
+      "end": 31.23,
+      "duration": 6.48,
+      "slot_duration": 6.86,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 24.759,
+          "end": 24.834,
+          "duration": 0.075,
+          "frame_ahead_trigger": 24.719
+        },
+        {
+          "word": "flagship",
+          "clean_word": "flagship",
+          "phonemes": "fl\u02c8\u00e6\u0261\u0283\u026ap",
+          "start": 24.834,
+          "end": 25.284,
+          "duration": 0.45,
+          "frame_ahead_trigger": 24.794
+        },
+        {
+          "word": "72",
+          "clean_word": "72",
+          "phonemes": "s\u02c8\u025bv\u0259nti t\u02c8u\u02d0",
+          "start": 25.284,
+          "end": 25.959,
+          "duration": 0.675,
+          "frame_ahead_trigger": 25.244
+        },
+        {
+          "word": "billion",
+          "clean_word": "billion",
+          "phonemes": "b\u02c8\u026ali\u0259n",
+          "start": 25.959,
+          "end": 26.385,
+          "duration": 0.426,
+          "frame_ahead_trigger": 25.919
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 26.385,
+          "end": 26.769,
+          "duration": 0.384,
+          "frame_ahead_trigger": 26.345
+        },
+        {
+          "word": "hits",
+          "clean_word": "hits",
+          "phonemes": "h\u02c8\u026ats",
+          "start": 26.769,
+          "end": 27.034,
+          "duration": 0.265,
+          "frame_ahead_trigger": 26.729
+        },
+        {
+          "word": "84.2",
+          "clean_word": "842",
+          "phonemes": "\u02c8e\u026ath\u02c8\u028cnd\u0279\u026ad f\u02c8\u0254\u02d0\u0279\u027ei t\u02c8u\u02d0",
+          "start": 27.034,
+          "end": 28.449,
+          "duration": 1.415,
+          "frame_ahead_trigger": 26.994
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 28.449,
+          "end": 28.584,
+          "duration": 0.135,
+          "frame_ahead_trigger": 28.409
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 28.584,
+          "end": 28.684,
+          "duration": 0.1,
+          "frame_ahead_trigger": 28.544
+        },
+        {
+          "word": "MMLU",
+          "clean_word": "mmlu",
+          "phonemes": "\u02cc\u025bm\u02cc\u025bm\u02cc\u025blj\u02c8u\u02d0",
+          "start": 28.684,
+          "end": 29.339,
+          "duration": 0.655,
+          "frame_ahead_trigger": 28.644
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 29.339,
+          "end": 29.964,
+          "duration": 0.625,
+          "frame_ahead_trigger": 29.299
+        },
+        {
+          "word": "understanding",
+          "clean_word": "understanding",
+          "phonemes": "\u02cc\u028cnd\u025ast\u02c8\u00e6nd\u026a\u014b",
+          "start": 29.964,
+          "end": 30.564,
+          "duration": 0.6,
+          "frame_ahead_trigger": 29.924
+        },
+        {
+          "word": "benchmark.",
+          "clean_word": "benchmark",
+          "phonemes": "b\u02c8\u025bnt\u0283m\u0251\u02d0\u0279k",
+          "start": 30.564,
+          "end": 31.154,
+          "duration": 0.59,
+          "frame_ahead_trigger": 30.524
+        }
+      ],
+      "audio_duration": 6.48
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "This efficient routing explains how Qwen2 scales from small models to giants.",
+      "visual_focus": "Closing loop on the scaling diagram",
+      "highlight_words": {
+        "efficient routing": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Efficiency",
+        "action_verb": "defines",
+        "direct_object": "scaling",
+        "anchor_word": "scales",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "SCALING SUCCESS",
+        "sub": "The result of clever routing",
+        "accent_color": "#34D399",
+        "params": {
+          "input_1_label": "Small",
+          "input_2_label": "Medium",
+          "input_3_label": "Large",
+          "fused_label": "Qwen2"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 31.61,
+      "end": 36.31,
+      "duration": 4.71,
+      "slot_duration": 4.8,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 31.619,
+          "end": 31.899,
+          "duration": 0.28,
+          "frame_ahead_trigger": 31.579
+        },
+        {
+          "word": "efficient",
+          "clean_word": "efficient",
+          "phonemes": "\u026af\u02c8\u026a\u0283\u0259nt",
+          "start": 31.899,
+          "end": 32.204,
+          "duration": 0.305,
+          "frame_ahead_trigger": 31.859
+        },
+        {
+          "word": "routing",
+          "clean_word": "routing",
+          "phonemes": "\u0279\u02c8a\u028a\u027e\u026a\u014b",
+          "start": 32.204,
+          "end": 32.719,
+          "duration": 0.515,
+          "frame_ahead_trigger": 32.164
+        },
+        {
+          "word": "explains",
+          "clean_word": "explains",
+          "phonemes": "\u025bkspl\u02c8e\u026anz",
+          "start": 32.719,
+          "end": 33.169,
+          "duration": 0.45,
+          "frame_ahead_trigger": 32.679
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 33.169,
+          "end": 33.374,
+          "duration": 0.205,
+          "frame_ahead_trigger": 33.129
+        },
+        {
+          "word": "Qwen2",
+          "clean_word": "qwen2",
+          "phonemes": "kj\u02c8u\u02d0w\u02c8\u025bn t\u02c8u\u02d0",
+          "start": 33.374,
+          "end": 34.159,
+          "duration": 0.785,
+          "frame_ahead_trigger": 33.334
+        },
+        {
+          "word": "scales",
+          "clean_word": "scales",
+          "phonemes": "sk\u02c8e\u026alz",
+          "start": 34.159,
+          "end": 34.554,
+          "duration": 0.395,
+          "frame_ahead_trigger": 34.119
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 34.554,
+          "end": 34.819,
+          "duration": 0.265,
+          "frame_ahead_trigger": 34.514
+        },
+        {
+          "word": "small",
+          "clean_word": "small",
+          "phonemes": "sm\u02c8\u0254\u02d0l",
+          "start": 34.819,
+          "end": 35.209,
+          "duration": 0.39,
+          "frame_ahead_trigger": 34.779
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 35.209,
+          "end": 35.569,
+          "duration": 0.36,
+          "frame_ahead_trigger": 35.169
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 35.569,
+          "end": 35.729,
+          "duration": 0.16,
+          "frame_ahead_trigger": 35.529
+        },
+        {
+          "word": "giants.",
+          "clean_word": "giants",
+          "phonemes": "d\u0292\u02c8a\u026a\u0259nts",
+          "start": 35.729,
+          "end": 36.249,
+          "duration": 0.52,
+          "frame_ahead_trigger": 35.689
+        }
+      ],
+      "audio_duration": 4.71
+    }
+  ],
+  "packaging": {
+    "subject": "Qwen2",
+    "search_keyword": "Qwen2 architecture explained",
+    "title_candidates": [
+      "Why Qwen2 uses mixture of experts",
+      "Qwen2 vs dense model architectures",
+      "How Qwen2 scales to 72 billion"
+    ],
+    "on_screen_hook": "Qwen2 Architecture Explained",
+    "description_first_line": "Qwen2 architecture explained through flexible scaling and mixture of experts.",
+    "takeaway": "Qwen2 combines dense and mixture-of-experts layers to achieve high performance with active parameter efficiency.",
+    "topic_hashtags": [
+      "#Qwen2",
+      "#LargeLanguageModels"
+    ],
+    "search_phrases": [
+      "Qwen2 mixture of experts",
+      "Qwen2 72B architecture",
+      "how Qwen2 works"
+    ],
+    "pinned_comment_question": "Do you prefer dense models or mixture-of-experts for your current projects?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "neural_routing",
+    "model_a": "Qwen2",
+    "model_a_specs": [
+      "0.5B to 72B parameters",
+      "Dense and MoE",
+      "Multilingual"
+    ],
+    "model_b_specs": [],
+    "divide_title": "DENSE VS MOE",
+    "model_a_stat": "84.2",
+    "model_a_stat_label": "MMLU SCORE",
+    "efficiency_badge": "14B ACTIVE",
+    "benchmarks": [
+      {
+        "name": "MMLU",
+        "score_a": "84.2",
+        "score_b": null
+      }
+    ],
+    "scale_metric": "72",
+    "scale_label": "BILLION PARAMETERS",
+    "bottleneck_title": "DENSE BOTTLENECK",
+    "bottleneck_desc": "High compute density",
+    "solution_title": "EXPERT ROUTING",
+    "solution_components": "Mixture of Experts",
+    "mechanism_title": "TOKEN ROUTING",
+    "payoff_stat": "84.2",
+    "payoff_label": "MMLU PERFORMANCE",
+    "payoff_sub": "Flagship model benchmark",
+    "payoff_hero_stat": 84.2,
+    "payoff_hero_label": "Qwen2-72B"
+  },
+  "script_provider": "gemini",
+  "paper_title": "Qwen2 Technical Report",
+  "authors": [
+    "An Yang",
+    "Baosong Yang",
+    "Binyuan Hui",
+    "Bo Zheng",
+    "Bowen Yu"
+  ],
+  "topic": "The Llama 3.1 Herd of Models",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 5123
+  },
+  "arxiv_id": "2407.10671",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "needle_in_haystack",
+      "caption": "Needle In Haystack",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2407.10671/source/figures/needle_in_haystack.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2407.10671/chalkboard_figures/fig_1_needle_in_haystack.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2407.10671/chalkboard_figures/fig_1_needle_in_haystack.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Qwen2 models scale from 0.5 to 72 billion parameters with surprising efficiency.",
+    "verdict": 41,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 78,
+      "ADDRESS": 26,
+      "STAKES": 36,
+      "CURIOSITY": 24,
+      "BREVITY": 100
+    },
+    "weakest_property": "CURIOSITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "Qwen2",
+        "model_a_score": "84.2",
+        "model_b_name": "Baseline",
+        "model_b_score": "45%",
+        "delta_label": "14B ACTIVE"
+      }
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "grid_memory",
+      "2": "g_neural_layers_residual",
+      "3": "split_flow",
+      "4": "paper_figure",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "grid_memory",
+      "stakes": "g_neural_layers_residual",
+      "key_idea": "split_flow",
+      "how_it_works": "paper_figure",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 4,
+    "figure_role": "how_it_works",
+    "code_beat": 3
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 3887094262,
+    "base_speed": 1.12,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.194,
+        "pause_after": 0.455,
+        "segments": [
+          {
+            "text": "Qwen2 models scale from 0.5 to 72 billion parameters with surprising efficiency.",
+            "speed": 1.171,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.147,
+        "pause_after": 0.537,
+        "segments": [
+          {
+            "text": "Traditional dense models consume massive compute resources to handle complex reasoning tasks effectively.",
+            "speed": 1.147,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.048,
+        "pause_after": 0.378,
+        "segments": [
+          {
+            "text": "Qwen2 uses a mixture of experts to route tokens to specific specialized layers.",
+            "speed": 1.027,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.128,
+        "pause_after": 0.484,
+        "segments": [
+          {
+            "text": "The 57 billion parameter model activates only 14 billion parameters per token processed.",
+            "speed": 1.105,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.077,
+        "pause_after": 0.38,
+        "segments": [
+          {
+            "text": "The flagship 72 billion model hits 84.2 on the MMLU language understanding benchmark.",
+            "speed": 1.055,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.078,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "This efficient routing explains how Qwen2 scales from small models to giants.",
+            "speed": 1.025,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script overall score 7.2/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "CirLF3graA4",
+    "shorts_url": "https://youtube.com/shorts/CirLF3graA4",
+    "studio_url": "https://studio.youtube.com/video/CirLF3graA4/edit",
+    "title": "Why Qwen2 uses mixture of experts",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/qwen2_technical_report_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
