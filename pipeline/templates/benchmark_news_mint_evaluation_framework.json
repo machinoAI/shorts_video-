@@ -1,0 +1,1491 @@
+{
+  "id": "mint_evaluation_framework",
+  "title": "Evaluating LLMs in multi-turn interactions",
+  "category": "benchmark_news",
+  "domain_taxonomy": "algorithmic_search",
+  "hook_tag": "MULTI-TURN AI",
+  "brief": {
+    "viewer_question": "How do you accurately evaluate LLMs that use tools and talk to users over many turns?",
+    "one_sentence_insight": "MINT benchmarks LLMs on multi-turn tasks by using external Python tools and simulated natural language feedback from GPT-4.",
+    "surprising_fact": "Supervised instruction finetuning and reinforcement learning from human feedback generally hurt multi-turn performance on the tasks evaluated.",
+    "misconception": "Single-turn benchmark performance is a reliable indicator of how an LLM handles complex multi-turn interactions.",
+    "mechanism_steps": [
+      "The LLM receives a prompt and generates a Python tool call or a final answer.",
+      "GPT-4 simulates natural language feedback based on the execution result or the intermediate solution.",
+      "The model updates its strategy over multiple turns until it reaches a solution or finishes the limit."
+    ],
+    "analogy": "Like a student taking an oral exam where they can ask the professor for hints.",
+    "search_keyword": "MINT benchmark explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "MINT reveals why your best AI model might actually fail at complex multi-turn tasks.",
+      "visual_focus": "Text showing MINT logo and performance drops",
+      "highlight_words": {
+        "MINT": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "MINT benchmark",
+        "action_verb": "reveals",
+        "direct_object": "model performance",
+        "anchor_word": "reveals",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "layer_stack",
+        "title": "LAYERED VIEW: MINT BENCHMARK",
+        "sub": "Text showing MINT logo and performance drops",
+        "accent_color": "#38BDF8",
+        "bottom_layer": "L1: MINT BENCHMARK",
+        "mid_layer": "L2: REVEALS",
+        "top_layer": "L3: MODEL PERFORMANCE"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 45,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "layer_stack",
+        "title": "LAYERED VIEW: MINT BENCHMARK",
+        "sub": "Text showing MINT logo and performance drops",
+        "accent_color": "#38BDF8",
+        "bottom_layer": "L1: MINT BENCHMARK",
+        "mid_layer": "L2: REVEALS",
+        "top_layer": "L3: MODEL PERFORMANCE"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 4.79,
+      "duration": 4.79,
+      "slot_duration": 5.17,
+      "word_timings": [
+        {
+          "word": "MINT",
+          "clean_word": "mint",
+          "phonemes": "m\u02c8\u026ant",
+          "start": 0.01,
+          "end": 0.34,
+          "duration": 0.33,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "reveals",
+          "clean_word": "reveals",
+          "phonemes": "\u0279\u1d7bv\u02c8i\u02d0lz",
+          "start": 0.34,
+          "end": 0.655,
+          "duration": 0.315,
+          "frame_ahead_trigger": 0.3
+        },
+        {
+          "word": "why",
+          "clean_word": "why",
+          "phonemes": "w\u02c8a\u026a",
+          "start": 0.655,
+          "end": 0.985,
+          "duration": 0.33,
+          "frame_ahead_trigger": 0.615
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 0.985,
+          "end": 1.125,
+          "duration": 0.14,
+          "frame_ahead_trigger": 0.945
+        },
+        {
+          "word": "best",
+          "clean_word": "best",
+          "phonemes": "b\u02c8\u025bst",
+          "start": 1.125,
+          "end": 1.4,
+          "duration": 0.275,
+          "frame_ahead_trigger": 1.085
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 1.4,
+          "end": 1.665,
+          "duration": 0.265,
+          "frame_ahead_trigger": 1.36
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 1.665,
+          "end": 1.99,
+          "duration": 0.325,
+          "frame_ahead_trigger": 1.625
+        },
+        {
+          "word": "might",
+          "clean_word": "might",
+          "phonemes": "m\u02c8a\u026at",
+          "start": 1.99,
+          "end": 2.37,
+          "duration": 0.38,
+          "frame_ahead_trigger": 1.95
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 2.37,
+          "end": 2.965,
+          "duration": 0.595,
+          "frame_ahead_trigger": 2.33
+        },
+        {
+          "word": "fail",
+          "clean_word": "fail",
+          "phonemes": "f\u02c8e\u026al",
+          "start": 2.965,
+          "end": 3.105,
+          "duration": 0.14,
+          "frame_ahead_trigger": 2.925
+        },
+        {
+          "word": "at",
+          "clean_word": "at",
+          "phonemes": "\u00e6t",
+          "start": 3.105,
+          "end": 3.35,
+          "duration": 0.245,
+          "frame_ahead_trigger": 3.065
+        },
+        {
+          "word": "complex",
+          "clean_word": "complex",
+          "phonemes": "k\u02c8\u0251\u02d0mpl\u025bks",
+          "start": 3.35,
+          "end": 3.79,
+          "duration": 0.44,
+          "frame_ahead_trigger": 3.31
+        },
+        {
+          "word": "multi-turn",
+          "clean_word": "multiturn",
+          "phonemes": "m\u02c8\u028cltit\u02cc\u025c\u02d0n",
+          "start": 3.79,
+          "end": 4.525,
+          "duration": 0.735,
+          "frame_ahead_trigger": 3.75
+        },
+        {
+          "word": "tasks.",
+          "clean_word": "tasks",
+          "phonemes": "t\u02c8\u00e6sks",
+          "start": 4.525,
+          "end": 4.74,
+          "duration": 0.215,
+          "frame_ahead_trigger": 4.485
+        }
+      ],
+      "audio_duration": 4.79
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Real world AI conversations almost never finish in one single turn of simple input output.",
+      "visual_focus": "Chat bubbles floating, 73 percent highlight",
+      "highlight_words": {
+        "73 percent": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Conversations",
+        "action_verb": "contain",
+        "direct_object": "multiple turns",
+        "anchor_word": "turns",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_context_window_sliding",
+        "title": "REAL WORLD COMPLEXITY",
+        "sub": "Chat bubbles floating, 73 percent highlight",
+        "accent_color": "#FB7185",
+        "params": {
+          "labels": [
+            "Conversations"
+          ]
+        },
+        "gallery_family": "context_window"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_context_window_sliding",
+        "title": "REAL WORLD COMPLEXITY",
+        "sub": "Chat bubbles floating, 73 percent highlight",
+        "accent_color": "#FB7185",
+        "labels": [
+          "Conversations"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 5.17,
+      "end": 10.82,
+      "duration": 5.64,
+      "slot_duration": 6.14,
+      "word_timings": [
+        {
+          "word": "Real",
+          "clean_word": "real",
+          "phonemes": "\u0279\u02c8i\u02d0\u0259l",
+          "start": 5.183,
+          "end": 5.578,
+          "duration": 0.395,
+          "frame_ahead_trigger": 5.143
+        },
+        {
+          "word": "world",
+          "clean_word": "world",
+          "phonemes": "w\u02c8\u025c\u02d0ld",
+          "start": 5.578,
+          "end": 5.968,
+          "duration": 0.39,
+          "frame_ahead_trigger": 5.538
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "\u02cce\u026a\u02c8a\u026a",
+          "start": 5.968,
+          "end": 6.288,
+          "duration": 0.32,
+          "frame_ahead_trigger": 5.928
+        },
+        {
+          "word": "conversations",
+          "clean_word": "conversations",
+          "phonemes": "k\u0251\u02d0nv\u025as\u02c8e\u026a\u0283\u0259nz",
+          "start": 6.288,
+          "end": 7.008,
+          "duration": 0.72,
+          "frame_ahead_trigger": 6.248
+        },
+        {
+          "word": "almost",
+          "clean_word": "almost",
+          "phonemes": "\u02c8\u0254\u02d0lmo\u028ast",
+          "start": 7.008,
+          "end": 7.568,
+          "duration": 0.56,
+          "frame_ahead_trigger": 6.968
+        },
+        {
+          "word": "never",
+          "clean_word": "never",
+          "phonemes": "n\u02c8\u025bv\u025a",
+          "start": 7.568,
+          "end": 7.913,
+          "duration": 0.345,
+          "frame_ahead_trigger": 7.528
+        },
+        {
+          "word": "finish",
+          "clean_word": "finish",
+          "phonemes": "f\u02c8\u026an\u026a\u0283",
+          "start": 7.913,
+          "end": 8.308,
+          "duration": 0.395,
+          "frame_ahead_trigger": 7.873
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 8.308,
+          "end": 8.468,
+          "duration": 0.16,
+          "frame_ahead_trigger": 8.268
+        },
+        {
+          "word": "one",
+          "clean_word": "one",
+          "phonemes": "w\u02cc\u028cn",
+          "start": 8.468,
+          "end": 8.673,
+          "duration": 0.205,
+          "frame_ahead_trigger": 8.428
+        },
+        {
+          "word": "single",
+          "clean_word": "single",
+          "phonemes": "s\u02c8\u026a\u014b\u0261\u0259l",
+          "start": 8.673,
+          "end": 9.018,
+          "duration": 0.345,
+          "frame_ahead_trigger": 8.633
+        },
+        {
+          "word": "turn",
+          "clean_word": "turn",
+          "phonemes": "t\u02c8\u025c\u02d0n",
+          "start": 9.018,
+          "end": 9.483,
+          "duration": 0.465,
+          "frame_ahead_trigger": 8.978
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 9.483,
+          "end": 9.568,
+          "duration": 0.085,
+          "frame_ahead_trigger": 9.443
+        },
+        {
+          "word": "simple",
+          "clean_word": "simple",
+          "phonemes": "s\u02c8\u026amp\u0259l",
+          "start": 9.568,
+          "end": 9.978,
+          "duration": 0.41,
+          "frame_ahead_trigger": 9.528
+        },
+        {
+          "word": "input",
+          "clean_word": "input",
+          "phonemes": "\u02c8\u026anp\u028at",
+          "start": 9.978,
+          "end": 10.358,
+          "duration": 0.38,
+          "frame_ahead_trigger": 9.938
+        },
+        {
+          "word": "output.",
+          "clean_word": "output",
+          "phonemes": "\u02c8a\u028atp\u028at",
+          "start": 10.358,
+          "end": 10.738,
+          "duration": 0.38,
+          "frame_ahead_trigger": 10.318
+        }
+      ],
+      "audio_duration": 5.64
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "MINT evaluates models by letting them use external Python tools and process natural language feedback.",
+      "visual_focus": "Data flowing between model and tools",
+      "highlight_words": {
+        "Python tools": "#34D399",
+        "feedback": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "MINT",
+        "action_verb": "evaluates",
+        "direct_object": "LLM interactions",
+        "anchor_word": "evaluates",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "EVALUATING LLMS: FIGURE",
+        "sub": "Data flowing between model and tools",
+        "params": {
+          "svg_path": null,
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/chalkboard_figures/fig_4_mint-leaf-logo.png",
+          "arxiv_id": "2309.10691",
+          "title": "EVALUATING LLMS: FIGURE",
+          "sub": "Data flowing between model and tools",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Mint-Leaf-Logo",
+          "preferred_renderer": "raster"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": null,
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/chalkboard_figures/fig_4_mint-leaf-logo.png",
+        "arxiv_id": "2309.10691",
+        "title": "EVALUATING LLMS: FIGURE",
+        "sub": "Data flowing between model and tools",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Mint-Leaf-Logo",
+        "preferred_renderer": "raster"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 11.31,
+      "end": 17.38,
+      "duration": 6.07,
+      "slot_duration": 6.38,
+      "word_timings": [
+        {
+          "word": "MINT",
+          "clean_word": "mint",
+          "phonemes": "m\u02c8\u026ant",
+          "start": 11.323,
+          "end": 11.633,
+          "duration": 0.31,
+          "frame_ahead_trigger": 11.283
+        },
+        {
+          "word": "evaluates",
+          "clean_word": "evaluates",
+          "phonemes": "\u026av\u02c8\u00e6lju\u02d0\u02cce\u026ats",
+          "start": 11.633,
+          "end": 12.393,
+          "duration": 0.76,
+          "frame_ahead_trigger": 11.593
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 12.393,
+          "end": 12.758,
+          "duration": 0.365,
+          "frame_ahead_trigger": 12.353
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 12.758,
+          "end": 13.053,
+          "duration": 0.295,
+          "frame_ahead_trigger": 12.718
+        },
+        {
+          "word": "letting",
+          "clean_word": "letting",
+          "phonemes": "l\u02c8\u025b\u027e\u026a\u014b",
+          "start": 13.053,
+          "end": 13.353,
+          "duration": 0.3,
+          "frame_ahead_trigger": 13.013
+        },
+        {
+          "word": "them",
+          "clean_word": "them",
+          "phonemes": "\u00f0\u02cc\u025bm",
+          "start": 13.353,
+          "end": 13.633,
+          "duration": 0.28,
+          "frame_ahead_trigger": 13.313
+        },
+        {
+          "word": "use",
+          "clean_word": "use",
+          "phonemes": "j\u02c8u\u02d0s",
+          "start": 13.633,
+          "end": 13.928,
+          "duration": 0.295,
+          "frame_ahead_trigger": 13.593
+        },
+        {
+          "word": "external",
+          "clean_word": "external",
+          "phonemes": "\u025bkst\u02c8\u025c\u02d0n\u0259l",
+          "start": 13.928,
+          "end": 14.338,
+          "duration": 0.41,
+          "frame_ahead_trigger": 13.888
+        },
+        {
+          "word": "Python",
+          "clean_word": "python",
+          "phonemes": "p\u02c8a\u026a\u03b8\u0259n",
+          "start": 14.338,
+          "end": 14.843,
+          "duration": 0.505,
+          "frame_ahead_trigger": 14.298
+        },
+        {
+          "word": "tools",
+          "clean_word": "tools",
+          "phonemes": "t\u02c8u\u02d0lz",
+          "start": 14.843,
+          "end": 15.238,
+          "duration": 0.395,
+          "frame_ahead_trigger": 14.803
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 15.238,
+          "end": 15.398,
+          "duration": 0.16,
+          "frame_ahead_trigger": 15.198
+        },
+        {
+          "word": "process",
+          "clean_word": "process",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0s\u025bs",
+          "start": 15.398,
+          "end": 15.803,
+          "duration": 0.405,
+          "frame_ahead_trigger": 15.358
+        },
+        {
+          "word": "natural",
+          "clean_word": "natural",
+          "phonemes": "n\u02c8\u00e6t\u0283\u025a\u0279\u0259l",
+          "start": 15.803,
+          "end": 16.198,
+          "duration": 0.395,
+          "frame_ahead_trigger": 15.763
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 16.198,
+          "end": 16.723,
+          "duration": 0.525,
+          "frame_ahead_trigger": 16.158
+        },
+        {
+          "word": "feedback.",
+          "clean_word": "feedback",
+          "phonemes": "f\u02c8i\u02d0db\u00e6k",
+          "start": 16.723,
+          "end": 17.238,
+          "duration": 0.515,
+          "frame_ahead_trigger": 16.683
+        }
+      ],
+      "audio_duration": 6.07
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "The model executes code, gets GPT four feedback, and iteratively refines its solution until completion.",
+      "visual_focus": "Looping process diagram",
+      "highlight_words": {
+        "iteratively": "#FFFFFF"
+      },
+      "svo_action": {
+        "subject": "Model",
+        "action_verb": "refines",
+        "direct_object": "final solution",
+        "anchor_word": "refines",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "vector_flow_field",
+        "title": "ITERATIVE REFINEMENT",
+        "sub": "Refining solutions through turns",
+        "accent_color": "#F59E0B",
+        "params": {
+          "field_title": "Task Trajectory",
+          "source_label": "Start",
+          "target_label": "Goal",
+          "stream_formula": " "
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "vector_flow_field",
+        "title": "ITERATIVE REFINEMENT",
+        "sub": "Refining solutions through turns",
+        "accent_color": "#F59E0B",
+        "field_title": "Task Trajectory",
+        "source_label": "Start",
+        "target_label": "Goal",
+        "stream_formula": " "
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 17.69,
+      "end": 24.16,
+      "duration": 6.46,
+      "slot_duration": 6.95,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 17.703,
+          "end": 17.863,
+          "duration": 0.16,
+          "frame_ahead_trigger": 17.663
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 17.863,
+          "end": 18.258,
+          "duration": 0.395,
+          "frame_ahead_trigger": 17.823
+        },
+        {
+          "word": "executes",
+          "clean_word": "executes",
+          "phonemes": "\u02c8\u025bks\u1d7bkj\u02ccu\u02d0ts",
+          "start": 18.258,
+          "end": 18.927,
+          "duration": 0.669,
+          "frame_ahead_trigger": 18.218
+        },
+        {
+          "word": "code,",
+          "clean_word": "code",
+          "phonemes": "k\u02c8o\u028ad",
+          "start": 18.927,
+          "end": 19.219,
+          "duration": 0.292,
+          "frame_ahead_trigger": 18.887
+        },
+        {
+          "word": "gets",
+          "clean_word": "gets",
+          "phonemes": "\u0261\u02c8\u025bts",
+          "start": 19.219,
+          "end": 19.523,
+          "duration": 0.304,
+          "frame_ahead_trigger": 19.179
+        },
+        {
+          "word": "GPT",
+          "clean_word": "gpt",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0t\u02c8i\u02d0",
+          "start": 19.523,
+          "end": 20.333,
+          "duration": 0.81,
+          "frame_ahead_trigger": 19.483
+        },
+        {
+          "word": "four",
+          "clean_word": "four",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279",
+          "start": 20.333,
+          "end": 20.603,
+          "duration": 0.27,
+          "frame_ahead_trigger": 20.293
+        },
+        {
+          "word": "feedback,",
+          "clean_word": "feedback",
+          "phonemes": "f\u02c8i\u02d0db\u00e6k",
+          "start": 20.603,
+          "end": 21.026,
+          "duration": 0.423,
+          "frame_ahead_trigger": 20.563
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 21.026,
+          "end": 21.201,
+          "duration": 0.175,
+          "frame_ahead_trigger": 20.986
+        },
+        {
+          "word": "iteratively",
+          "clean_word": "iteratively",
+          "phonemes": "\u02c8\u026a\u027e\u025a\u0279\u0259t\u02cc\u026avli",
+          "start": 21.201,
+          "end": 21.918,
+          "duration": 0.717,
+          "frame_ahead_trigger": 21.161
+        },
+        {
+          "word": "refines",
+          "clean_word": "refines",
+          "phonemes": "\u0279\u1d7bf\u02c8a\u026anz",
+          "start": 21.918,
+          "end": 22.378,
+          "duration": 0.46,
+          "frame_ahead_trigger": 21.878
+        },
+        {
+          "word": "its",
+          "clean_word": "its",
+          "phonemes": "\u026ats",
+          "start": 22.378,
+          "end": 22.593,
+          "duration": 0.215,
+          "frame_ahead_trigger": 22.338
+        },
+        {
+          "word": "solution",
+          "clean_word": "solution",
+          "phonemes": "s\u0259l\u02c8u\u02d0\u0283\u0259n",
+          "start": 22.593,
+          "end": 23.093,
+          "duration": 0.5,
+          "frame_ahead_trigger": 22.553
+        },
+        {
+          "word": "until",
+          "clean_word": "until",
+          "phonemes": "\u028cnt\u02c8\u026al",
+          "start": 23.093,
+          "end": 23.363,
+          "duration": 0.27,
+          "frame_ahead_trigger": 23.053
+        },
+        {
+          "word": "completion.",
+          "clean_word": "completion",
+          "phonemes": "k\u0259mpl\u02c8i\u02d0\u0283\u0259n",
+          "start": 23.363,
+          "end": 24.058,
+          "duration": 0.695,
+          "frame_ahead_trigger": 23.323
+        }
+      ],
+      "audio_duration": 6.46
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "Models gain up to 8 percent success per tool use and 17 percent with feedback.",
+      "visual_focus": "Bar chart of success gains",
+      "highlight_words": {
+        "8 percent": "#F59E0B",
+        "17 percent": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Performance",
+        "action_verb": "increases",
+        "direct_object": "success rate",
+        "anchor_word": "success",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: REASONING",
+        "sub": "Bar chart of success gains",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: REASONING",
+          "sub": "Bar chart of success gains",
+          "metric_name": "Reasoning",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "",
+              "value": 38.61,
+              "display_val": "38.6",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "\\multirow2*\\textttVicuna",
+              "value": 30.38,
+              "display_val": "30.4",
+              "is_hero": false,
+              "color": "#A855F7"
+            },
+            {
+              "name": "",
+              "value": 2.22,
+              "display_val": "2.2",
+              "is_hero": false,
+              "color": "#F59E0B"
+            },
+            {
+              "name": "\\textttclaude-2",
+              "value": 0.32,
+              "display_val": "0.3",
+              "is_hero": false,
+              "color": "#38BDF8"
+            }
+          ],
+          "delta_badge": "\u26a1 +27.1% OVER \\MULTIROW2*\\TEXT"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: REASONING",
+        "sub": "Bar chart of success gains",
+        "metric_name": "Reasoning",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "",
+            "value": 38.61,
+            "display_val": "38.6",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "\\multirow2*\\textttVicuna",
+            "value": 30.38,
+            "display_val": "30.4",
+            "is_hero": false,
+            "color": "#A855F7"
+          },
+          {
+            "name": "",
+            "value": 2.22,
+            "display_val": "2.2",
+            "is_hero": false,
+            "color": "#F59E0B"
+          },
+          {
+            "name": "\\textttclaude-2",
+            "value": 0.32,
+            "display_val": "0.3",
+            "is_hero": false,
+            "color": "#38BDF8"
+          }
+        ],
+        "delta_badge": "\u26a1 +27.1% OVER \\MULTIROW2*\\TEXT"
+      },
+      "start": 24.64,
+      "end": 29.42,
+      "duration": 4.78,
+      "slot_duration": 5.2,
+      "word_timings": [
+        {
+          "word": "Models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 24.65,
+          "end": 25.155,
+          "duration": 0.505,
+          "frame_ahead_trigger": 24.61
+        },
+        {
+          "word": "gain",
+          "clean_word": "gain",
+          "phonemes": "\u0261\u02c8e\u026an",
+          "start": 25.155,
+          "end": 25.38,
+          "duration": 0.225,
+          "frame_ahead_trigger": 25.115
+        },
+        {
+          "word": "up",
+          "clean_word": "up",
+          "phonemes": "\u02c8\u028cp",
+          "start": 25.38,
+          "end": 25.545,
+          "duration": 0.165,
+          "frame_ahead_trigger": 25.34
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 25.545,
+          "end": 25.815,
+          "duration": 0.27,
+          "frame_ahead_trigger": 25.505
+        },
+        {
+          "word": "8",
+          "clean_word": "8",
+          "phonemes": "\u02c8e\u026at",
+          "start": 25.815,
+          "end": 25.935,
+          "duration": 0.12,
+          "frame_ahead_trigger": 25.775
+        },
+        {
+          "word": "percent",
+          "clean_word": "percent",
+          "phonemes": "p\u025as\u02c8\u025bnt",
+          "start": 25.935,
+          "end": 26.365,
+          "duration": 0.43,
+          "frame_ahead_trigger": 25.895
+        },
+        {
+          "word": "success",
+          "clean_word": "success",
+          "phonemes": "s\u0259ks\u02c8\u025bs",
+          "start": 26.365,
+          "end": 26.765,
+          "duration": 0.4,
+          "frame_ahead_trigger": 26.325
+        },
+        {
+          "word": "per",
+          "clean_word": "per",
+          "phonemes": "p\u025c\u02d0",
+          "start": 26.765,
+          "end": 26.83,
+          "duration": 0.065,
+          "frame_ahead_trigger": 26.725
+        },
+        {
+          "word": "tool",
+          "clean_word": "tool",
+          "phonemes": "t\u02c8u\u02d0l",
+          "start": 26.83,
+          "end": 27.275,
+          "duration": 0.445,
+          "frame_ahead_trigger": 26.79
+        },
+        {
+          "word": "use",
+          "clean_word": "use",
+          "phonemes": "j\u02c8u\u02d0s",
+          "start": 27.275,
+          "end": 27.482,
+          "duration": 0.207,
+          "frame_ahead_trigger": 27.235
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 27.482,
+          "end": 27.675,
+          "duration": 0.193,
+          "frame_ahead_trigger": 27.442
+        },
+        {
+          "word": "17",
+          "clean_word": "17",
+          "phonemes": "s\u02c8\u025bv\u0259nt\u02cci\u02d0n",
+          "start": 27.675,
+          "end": 28.3,
+          "duration": 0.625,
+          "frame_ahead_trigger": 27.635
+        },
+        {
+          "word": "percent",
+          "clean_word": "percent",
+          "phonemes": "p\u025as\u02c8\u025bnt",
+          "start": 28.3,
+          "end": 28.68,
+          "duration": 0.38,
+          "frame_ahead_trigger": 28.26
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 28.68,
+          "end": 28.87,
+          "duration": 0.19,
+          "frame_ahead_trigger": 28.64
+        },
+        {
+          "word": "feedback.",
+          "clean_word": "feedback",
+          "phonemes": "f\u02c8i\u02d0db\u00e6k",
+          "start": 28.87,
+          "end": 29.295,
+          "duration": 0.425,
+          "frame_ahead_trigger": 28.83
+        }
+      ],
+      "audio_duration": 4.78
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is why MINT tests models using multiple turns of actual interaction.",
+      "visual_focus": "Closing graphic",
+      "highlight_words": {
+        "MINT": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "MINT",
+        "action_verb": "tests",
+        "direct_object": "LLM capabilities",
+        "anchor_word": "tests",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "comparison_side_by_side",
+        "title": "CONCLUSION",
+        "sub": "Testing interaction capability",
+        "accent_color": "#38BDF8",
+        "params": {
+          "col_a_title": "Old Method",
+          "col_a_stat": "Single turn",
+          "col_b_title": "MINT Method",
+          "col_b_stat": "Multi-turn",
+          "col_a_specs": [
+            "Passive",
+            "Static"
+          ],
+          "col_b_specs": [
+            "Tool use",
+            "Feedback"
+          ]
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 29.84,
+      "end": 34.03,
+      "duration": 4.2,
+      "slot_duration": 4.29,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 29.847,
+          "end": 30.127,
+          "duration": 0.28,
+          "frame_ahead_trigger": 29.807
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 30.127,
+          "end": 30.179,
+          "duration": 0.052,
+          "frame_ahead_trigger": 30.087
+        },
+        {
+          "word": "why",
+          "clean_word": "why",
+          "phonemes": "w\u02c8a\u026a",
+          "start": 30.179,
+          "end": 30.367,
+          "duration": 0.188,
+          "frame_ahead_trigger": 30.139
+        },
+        {
+          "word": "MINT",
+          "clean_word": "mint",
+          "phonemes": "m\u02c8\u026ant",
+          "start": 30.367,
+          "end": 30.702,
+          "duration": 0.335,
+          "frame_ahead_trigger": 30.327
+        },
+        {
+          "word": "tests",
+          "clean_word": "tests",
+          "phonemes": "t\u02c8\u025bsts",
+          "start": 30.702,
+          "end": 31.002,
+          "duration": 0.3,
+          "frame_ahead_trigger": 30.662
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 31.002,
+          "end": 31.392,
+          "duration": 0.39,
+          "frame_ahead_trigger": 30.962
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 31.392,
+          "end": 31.792,
+          "duration": 0.4,
+          "frame_ahead_trigger": 31.352
+        },
+        {
+          "word": "multiple",
+          "clean_word": "multiple",
+          "phonemes": "m\u02cc\u028clt\u026ap\u0259l",
+          "start": 31.792,
+          "end": 32.407,
+          "duration": 0.615,
+          "frame_ahead_trigger": 31.752
+        },
+        {
+          "word": "turns",
+          "clean_word": "turns",
+          "phonemes": "t\u02c8\u025c\u02d0nz",
+          "start": 32.407,
+          "end": 32.727,
+          "duration": 0.32,
+          "frame_ahead_trigger": 32.367
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 32.727,
+          "end": 32.822,
+          "duration": 0.095,
+          "frame_ahead_trigger": 32.687
+        },
+        {
+          "word": "actual",
+          "clean_word": "actual",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259l",
+          "start": 32.822,
+          "end": 33.242,
+          "duration": 0.42,
+          "frame_ahead_trigger": 32.782
+        },
+        {
+          "word": "interaction.",
+          "clean_word": "interaction",
+          "phonemes": "\u02cc\u026ant\u025a\u0279\u02c8\u00e6k\u0283\u0259n",
+          "start": 33.242,
+          "end": 33.937,
+          "duration": 0.695,
+          "frame_ahead_trigger": 33.202
+        }
+      ],
+      "audio_duration": 4.2
+    }
+  ],
+  "packaging": {
+    "subject": "MINT",
+    "search_keyword": "MINT benchmark explained",
+    "title_candidates": [
+      "Why MINT changes how we evaluate AI models",
+      "Single-turn vs multi-turn AI evaluation",
+      "How MINT tests AI tool use and feedback"
+    ],
+    "on_screen_hook": "MINT AI evaluation",
+    "description_first_line": "The MINT benchmark explained: testing LLM performance in multi-turn interactions with tools and language feedback.",
+    "takeaway": "MINT uses tool use and feedback to bridge the gap between AI benchmarks and real-world task-solving.",
+    "topic_hashtags": [
+      "#LLMEvaluation",
+      "#MINTBenchmark"
+    ],
+    "search_phrases": [
+      "MINT benchmark LLM",
+      "evaluate multi-turn interaction",
+      "LLM tool use evaluation",
+      "natural language feedback AI"
+    ],
+    "pinned_comment_question": "Do you think instruction finetuning should prioritize single-turn speed or multi-turn reasoning?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "reasoning_tree",
+    "model_a": "MINT",
+    "model_a_specs": [
+      "Multi-turn evaluation",
+      "Tool-augmented",
+      "Feedback-driven"
+    ],
+    "model_b": "Single-turn benchmarks",
+    "model_b_specs": [
+      "Static input",
+      "Output only"
+    ],
+    "divide_title": "MULTI-TURN VS SINGLE",
+    "model_b_stat": "null",
+    "model_b_stat_label": "null",
+    "scale_metric": "73",
+    "scale_label": "PERCENT CHAT TURNS",
+    "bottleneck_title": "REAL WORLD CONSTRAINTS",
+    "bottleneck_desc": "Evaluating interaction over simple output",
+    "solution_title": "MINT FRAMEWORK",
+    "solution_components": "Tools and feedback",
+    "mechanism_title": "ITERATIVE REFINEMENT",
+    "challenger": "MINT",
+    "incumbent": "Standard Benchmarks"
+  },
+  "script_provider": "gemini",
+  "paper_title": "MINT: Evaluating LLMs in Multi-turn Interaction with Tools and Language   Feedback",
+  "authors": [
+    "Xingyao Wang",
+    "Zihan Wang",
+    "Jiateng Liu",
+    "Yangyi Chen",
+    "Lifan Yuan"
+  ],
+  "topic": "MINT: Multi-Turn Interaction with Tools",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.contestants",
+      "beats[5].visual_blueprint.params.delta_badge",
+      "benchmark_comparison",
+      "metadata.benchmarks",
+      "metadata.efficiency_badge",
+      "metadata.model_a_stat",
+      "metadata.payoff_delta_badge",
+      "metadata.payoff_hero_stat",
+      "metadata.payoff_stat"
+    ],
+    "ungrounded_narration_numbers": [
+      {
+        "beat_id": 5,
+        "numbers": [
+          "8",
+          "17"
+        ],
+        "text": "Models gain up to 8 percent success per tool use and 17 percent with feedback."
+      }
+    ],
+    "leaked_example_values": [],
+    "grounding_source_chars": 5357
+  },
+  "arxiv_id": "2309.10691",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "workflow",
+      "caption": "Workflow",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/source/figs/workflow.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/chalkboard_figures/fig_1_workflow.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/chalkboard_figures/fig_1_workflow.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "perf-vs-max-turn",
+      "caption": "Perf-Vs-Max-Turn",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/source/figs/perf-vs-max-turn.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/chalkboard_figures/fig_2_perf-vs-max-turn.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/chalkboard_figures/fig_2_perf-vs-max-turn.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "illustrative_example",
+      "caption": "Illustrative Example",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/source/figs/illustrative_example.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/chalkboard_figures/fig_3_illustrative_example.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/chalkboard_figures/fig_3_illustrative_example.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "mint-leaf-logo",
+      "caption": "Mint-Leaf-Logo",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/source/figs/mint-leaf-logo.jpg",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2309.10691/chalkboard_figures/fig_4_mint-leaf-logo.png",
+      "original_type": "jpg",
+      "type": "raster_image",
+      "score": 95
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "MINT reveals why your best AI model might actually fail at complex multi-turn tasks.",
+    "verdict": 45,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 19,
+      "ADDRESS": 76,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "search_tree",
+      "entity_type": "search_tree",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    },
+    {
+      "entity_id": "branch_bound_laser",
+      "entity_type": "branch_bound",
+      "z_index": 12,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "layer_stack",
+      "2": "g_context_window_sliding",
+      "3": "paper_figure",
+      "4": "vector_flow_field",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "layer_stack",
+      "stakes": "g_context_window_sliding",
+      "key_idea": "paper_figure",
+      "how_it_works": "vector_flow_field",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 1820445032,
+    "base_speed": 1.08,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.148,
+        "pause_after": 0.383,
+        "segments": [
+          {
+            "text": "MINT reveals why your best AI model might actually fail at complex multi-turn tasks.",
+            "speed": 1.148,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.081,
+        "pause_after": 0.495,
+        "segments": [
+          {
+            "text": "Real world AI conversations almost never finish in one single turn of simple input output.",
+            "speed": 1.103,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.005,
+        "pause_after": 0.315,
+        "segments": [
+          {
+            "text": "MINT evaluates models by letting them use external Python tools and process natural language feedback.",
+            "speed": 1.025,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.07,
+        "pause_after": 0.482,
+        "segments": [
+          {
+            "text": "The model executes code, gets GPT four feedback, and iteratively refines its solution until completion.",
+            "speed": 1.092,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.045,
+        "pause_after": 0.417,
+        "segments": [
+          {
+            "text": "Models gain up to 8 percent success per tool use and 17 percent with feedback.",
+            "speed": 1.044,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.044,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is why MINT tests models using multiple turns of actual interaction.",
+            "speed": 1.013,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "hold",
+    "reasons": [
+      "Beat 5 narration states numbers not found in the paper material: 8, 17."
+    ],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders)."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "private",
+      "cross_post": false,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "1PLgkuTrqlU",
+    "shorts_url": "https://youtube.com/shorts/1PLgkuTrqlU",
+    "studio_url": "https://studio.youtube.com/video/1PLgkuTrqlU/edit",
+    "title": "Why MINT changes how we evaluate AI models",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/mint_evaluation_framework_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
