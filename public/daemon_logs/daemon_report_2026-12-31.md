@@ -1,19 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2026-12-31 | **Timestamp:** 2026-12-31 07:12:28 UTC
+**Date:** 2026-12-31 | **Timestamp:** 2026-12-31 19:18:24 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: ProSparse: Intrinsic Activation Sparsity in LLMs
-- **Topic Queue Part:** `prosparse_2402_13516` (arXiv: [2402.13516](https://arxiv.org/abs/2402.13516))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/Xy6VOOp-TnE](https://youtube.com/shorts/Xy6VOOp-TnE) (`Xy6VOOp-TnE`)
-- **High-CTR Poster:** [prosparse_architecture_breakdown_poster.png](public/thumbnails/prosparse_architecture_breakdown_poster.png)
-- **⛔ Publish gate: HELD for review** (uploaded private, not cross-posted)
-  - Beat 5 narration states numbers not found in the paper material: 89.
+### Reel 1: INFERCEPT: Efficient Interception for Augmented LLMs
+- **Topic Queue Part:** `infercept_2402_01869` (arXiv: [2402.01869](https://arxiv.org/abs/2402.01869))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/MdX-opXdAzY](https://youtube.com/shorts/MdX-opXdAzY) (`MdX-opXdAzY`)
+- **High-CTR Poster:** [anthropic-infercept-2800-perk_poster.png](public/thumbnails/anthropic-infercept-2800-perk_poster.png)
+- **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
-- **Category:** `architecture_breakdown`
-- **Editorial Hook:** *New AI Research Papers 1/1: ProSparse: Intrinsic Activation Sparsity in LLMs*
-- **Everyday Analogy:** *How sparse activations can reduce inference work while preserving model quality.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_prosparse_architecture_breakdown_architecture_breakdown.mp4`
+- **Category:** `developer_perks`
+- **Editorial Hook:** *New AI Research Papers 1/1: INFERCEPT: Efficient Interception for Augmented LLMs*
+- **Everyday Analogy:** *How inference servers preserve useful context when tools interrupt generation.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_anthropic-infercept-2800-perk_developer_perks.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
