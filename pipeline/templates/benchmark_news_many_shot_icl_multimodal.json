@@ -1,0 +1,1410 @@
+{
+  "id": "many_shot_icl_multimodal",
+  "title": "Scaling multimodal in-context learning",
+  "category": "benchmark_news",
+  "domain_taxonomy": "neural_attention",
+  "hook_tag": "MANY-SHOT LEARNING",
+  "brief": {
+    "viewer_question": "How do multimodal models perform when given thousands of examples in a single prompt?",
+    "one_sentence_insight": "Increasing in-context examples to nearly 2,000 provides log-linear performance gains across various multimodal classification tasks.",
+    "surprising_fact": "Performance improves log-linearly even when the number of examples scales up to 2,000 demonstrations.",
+    "misconception": "Few-shot learning is the performance ceiling for multimodal foundation models.",
+    "mechanism_steps": [
+      "Prompt is filled with hundreds of vision-language examples.",
+      "The model uses a large context window to process all inputs.",
+      "Inference is accelerated by batching multiple queries into one call."
+    ],
+    "analogy": "Providing more examples is like giving a student an increasingly thick textbook before the exam.",
+    "search_keyword": "many-shot in-context learning"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "Many-shot in-context learning changes how we train multimodal models for new tasks.",
+      "visual_focus": "Text appearing on screen emphasizing scaling examples.",
+      "highlight_words": {
+        "Many-shot in-context learning": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Model",
+        "action_verb": "scales",
+        "direct_object": "in-context examples",
+        "anchor_word": "Many-shot",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "tree_hierarchy",
+        "title": "SCALING CONTEXT",
+        "sub": "From few-shot to thousands of examples",
+        "accent_color": "#38BDF8",
+        "params": {
+          "root_label": "Zero-shot",
+          "optimal_label": "Many-shot",
+          "pruned_label": "Few-shot"
+        }
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 52,
+      "hook_band": "WORKABLE",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "tree_hierarchy",
+        "title": "SCALING CONTEXT",
+        "sub": "From few-shot to thousands of examples",
+        "accent_color": "#38BDF8",
+        "root_label": "Zero-shot",
+        "optimal_label": "Many-shot",
+        "pruned_label": "Few-shot"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 4.78,
+      "duration": 4.78,
+      "slot_duration": 5.2,
+      "word_timings": [
+        {
+          "word": "Many-shot",
+          "clean_word": "manyshot",
+          "phonemes": "m\u02c8\u00e6n\u026a\u0283\u02cc\u0251\u02d0t",
+          "start": 0.01,
+          "end": 0.565,
+          "duration": 0.555,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "in-context",
+          "clean_word": "incontext",
+          "phonemes": "\u026a\u014bk\u02c8\u0251\u02d0nt\u025bkst",
+          "start": 0.565,
+          "end": 1.16,
+          "duration": 0.595,
+          "frame_ahead_trigger": 0.525
+        },
+        {
+          "word": "learning",
+          "clean_word": "learning",
+          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
+          "start": 1.16,
+          "end": 1.582,
+          "duration": 0.422,
+          "frame_ahead_trigger": 1.12
+        },
+        {
+          "word": "changes",
+          "clean_word": "changes",
+          "phonemes": "t\u0283\u02c8e\u026and\u0292\u1d7bz",
+          "start": 1.582,
+          "end": 2.1,
+          "duration": 0.518,
+          "frame_ahead_trigger": 1.542
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 2.1,
+          "end": 2.27,
+          "duration": 0.17,
+          "frame_ahead_trigger": 2.06
+        },
+        {
+          "word": "we",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 2.27,
+          "end": 2.545,
+          "duration": 0.275,
+          "frame_ahead_trigger": 2.23
+        },
+        {
+          "word": "train",
+          "clean_word": "train",
+          "phonemes": "t\u0279\u02c8e\u026an",
+          "start": 2.545,
+          "end": 2.8,
+          "duration": 0.255,
+          "frame_ahead_trigger": 2.505
+        },
+        {
+          "word": "multimodal",
+          "clean_word": "multimodal",
+          "phonemes": "m\u02cc\u028clt\u026am\u02c8o\u028ad\u0259l",
+          "start": 2.8,
+          "end": 3.59,
+          "duration": 0.79,
+          "frame_ahead_trigger": 2.76
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 3.59,
+          "end": 3.955,
+          "duration": 0.365,
+          "frame_ahead_trigger": 3.55
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "f\u0254\u02d0\u0279",
+          "start": 3.955,
+          "end": 4.215,
+          "duration": 0.26,
+          "frame_ahead_trigger": 3.915
+        },
+        {
+          "word": "new",
+          "clean_word": "new",
+          "phonemes": "n\u02c8u\u02d0",
+          "start": 4.215,
+          "end": 4.49,
+          "duration": 0.275,
+          "frame_ahead_trigger": 4.175
+        },
+        {
+          "word": "tasks.",
+          "clean_word": "tasks",
+          "phonemes": "t\u02c8\u00e6sks",
+          "start": 4.49,
+          "end": 4.725,
+          "duration": 0.235,
+          "frame_ahead_trigger": 4.45
+        }
+      ],
+      "audio_duration": 4.78
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Small context windows usually limit how many examples a model can see at once.",
+      "visual_focus": "A narrow pipe representing limited context.",
+      "highlight_words": {
+        "Small context windows": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Context window",
+        "action_verb": "constrains",
+        "direct_object": "demonstrating examples",
+        "anchor_word": "limit",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "g_context_window_long_doc",
+        "title": "THE BOTTLENECK",
+        "sub": "A narrow pipe representing limited context.",
+        "accent_color": "#A78BFA",
+        "params": {
+          "labels": [
+            "Context window"
+          ]
+        },
+        "gallery_family": "context_window"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_context_window_long_doc",
+        "title": "THE BOTTLENECK",
+        "sub": "A narrow pipe representing limited context.",
+        "accent_color": "#A78BFA",
+        "labels": [
+          "Context window"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 5.2,
+      "end": 9.82,
+      "duration": 4.62,
+      "slot_duration": 5.11,
+      "word_timings": [
+        {
+          "word": "Small",
+          "clean_word": "small",
+          "phonemes": "sm\u02c8\u0254\u02d0l",
+          "start": 5.225,
+          "end": 5.5,
+          "duration": 0.275,
+          "frame_ahead_trigger": 5.185
+        },
+        {
+          "word": "context",
+          "clean_word": "context",
+          "phonemes": "k\u02c8\u0251\u02d0nt\u025bkst",
+          "start": 5.5,
+          "end": 6.025,
+          "duration": 0.525,
+          "frame_ahead_trigger": 5.46
+        },
+        {
+          "word": "windows",
+          "clean_word": "windows",
+          "phonemes": "w\u02c8\u026ando\u028az",
+          "start": 6.025,
+          "end": 6.525,
+          "duration": 0.5,
+          "frame_ahead_trigger": 5.985
+        },
+        {
+          "word": "usually",
+          "clean_word": "usually",
+          "phonemes": "j\u02c8u\u02d0\u0292u\u02d0\u0259li",
+          "start": 6.525,
+          "end": 7.055,
+          "duration": 0.53,
+          "frame_ahead_trigger": 6.485
+        },
+        {
+          "word": "limit",
+          "clean_word": "limit",
+          "phonemes": "l\u02c8\u026am\u026at",
+          "start": 7.055,
+          "end": 7.34,
+          "duration": 0.285,
+          "frame_ahead_trigger": 7.015
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 7.34,
+          "end": 7.63,
+          "duration": 0.29,
+          "frame_ahead_trigger": 7.3
+        },
+        {
+          "word": "many",
+          "clean_word": "many",
+          "phonemes": "m\u02c8\u025bni",
+          "start": 7.63,
+          "end": 7.935,
+          "duration": 0.305,
+          "frame_ahead_trigger": 7.59
+        },
+        {
+          "word": "examples",
+          "clean_word": "examples",
+          "phonemes": "\u025b\u0261z\u02c8\u00e6mp\u0259lz",
+          "start": 7.935,
+          "end": 8.46,
+          "duration": 0.525,
+          "frame_ahead_trigger": 7.895
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 8.46,
+          "end": 8.583,
+          "duration": 0.123,
+          "frame_ahead_trigger": 8.42
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 8.583,
+          "end": 9.015,
+          "duration": 0.432,
+          "frame_ahead_trigger": 8.543
+        },
+        {
+          "word": "can",
+          "clean_word": "can",
+          "phonemes": "k\u02c8\u00e6n",
+          "start": 9.015,
+          "end": 9.21,
+          "duration": 0.195,
+          "frame_ahead_trigger": 8.975
+        },
+        {
+          "word": "see",
+          "clean_word": "see",
+          "phonemes": "s\u02c8i\u02d0",
+          "start": 9.21,
+          "end": 9.35,
+          "duration": 0.14,
+          "frame_ahead_trigger": 9.17
+        },
+        {
+          "word": "at",
+          "clean_word": "at",
+          "phonemes": "\u00e6t",
+          "start": 9.35,
+          "end": 9.504,
+          "duration": 0.154,
+          "frame_ahead_trigger": 9.31
+        },
+        {
+          "word": "once.",
+          "clean_word": "once",
+          "phonemes": "w\u02c8\u028cns",
+          "start": 9.504,
+          "end": 9.775,
+          "duration": 0.271,
+          "frame_ahead_trigger": 9.464
+        }
+      ],
+      "audio_duration": 4.62
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "Recent models handle huge prompts, letting them learn from nearly two thousand examples instead.",
+      "visual_focus": "A wide path expanding to accommodate more data.",
+      "highlight_words": {
+        "two thousand": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Multimodal models",
+        "action_verb": "process",
+        "direct_object": "long prompts",
+        "anchor_word": "prompt",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "SCALING MULTIMODAL: FIGURE",
+        "sub": "A wide path expanding to accommodate more data.",
+        "params": {
+          "svg_path": null,
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2405.09798/chalkboard_figures/fig_4_open-models.png",
+          "arxiv_id": "2405.09798",
+          "title": "SCALING MULTIMODAL: FIGURE",
+          "sub": "A wide path expanding to accommodate more data.",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Open-Models",
+          "preferred_renderer": "raster"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": null,
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2405.09798/chalkboard_figures/fig_4_open-models.png",
+        "arxiv_id": "2405.09798",
+        "title": "SCALING MULTIMODAL: FIGURE",
+        "sub": "A wide path expanding to accommodate more data.",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Open-Models",
+        "preferred_renderer": "raster"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 10.31,
+      "end": 15.84,
+      "duration": 5.53,
+      "slot_duration": 5.88,
+      "word_timings": [
+        {
+          "word": "Recent",
+          "clean_word": "recent",
+          "phonemes": "\u0279\u02c8i\u02d0s\u0259nt",
+          "start": 10.327,
+          "end": 10.812,
+          "duration": 0.485,
+          "frame_ahead_trigger": 10.287
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 10.812,
+          "end": 11.162,
+          "duration": 0.35,
+          "frame_ahead_trigger": 10.772
+        },
+        {
+          "word": "handle",
+          "clean_word": "handle",
+          "phonemes": "h\u02c8\u00e6nd\u0259l",
+          "start": 11.162,
+          "end": 11.66,
+          "duration": 0.498,
+          "frame_ahead_trigger": 11.122
+        },
+        {
+          "word": "huge",
+          "clean_word": "huge",
+          "phonemes": "hj\u02c8u\u02d0d\u0292",
+          "start": 11.66,
+          "end": 12.066,
+          "duration": 0.406,
+          "frame_ahead_trigger": 11.62
+        },
+        {
+          "word": "prompts,",
+          "clean_word": "prompts",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0mpts",
+          "start": 12.066,
+          "end": 12.587,
+          "duration": 0.522,
+          "frame_ahead_trigger": 12.026
+        },
+        {
+          "word": "letting",
+          "clean_word": "letting",
+          "phonemes": "l\u02c8\u025b\u027e\u026a\u014b",
+          "start": 12.587,
+          "end": 12.942,
+          "duration": 0.355,
+          "frame_ahead_trigger": 12.547
+        },
+        {
+          "word": "them",
+          "clean_word": "them",
+          "phonemes": "\u00f0\u02cc\u025bm",
+          "start": 12.942,
+          "end": 13.102,
+          "duration": 0.16,
+          "frame_ahead_trigger": 12.902
+        },
+        {
+          "word": "learn",
+          "clean_word": "learn",
+          "phonemes": "l\u02c8\u025c\u02d0n",
+          "start": 13.102,
+          "end": 13.522,
+          "duration": 0.42,
+          "frame_ahead_trigger": 13.062
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 13.522,
+          "end": 13.612,
+          "duration": 0.09,
+          "frame_ahead_trigger": 13.482
+        },
+        {
+          "word": "nearly",
+          "clean_word": "nearly",
+          "phonemes": "n\u02c8\u026a\u0279li",
+          "start": 13.612,
+          "end": 14.017,
+          "duration": 0.405,
+          "frame_ahead_trigger": 13.572
+        },
+        {
+          "word": "two",
+          "clean_word": "two",
+          "phonemes": "t\u02c8u\u02d0",
+          "start": 14.017,
+          "end": 14.252,
+          "duration": 0.235,
+          "frame_ahead_trigger": 13.977
+        },
+        {
+          "word": "thousand",
+          "clean_word": "thousand",
+          "phonemes": "\u03b8\u02c8a\u028az\u0259nd",
+          "start": 14.252,
+          "end": 14.717,
+          "duration": 0.465,
+          "frame_ahead_trigger": 14.212
+        },
+        {
+          "word": "examples",
+          "clean_word": "examples",
+          "phonemes": "\u025b\u0261z\u02c8\u00e6mp\u0259lz",
+          "start": 14.717,
+          "end": 15.347,
+          "duration": 0.63,
+          "frame_ahead_trigger": 14.677
+        },
+        {
+          "word": "instead.",
+          "clean_word": "instead",
+          "phonemes": "\u026anst\u02c8\u025bd",
+          "start": 15.347,
+          "end": 15.717,
+          "duration": 0.37,
+          "frame_ahead_trigger": 15.307
+        }
+      ],
+      "audio_duration": 5.53
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "You batch multiple queries into one API call to lower cost and improve latency.",
+      "visual_focus": "Multiple query packets merging into one stream.",
+      "highlight_words": {
+        "batch": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "API",
+        "action_verb": "batches",
+        "direct_object": "queries",
+        "anchor_word": "batch",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_parallel_lanes_bubbles",
+        "title": "OPTIMIZED INFERENCE",
+        "sub": "Multiple query packets merging into one stream.",
+        "accent_color": "#38BDF8",
+        "params": {
+          "labels": [
+            "API"
+          ]
+        },
+        "gallery_family": "parallel_lanes"
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_parallel_lanes_bubbles",
+        "title": "OPTIMIZED INFERENCE",
+        "sub": "Multiple query packets merging into one stream.",
+        "accent_color": "#38BDF8",
+        "labels": [
+          "API"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 16.2,
+      "end": 21.21,
+      "duration": 5.01,
+      "slot_duration": 5.46,
+      "word_timings": [
+        {
+          "word": "You",
+          "clean_word": "you",
+          "phonemes": "ju\u02d0",
+          "start": 16.205,
+          "end": 16.3,
+          "duration": 0.095,
+          "frame_ahead_trigger": 16.165
+        },
+        {
+          "word": "batch",
+          "clean_word": "batch",
+          "phonemes": "b\u02c8\u00e6t\u0283",
+          "start": 16.3,
+          "end": 16.77,
+          "duration": 0.47,
+          "frame_ahead_trigger": 16.26
+        },
+        {
+          "word": "multiple",
+          "clean_word": "multiple",
+          "phonemes": "m\u02cc\u028clt\u026ap\u0259l",
+          "start": 16.77,
+          "end": 17.165,
+          "duration": 0.395,
+          "frame_ahead_trigger": 16.73
+        },
+        {
+          "word": "queries",
+          "clean_word": "queries",
+          "phonemes": "kw\u02c8i\u0259\u0279\u026az",
+          "start": 17.165,
+          "end": 17.715,
+          "duration": 0.55,
+          "frame_ahead_trigger": 17.125
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 17.715,
+          "end": 17.94,
+          "duration": 0.225,
+          "frame_ahead_trigger": 17.675
+        },
+        {
+          "word": "one",
+          "clean_word": "one",
+          "phonemes": "w\u02cc\u028cn",
+          "start": 17.94,
+          "end": 18.28,
+          "duration": 0.34,
+          "frame_ahead_trigger": 17.9
+        },
+        {
+          "word": "API",
+          "clean_word": "api",
+          "phonemes": "\u02cce\u026ap\u02cci\u02d0\u02c8a\u026a",
+          "start": 18.28,
+          "end": 18.875,
+          "duration": 0.595,
+          "frame_ahead_trigger": 18.24
+        },
+        {
+          "word": "call",
+          "clean_word": "call",
+          "phonemes": "k\u02c8\u0254\u02d0l",
+          "start": 18.875,
+          "end": 19.175,
+          "duration": 0.3,
+          "frame_ahead_trigger": 18.835
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 19.175,
+          "end": 19.315,
+          "duration": 0.14,
+          "frame_ahead_trigger": 19.135
+        },
+        {
+          "word": "lower",
+          "clean_word": "lower",
+          "phonemes": "l\u02c8o\u028a\u025a",
+          "start": 19.315,
+          "end": 19.6,
+          "duration": 0.285,
+          "frame_ahead_trigger": 19.275
+        },
+        {
+          "word": "cost",
+          "clean_word": "cost",
+          "phonemes": "k\u02c8\u0254st",
+          "start": 19.6,
+          "end": 20.03,
+          "duration": 0.43,
+          "frame_ahead_trigger": 19.56
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 20.03,
+          "end": 20.105,
+          "duration": 0.075,
+          "frame_ahead_trigger": 19.99
+        },
+        {
+          "word": "improve",
+          "clean_word": "improve",
+          "phonemes": "\u026amp\u0279\u02c8u\u02d0v",
+          "start": 20.105,
+          "end": 20.55,
+          "duration": 0.445,
+          "frame_ahead_trigger": 20.065
+        },
+        {
+          "word": "latency.",
+          "clean_word": "latency",
+          "phonemes": "l\u02c8e\u026at\u0259nsi",
+          "start": 20.55,
+          "end": 21.125,
+          "duration": 0.575,
+          "frame_ahead_trigger": 20.51
+        }
+      ],
+      "audio_duration": 5.01
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "Gemini 1.5 Pro shows log-linear performance gains across ten datasets using many examples.",
+      "visual_focus": "A rising line chart showing performance growth.",
+      "highlight_words": {
+        "log-linear": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Performance",
+        "action_verb": "increases",
+        "direct_object": "linearly",
+        "anchor_word": "gains",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN3CGPT-4O",
+        "sub": "A rising line chart showing performance growth.",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN3CGPT-4O",
+          "sub": "A rising line chart showing performance growth.",
+          "metric_name": "\\multicolumn3cGPT-4o",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "UCMerced",
+              "value": 90.95,
+              "display_val": "91.0",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "Oxford Pets",
+              "value": 83.14,
+              "display_val": "83.1",
+              "is_hero": false,
+              "color": "#A855F7"
+            },
+            {
+              "name": "Camelyon17",
+              "value": 77.0,
+              "display_val": "77.0",
+              "is_hero": false,
+              "color": "#EF4444"
+            },
+            {
+              "name": "EuroSAT",
+              "value": 55.37,
+              "display_val": "55.4",
+              "is_hero": false,
+              "color": "#F59E0B"
+            }
+          ],
+          "delta_badge": "\u26a1 +9.4% OVER OXFORD PETS"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN3CGPT-4O",
+        "sub": "A rising line chart showing performance growth.",
+        "metric_name": "\\multicolumn3cGPT-4o",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "UCMerced",
+            "value": 90.95,
+            "display_val": "91.0",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "Oxford Pets",
+            "value": 83.14,
+            "display_val": "83.1",
+            "is_hero": false,
+            "color": "#A855F7"
+          },
+          {
+            "name": "Camelyon17",
+            "value": 77.0,
+            "display_val": "77.0",
+            "is_hero": false,
+            "color": "#EF4444"
+          },
+          {
+            "name": "EuroSAT",
+            "value": 55.37,
+            "display_val": "55.4",
+            "is_hero": false,
+            "color": "#F59E0B"
+          }
+        ],
+        "delta_badge": "\u26a1 +9.4% OVER OXFORD PETS"
+      },
+      "start": 21.66,
+      "end": 28.43,
+      "duration": 6.78,
+      "slot_duration": 7.14,
+      "word_timings": [
+        {
+          "word": "Gemini",
+          "clean_word": "gemini",
+          "phonemes": "d\u0292\u02c8\u025bm\u1d7bn\u02cca\u026a",
+          "start": 21.674,
+          "end": 22.351,
+          "duration": 0.677,
+          "frame_ahead_trigger": 21.634
+        },
+        {
+          "word": "1.5",
+          "clean_word": "15",
+          "phonemes": "f\u02c8\u026afti\u02d0n",
+          "start": 22.351,
+          "end": 22.954,
+          "duration": 0.603,
+          "frame_ahead_trigger": 22.311
+        },
+        {
+          "word": "Pro",
+          "clean_word": "pro",
+          "phonemes": "p\u0279\u02c8o\u028a",
+          "start": 22.954,
+          "end": 23.279,
+          "duration": 0.325,
+          "frame_ahead_trigger": 22.914
+        },
+        {
+          "word": "shows",
+          "clean_word": "shows",
+          "phonemes": "\u0283\u02c8o\u028az",
+          "start": 23.279,
+          "end": 23.569,
+          "duration": 0.29,
+          "frame_ahead_trigger": 23.239
+        },
+        {
+          "word": "log-linear",
+          "clean_word": "loglinear",
+          "phonemes": "l\u02c8\u0254\u0261l\u026an\u02cc\u026a\u0279",
+          "start": 23.569,
+          "end": 24.234,
+          "duration": 0.665,
+          "frame_ahead_trigger": 23.529
+        },
+        {
+          "word": "performance",
+          "clean_word": "performance",
+          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279m\u0259ns",
+          "start": 24.234,
+          "end": 25.009,
+          "duration": 0.775,
+          "frame_ahead_trigger": 24.194
+        },
+        {
+          "word": "gains",
+          "clean_word": "gains",
+          "phonemes": "\u0261\u02c8e\u026anz",
+          "start": 25.009,
+          "end": 25.409,
+          "duration": 0.4,
+          "frame_ahead_trigger": 24.969
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 25.409,
+          "end": 25.884,
+          "duration": 0.475,
+          "frame_ahead_trigger": 25.369
+        },
+        {
+          "word": "ten",
+          "clean_word": "ten",
+          "phonemes": "t\u02c8\u025bn",
+          "start": 25.884,
+          "end": 26.169,
+          "duration": 0.285,
+          "frame_ahead_trigger": 25.844
+        },
+        {
+          "word": "datasets",
+          "clean_word": "datasets",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259s\u02cc\u025bts",
+          "start": 26.169,
+          "end": 26.899,
+          "duration": 0.73,
+          "frame_ahead_trigger": 26.129
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 26.899,
+          "end": 27.339,
+          "duration": 0.44,
+          "frame_ahead_trigger": 26.859
+        },
+        {
+          "word": "many",
+          "clean_word": "many",
+          "phonemes": "m\u02c8\u025bni",
+          "start": 27.339,
+          "end": 27.629,
+          "duration": 0.29,
+          "frame_ahead_trigger": 27.299
+        },
+        {
+          "word": "examples.",
+          "clean_word": "examples",
+          "phonemes": "\u025b\u0261z\u02c8\u00e6mp\u0259lz",
+          "start": 27.629,
+          "end": 28.374,
+          "duration": 0.745,
+          "frame_ahead_trigger": 27.589
+        }
+      ],
+      "audio_duration": 6.78
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how many-shot in-context learning transforms your multimodal foundation model performance.",
+      "visual_focus": "Text returning to the start state for loop.",
+      "highlight_words": {
+        "transforms": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Many-shot ICL",
+        "action_verb": "transforms",
+        "direct_object": "model performance",
+        "anchor_word": "transforms",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "CONCLUSION",
+        "sub": "Scaling leads to better adaptation",
+        "accent_color": "#34D399",
+        "params": {
+          "stage_1_label": "Looping",
+          "stage_1_sub": "Restart"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 28.8,
+      "end": 34.71,
+      "duration": 5.92,
+      "slot_duration": 6.01,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 28.811,
+          "end": 29.036,
+          "duration": 0.225,
+          "frame_ahead_trigger": 28.771
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 29.036,
+          "end": 29.176,
+          "duration": 0.14,
+          "frame_ahead_trigger": 28.996
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 29.176,
+          "end": 29.516,
+          "duration": 0.34,
+          "frame_ahead_trigger": 29.136
+        },
+        {
+          "word": "many-shot",
+          "clean_word": "manyshot",
+          "phonemes": "m\u02c8\u00e6n\u026a\u0283\u02cc\u0251\u02d0t",
+          "start": 29.516,
+          "end": 30.011,
+          "duration": 0.495,
+          "frame_ahead_trigger": 29.476
+        },
+        {
+          "word": "in-context",
+          "clean_word": "incontext",
+          "phonemes": "\u026a\u014bk\u02c8\u0251\u02d0nt\u025bkst",
+          "start": 30.011,
+          "end": 30.716,
+          "duration": 0.705,
+          "frame_ahead_trigger": 29.971
+        },
+        {
+          "word": "learning",
+          "clean_word": "learning",
+          "phonemes": "l\u02c8\u025c\u02d0n\u026a\u014b",
+          "start": 30.716,
+          "end": 31.186,
+          "duration": 0.47,
+          "frame_ahead_trigger": 30.676
+        },
+        {
+          "word": "transforms",
+          "clean_word": "transforms",
+          "phonemes": "t\u0279\u00e6nsf\u02c8\u0254\u02d0\u0279mz",
+          "start": 31.186,
+          "end": 31.836,
+          "duration": 0.65,
+          "frame_ahead_trigger": 31.146
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 31.836,
+          "end": 32.141,
+          "duration": 0.305,
+          "frame_ahead_trigger": 31.796
+        },
+        {
+          "word": "multimodal",
+          "clean_word": "multimodal",
+          "phonemes": "m\u02cc\u028clt\u026am\u02c8o\u028ad\u0259l",
+          "start": 32.141,
+          "end": 32.826,
+          "duration": 0.685,
+          "frame_ahead_trigger": 32.101
+        },
+        {
+          "word": "foundation",
+          "clean_word": "foundation",
+          "phonemes": "fa\u028and\u02c8e\u026a\u0283\u0259n",
+          "start": 32.826,
+          "end": 33.531,
+          "duration": 0.705,
+          "frame_ahead_trigger": 32.786
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 33.531,
+          "end": 34.036,
+          "duration": 0.505,
+          "frame_ahead_trigger": 33.491
+        },
+        {
+          "word": "performance.",
+          "clean_word": "performance",
+          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279m\u0259ns",
+          "start": 34.036,
+          "end": 34.656,
+          "duration": 0.62,
+          "frame_ahead_trigger": 33.996
+        }
+      ],
+      "audio_duration": 5.92
+    }
+  ],
+  "packaging": {
+    "subject": "Many-Shot ICL",
+    "search_keyword": "many-shot in-context learning",
+    "title_candidates": [
+      "Why many-shot ICL beats few-shot learning",
+      "Many-shot vs few-shot multimodal learning",
+      "How to scale multimodal context efficiently"
+    ],
+    "on_screen_hook": "Many-shot multimodal learning",
+    "description_first_line": "Many-shot in-context learning enables models to learn from thousands of examples for better performance.",
+    "takeaway": "Providing more examples in the prompt leads to log-linear performance gains in multimodal models.",
+    "topic_hashtags": [
+      "#ManyShotICL",
+      "#MultimodalAI"
+    ],
+    "search_phrases": [
+      "what is many-shot in-context learning",
+      "Gemini 1.5 Pro many-shot learning",
+      "multimodal context window scaling"
+    ],
+    "pinned_comment_question": "What is the largest number of examples you have tried including in an LLM prompt?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "attention_flow",
+    "model_a": "Gemini 1.5 Pro",
+    "model_a_specs": [
+      "1M context window",
+      "Multimodal",
+      "Log-linear scaling"
+    ],
+    "model_b": "GPT-4o",
+    "model_b_specs": [
+      "128k context window",
+      "Multimodal",
+      "Baseline comparison"
+    ],
+    "divide_title": "MODEL COMPARISON",
+    "model_a_stat": "2000",
+    "model_a_stat_label": "MAX EXAMPLES",
+    "model_b_stat": "50",
+    "model_b_stat_label": "BATCH SIZE",
+    "efficiency_badge": "LOG-LINEAR GAINS",
+    "scale_metric": "2000",
+    "scale_label": "DEMONSTRATIONS",
+    "bottleneck_title": "LIMITATIONS",
+    "bottleneck_desc": "Small window hinders learning",
+    "solution_title": "MANY-SHOT ICL",
+    "solution_components": "Batching + Huge Context",
+    "mechanism_title": "BATCHED INFERENCE",
+    "payoff_stat": "50",
+    "payoff_label": "BATCHED QUERIES",
+    "payoff_sub": "Lower latency and cost",
+    "payoff_hero_stat": "2000",
+    "payoff_hero_label": "Gemini 1.5 Pro",
+    "payoff_base_stat": "100",
+    "payoff_base_label": "Few-Shot Baseline",
+    "payoff_delta_badge": "IMPROVED",
+    "challenger": "Gemini 1.5 Pro",
+    "incumbent": "GPT-4o"
+  },
+  "script_provider": "gemini",
+  "paper_title": "Many-Shot In-Context Learning in Multimodal Foundation Models",
+  "authors": [
+    "Yixing Jiang",
+    "Jeremy Irvin",
+    "Ji Hun Wang",
+    "Muhammad Ahmed Chaudhry",
+    "Jonathan H. Chen"
+  ],
+  "topic": "Many-Shot In-Context Learning",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.contestants",
+      "metadata.benchmarks"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 6269
+  },
+  "arxiv_id": "2405.09798",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "fig1_v6",
+      "caption": "Fig1 V6",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2405.09798/source/img/fig1_v6.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2405.09798/chalkboard_figures/fig_1_fig1_v6.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 140
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "_Fig1",
+      "caption": " Fig1",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2405.09798/source/img/_Fig1.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2405.09798/chalkboard_figures/fig_2__Fig1.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 140
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "fig1_revised",
+      "caption": "Fig1 Revised",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2405.09798/source/img/fig1_revised.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2405.09798/chalkboard_figures/fig_3_fig1_revised.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 140
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "open-models",
+      "caption": "Open-Models",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2405.09798/source/img/open-models.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2405.09798/chalkboard_figures/fig_4_open-models.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 140
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "fig1",
+      "caption": "Fig1",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2405.09798/source/img/fig1.png",
+      "svg_path": null,
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2405.09798/chalkboard_figures/fig_5_fig1.png",
+      "original_type": "png",
+      "type": "raster_image",
+      "score": 140
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Many-shot in-context learning changes how we train multimodal models for new tasks.",
+    "verdict": 52,
+    "band": "WORKABLE",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 34,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "attention_grid",
+      "entity_type": "attention_grid",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "tree_hierarchy",
+      "2": "g_context_window_long_doc",
+      "3": "paper_figure",
+      "4": "g_parallel_lanes_bubbles",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "tree_hierarchy",
+      "stakes": "g_context_window_long_doc",
+      "key_idea": "paper_figure",
+      "how_it_works": "g_parallel_lanes_bubbles",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 93495956,
+    "base_speed": 1.08,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.113,
+        "pause_after": 0.425,
+        "segments": [
+          {
+            "text": "Many-shot in-context learning changes how we train multimodal models for new tasks.",
+            "speed": 1.113,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.09,
+        "pause_after": 0.487,
+        "segments": [
+          {
+            "text": "Small context windows usually limit how many examples a model can see at once.",
+            "speed": 1.09,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 0.997,
+        "pause_after": 0.358,
+        "segments": [
+          {
+            "text": "Recent models handle huge prompts, letting them learn from nearly two thousand examples instead.",
+            "speed": 0.997,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.055,
+        "pause_after": 0.449,
+        "segments": [
+          {
+            "text": "You batch multiple queries into one API call to lower cost and improve latency.",
+            "speed": 1.055,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.025,
+        "pause_after": 0.362,
+        "segments": [
+          {
+            "text": "Gemini 1.5 Pro shows log-linear performance gains across ten datasets using many examples.",
+            "speed": 1.005,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.034,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how many-shot in-context learning transforms your multimodal foundation model performance.",
+            "speed": 1.003,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script overall score 7.7/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "4A7BQ_I6Jko",
+    "shorts_url": "https://youtube.com/shorts/4A7BQ_I6Jko",
+    "studio_url": "https://studio.youtube.com/video/4A7BQ_I6Jko/edit",
+    "title": "Why many-shot ICL beats few-shot learning",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/many_shot_icl_multimodal_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
