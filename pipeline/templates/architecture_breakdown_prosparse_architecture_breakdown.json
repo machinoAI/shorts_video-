@@ -1,0 +1,1953 @@
+{
+  "id": "prosparse_architecture_breakdown",
+  "title": "Making LLMs faster with ProSparse",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "INFERENCE SPEED",
+  "brief": {
+    "viewer_question": "How can we make LLMs compute faster without losing accuracy?",
+    "one_sentence_insight": "ProSparse replaces standard activations with ReLU and uses progressive regularization to achieve high intrinsic activation sparsity.",
+    "surprising_fact": "ProSparse reaches 89.32% activation sparsity in LLaMA2-7B while keeping performance comparable to original Swish models.",
+    "misconception": "People assume that high activation sparsity always forces a significant drop in model performance.",
+    "mechanism_steps": [
+      "Substitute existing activation functions with ReLU to force zeros.",
+      "Apply progressive sparsity regularization along sine curves.",
+      "Shift activation thresholds to stabilize performance during training."
+    ],
+    "analogy": "Think of it like pruning a tree; you trim the weak, unused branches so the tree focuses its energy on the strong, productive ones.",
+    "search_keyword": "ProSparse explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "ProSparse lets you shrink the computational work of large language models significantly today.",
+      "visual_focus": "Text visualization of sparsity",
+      "highlight_words": {
+        "ProSparse": "#34D399",
+        "computational work": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "ProSparse",
+        "action_verb": "reduces",
+        "direct_object": "computation",
+        "anchor_word": "ProSparse",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "grid_memory",
+        "title": "INTRINSIC ACTIVATION SPARSITY",
+        "sub": "Turning dense matrices into sparse operations",
+        "accent_color": "#38BDF8",
+        "params": {
+          "grid_title": "Model Activation Map",
+          "active_cell_label": "High contribution",
+          "efficiency_label": "Zero output (ReLU)"
+        }
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 40,
+      "hook_band": "WEAK",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "grid_memory",
+        "title": "INTRINSIC ACTIVATION SPARSITY",
+        "sub": "Turning dense matrices into sparse operations",
+        "accent_color": "#38BDF8",
+        "grid_title": "Model Activation Map",
+        "active_cell_label": "High contribution",
+        "efficiency_label": "Zero output (ReLU)"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.3,
+      "duration": 5.3,
+      "slot_duration": 5.74,
+      "word_timings": [
+        {
+          "word": "ProSparse",
+          "clean_word": "prosparse",
+          "phonemes": "p\u0279\u02c8o\u028a sp\u02c8\u0251\u02d0\u0279s",
+          "start": 0.03,
+          "end": 0.755,
+          "duration": 0.725,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "lets",
+          "clean_word": "lets",
+          "phonemes": "l\u02c8\u025bts",
+          "start": 0.755,
+          "end": 1.03,
+          "duration": 0.275,
+          "frame_ahead_trigger": 0.715
+        },
+        {
+          "word": "you",
+          "clean_word": "you",
+          "phonemes": "ju\u02d0",
+          "start": 1.03,
+          "end": 1.139,
+          "duration": 0.109,
+          "frame_ahead_trigger": 0.99
+        },
+        {
+          "word": "shrink",
+          "clean_word": "shrink",
+          "phonemes": "\u0283\u0279\u02c8\u026a\u014bk",
+          "start": 1.139,
+          "end": 1.355,
+          "duration": 0.216,
+          "frame_ahead_trigger": 1.099
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 1.355,
+          "end": 1.595,
+          "duration": 0.24,
+          "frame_ahead_trigger": 1.315
+        },
+        {
+          "word": "computational",
+          "clean_word": "computational",
+          "phonemes": "k\u02cc\u0251\u02d0mpju\u02d0t\u02c8e\u026a\u0283\u0259n\u0259l",
+          "start": 1.595,
+          "end": 2.53,
+          "duration": 0.935,
+          "frame_ahead_trigger": 1.555
+        },
+        {
+          "word": "work",
+          "clean_word": "work",
+          "phonemes": "w\u02c8\u025c\u02d0k",
+          "start": 2.53,
+          "end": 2.795,
+          "duration": 0.265,
+          "frame_ahead_trigger": 2.49
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 2.795,
+          "end": 2.9,
+          "duration": 0.105,
+          "frame_ahead_trigger": 2.755
+        },
+        {
+          "word": "large",
+          "clean_word": "large",
+          "phonemes": "l\u02c8\u0251\u02d0\u0279d\u0292",
+          "start": 2.9,
+          "end": 3.205,
+          "duration": 0.305,
+          "frame_ahead_trigger": 2.86
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 3.205,
+          "end": 3.765,
+          "duration": 0.56,
+          "frame_ahead_trigger": 3.165
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 3.765,
+          "end": 4.08,
+          "duration": 0.315,
+          "frame_ahead_trigger": 3.725
+        },
+        {
+          "word": "significantly",
+          "clean_word": "significantly",
+          "phonemes": "s\u026a\u0261n\u02c8\u026af\u026ak\u0259ntli",
+          "start": 4.08,
+          "end": 4.83,
+          "duration": 0.75,
+          "frame_ahead_trigger": 4.04
+        },
+        {
+          "word": "today.",
+          "clean_word": "today",
+          "phonemes": "t\u0259d\u02c8e\u026a",
+          "start": 4.83,
+          "end": 5.205,
+          "duration": 0.375,
+          "frame_ahead_trigger": 4.79
+        }
+      ],
+      "audio_duration": 5.3
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Modern models use functions like Swish that keep almost every neuron active during inference. This creates massive memory bottlenecks because your GPU spends time calculating near zero values.",
+      "visual_focus": "Swish activation plot vs ReLU",
+      "highlight_words": {
+        "Swish": "#EF4444",
+        "bottlenecks": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Swish activation",
+        "action_verb": "clutters",
+        "direct_object": "GPU memory",
+        "anchor_word": "bottlenecks",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "g_neural_layers_bottleneck",
+        "title": "DENSE VS SPARSE",
+        "sub": "Swish activation plot vs ReLU",
+        "accent_color": "#38BDF8",
+        "params": {
+          "labels": [
+            "Swish activation"
+          ]
+        },
+        "gallery_family": "neural_layers"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_neural_layers_bottleneck",
+        "title": "DENSE VS SPARSE",
+        "sub": "Swish activation plot vs ReLU",
+        "accent_color": "#38BDF8",
+        "labels": [
+          "Swish activation"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 5.74,
+      "end": 16.83,
+      "duration": 11.09,
+      "slot_duration": 11.59,
+      "word_timings": [
+        {
+          "word": "Modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 5.751,
+          "end": 6.126,
+          "duration": 0.375,
+          "frame_ahead_trigger": 5.711
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 6.126,
+          "end": 6.581,
+          "duration": 0.455,
+          "frame_ahead_trigger": 6.086
+        },
+        {
+          "word": "use",
+          "clean_word": "use",
+          "phonemes": "j\u02c8u\u02d0s",
+          "start": 6.581,
+          "end": 6.866,
+          "duration": 0.285,
+          "frame_ahead_trigger": 6.541
+        },
+        {
+          "word": "functions",
+          "clean_word": "functions",
+          "phonemes": "f\u02c8\u028c\u014bk\u0283\u0259nz",
+          "start": 6.866,
+          "end": 7.286,
+          "duration": 0.42,
+          "frame_ahead_trigger": 6.826
+        },
+        {
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "l\u02c8a\u026ak",
+          "start": 7.286,
+          "end": 7.641,
+          "duration": 0.355,
+          "frame_ahead_trigger": 7.246
+        },
+        {
+          "word": "Swish",
+          "clean_word": "swish",
+          "phonemes": "sw\u02c8\u026a\u0283",
+          "start": 7.641,
+          "end": 7.934,
+          "duration": 0.293,
+          "frame_ahead_trigger": 7.601
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 7.934,
+          "end": 8.196,
+          "duration": 0.262,
+          "frame_ahead_trigger": 7.894
+        },
+        {
+          "word": "keep",
+          "clean_word": "keep",
+          "phonemes": "k\u02c8i\u02d0p",
+          "start": 8.196,
+          "end": 8.506,
+          "duration": 0.31,
+          "frame_ahead_trigger": 8.156
+        },
+        {
+          "word": "almost",
+          "clean_word": "almost",
+          "phonemes": "\u02c8\u0254\u02d0lmo\u028ast",
+          "start": 8.506,
+          "end": 8.896,
+          "duration": 0.39,
+          "frame_ahead_trigger": 8.466
+        },
+        {
+          "word": "every",
+          "clean_word": "every",
+          "phonemes": "\u02c8\u025bv\u0279i",
+          "start": 8.896,
+          "end": 9.241,
+          "duration": 0.345,
+          "frame_ahead_trigger": 8.856
+        },
+        {
+          "word": "neuron",
+          "clean_word": "neuron",
+          "phonemes": "n\u02c8\u028a\u0279\u0279\u0251\u02d0n",
+          "start": 9.241,
+          "end": 9.711,
+          "duration": 0.47,
+          "frame_ahead_trigger": 9.201
+        },
+        {
+          "word": "active",
+          "clean_word": "active",
+          "phonemes": "\u02c8\u00e6kt\u026av",
+          "start": 9.711,
+          "end": 9.916,
+          "duration": 0.205,
+          "frame_ahead_trigger": 9.671
+        },
+        {
+          "word": "during",
+          "clean_word": "during",
+          "phonemes": "d\u02c8\u028a\u0279\u0279\u026a\u014b",
+          "start": 9.916,
+          "end": 10.356,
+          "duration": 0.44,
+          "frame_ahead_trigger": 9.876
+        },
+        {
+          "word": "inference.",
+          "clean_word": "inference",
+          "phonemes": "\u02c8\u026anf\u025a\u0279\u0259ns",
+          "start": 10.356,
+          "end": 10.891,
+          "duration": 0.535,
+          "frame_ahead_trigger": 10.316
+        },
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 10.891,
+          "end": 11.066,
+          "duration": 0.175,
+          "frame_ahead_trigger": 10.851
+        },
+        {
+          "word": "creates",
+          "clean_word": "creates",
+          "phonemes": "k\u0279i\u02d0\u02c8e\u026ats",
+          "start": 11.066,
+          "end": 11.516,
+          "duration": 0.45,
+          "frame_ahead_trigger": 11.026
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 11.516,
+          "end": 11.966,
+          "duration": 0.45,
+          "frame_ahead_trigger": 11.476
+        },
+        {
+          "word": "memory",
+          "clean_word": "memory",
+          "phonemes": "m\u02c8\u025bm\u025a\u0279i",
+          "start": 11.966,
+          "end": 12.396,
+          "duration": 0.43,
+          "frame_ahead_trigger": 11.926
+        },
+        {
+          "word": "bottlenecks",
+          "clean_word": "bottlenecks",
+          "phonemes": "b\u02c8\u0251\u02d0t\u0259ln\u02cc\u025bks",
+          "start": 12.396,
+          "end": 13.026,
+          "duration": 0.63,
+          "frame_ahead_trigger": 12.356
+        },
+        {
+          "word": "because",
+          "clean_word": "because",
+          "phonemes": "b\u026ak\u02c8\u028cz",
+          "start": 13.026,
+          "end": 13.336,
+          "duration": 0.31,
+          "frame_ahead_trigger": 12.986
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "j\u028a\u0279",
+          "start": 13.336,
+          "end": 13.461,
+          "duration": 0.125,
+          "frame_ahead_trigger": 13.296
+        },
+        {
+          "word": "GPU",
+          "clean_word": "gpu",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0j\u02c8u\u02d0",
+          "start": 13.461,
+          "end": 14.256,
+          "duration": 0.795,
+          "frame_ahead_trigger": 13.421
+        },
+        {
+          "word": "spends",
+          "clean_word": "spends",
+          "phonemes": "sp\u02c8\u025bndz",
+          "start": 14.256,
+          "end": 14.656,
+          "duration": 0.4,
+          "frame_ahead_trigger": 14.216
+        },
+        {
+          "word": "time",
+          "clean_word": "time",
+          "phonemes": "t\u02c8a\u026am",
+          "start": 14.656,
+          "end": 15.031,
+          "duration": 0.375,
+          "frame_ahead_trigger": 14.616
+        },
+        {
+          "word": "calculating",
+          "clean_word": "calculating",
+          "phonemes": "k\u02c8\u00e6lkj\u028al\u02cce\u026a\u027e\u026a\u014b",
+          "start": 15.031,
+          "end": 15.713,
+          "duration": 0.682,
+          "frame_ahead_trigger": 14.991
+        },
+        {
+          "word": "near",
+          "clean_word": "near",
+          "phonemes": "n\u02c8\u026a\u0279",
+          "start": 15.713,
+          "end": 15.866,
+          "duration": 0.153,
+          "frame_ahead_trigger": 15.673
+        },
+        {
+          "word": "zero",
+          "clean_word": "zero",
+          "phonemes": "z\u02c8i\u0259\u0279o\u028a",
+          "start": 15.866,
+          "end": 16.271,
+          "duration": 0.405,
+          "frame_ahead_trigger": 15.826
+        },
+        {
+          "word": "values.",
+          "clean_word": "values",
+          "phonemes": "v\u02c8\u00e6lju\u02d0z",
+          "start": 16.271,
+          "end": 16.776,
+          "duration": 0.505,
+          "frame_ahead_trigger": 16.231
+        }
+      ],
+      "audio_duration": 11.09
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "ProSparse fixes this by swapping these functions with ReLU to force intrinsic sparsity. It acts like pruning a tree to focus energy on productive branches only.",
+      "visual_focus": "ReLU activation function graph",
+      "highlight_words": {
+        "ReLU": "#34D399",
+        "pruning": "#34D399"
+      },
+      "svo_action": {
+        "subject": "ProSparse",
+        "action_verb": "replaces",
+        "direct_object": "activations",
+        "anchor_word": "ReLU",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_search_tree_pruned",
+        "title": "THE SPARSIFICATION PIPELINE",
+        "sub": "ReLU activation function graph",
+        "accent_color": "#34D399",
+        "params": {
+          "labels": [
+            "ProSparse"
+          ]
+        },
+        "gallery_family": "search_tree"
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_search_tree_pruned",
+        "title": "THE SPARSIFICATION PIPELINE",
+        "sub": "ReLU activation function graph",
+        "accent_color": "#34D399",
+        "labels": [
+          "ProSparse"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 17.34,
+      "end": 27.2,
+      "duration": 9.86,
+      "slot_duration": 10.23,
+      "word_timings": [
+        {
+          "word": "ProSparse",
+          "clean_word": "prosparse",
+          "phonemes": "p\u0279\u02c8o\u028a sp\u02c8\u0251\u02d0\u0279s",
+          "start": 17.335,
+          "end": 18.12,
+          "duration": 0.785,
+          "frame_ahead_trigger": 17.295
+        },
+        {
+          "word": "fixes",
+          "clean_word": "fixes",
+          "phonemes": "f\u02c8\u026aks\u1d7bz",
+          "start": 18.12,
+          "end": 18.565,
+          "duration": 0.445,
+          "frame_ahead_trigger": 18.08
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 18.565,
+          "end": 18.745,
+          "duration": 0.18,
+          "frame_ahead_trigger": 18.525
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 18.745,
+          "end": 19.03,
+          "duration": 0.285,
+          "frame_ahead_trigger": 18.705
+        },
+        {
+          "word": "swapping",
+          "clean_word": "swapping",
+          "phonemes": "sw\u02c8\u0251\u02d0p\u026a\u014b",
+          "start": 19.03,
+          "end": 19.45,
+          "duration": 0.42,
+          "frame_ahead_trigger": 18.99
+        },
+        {
+          "word": "these",
+          "clean_word": "these",
+          "phonemes": "\u00f0\u02c8i\u02d0z",
+          "start": 19.45,
+          "end": 19.779,
+          "duration": 0.329,
+          "frame_ahead_trigger": 19.41
+        },
+        {
+          "word": "functions",
+          "clean_word": "functions",
+          "phonemes": "f\u02c8\u028c\u014bk\u0283\u0259nz",
+          "start": 19.779,
+          "end": 20.36,
+          "duration": 0.581,
+          "frame_ahead_trigger": 19.739
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 20.36,
+          "end": 20.494,
+          "duration": 0.134,
+          "frame_ahead_trigger": 20.32
+        },
+        {
+          "word": "ReLU",
+          "clean_word": "relu",
+          "phonemes": "\u0279\u02cci\u02d0 l\u02c8u\u02d0",
+          "start": 20.494,
+          "end": 21.03,
+          "duration": 0.536,
+          "frame_ahead_trigger": 20.454
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 21.03,
+          "end": 21.25,
+          "duration": 0.22,
+          "frame_ahead_trigger": 20.99
+        },
+        {
+          "word": "force",
+          "clean_word": "force",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279s",
+          "start": 21.25,
+          "end": 21.615,
+          "duration": 0.365,
+          "frame_ahead_trigger": 21.21
+        },
+        {
+          "word": "intrinsic",
+          "clean_word": "intrinsic",
+          "phonemes": "\u026ant\u0279\u02c8\u026ans\u026ak",
+          "start": 21.615,
+          "end": 22.16,
+          "duration": 0.545,
+          "frame_ahead_trigger": 21.575
+        },
+        {
+          "word": "sparsity.",
+          "clean_word": "sparsity",
+          "phonemes": "sp\u02c8\u0251\u02d0\u0279s\u1d7b\u027ei",
+          "start": 22.16,
+          "end": 22.645,
+          "duration": 0.485,
+          "frame_ahead_trigger": 22.12
+        },
+        {
+          "word": "It",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 22.645,
+          "end": 22.96,
+          "duration": 0.315,
+          "frame_ahead_trigger": 22.605
+        },
+        {
+          "word": "acts",
+          "clean_word": "acts",
+          "phonemes": "\u02c8\u00e6kts",
+          "start": 22.96,
+          "end": 23.1,
+          "duration": 0.14,
+          "frame_ahead_trigger": 22.92
+        },
+        {
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "l\u02c8a\u026ak",
+          "start": 23.1,
+          "end": 23.38,
+          "duration": 0.28,
+          "frame_ahead_trigger": 23.06
+        },
+        {
+          "word": "pruning",
+          "clean_word": "pruning",
+          "phonemes": "p\u0279\u02c8u\u02d0n\u026a\u014b",
+          "start": 23.38,
+          "end": 23.93,
+          "duration": 0.55,
+          "frame_ahead_trigger": 23.34
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 23.93,
+          "end": 24.18,
+          "duration": 0.25,
+          "frame_ahead_trigger": 23.89
+        },
+        {
+          "word": "tree",
+          "clean_word": "tree",
+          "phonemes": "t\u0279\u02c8i\u02d0",
+          "start": 24.18,
+          "end": 24.428,
+          "duration": 0.248,
+          "frame_ahead_trigger": 24.14
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 24.428,
+          "end": 24.595,
+          "duration": 0.167,
+          "frame_ahead_trigger": 24.388
+        },
+        {
+          "word": "focus",
+          "clean_word": "focus",
+          "phonemes": "f\u02c8o\u028ak\u0259s",
+          "start": 24.595,
+          "end": 25.0,
+          "duration": 0.405,
+          "frame_ahead_trigger": 24.555
+        },
+        {
+          "word": "energy",
+          "clean_word": "energy",
+          "phonemes": "\u02c8\u025bn\u025ad\u0292i",
+          "start": 25.0,
+          "end": 25.47,
+          "duration": 0.47,
+          "frame_ahead_trigger": 24.96
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 25.47,
+          "end": 25.55,
+          "duration": 0.08,
+          "frame_ahead_trigger": 25.43
+        },
+        {
+          "word": "productive",
+          "clean_word": "productive",
+          "phonemes": "p\u0279\u0259d\u02c8\u028ckt\u026av",
+          "start": 25.55,
+          "end": 26.195,
+          "duration": 0.645,
+          "frame_ahead_trigger": 25.51
+        },
+        {
+          "word": "branches",
+          "clean_word": "branches",
+          "phonemes": "b\u0279\u02c8\u00e6nt\u0283\u1d7bz",
+          "start": 26.195,
+          "end": 26.75,
+          "duration": 0.555,
+          "frame_ahead_trigger": 26.155
+        },
+        {
+          "word": "only.",
+          "clean_word": "only",
+          "phonemes": "\u02c8o\u028anli",
+          "start": 26.75,
+          "end": 27.11,
+          "duration": 0.36,
+          "frame_ahead_trigger": 26.71
+        }
+      ],
+      "audio_duration": 9.86
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "The model uses progressive regularization that grows smoothly along sine curves. This stabilizes the activation distribution while the network learns which specific neurons are actually redundant.",
+      "visual_focus": "Sine wave regularization curve",
+      "highlight_words": {
+        "sine curves": "#F59E0B",
+        "regularization": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Regularization factor",
+        "action_verb": "scales",
+        "direct_object": "activation sparsity",
+        "anchor_word": "regularization",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "MAKING LLMS FASTER: FIGURE",
+        "sub": "Sine wave regularization curve",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/chalkboard_figures/fig_1_sparsity_lambda_curve.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/chalkboard_figures/fig_1_sparsity_lambda_curve.png",
+          "arxiv_id": "2402.13516",
+          "title": "MAKING LLMS FASTER: FIGURE",
+          "sub": "Sine wave regularization curve",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Sparsity Lambda Curve",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/chalkboard_figures/fig_1_sparsity_lambda_curve.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/chalkboard_figures/fig_1_sparsity_lambda_curve.png",
+        "arxiv_id": "2402.13516",
+        "title": "MAKING LLMS FASTER: FIGURE",
+        "sub": "Sine wave regularization curve",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Sparsity Lambda Curve",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 27.57,
+      "end": 38.6,
+      "duration": 11.04,
+      "slot_duration": 11.53,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 27.575,
+          "end": 27.735,
+          "duration": 0.16,
+          "frame_ahead_trigger": 27.535
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 27.735,
+          "end": 28.13,
+          "duration": 0.395,
+          "frame_ahead_trigger": 27.695
+        },
+        {
+          "word": "uses",
+          "clean_word": "uses",
+          "phonemes": "j\u02c8u\u02d0s\u1d7bz",
+          "start": 28.13,
+          "end": 28.51,
+          "duration": 0.38,
+          "frame_ahead_trigger": 28.09
+        },
+        {
+          "word": "progressive",
+          "clean_word": "progressive",
+          "phonemes": "p\u0279\u0259\u0261\u0279\u02c8\u025bs\u026av",
+          "start": 28.51,
+          "end": 29.02,
+          "duration": 0.51,
+          "frame_ahead_trigger": 28.47
+        },
+        {
+          "word": "regularization",
+          "clean_word": "regularization",
+          "phonemes": "\u0279\u02cc\u025b\u0261j\u028al\u025a\u0279\u1d7bz\u02c8e\u026a\u0283\u0259n",
+          "start": 29.02,
+          "end": 30.005,
+          "duration": 0.985,
+          "frame_ahead_trigger": 28.98
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 30.005,
+          "end": 30.13,
+          "duration": 0.125,
+          "frame_ahead_trigger": 29.965
+        },
+        {
+          "word": "grows",
+          "clean_word": "grows",
+          "phonemes": "\u0261\u0279\u02c8o\u028az",
+          "start": 30.13,
+          "end": 30.62,
+          "duration": 0.49,
+          "frame_ahead_trigger": 30.09
+        },
+        {
+          "word": "smoothly",
+          "clean_word": "smoothly",
+          "phonemes": "sm\u02c8u\u02d0\u00f0li",
+          "start": 30.62,
+          "end": 31.15,
+          "duration": 0.53,
+          "frame_ahead_trigger": 30.58
+        },
+        {
+          "word": "along",
+          "clean_word": "along",
+          "phonemes": "\u0250l\u02c8\u0254\u014b",
+          "start": 31.15,
+          "end": 31.415,
+          "duration": 0.265,
+          "frame_ahead_trigger": 31.11
+        },
+        {
+          "word": "sine",
+          "clean_word": "sine",
+          "phonemes": "s\u02c8a\u026an",
+          "start": 31.415,
+          "end": 31.616,
+          "duration": 0.201,
+          "frame_ahead_trigger": 31.375
+        },
+        {
+          "word": "curves.",
+          "clean_word": "curves",
+          "phonemes": "k\u02c8\u025c\u02d0vz",
+          "start": 31.616,
+          "end": 31.957,
+          "duration": 0.341,
+          "frame_ahead_trigger": 31.576
+        },
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 31.957,
+          "end": 32.105,
+          "duration": 0.148,
+          "frame_ahead_trigger": 31.917
+        },
+        {
+          "word": "stabilizes",
+          "clean_word": "stabilizes",
+          "phonemes": "st\u02c8e\u026ab\u026al\u02cca\u026az\u1d7bz",
+          "start": 32.105,
+          "end": 33.035,
+          "duration": 0.93,
+          "frame_ahead_trigger": 32.065
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 33.035,
+          "end": 33.14,
+          "duration": 0.105,
+          "frame_ahead_trigger": 32.995
+        },
+        {
+          "word": "activation",
+          "clean_word": "activation",
+          "phonemes": "\u02cc\u00e6kt\u026av\u02c8e\u026a\u0283\u0259n",
+          "start": 33.14,
+          "end": 33.715,
+          "duration": 0.575,
+          "frame_ahead_trigger": 33.1
+        },
+        {
+          "word": "distribution",
+          "clean_word": "distribution",
+          "phonemes": "d\u02cc\u026ast\u0279\u026abj\u02c8u\u02d0\u0283\u0259n",
+          "start": 33.715,
+          "end": 34.56,
+          "duration": 0.845,
+          "frame_ahead_trigger": 33.675
+        },
+        {
+          "word": "while",
+          "clean_word": "while",
+          "phonemes": "w\u02c8a\u026al",
+          "start": 34.56,
+          "end": 34.917,
+          "duration": 0.357,
+          "frame_ahead_trigger": 34.52
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 34.917,
+          "end": 35.085,
+          "duration": 0.168,
+          "frame_ahead_trigger": 34.877
+        },
+        {
+          "word": "network",
+          "clean_word": "network",
+          "phonemes": "n\u02c8\u025btw\u025c\u02d0k",
+          "start": 35.085,
+          "end": 35.47,
+          "duration": 0.385,
+          "frame_ahead_trigger": 35.045
+        },
+        {
+          "word": "learns",
+          "clean_word": "learns",
+          "phonemes": "l\u02c8\u025c\u02d0nz",
+          "start": 35.47,
+          "end": 35.827,
+          "duration": 0.357,
+          "frame_ahead_trigger": 35.43
+        },
+        {
+          "word": "which",
+          "clean_word": "which",
+          "phonemes": "w\u02c8\u026at\u0283",
+          "start": 35.827,
+          "end": 36.14,
+          "duration": 0.313,
+          "frame_ahead_trigger": 35.787
+        },
+        {
+          "word": "specific",
+          "clean_word": "specific",
+          "phonemes": "sp\u0259s\u02c8\u026af\u026ak",
+          "start": 36.14,
+          "end": 36.635,
+          "duration": 0.495,
+          "frame_ahead_trigger": 36.1
+        },
+        {
+          "word": "neurons",
+          "clean_word": "neurons",
+          "phonemes": "n\u02c8\u028a\u0279\u0279\u0251\u02d0nz",
+          "start": 36.635,
+          "end": 37.136,
+          "duration": 0.501,
+          "frame_ahead_trigger": 36.595
+        },
+        {
+          "word": "are",
+          "clean_word": "are",
+          "phonemes": "\u0251\u02d0\u0279",
+          "start": 37.136,
+          "end": 37.295,
+          "duration": 0.159,
+          "frame_ahead_trigger": 37.096
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 37.295,
+          "end": 37.865,
+          "duration": 0.57,
+          "frame_ahead_trigger": 37.255
+        },
+        {
+          "word": "redundant.",
+          "clean_word": "redundant",
+          "phonemes": "\u0279\u1d7bd\u02c8\u028cnd\u0259nt",
+          "start": 37.865,
+          "end": 38.445,
+          "duration": 0.58,
+          "frame_ahead_trigger": 37.825
+        }
+      ],
+      "audio_duration": 11.04
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "In tests, ProSparse achieves nearly 89 percent sparsity on LLaMA2-7B models without losing quality. It successfully maintains performance comparable to the original, much denser model versions.",
+      "visual_focus": "Bar chart comparing sparsity percentages",
+      "highlight_words": {
+        "89": "#34D399",
+        "comparable": "#34D399"
+      },
+      "svo_action": {
+        "subject": "ProSparse",
+        "action_verb": "reaches",
+        "direct_object": "high sparsity",
+        "anchor_word": "sparsity",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: SPARSITY PERCENTAGE",
+        "sub": "Bar chart comparing sparsity percentages",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: SPARSITY PERCENTAGE",
+          "sub": "Bar chart comparing sparsity percentages",
+          "metric_name": "Activation Sparsity",
+          "unit": "%",
+          "contestants": [
+            {
+              "name": "ProSparse-7B",
+              "value": 89.32,
+              "display_val": "89.32%",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "Original LLaMA2",
+              "value": 0.0,
+              "display_val": "0%",
+              "is_hero": false,
+              "color": "#EF4444"
+            }
+          ],
+          "delta_badge": "89.32% improvement"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: SPARSITY PERCENTAGE",
+        "sub": "Bar chart comparing sparsity percentages",
+        "metric_name": "Activation Sparsity",
+        "unit": "%",
+        "contestants": [
+          {
+            "name": "ProSparse-7B",
+            "value": 89.32,
+            "display_val": "89.32%",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "Original LLaMA2",
+            "value": 0.0,
+            "display_val": "0%",
+            "is_hero": false,
+            "color": "#EF4444"
+          }
+        ],
+        "delta_badge": "89.32% improvement"
+      },
+      "start": 39.09,
+      "end": 52.41,
+      "duration": 13.32,
+      "slot_duration": 13.75,
+      "word_timings": [
+        {
+          "word": "In",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 39.092,
+          "end": 39.207,
+          "duration": 0.115,
+          "frame_ahead_trigger": 39.052
+        },
+        {
+          "word": "tests,",
+          "clean_word": "tests",
+          "phonemes": "t\u02c8\u025bsts",
+          "start": 39.207,
+          "end": 39.557,
+          "duration": 0.35,
+          "frame_ahead_trigger": 39.167
+        },
+        {
+          "word": "ProSparse",
+          "clean_word": "prosparse",
+          "phonemes": "p\u0279\u02c8o\u028a sp\u02c8\u0251\u02d0\u0279s",
+          "start": 39.557,
+          "end": 40.457,
+          "duration": 0.9,
+          "frame_ahead_trigger": 39.517
+        },
+        {
+          "word": "achieves",
+          "clean_word": "achieves",
+          "phonemes": "\u0250t\u0283\u02c8i\u02d0vz",
+          "start": 40.457,
+          "end": 40.932,
+          "duration": 0.475,
+          "frame_ahead_trigger": 40.417
+        },
+        {
+          "word": "nearly",
+          "clean_word": "nearly",
+          "phonemes": "n\u02c8\u026a\u0279li",
+          "start": 40.932,
+          "end": 41.327,
+          "duration": 0.395,
+          "frame_ahead_trigger": 40.892
+        },
+        {
+          "word": "89",
+          "clean_word": "89",
+          "phonemes": "\u02c8e\u026a\u027ei n\u02c8a\u026an",
+          "start": 41.327,
+          "end": 41.932,
+          "duration": 0.605,
+          "frame_ahead_trigger": 41.287
+        },
+        {
+          "word": "percent",
+          "clean_word": "percent",
+          "phonemes": "p\u025as\u02c8\u025bnt",
+          "start": 41.932,
+          "end": 42.377,
+          "duration": 0.445,
+          "frame_ahead_trigger": 41.892
+        },
+        {
+          "word": "sparsity",
+          "clean_word": "sparsity",
+          "phonemes": "sp\u02c8\u0251\u02d0\u0279s\u1d7b\u027ei",
+          "start": 42.377,
+          "end": 42.987,
+          "duration": 0.61,
+          "frame_ahead_trigger": 42.337
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 42.987,
+          "end": 43.177,
+          "duration": 0.19,
+          "frame_ahead_trigger": 42.947
+        },
+        {
+          "word": "LLaMA2-7B",
+          "clean_word": "llama27b",
+          "phonemes": "\u02c8\u025bl l\u02cc\u00e6 m\u02c8\u0251\u02d0 tw\u02c8\u025bnti s\u02c8\u025bv\u0259n b\u02c8i\u02d0",
+          "start": 43.177,
+          "end": 45.157,
+          "duration": 1.98,
+          "frame_ahead_trigger": 43.137
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 45.157,
+          "end": 45.622,
+          "duration": 0.465,
+          "frame_ahead_trigger": 45.117
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 45.622,
+          "end": 46.117,
+          "duration": 0.495,
+          "frame_ahead_trigger": 45.582
+        },
+        {
+          "word": "losing",
+          "clean_word": "losing",
+          "phonemes": "l\u02c8u\u02d0z\u026a\u014b",
+          "start": 46.117,
+          "end": 46.517,
+          "duration": 0.4,
+          "frame_ahead_trigger": 46.077
+        },
+        {
+          "word": "quality.",
+          "clean_word": "quality",
+          "phonemes": "kw\u02c8\u0254l\u1d7b\u027ei",
+          "start": 46.517,
+          "end": 47.011,
+          "duration": 0.494,
+          "frame_ahead_trigger": 46.477
+        },
+        {
+          "word": "It",
+          "clean_word": "it",
+          "phonemes": "\u026at",
+          "start": 47.011,
+          "end": 47.192,
+          "duration": 0.181,
+          "frame_ahead_trigger": 46.971
+        },
+        {
+          "word": "successfully",
+          "clean_word": "successfully",
+          "phonemes": "s\u0259ks\u02c8\u025bsf\u0259li",
+          "start": 47.192,
+          "end": 47.842,
+          "duration": 0.65,
+          "frame_ahead_trigger": 47.152
+        },
+        {
+          "word": "maintains",
+          "clean_word": "maintains",
+          "phonemes": "me\u026ant\u02c8e\u026anz",
+          "start": 47.842,
+          "end": 48.537,
+          "duration": 0.695,
+          "frame_ahead_trigger": 47.802
+        },
+        {
+          "word": "performance",
+          "clean_word": "performance",
+          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279m\u0259ns",
+          "start": 48.537,
+          "end": 49.132,
+          "duration": 0.595,
+          "frame_ahead_trigger": 48.497
+        },
+        {
+          "word": "comparable",
+          "clean_word": "comparable",
+          "phonemes": "k\u02c8\u0251\u02d0mp\u025a\u0279\u0259b\u0259l",
+          "start": 49.132,
+          "end": 49.767,
+          "duration": 0.635,
+          "frame_ahead_trigger": 49.092
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 49.767,
+          "end": 49.977,
+          "duration": 0.21,
+          "frame_ahead_trigger": 49.727
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 49.977,
+          "end": 50.112,
+          "duration": 0.135,
+          "frame_ahead_trigger": 49.937
+        },
+        {
+          "word": "original,",
+          "clean_word": "original",
+          "phonemes": "\u025a\u0279\u02c8\u026ad\u0292\u026an\u0259l",
+          "start": 50.112,
+          "end": 50.762,
+          "duration": 0.65,
+          "frame_ahead_trigger": 50.072
+        },
+        {
+          "word": "much",
+          "clean_word": "much",
+          "phonemes": "m\u02c8\u028ct\u0283",
+          "start": 50.762,
+          "end": 51.082,
+          "duration": 0.32,
+          "frame_ahead_trigger": 50.722
+        },
+        {
+          "word": "denser",
+          "clean_word": "denser",
+          "phonemes": "d\u02c8\u025bns\u025a",
+          "start": 51.082,
+          "end": 51.457,
+          "duration": 0.375,
+          "frame_ahead_trigger": 51.042
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 51.457,
+          "end": 51.827,
+          "duration": 0.37,
+          "frame_ahead_trigger": 51.417
+        },
+        {
+          "word": "versions.",
+          "clean_word": "versions",
+          "phonemes": "v\u02c8\u025c\u02d0\u0292\u0259nz",
+          "start": 51.827,
+          "end": 52.352,
+          "duration": 0.525,
+          "frame_ahead_trigger": 51.787
+        }
+      ],
+      "audio_duration": 13.32
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how ProSparse helps large language models run faster by reducing wasted computations.",
+      "visual_focus": "Loop back to start",
+      "highlight_words": {
+        "ProSparse": "#34D399",
+        "faster": "#34D399"
+      },
+      "svo_action": {
+        "subject": "ProSparse",
+        "action_verb": "accelerates",
+        "direct_object": "inference",
+        "anchor_word": "faster",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "neural_activation_wave",
+        "title": "INFERENCE ENGINE",
+        "sub": "Looping back to efficiency",
+        "accent_color": "#38BDF8",
+        "params": {
+          "input_label": "Dense Data",
+          "hidden_label": "ProSparse Layer",
+          "output_label": "Efficient Sparse Result"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 52.84,
+      "end": 58.76,
+      "duration": 5.92,
+      "slot_duration": 6.02,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 52.848,
+          "end": 53.123,
+          "duration": 0.275,
+          "frame_ahead_trigger": 52.808
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 53.123,
+          "end": 53.243,
+          "duration": 0.12,
+          "frame_ahead_trigger": 53.083
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 53.243,
+          "end": 53.358,
+          "duration": 0.115,
+          "frame_ahead_trigger": 53.203
+        },
+        {
+          "word": "ProSparse",
+          "clean_word": "prosparse",
+          "phonemes": "p\u0279\u02c8o\u028a sp\u02c8\u0251\u02d0\u0279s",
+          "start": 53.358,
+          "end": 54.168,
+          "duration": 0.81,
+          "frame_ahead_trigger": 53.318
+        },
+        {
+          "word": "helps",
+          "clean_word": "helps",
+          "phonemes": "h\u02c8\u025blps",
+          "start": 54.168,
+          "end": 54.458,
+          "duration": 0.29,
+          "frame_ahead_trigger": 54.128
+        },
+        {
+          "word": "large",
+          "clean_word": "large",
+          "phonemes": "l\u02c8\u0251\u02d0\u0279d\u0292",
+          "start": 54.458,
+          "end": 54.898,
+          "duration": 0.44,
+          "frame_ahead_trigger": 54.418
+        },
+        {
+          "word": "language",
+          "clean_word": "language",
+          "phonemes": "l\u02c8\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 54.898,
+          "end": 55.548,
+          "duration": 0.65,
+          "frame_ahead_trigger": 54.858
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 55.548,
+          "end": 56.023,
+          "duration": 0.475,
+          "frame_ahead_trigger": 55.508
+        },
+        {
+          "word": "run",
+          "clean_word": "run",
+          "phonemes": "\u0279\u02c8\u028cn",
+          "start": 56.023,
+          "end": 56.228,
+          "duration": 0.205,
+          "frame_ahead_trigger": 55.983
+        },
+        {
+          "word": "faster",
+          "clean_word": "faster",
+          "phonemes": "f\u02c8\u00e6st\u025a",
+          "start": 56.228,
+          "end": 56.503,
+          "duration": 0.275,
+          "frame_ahead_trigger": 56.188
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 56.503,
+          "end": 56.693,
+          "duration": 0.19,
+          "frame_ahead_trigger": 56.463
+        },
+        {
+          "word": "reducing",
+          "clean_word": "reducing",
+          "phonemes": "\u0279\u1d7bd\u02c8u\u02d0s\u026a\u014b",
+          "start": 56.693,
+          "end": 57.298,
+          "duration": 0.605,
+          "frame_ahead_trigger": 56.653
+        },
+        {
+          "word": "wasted",
+          "clean_word": "wasted",
+          "phonemes": "w\u02c8e\u026ast\u1d7bd",
+          "start": 57.298,
+          "end": 57.663,
+          "duration": 0.365,
+          "frame_ahead_trigger": 57.258
+        },
+        {
+          "word": "computations.",
+          "clean_word": "computations",
+          "phonemes": "k\u02cc\u0251\u02d0mpju\u02d0t\u02c8e\u026a\u0283\u0259nz",
+          "start": 57.663,
+          "end": 58.708,
+          "duration": 1.045,
+          "frame_ahead_trigger": 57.623
+        }
+      ],
+      "audio_duration": 5.92
+    }
+  ],
+  "packaging": {
+    "subject": "ProSparse",
+    "search_keyword": "ProSparse explained",
+    "title_candidates": [
+      "Why ProSparse speeds up LLMs",
+      "ProSparse vs Swish activations",
+      "How to reach 89 percent sparsity"
+    ],
+    "on_screen_hook": "Faster LLM inference",
+    "description_first_line": "ProSparse explained: How this method uses ReLU and progressive regularization to reduce inference costs.",
+    "takeaway": "ProSparse achieves high sparsity by carefully replacing activations with ReLU during model training.",
+    "topic_hashtags": [
+      "#ProSparse",
+      "#LLM",
+      "#AI"
+    ],
+    "search_phrases": [
+      "what is ProSparse",
+      "activation sparsity LLM",
+      "ProSparse LLaMA2 efficiency",
+      "how to accelerate LLM inference"
+    ],
+    "pinned_comment_question": "Do you think ReLU-based sparsity is the best path for future efficient LLMs?"
+  },
+  "math_formulas": [
+    {
+      "beat_id": 4,
+      "latex": "$S(t) = \\mathrm{sin}(\\frac{\\pi t}{2T})$",
+      "filename": "prosparse_architecture_breakdown_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#F59E0B",
+      "term_annotations": [
+        {
+          "term": "S(t)",
+          "label": "Sparsity factor"
+        },
+        {
+          "term": "t",
+          "label": "Training step"
+        }
+      ],
+      "svg_filename": "prosparse_architecture_breakdown_beat4_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "neural_routing",
+    "model_a": "ProSparse",
+    "model_a_specs": [
+      "ReLU-based",
+      "Sine scheduling",
+      "Stable inference"
+    ],
+    "model_b": "Original Swish",
+    "model_b_specs": [
+      "Dense compute",
+      "Standard activation",
+      "Full load"
+    ],
+    "divide_title": "DENSE VS SPARSE ACTIVATIONS",
+    "model_a_stat": "89.32",
+    "model_a_stat_label": "LLAMA2-7B SPARSITY",
+    "model_b_stat": "0",
+    "model_b_stat_label": "BASELINE SPARSITY",
+    "efficiency_badge": "89.32% SPARSE",
+    "benchmarks": [
+      {
+        "name": "LLaMA2-7B Sparsity",
+        "score_a": "89.32%",
+        "score_b": "0%"
+      }
+    ],
+    "scale_metric": "89.32",
+    "scale_label": "SPARSITY PERCENT",
+    "bottleneck_title": "COMPUTATIONAL OVERHEAD",
+    "bottleneck_desc": "Dense operations kill performance",
+    "solution_title": "RELAUFICATION",
+    "solution_components": "ReLU, Regularization, Shifting",
+    "mechanism_title": "PROGRESSIVE REGULARIZATION",
+    "payoff_stat": "89.32",
+    "payoff_label": "PERCENT SPARSITY",
+    "payoff_sub": "Achieving efficiency at scale",
+    "payoff_hero_stat": 89.32,
+    "payoff_hero_label": "ProSparse-7B",
+    "payoff_base_stat": 0,
+    "payoff_base_label": "Standard Swish",
+    "payoff_delta_badge": "89.32% SPARSER",
+    "challenger": "ProSparse",
+    "incumbent": "Swish"
+  },
+  "benchmark_comparison": {
+    "title": "BENCHMARK SHOWDOWN: SPARSITY PERCENTAGE",
+    "metric_name": "Activation Sparsity",
+    "unit": "%",
+    "contestants": [
+      {
+        "name": "ProSparse-7B",
+        "value": "89.32",
+        "display_val": "89.32%",
+        "is_hero": true,
+        "color": "#10B981"
+      },
+      {
+        "name": "Original LLaMA2",
+        "value": "0",
+        "display_val": "0%",
+        "is_hero": false,
+        "color": "#EF4444"
+      }
+    ],
+    "delta_badge": "89.32% improvement",
+    "radar_axes": [
+      "Sparsity",
+      "Recall",
+      "Speed"
+    ]
+  },
+  "script_provider": "gemini",
+  "paper_title": "ProSparse: Introducing and Enhancing Intrinsic Activation Sparsity   within Large Language Models",
+  "authors": [
+    "Chenyang Song",
+    "Xu Han",
+    "Zhengyan Zhang",
+    "Shengding Hu",
+    "Xiyu Shi"
+  ],
+  "topic": "ProSparse: Intrinsic Activation Sparsity in LLMs",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.delta_badge"
+    ],
+    "ungrounded_narration_numbers": [
+      {
+        "beat_id": 5,
+        "numbers": [
+          "89"
+        ],
+        "text": "In tests, ProSparse achieves nearly 89 percent sparsity on LLaMA2-7B models without losing quality. It successfully maintains performance comparable to the original, much denser model versions."
+      }
+    ],
+    "leaked_example_values": [],
+    "grounding_source_chars": 4722
+  },
+  "arxiv_id": "2402.13516",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "sparsity_lambda_curve",
+      "caption": "Sparsity Lambda Curve",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/source/figures/sparsity_lambda_curve.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/chalkboard_figures/fig_1_sparsity_lambda_curve.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/chalkboard_figures/fig_1_sparsity_lambda_curve.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "layer_curve",
+      "caption": "Layer Curve",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/source/figures/layer_curve.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/chalkboard_figures/fig_2_layer_curve.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/chalkboard_figures/fig_2_layer_curve.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "prosparse",
+      "caption": "Prosparse",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/source/figures/prosparse.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/chalkboard_figures/fig_3_prosparse.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/chalkboard_figures/fig_3_prosparse.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "sparsity_curve",
+      "caption": "Sparsity Curve",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/source/figures/sparsity_curve.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/chalkboard_figures/fig_4_sparsity_curve.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2402.13516/chalkboard_figures/fig_4_sparsity_curve.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "ProSparse lets you shrink the computational work of large language models significantly today.",
+    "verdict": 40,
+    "band": "WEAK",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 34,
+      "ADDRESS": 76,
+      "STAKES": 22,
+      "CURIOSITY": 24,
+      "BREVITY": 100
+    },
+    "weakest_property": "STAKES",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "ProSparse",
+        "model_a_score": "89.32",
+        "model_b_name": "Original Swish",
+        "model_b_score": "0",
+        "delta_label": "89.32% SPARSE"
+      }
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "grid_memory",
+      "2": "g_neural_layers_bottleneck",
+      "3": "g_search_tree_pruned",
+      "4": "paper_figure",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "grid_memory",
+      "stakes": "g_neural_layers_bottleneck",
+      "key_idea": "g_search_tree_pruned",
+      "how_it_works": "paper_figure",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 4,
+    "figure_role": "how_it_works",
+    "code_beat": 3
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 3679020723,
+    "base_speed": 1.08,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.159,
+        "pause_after": 0.441,
+        "segments": [
+          {
+            "text": "ProSparse lets you shrink the computational work of large language models significantly today.",
+            "speed": 1.159,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.109,
+        "pause_after": 0.509,
+        "segments": [
+          {
+            "text": "Modern models use functions like Swish that keep almost every neuron active during inference.",
+            "speed": 1.109,
+            "gap_after": 0.16
+          },
+          {
+            "text": "This creates massive memory bottlenecks because your GPU spends time calculating near zero values.",
+            "speed": 1.109,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.015,
+        "pause_after": 0.37,
+        "segments": [
+          {
+            "text": "ProSparse fixes this by swapping these functions with ReLU to force intrinsic sparsity.",
+            "speed": 1.015,
+            "gap_after": 0.16
+          },
+          {
+            "text": "It acts like pruning a tree to focus energy on productive branches only.",
+            "speed": 1.015,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.077,
+        "pause_after": 0.492,
+        "segments": [
+          {
+            "text": "The model uses progressive regularization that grows smoothly along sine curves.",
+            "speed": 1.077,
+            "gap_after": 0.16
+          },
+          {
+            "text": "This stabilizes the activation distribution while the network learns which specific neurons are actually redundant.",
+            "speed": 1.099,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.061,
+        "pause_after": 0.426,
+        "segments": [
+          {
+            "text": "In tests, ProSparse achieves nearly 89 percent sparsity on LLaMA2-7B models without losing quality.",
+            "speed": 1.04,
+            "gap_after": 0.16
+          },
+          {
+            "text": "It successfully maintains performance comparable to the original, much denser model versions.",
+            "speed": 1.061,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.062,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how ProSparse helps large language models run faster by reducing wasted computations.",
+            "speed": 1.03,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "hold",
+    "reasons": [
+      "Beat 5 narration states numbers not found in the paper material: 89."
+    ],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 12.0 (target: Grade 9.0), overall score 7.4/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "private",
+      "cross_post": false,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "Xy6VOOp-TnE",
+    "shorts_url": "https://youtube.com/shorts/Xy6VOOp-TnE",
+    "studio_url": "https://studio.youtube.com/video/Xy6VOOp-TnE/edit",
+    "title": "Why ProSparse speeds up LLMs",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/prosparse_architecture_breakdown_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
