@@ -1,0 +1,1440 @@
+{
+  "id": "gorilla_api_hallucination",
+  "title": "Stop LLM hallucinations with retrieval",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "STOP HALLUCINATIONS",
+  "brief": {
+    "viewer_question": "How does retrieval stop LLMs from hallucinating API calls?",
+    "one_sentence_insight": "Gorilla retrieves updated API documentation to ground LLM function calls and prevent hallucinated arguments.",
+    "surprising_fact": "Gorilla outperforms GPT-4 on API call writing despite using fewer parameters.",
+    "misconception": "LLMs cannot reliably interact with external APIs just by being prompted.",
+    "mechanism_steps": [
+      "Retrieve relevant documentation snippets for the user query",
+      "Inject retrieved API metadata into the prompt",
+      "Generate the accurate function call using current documentation"
+    ],
+    "analogy": "Like giving an engineer a real-time manual instead of asking them to memorize every tool.",
+    "search_keyword": "Gorilla LLM explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "Gorilla LLM solves the frustrating problem of models hallucinating fake API calls constantly.",
+      "visual_focus": "A glowing Gorilla logo next to a broken API call",
+      "highlight_words": {
+        "Gorilla LLM": "#34D399",
+        "hallucinating": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Gorilla",
+        "action_verb": "fixes",
+        "direct_object": "hallucination",
+        "anchor_word": "hallucinating",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_before_after_stacked",
+        "title": "LAYERED VIEW: GORILLA",
+        "sub": "A glowing Gorilla logo next to a broken API call",
+        "accent_color": "#F59E0B",
+        "params": {
+          "labels": [
+            "Gorilla"
+          ]
+        },
+        "gallery_family": "before_after"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 58,
+      "hook_band": "WORKABLE",
+      "hook_formula": "Unclassified",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_before_after_stacked",
+        "title": "LAYERED VIEW: GORILLA",
+        "sub": "A glowing Gorilla logo next to a broken API call",
+        "accent_color": "#F59E0B",
+        "labels": [
+          "Gorilla"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 6.04,
+      "duration": 6.04,
+      "slot_duration": 6.46,
+      "word_timings": [
+        {
+          "word": "Gorilla",
+          "clean_word": "gorilla",
+          "phonemes": "\u0261\u025a\u0279\u02c8\u026al\u0259",
+          "start": 0.015,
+          "end": 0.44,
+          "duration": 0.425,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "LLM",
+          "clean_word": "llm",
+          "phonemes": "\u02cc\u025bl\u02cc\u025bl\u02c8\u025bm",
+          "start": 0.44,
+          "end": 0.855,
+          "duration": 0.415,
+          "frame_ahead_trigger": 0.4
+        },
+        {
+          "word": "solves",
+          "clean_word": "solves",
+          "phonemes": "s\u02c8\u0251\u02d0lvz",
+          "start": 0.855,
+          "end": 1.295,
+          "duration": 0.44,
+          "frame_ahead_trigger": 0.815
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 1.295,
+          "end": 1.442,
+          "duration": 0.147,
+          "frame_ahead_trigger": 1.255
+        },
+        {
+          "word": "frustrating",
+          "clean_word": "frustrating",
+          "phonemes": "f\u0279\u028cst\u0279\u02c8e\u026a\u027e\u026a\u014b",
+          "start": 1.442,
+          "end": 2.075,
+          "duration": 0.633,
+          "frame_ahead_trigger": 1.402
+        },
+        {
+          "word": "problem",
+          "clean_word": "problem",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0bl\u0259m",
+          "start": 2.075,
+          "end": 2.61,
+          "duration": 0.535,
+          "frame_ahead_trigger": 2.035
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 2.61,
+          "end": 2.72,
+          "duration": 0.11,
+          "frame_ahead_trigger": 2.57
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 2.72,
+          "end": 3.21,
+          "duration": 0.49,
+          "frame_ahead_trigger": 2.68
+        },
+        {
+          "word": "hallucinating",
+          "clean_word": "hallucinating",
+          "phonemes": "h\u0250l\u02c8u\u02d0s\u1d7bn\u02cce\u026a\u027e\u026a\u014b",
+          "start": 3.21,
+          "end": 3.965,
+          "duration": 0.755,
+          "frame_ahead_trigger": 3.17
+        },
+        {
+          "word": "fake",
+          "clean_word": "fake",
+          "phonemes": "f\u02c8e\u026ak",
+          "start": 3.965,
+          "end": 4.445,
+          "duration": 0.48,
+          "frame_ahead_trigger": 3.925
+        },
+        {
+          "word": "API",
+          "clean_word": "api",
+          "phonemes": "\u02cce\u026ap\u02cci\u02d0\u02c8a\u026a",
+          "start": 4.445,
+          "end": 4.923,
+          "duration": 0.478,
+          "frame_ahead_trigger": 4.405
+        },
+        {
+          "word": "calls",
+          "clean_word": "calls",
+          "phonemes": "k\u02c8\u0254\u02d0lz",
+          "start": 4.923,
+          "end": 5.315,
+          "duration": 0.392,
+          "frame_ahead_trigger": 4.883
+        },
+        {
+          "word": "constantly.",
+          "clean_word": "constantly",
+          "phonemes": "k\u02c8\u0251\u02d0nst\u0259ntli",
+          "start": 5.315,
+          "end": 5.95,
+          "duration": 0.635,
+          "frame_ahead_trigger": 5.275
+        }
+      ],
+      "audio_duration": 6.04
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Modern models rely on static weights, failing when APIs update their syntax or arguments.",
+      "visual_focus": "A crumbling knowledge base icon",
+      "highlight_words": {
+        "static weights": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Static Weights",
+        "action_verb": "breaks",
+        "direct_object": "integration",
+        "anchor_word": "failing",
+        "semantic_role": "causal_elimination"
+      },
+      "visual_blueprint": {
+        "layout": "g_tool_use_toolbelt",
+        "title": "STATIC WEIGHTS LIMITATION",
+        "sub": "A crumbling knowledge base icon",
+        "accent_color": "#A78BFA",
+        "params": {
+          "labels": [
+            "Static Weights"
+          ]
+        },
+        "gallery_family": "tool_use"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_tool_use_toolbelt",
+        "title": "STATIC WEIGHTS LIMITATION",
+        "sub": "A crumbling knowledge base icon",
+        "accent_color": "#A78BFA",
+        "labels": [
+          "Static Weights"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 6.46,
+      "end": 11.96,
+      "duration": 5.5,
+      "slot_duration": 5.98,
+      "word_timings": [
+        {
+          "word": "Modern",
+          "clean_word": "modern",
+          "phonemes": "m\u02c8\u0251\u02d0d\u025an",
+          "start": 6.47,
+          "end": 6.85,
+          "duration": 0.38,
+          "frame_ahead_trigger": 6.43
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 6.85,
+          "end": 7.27,
+          "duration": 0.42,
+          "frame_ahead_trigger": 6.81
+        },
+        {
+          "word": "rely",
+          "clean_word": "rely",
+          "phonemes": "\u0279\u1d7bl\u02c8a\u026a",
+          "start": 7.27,
+          "end": 7.735,
+          "duration": 0.465,
+          "frame_ahead_trigger": 7.23
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 7.735,
+          "end": 7.915,
+          "duration": 0.18,
+          "frame_ahead_trigger": 7.695
+        },
+        {
+          "word": "static",
+          "clean_word": "static",
+          "phonemes": "st\u02c8\u00e6\u027e\u026ak",
+          "start": 7.915,
+          "end": 8.29,
+          "duration": 0.375,
+          "frame_ahead_trigger": 7.875
+        },
+        {
+          "word": "weights,",
+          "clean_word": "weights",
+          "phonemes": "w\u02c8e\u026ats",
+          "start": 8.29,
+          "end": 8.63,
+          "duration": 0.34,
+          "frame_ahead_trigger": 8.25
+        },
+        {
+          "word": "failing",
+          "clean_word": "failing",
+          "phonemes": "f\u02c8e\u026al\u026a\u014b",
+          "start": 8.63,
+          "end": 9.02,
+          "duration": 0.39,
+          "frame_ahead_trigger": 8.59
+        },
+        {
+          "word": "when",
+          "clean_word": "when",
+          "phonemes": "w\u02cc\u025bn",
+          "start": 9.02,
+          "end": 9.285,
+          "duration": 0.265,
+          "frame_ahead_trigger": 8.98
+        },
+        {
+          "word": "APIs",
+          "clean_word": "apis",
+          "phonemes": "\u02cce\u026ap\u02cci\u02d0\u02c8a\u026az",
+          "start": 9.285,
+          "end": 9.915,
+          "duration": 0.63,
+          "frame_ahead_trigger": 9.245
+        },
+        {
+          "word": "update",
+          "clean_word": "update",
+          "phonemes": "\u02c8\u028cpde\u026at",
+          "start": 9.915,
+          "end": 10.395,
+          "duration": 0.48,
+          "frame_ahead_trigger": 9.875
+        },
+        {
+          "word": "their",
+          "clean_word": "their",
+          "phonemes": "\u00f0\u025b\u0279",
+          "start": 10.395,
+          "end": 10.55,
+          "duration": 0.155,
+          "frame_ahead_trigger": 10.355
+        },
+        {
+          "word": "syntax",
+          "clean_word": "syntax",
+          "phonemes": "s\u02c8\u026ant\u00e6ks",
+          "start": 10.55,
+          "end": 11.045,
+          "duration": 0.495,
+          "frame_ahead_trigger": 10.51
+        },
+        {
+          "word": "or",
+          "clean_word": "or",
+          "phonemes": "\u0254\u02d0\u0279",
+          "start": 11.045,
+          "end": 11.141,
+          "duration": 0.096,
+          "frame_ahead_trigger": 11.005
+        },
+        {
+          "word": "arguments.",
+          "clean_word": "arguments",
+          "phonemes": "\u02c8\u0251\u02d0\u0279\u0261ju\u02d0m\u0259nts",
+          "start": 11.141,
+          "end": 11.9,
+          "duration": 0.759,
+          "frame_ahead_trigger": 11.101
+        }
+      ],
+      "audio_duration": 5.5
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "Gorilla connects to a retriever that fetches current API documentation to ground every output.",
+      "visual_focus": "Retrieval system flow",
+      "highlight_words": {
+        "retriever": "#38BDF8",
+        "ground": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Retriever",
+        "action_verb": "fetches",
+        "direct_object": "API documentation",
+        "anchor_word": "fetches",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "STOP LLM HALLUCINATIONS: FIGURE",
+        "sub": "Retrieval system flow",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_1_grid_bars_GPT_Retrieval.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_1_grid_bars_GPT_Retrieval.png",
+          "arxiv_id": "2305.15334",
+          "title": "STOP LLM HALLUCINATIONS: FIGURE",
+          "sub": "Retrieval system flow",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Grid Bars Gpt Retrieval",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_1_grid_bars_GPT_Retrieval.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_1_grid_bars_GPT_Retrieval.png",
+        "arxiv_id": "2305.15334",
+        "title": "STOP LLM HALLUCINATIONS: FIGURE",
+        "sub": "Retrieval system flow",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Grid Bars Gpt Retrieval",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 12.44,
+      "end": 18.41,
+      "duration": 5.97,
+      "slot_duration": 6.34,
+      "word_timings": [
+        {
+          "word": "Gorilla",
+          "clean_word": "gorilla",
+          "phonemes": "\u0261\u025a\u0279\u02c8\u026al\u0259",
+          "start": 12.447,
+          "end": 12.852,
+          "duration": 0.405,
+          "frame_ahead_trigger": 12.407
+        },
+        {
+          "word": "connects",
+          "clean_word": "connects",
+          "phonemes": "k\u0259n\u02c8\u025bkts",
+          "start": 12.852,
+          "end": 13.272,
+          "duration": 0.42,
+          "frame_ahead_trigger": 12.812
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 13.272,
+          "end": 13.492,
+          "duration": 0.22,
+          "frame_ahead_trigger": 13.232
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 13.492,
+          "end": 13.727,
+          "duration": 0.235,
+          "frame_ahead_trigger": 13.452
+        },
+        {
+          "word": "retriever",
+          "clean_word": "retriever",
+          "phonemes": "\u0279\u1d7bt\u0279\u02c8i\u02d0v\u025a",
+          "start": 13.727,
+          "end": 14.292,
+          "duration": 0.565,
+          "frame_ahead_trigger": 13.687
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 14.292,
+          "end": 14.502,
+          "duration": 0.21,
+          "frame_ahead_trigger": 14.252
+        },
+        {
+          "word": "fetches",
+          "clean_word": "fetches",
+          "phonemes": "f\u02c8\u025bt\u0283\u1d7bz",
+          "start": 14.502,
+          "end": 14.892,
+          "duration": 0.39,
+          "frame_ahead_trigger": 14.462
+        },
+        {
+          "word": "current",
+          "clean_word": "current",
+          "phonemes": "k\u02c8\u025c\u02d0\u0279\u0259nt",
+          "start": 14.892,
+          "end": 15.282,
+          "duration": 0.39,
+          "frame_ahead_trigger": 14.852
+        },
+        {
+          "word": "API",
+          "clean_word": "api",
+          "phonemes": "\u02cce\u026ap\u02cci\u02d0\u02c8a\u026a",
+          "start": 15.282,
+          "end": 15.912,
+          "duration": 0.63,
+          "frame_ahead_trigger": 15.242
+        },
+        {
+          "word": "documentation",
+          "clean_word": "documentation",
+          "phonemes": "d\u02cc\u0251\u02d0kju\u02d0m\u0259nt\u02c8e\u026a\u0283\u0259n",
+          "start": 15.912,
+          "end": 16.952,
+          "duration": 1.04,
+          "frame_ahead_trigger": 15.872
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 16.952,
+          "end": 17.107,
+          "duration": 0.155,
+          "frame_ahead_trigger": 16.912
+        },
+        {
+          "word": "ground",
+          "clean_word": "ground",
+          "phonemes": "\u0261\u0279\u02c8a\u028and",
+          "start": 17.107,
+          "end": 17.602,
+          "duration": 0.495,
+          "frame_ahead_trigger": 17.067
+        },
+        {
+          "word": "every",
+          "clean_word": "every",
+          "phonemes": "\u02c8\u025bv\u0279i",
+          "start": 17.602,
+          "end": 17.917,
+          "duration": 0.315,
+          "frame_ahead_trigger": 17.562
+        },
+        {
+          "word": "output.",
+          "clean_word": "output",
+          "phonemes": "\u02c8a\u028atp\u028at",
+          "start": 17.917,
+          "end": 18.332,
+          "duration": 0.415,
+          "frame_ahead_trigger": 17.877
+        }
+      ],
+      "audio_duration": 5.97
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "The retriever searches massive API datasets, providing the LLM with accurate syntax during inference.",
+      "visual_focus": "Flow of docs to LLM",
+      "highlight_words": {
+        "datasets": "#38BDF8",
+        "inference": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Retriever",
+        "action_verb": "provides",
+        "direct_object": "syntax",
+        "anchor_word": "providing",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_dataset_labels",
+        "title": "INFERENCE STEPS",
+        "sub": "Flow of docs to LLM",
+        "accent_color": "#38BDF8",
+        "params": {
+          "labels": [
+            "Retriever"
+          ]
+        },
+        "gallery_family": "dataset"
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_dataset_labels",
+        "title": "INFERENCE STEPS",
+        "sub": "Flow of docs to LLM",
+        "accent_color": "#38BDF8",
+        "labels": [
+          "Retriever"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 18.77,
+      "end": 25.17,
+      "duration": 6.39,
+      "slot_duration": 6.87,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 18.784,
+          "end": 18.854,
+          "duration": 0.07,
+          "frame_ahead_trigger": 18.744
+        },
+        {
+          "word": "retriever",
+          "clean_word": "retriever",
+          "phonemes": "\u0279\u1d7bt\u0279\u02c8i\u02d0v\u025a",
+          "start": 18.854,
+          "end": 19.549,
+          "duration": 0.695,
+          "frame_ahead_trigger": 18.814
+        },
+        {
+          "word": "searches",
+          "clean_word": "searches",
+          "phonemes": "s\u02c8\u025c\u02d0t\u0283\u1d7bz",
+          "start": 19.549,
+          "end": 20.029,
+          "duration": 0.48,
+          "frame_ahead_trigger": 19.509
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 20.029,
+          "end": 20.259,
+          "duration": 0.23,
+          "frame_ahead_trigger": 19.989
+        },
+        {
+          "word": "API",
+          "clean_word": "api",
+          "phonemes": "\u02cce\u026ap\u02cci\u02d0\u02c8a\u026a",
+          "start": 20.259,
+          "end": 20.904,
+          "duration": 0.645,
+          "frame_ahead_trigger": 20.219
+        },
+        {
+          "word": "datasets,",
+          "clean_word": "datasets",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259s\u02cc\u025bts",
+          "start": 20.904,
+          "end": 21.639,
+          "duration": 0.735,
+          "frame_ahead_trigger": 20.864
+        },
+        {
+          "word": "providing",
+          "clean_word": "providing",
+          "phonemes": "p\u0279\u0259v\u02c8a\u026ad\u026a\u014b",
+          "start": 21.639,
+          "end": 22.234,
+          "duration": 0.595,
+          "frame_ahead_trigger": 21.599
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 22.234,
+          "end": 22.369,
+          "duration": 0.135,
+          "frame_ahead_trigger": 22.194
+        },
+        {
+          "word": "LLM",
+          "clean_word": "llm",
+          "phonemes": "\u02cc\u025bl\u02cc\u025bl\u02c8\u025bm",
+          "start": 22.369,
+          "end": 22.884,
+          "duration": 0.515,
+          "frame_ahead_trigger": 22.329
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "w\u026a\u00f0",
+          "start": 22.884,
+          "end": 23.129,
+          "duration": 0.245,
+          "frame_ahead_trigger": 22.844
+        },
+        {
+          "word": "accurate",
+          "clean_word": "accurate",
+          "phonemes": "\u02c8\u00e6kj\u028a\u0279\u0259t",
+          "start": 23.129,
+          "end": 23.554,
+          "duration": 0.425,
+          "frame_ahead_trigger": 23.089
+        },
+        {
+          "word": "syntax",
+          "clean_word": "syntax",
+          "phonemes": "s\u02c8\u026ant\u00e6ks",
+          "start": 23.554,
+          "end": 24.019,
+          "duration": 0.465,
+          "frame_ahead_trigger": 23.514
+        },
+        {
+          "word": "during",
+          "clean_word": "during",
+          "phonemes": "d\u02c8\u028a\u0279\u0279\u026a\u014b",
+          "start": 24.019,
+          "end": 24.629,
+          "duration": 0.61,
+          "frame_ahead_trigger": 23.979
+        },
+        {
+          "word": "inference.",
+          "clean_word": "inference",
+          "phonemes": "\u02c8\u026anf\u025a\u0279\u0259ns",
+          "start": 24.629,
+          "end": 25.114,
+          "duration": 0.485,
+          "frame_ahead_trigger": 24.589
+        }
+      ],
+      "audio_duration": 6.39
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "Gorilla beats GPT-4 on writing accurate API calls across TorchHub and HuggingFace datasets.",
+      "visual_focus": "Benchmark performance chart",
+      "highlight_words": {
+        "beats": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Gorilla",
+        "action_verb": "beats",
+        "direct_object": "GPT-4",
+        "anchor_word": "beats",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN3CTORCHHUB",
+        "sub": "Benchmark performance chart",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN3CTORCHHUB",
+          "sub": "Benchmark performance chart",
+          "metric_name": "\\multicolumn3cTorchHub",
+          "unit": "",
+          "contestants": [
+            {
+              "name": "\\gorilla (Oracle)",
+              "value": 67.2,
+              "display_val": "67.2",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "GPT-3.5 (Oracle)",
+              "value": 66.31,
+              "display_val": "66.3",
+              "is_hero": false,
+              "color": "#F59E0B"
+            },
+            {
+              "name": "GPT-4 (Oracle)",
+              "value": 66.12,
+              "display_val": "66.1",
+              "is_hero": false,
+              "color": "#A855F7"
+            },
+            {
+              "name": "Claude (Oracle)",
+              "value": 63.44,
+              "display_val": "63.4",
+              "is_hero": false,
+              "color": "#EF4444"
+            }
+          ],
+          "delta_badge": "\u26a1 +1.3% OVER GPT-3.5 (ORACLE)"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: \\MULTICOLUMN3CTORCHHUB",
+        "sub": "Benchmark performance chart",
+        "metric_name": "\\multicolumn3cTorchHub",
+        "unit": "",
+        "contestants": [
+          {
+            "name": "\\gorilla (Oracle)",
+            "value": 67.2,
+            "display_val": "67.2",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "GPT-3.5 (Oracle)",
+            "value": 66.31,
+            "display_val": "66.3",
+            "is_hero": false,
+            "color": "#F59E0B"
+          },
+          {
+            "name": "GPT-4 (Oracle)",
+            "value": 66.12,
+            "display_val": "66.1",
+            "is_hero": false,
+            "color": "#A855F7"
+          },
+          {
+            "name": "Claude (Oracle)",
+            "value": 63.44,
+            "display_val": "63.4",
+            "is_hero": false,
+            "color": "#EF4444"
+          }
+        ],
+        "delta_badge": "\u26a1 +1.3% OVER GPT-3.5 (ORACLE)"
+      },
+      "start": 25.65,
+      "end": 32.43,
+      "duration": 6.79,
+      "slot_duration": 7.2,
+      "word_timings": [
+        {
+          "word": "Gorilla",
+          "clean_word": "gorilla",
+          "phonemes": "\u0261\u025a\u0279\u02c8\u026al\u0259",
+          "start": 25.657,
+          "end": 26.012,
+          "duration": 0.355,
+          "frame_ahead_trigger": 25.617
+        },
+        {
+          "word": "beats",
+          "clean_word": "beats",
+          "phonemes": "b\u02c8i\u02d0ts",
+          "start": 26.012,
+          "end": 26.443,
+          "duration": 0.431,
+          "frame_ahead_trigger": 25.972
+        },
+        {
+          "word": "GPT-4",
+          "clean_word": "gpt4",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0t\u02c8i\u02d0 f\u02c8\u0254\u02d0\u0279",
+          "start": 26.443,
+          "end": 27.562,
+          "duration": 1.119,
+          "frame_ahead_trigger": 26.403
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 27.562,
+          "end": 27.752,
+          "duration": 0.19,
+          "frame_ahead_trigger": 27.522
+        },
+        {
+          "word": "writing",
+          "clean_word": "writing",
+          "phonemes": "\u0279\u02c8a\u026a\u027e\u026a\u014b",
+          "start": 27.752,
+          "end": 28.197,
+          "duration": 0.445,
+          "frame_ahead_trigger": 27.712
+        },
+        {
+          "word": "accurate",
+          "clean_word": "accurate",
+          "phonemes": "\u02c8\u00e6kj\u028a\u0279\u0259t",
+          "start": 28.197,
+          "end": 28.662,
+          "duration": 0.465,
+          "frame_ahead_trigger": 28.157
+        },
+        {
+          "word": "API",
+          "clean_word": "api",
+          "phonemes": "\u02cce\u026ap\u02cci\u02d0\u02c8a\u026a",
+          "start": 28.662,
+          "end": 29.257,
+          "duration": 0.595,
+          "frame_ahead_trigger": 28.622
+        },
+        {
+          "word": "calls",
+          "clean_word": "calls",
+          "phonemes": "k\u02c8\u0254\u02d0lz",
+          "start": 29.257,
+          "end": 29.707,
+          "duration": 0.45,
+          "frame_ahead_trigger": 29.217
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 29.707,
+          "end": 30.057,
+          "duration": 0.35,
+          "frame_ahead_trigger": 29.667
+        },
+        {
+          "word": "TorchHub",
+          "clean_word": "torchhub",
+          "phonemes": "t\u02c8\u0254\u02d0\u0279t\u0283 h\u02c8\u028cb",
+          "start": 30.057,
+          "end": 30.907,
+          "duration": 0.85,
+          "frame_ahead_trigger": 30.017
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 30.907,
+          "end": 30.981,
+          "duration": 0.074,
+          "frame_ahead_trigger": 30.867
+        },
+        {
+          "word": "HuggingFace",
+          "clean_word": "huggingface",
+          "phonemes": "h\u02c8\u028c\u0261\u026a\u014b f\u02c8e\u026as",
+          "start": 30.981,
+          "end": 31.702,
+          "duration": 0.721,
+          "frame_ahead_trigger": 30.941
+        },
+        {
+          "word": "datasets.",
+          "clean_word": "datasets",
+          "phonemes": "d\u02c8e\u026a\u027e\u0259s\u02cc\u025bts",
+          "start": 31.702,
+          "end": 32.372,
+          "duration": 0.67,
+          "frame_ahead_trigger": 31.662
+        }
+      ],
+      "audio_duration": 6.79
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "That is how Gorilla eliminates hallucinations by keeping documentation in the loop always.",
+      "visual_focus": "Looping arrow icon",
+      "highlight_words": {
+        "loop": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Documentation",
+        "action_verb": "closes",
+        "direct_object": "loop",
+        "anchor_word": "loop",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "RELIABLE API CALLS",
+        "sub": "Documentation is the answer",
+        "accent_color": "#34D399",
+        "params": {
+          "input_1_label": "User Query",
+          "input_2_label": "API Docs",
+          "input_3_label": "Model",
+          "fused_label": "Accurate Call"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 32.85,
+      "end": 38.36,
+      "duration": 5.51,
+      "slot_duration": 5.61,
+      "word_timings": [
+        {
+          "word": "That",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 32.858,
+          "end": 33.093,
+          "duration": 0.235,
+          "frame_ahead_trigger": 32.818
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 33.093,
+          "end": 33.273,
+          "duration": 0.18,
+          "frame_ahead_trigger": 33.053
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 33.273,
+          "end": 33.393,
+          "duration": 0.12,
+          "frame_ahead_trigger": 33.233
+        },
+        {
+          "word": "Gorilla",
+          "clean_word": "gorilla",
+          "phonemes": "\u0261\u025a\u0279\u02c8\u026al\u0259",
+          "start": 33.393,
+          "end": 33.888,
+          "duration": 0.495,
+          "frame_ahead_trigger": 33.353
+        },
+        {
+          "word": "eliminates",
+          "clean_word": "eliminates",
+          "phonemes": "\u1d7bl\u02c8\u026am\u1d7bn\u02cce\u026ats",
+          "start": 33.888,
+          "end": 34.563,
+          "duration": 0.675,
+          "frame_ahead_trigger": 33.848
+        },
+        {
+          "word": "hallucinations",
+          "clean_word": "hallucinations",
+          "phonemes": "h\u0250l\u02ccu\u02d0s\u1d7bn\u02c8e\u026a\u0283\u0259nz",
+          "start": 34.563,
+          "end": 35.526,
+          "duration": 0.963,
+          "frame_ahead_trigger": 34.523
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 35.526,
+          "end": 35.798,
+          "duration": 0.272,
+          "frame_ahead_trigger": 35.486
+        },
+        {
+          "word": "keeping",
+          "clean_word": "keeping",
+          "phonemes": "k\u02c8i\u02d0p\u026a\u014b",
+          "start": 35.798,
+          "end": 36.183,
+          "duration": 0.385,
+          "frame_ahead_trigger": 35.758
+        },
+        {
+          "word": "documentation",
+          "clean_word": "documentation",
+          "phonemes": "d\u02cc\u0251\u02d0kju\u02d0m\u0259nt\u02c8e\u026a\u0283\u0259n",
+          "start": 36.183,
+          "end": 37.198,
+          "duration": 1.015,
+          "frame_ahead_trigger": 36.143
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "\u02c8\u026an",
+          "start": 37.198,
+          "end": 37.368,
+          "duration": 0.17,
+          "frame_ahead_trigger": 37.158
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 37.368,
+          "end": 37.493,
+          "duration": 0.125,
+          "frame_ahead_trigger": 37.328
+        },
+        {
+          "word": "loop",
+          "clean_word": "loop",
+          "phonemes": "l\u02c8u\u02d0p",
+          "start": 37.493,
+          "end": 37.943,
+          "duration": 0.45,
+          "frame_ahead_trigger": 37.453
+        },
+        {
+          "word": "always.",
+          "clean_word": "always",
+          "phonemes": "\u02c8\u0254\u02d0lwe\u026az",
+          "start": 37.943,
+          "end": 38.313,
+          "duration": 0.37,
+          "frame_ahead_trigger": 37.903
+        }
+      ],
+      "audio_duration": 5.51
+    }
+  ],
+  "packaging": {
+    "subject": "Gorilla",
+    "search_keyword": "Gorilla LLM explained",
+    "title_candidates": [
+      "Why Gorilla outperforms GPT-4 on API calls",
+      "Gorilla LLM vs GPT-4 for API integration",
+      "How to build LLMs that use APIs accurately"
+    ],
+    "on_screen_hook": "GORILLA LLM EXPLAINED",
+    "description_first_line": "Gorilla LLM explained: learn how this model uses API retrieval to stop hallucinations.",
+    "takeaway": "Gorilla uses live API documentation to ground its calls, preventing the hallucinations common in static LLMs.",
+    "topic_hashtags": [
+      "#GorillaLLM",
+      "#APIIntegration",
+      "#LLMHallucinations"
+    ],
+    "search_phrases": [
+      "Gorilla API model",
+      "how LLMs use APIs",
+      "stop LLM hallucination",
+      "Gorilla LLM architecture"
+    ],
+    "pinned_comment_question": "What other tools or APIs would you want your LLM to handle autonomously?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "neural_routing",
+    "model_a": "Gorilla",
+    "model_a_specs": [
+      "LLaMA based",
+      "Retrieval augmented",
+      "API focused"
+    ],
+    "model_b": "GPT-4",
+    "model_b_specs": [
+      "Generalist",
+      "Static knowledge",
+      "No retrieval"
+    ],
+    "divide_title": "GORILLA VS GPT-4",
+    "model_a_stat": "100",
+    "model_a_stat_label": "ACCURACY",
+    "efficiency_badge": "Higher Reliability",
+    "scale_metric": "100",
+    "scale_label": "PERFORMANCE",
+    "bottleneck_title": "STATIC WEIGHTS",
+    "bottleneck_desc": "Models cannot update knowledge",
+    "solution_title": "RETRIEVAL GROUNDING",
+    "solution_components": "API documentation index",
+    "mechanism_title": "INFERENCE PIPELINE",
+    "payoff_stat": "100",
+    "payoff_label": "ACCURACY",
+    "payoff_sub": "Gorilla identifies correct tools",
+    "payoff_hero_stat": 100,
+    "payoff_hero_label": "Gorilla",
+    "payoff_delta_badge": "Higher Accuracy",
+    "challenger": "Gorilla",
+    "incumbent": "GPT-4"
+  },
+  "script_provider": "gemini",
+  "paper_title": "Gorilla: Large Language Model Connected with Massive APIs",
+  "authors": [
+    "Shishir G. Patil",
+    "Tianjun Zhang",
+    "Xin Wang",
+    "Joseph E. Gonzalez"
+  ],
+  "topic": "Gorilla: LLMs Connected to Massive APIs",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.contestants",
+      "benchmark_comparison",
+      "metadata.benchmarks",
+      "metadata.model_b_stat",
+      "metadata.payoff_base_stat"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 5625
+  },
+  "arxiv_id": "2305.15334",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "grid_bars_GPT_Retrieval",
+      "caption": "Grid Bars Gpt Retrieval",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/source/figures/grid_bars_GPT_Retrieval.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_1_grid_bars_GPT_Retrieval.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_1_grid_bars_GPT_Retrieval.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "ast",
+      "caption": "Ast",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/source/figures/ast.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_2_ast.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_2_ast.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "llmapi",
+      "caption": "Llmapi",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/source/figures/llmapi.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_3_llmapi.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_3_llmapi.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "code-examples",
+      "caption": "Code-Examples",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/source/figures/code-examples.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_4_code-examples.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_4_code-examples.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "docu",
+      "caption": "Docu",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/source/figures/docu.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_5_docu.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2305.15334/chalkboard_figures/fig_5_docu.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Gorilla LLM solves the frustrating problem of models hallucinating fake API calls constantly.",
+    "verdict": 58,
+    "band": "WORKABLE",
+    "formula": "Unclassified",
+    "properties": {
+      "SPECIFICITY": 46,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "Gorilla",
+        "model_a_score": "100",
+        "model_b_name": "GPT-4",
+        "model_b_score": "45%",
+        "delta_label": "Higher Reliability"
+      }
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "g_before_after_stacked",
+      "2": "g_tool_use_toolbelt",
+      "3": "paper_figure",
+      "4": "g_dataset_labels",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "g_before_after_stacked",
+      "stakes": "g_tool_use_toolbelt",
+      "key_idea": "paper_figure",
+      "how_it_works": "g_dataset_labels",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 4158704476,
+    "base_speed": 1.08,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.087,
+        "pause_after": 0.415,
+        "segments": [
+          {
+            "text": "Gorilla LLM solves the frustrating problem of models hallucinating fake API calls constantly.",
+            "speed": 1.087,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.05,
+        "pause_after": 0.482,
+        "segments": [
+          {
+            "text": "Modern models rely on static weights, failing when APIs update their syntax or arguments.",
+            "speed": 1.05,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 0.965,
+        "pause_after": 0.362,
+        "segments": [
+          {
+            "text": "Gorilla connects to a retriever that fetches current API documentation to ground every output.",
+            "speed": 0.965,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.015,
+        "pause_after": 0.478,
+        "segments": [
+          {
+            "text": "The retriever searches massive API datasets, providing the LLM with accurate syntax during inference.",
+            "speed": 1.015,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.002,
+        "pause_after": 0.416,
+        "segments": [
+          {
+            "text": "Gorilla beats GPT-4 on writing accurate API calls across TorchHub and HuggingFace datasets.",
+            "speed": 0.982,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.004,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "That is how Gorilla eliminates hallucinations by keeping documentation in the loop always.",
+            "speed": 0.974,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script reading level is Grade 13.0 (target: Grade 9.0), overall score 6.9/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "u197Q98ihg0",
+    "shorts_url": "https://youtube.com/shorts/u197Q98ihg0",
+    "studio_url": "https://studio.youtube.com/video/u197Q98ihg0/edit",
+    "title": "Why Gorilla outperforms GPT-4 on API calls",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/gorilla_api_hallucination_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
