@@ -1,0 +1,1435 @@
+{
+  "id": "api_bank_benchmark",
+  "title": "Benchmarking tool-augmented LLMs",
+  "category": "benchmark_news",
+  "domain_taxonomy": "algorithmic_search",
+  "hook_tag": "TOOL USE EVAL",
+  "brief": {
+    "viewer_question": "How do we measure if an LLM can actually use external tools effectively?",
+    "one_sentence_insight": "API-Bank evaluates how well LLMs plan, retrieve, and execute external tools using 73 runnable API interfaces.",
+    "surprising_fact": "The benchmark includes 753 API calls annotated across 314 diverse dialogues.",
+    "misconception": "Thinking that simply adding tools to an LLM's context is enough to make it a reliable agent.",
+    "mechanism_steps": [
+      "The system routes prompts through three stages of tool engagement.",
+      "The agent plans the sequence, retrieves the relevant API, and executes the call.",
+      "The output is validated against strict documentation requirements."
+    ],
+    "analogy": "Treating the LLM like a chef in a kitchen who must read a recipe and grab the right tool.",
+    "search_keyword": "tool-augmented LLMs"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "Can tool-augmented LLMs actually use software APIs without failing the entire task?",
+      "visual_focus": "Text prompt showing a broken API chain.",
+      "highlight_words": {
+        "tool-augmented LLMs": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Large Language Model",
+        "action_verb": "fails",
+        "direct_object": "API chain",
+        "anchor_word": "failing",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "convergence_funnel",
+        "title": "WHAT IT COMBINES: LARGE LANGUAGE",
+        "sub": "Text prompt showing a broken API chain.",
+        "accent_color": "#A855F7",
+        "input_1_label": "Large",
+        "input_2_label": "fails",
+        "input_3_label": "API chain",
+        "fused_label": "BENCHMARKING"
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 56,
+      "hook_band": "WORKABLE",
+      "hook_formula": "The Question",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "convergence_funnel",
+        "title": "WHAT IT COMBINES: LARGE LANGUAGE",
+        "sub": "Text prompt showing a broken API chain.",
+        "accent_color": "#A855F7",
+        "input_1_label": "Large",
+        "input_2_label": "fails",
+        "input_3_label": "API chain",
+        "fused_label": "BENCHMARKING"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 5.11,
+      "duration": 5.11,
+      "slot_duration": 5.57,
+      "word_timings": [
+        {
+          "word": "Can",
+          "clean_word": "can",
+          "phonemes": "k\u02c8\u00e6n",
+          "start": 0.02,
+          "end": 0.3,
+          "duration": 0.28,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "tool-augmented",
+          "clean_word": "toolaugmented",
+          "phonemes": "t\u02c8u\u02d0l\u0259\u0261m\u02cc\u025bnt\u1d7bd",
+          "start": 0.3,
+          "end": 1.005,
+          "duration": 0.705,
+          "frame_ahead_trigger": 0.26
+        },
+        {
+          "word": "LLMs",
+          "clean_word": "llms",
+          "phonemes": "\u02cc\u025bl\u02cc\u025bl\u02c8\u025bm",
+          "start": 1.005,
+          "end": 1.549,
+          "duration": 0.544,
+          "frame_ahead_trigger": 0.965
+        },
+        {
+          "word": "actually",
+          "clean_word": "actually",
+          "phonemes": "\u02c8\u00e6kt\u0283u\u02d0\u0259li",
+          "start": 1.549,
+          "end": 2.095,
+          "duration": 0.546,
+          "frame_ahead_trigger": 1.509
+        },
+        {
+          "word": "use",
+          "clean_word": "use",
+          "phonemes": "j\u02c8u\u02d0s",
+          "start": 2.095,
+          "end": 2.435,
+          "duration": 0.34,
+          "frame_ahead_trigger": 2.055
+        },
+        {
+          "word": "software",
+          "clean_word": "software",
+          "phonemes": "s\u02c8\u0254ftw\u025b\u0279",
+          "start": 2.435,
+          "end": 2.851,
+          "duration": 0.416,
+          "frame_ahead_trigger": 2.395
+        },
+        {
+          "word": "APIs",
+          "clean_word": "apis",
+          "phonemes": "\u02cce\u026ap\u02cci\u02d0\u02c8a\u026az",
+          "start": 2.851,
+          "end": 3.435,
+          "duration": 0.584,
+          "frame_ahead_trigger": 2.811
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 3.435,
+          "end": 3.845,
+          "duration": 0.41,
+          "frame_ahead_trigger": 3.395
+        },
+        {
+          "word": "failing",
+          "clean_word": "failing",
+          "phonemes": "f\u02c8e\u026al\u026a\u014b",
+          "start": 3.845,
+          "end": 4.33,
+          "duration": 0.485,
+          "frame_ahead_trigger": 3.805
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 4.33,
+          "end": 4.38,
+          "duration": 0.05,
+          "frame_ahead_trigger": 4.29
+        },
+        {
+          "word": "entire",
+          "clean_word": "entire",
+          "phonemes": "\u025bnt\u02c8a\u026a\u025a",
+          "start": 4.38,
+          "end": 4.777,
+          "duration": 0.396,
+          "frame_ahead_trigger": 4.34
+        },
+        {
+          "word": "task?",
+          "clean_word": "task",
+          "phonemes": "t\u02c8\u00e6sk",
+          "start": 4.777,
+          "end": 5.06,
+          "duration": 0.283,
+          "frame_ahead_trigger": 4.737
+        }
+      ],
+      "audio_duration": 5.11
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Models frequently hallucinate during API calls or ignore strict documentation parameters, wasting computing resources.",
+      "visual_focus": "A red warning box over a sequence of code calls.",
+      "highlight_words": {
+        "hallucinate": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "LLM",
+        "action_verb": "wastes",
+        "direct_object": "computing resources",
+        "anchor_word": "wasting",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "grid_memory",
+        "title": "API RELIABILITY BOTTLENECK",
+        "sub": "LLMs lack strict adherence to documentation",
+        "accent_color": "#EF4444",
+        "params": {
+          "grid_title": "API EXECUTION ERRORS",
+          "active_cell_label": "Parameter Failure",
+          "efficiency_label": "Resource Waste"
+        }
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "grid_memory",
+        "title": "API RELIABILITY BOTTLENECK",
+        "sub": "LLMs lack strict adherence to documentation",
+        "accent_color": "#EF4444",
+        "grid_title": "API EXECUTION ERRORS",
+        "active_cell_label": "Parameter Failure",
+        "efficiency_label": "Resource Waste"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 5.57,
+      "end": 13.14,
+      "duration": 7.58,
+      "slot_duration": 8.1,
+      "word_timings": [
+        {
+          "word": "Models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 5.575,
+          "end": 6.02,
+          "duration": 0.445,
+          "frame_ahead_trigger": 5.535
+        },
+        {
+          "word": "frequently",
+          "clean_word": "frequently",
+          "phonemes": "f\u0279\u02c8i\u02d0kw\u0259ntli",
+          "start": 6.02,
+          "end": 6.72,
+          "duration": 0.7,
+          "frame_ahead_trigger": 5.98
+        },
+        {
+          "word": "hallucinate",
+          "clean_word": "hallucinate",
+          "phonemes": "h\u0250l\u02c8u\u02d0s\u1d7bn\u02cce\u026at",
+          "start": 6.72,
+          "end": 7.4,
+          "duration": 0.68,
+          "frame_ahead_trigger": 6.68
+        },
+        {
+          "word": "during",
+          "clean_word": "during",
+          "phonemes": "d\u02c8\u028a\u0279\u0279\u026a\u014b",
+          "start": 7.4,
+          "end": 7.995,
+          "duration": 0.595,
+          "frame_ahead_trigger": 7.36
+        },
+        {
+          "word": "API",
+          "clean_word": "api",
+          "phonemes": "\u02cce\u026ap\u02cci\u02d0\u02c8a\u026a",
+          "start": 7.995,
+          "end": 8.35,
+          "duration": 0.355,
+          "frame_ahead_trigger": 7.955
+        },
+        {
+          "word": "calls",
+          "clean_word": "calls",
+          "phonemes": "k\u02c8\u0254\u02d0lz",
+          "start": 8.35,
+          "end": 8.725,
+          "duration": 0.375,
+          "frame_ahead_trigger": 8.31
+        },
+        {
+          "word": "or",
+          "clean_word": "or",
+          "phonemes": "\u0254\u02d0\u0279",
+          "start": 8.725,
+          "end": 9.005,
+          "duration": 0.28,
+          "frame_ahead_trigger": 8.685
+        },
+        {
+          "word": "ignore",
+          "clean_word": "ignore",
+          "phonemes": "\u026a\u0261n\u02c8\u0254\u02d0\u0279",
+          "start": 9.005,
+          "end": 9.445,
+          "duration": 0.44,
+          "frame_ahead_trigger": 8.965
+        },
+        {
+          "word": "strict",
+          "clean_word": "strict",
+          "phonemes": "st\u0279\u02c8\u026akt",
+          "start": 9.445,
+          "end": 9.71,
+          "duration": 0.265,
+          "frame_ahead_trigger": 9.405
+        },
+        {
+          "word": "documentation",
+          "clean_word": "documentation",
+          "phonemes": "d\u02cc\u0251\u02d0kju\u02d0m\u0259nt\u02c8e\u026a\u0283\u0259n",
+          "start": 9.71,
+          "end": 10.89,
+          "duration": 1.18,
+          "frame_ahead_trigger": 9.67
+        },
+        {
+          "word": "parameters,",
+          "clean_word": "parameters",
+          "phonemes": "p\u025a\u0279\u02c8\u00e6m\u026a\u027e\u025az",
+          "start": 10.89,
+          "end": 11.45,
+          "duration": 0.56,
+          "frame_ahead_trigger": 10.85
+        },
+        {
+          "word": "wasting",
+          "clean_word": "wasting",
+          "phonemes": "w\u02c8e\u026ast\u026a\u014b",
+          "start": 11.45,
+          "end": 11.82,
+          "duration": 0.37,
+          "frame_ahead_trigger": 11.41
+        },
+        {
+          "word": "computing",
+          "clean_word": "computing",
+          "phonemes": "k\u0259mpj\u02c8u\u02d0\u027e\u026a\u014b",
+          "start": 11.82,
+          "end": 12.535,
+          "duration": 0.715,
+          "frame_ahead_trigger": 11.78
+        },
+        {
+          "word": "resources.",
+          "clean_word": "resources",
+          "phonemes": "\u0279\u1d7bs\u02c8\u0254\u02d0\u0279s\u1d7bz",
+          "start": 12.535,
+          "end": 13.08,
+          "duration": 0.545,
+          "frame_ahead_trigger": 12.495
+        }
+      ],
+      "audio_duration": 7.58
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "API-Bank offers a runnable benchmark that forces models to plan, retrieve, and call external tools.",
+      "visual_focus": "Flowchart showing three distinct steps.",
+      "highlight_words": {
+        "API-Bank": "#34D399"
+      },
+      "svo_action": {
+        "subject": "API-Bank",
+        "action_verb": "evaluates",
+        "direct_object": "LLM planning",
+        "anchor_word": "benchmark",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "BENCHMARKING: FIGURE",
+        "sub": "Flowchart showing three distinct steps.",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_3_api_call_evaluation.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_3_api_call_evaluation.png",
+          "arxiv_id": "2304.08244",
+          "title": "BENCHMARKING: FIGURE",
+          "sub": "Flowchart showing three distinct steps.",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Api Call Evaluation",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_3_api_call_evaluation.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_3_api_call_evaluation.png",
+        "arxiv_id": "2304.08244",
+        "title": "BENCHMARKING: FIGURE",
+        "sub": "Flowchart showing three distinct steps.",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Api Call Evaluation",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 13.66,
+      "end": 20.17,
+      "duration": 6.5,
+      "slot_duration": 6.86,
+      "word_timings": [
+        {
+          "word": "API-Bank",
+          "clean_word": "apibank",
+          "phonemes": "\u02cce\u026ap\u02cci\u02d0\u02c8a\u026a b\u02c8\u00e6\u014bk",
+          "start": 13.673,
+          "end": 14.653,
+          "duration": 0.98,
+          "frame_ahead_trigger": 13.633
+        },
+        {
+          "word": "offers",
+          "clean_word": "offers",
+          "phonemes": "\u02c8\u0254f\u025az",
+          "start": 14.653,
+          "end": 14.938,
+          "duration": 0.285,
+          "frame_ahead_trigger": 14.613
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 14.938,
+          "end": 15.163,
+          "duration": 0.225,
+          "frame_ahead_trigger": 14.898
+        },
+        {
+          "word": "runnable",
+          "clean_word": "runnable",
+          "phonemes": "\u0279\u02c8\u028cn\u0259b\u0259l",
+          "start": 15.163,
+          "end": 15.633,
+          "duration": 0.47,
+          "frame_ahead_trigger": 15.123
+        },
+        {
+          "word": "benchmark",
+          "clean_word": "benchmark",
+          "phonemes": "b\u02c8\u025bnt\u0283m\u0251\u02d0\u0279k",
+          "start": 15.633,
+          "end": 16.308,
+          "duration": 0.675,
+          "frame_ahead_trigger": 15.593
+        },
+        {
+          "word": "that",
+          "clean_word": "that",
+          "phonemes": "\u00f0\u02c8\u00e6t",
+          "start": 16.308,
+          "end": 16.648,
+          "duration": 0.34,
+          "frame_ahead_trigger": 16.268
+        },
+        {
+          "word": "forces",
+          "clean_word": "forces",
+          "phonemes": "f\u02c8\u0254\u02d0\u0279s\u1d7bz",
+          "start": 16.648,
+          "end": 17.103,
+          "duration": 0.455,
+          "frame_ahead_trigger": 16.608
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 17.103,
+          "end": 17.609,
+          "duration": 0.506,
+          "frame_ahead_trigger": 17.063
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 17.609,
+          "end": 17.903,
+          "duration": 0.294,
+          "frame_ahead_trigger": 17.569
+        },
+        {
+          "word": "plan,",
+          "clean_word": "plan",
+          "phonemes": "pl\u02c8\u00e6n",
+          "start": 17.903,
+          "end": 18.138,
+          "duration": 0.235,
+          "frame_ahead_trigger": 17.863
+        },
+        {
+          "word": "retrieve,",
+          "clean_word": "retrieve",
+          "phonemes": "\u0279\u1d7bt\u0279\u02c8i\u02d0v",
+          "start": 18.138,
+          "end": 18.588,
+          "duration": 0.45,
+          "frame_ahead_trigger": 18.098
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 18.588,
+          "end": 18.808,
+          "duration": 0.22,
+          "frame_ahead_trigger": 18.548
+        },
+        {
+          "word": "call",
+          "clean_word": "call",
+          "phonemes": "k\u02c8\u0254\u02d0l",
+          "start": 18.808,
+          "end": 19.128,
+          "duration": 0.32,
+          "frame_ahead_trigger": 18.768
+        },
+        {
+          "word": "external",
+          "clean_word": "external",
+          "phonemes": "\u025bkst\u02c8\u025c\u02d0n\u0259l",
+          "start": 19.128,
+          "end": 19.663,
+          "duration": 0.535,
+          "frame_ahead_trigger": 19.088
+        },
+        {
+          "word": "tools.",
+          "clean_word": "tools",
+          "phonemes": "t\u02c8u\u02d0lz",
+          "start": 19.663,
+          "end": 20.108,
+          "duration": 0.445,
+          "frame_ahead_trigger": 19.623
+        }
+      ],
+      "audio_duration": 6.5
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "The system processes 73 tools, routing user requests into executable calls across 1000 distinct domains.",
+      "visual_focus": "Nodes connecting to various API tool icons.",
+      "highlight_words": {
+        "73 tools": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "System",
+        "action_verb": "routes",
+        "direct_object": "user requests",
+        "anchor_word": "routing",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "catalog_routing",
+        "title": "MULTI-DOMAIN ROUTING",
+        "sub": "Scaling to 1000 distinct domains",
+        "accent_color": "#34D399",
+        "params": {
+          "index_label": "Request",
+          "drawer_a_label": "Tool A",
+          "drawer_b_label": "Tool B",
+          "drawer_c_label": "Tool C"
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "catalog_routing",
+        "title": "MULTI-DOMAIN ROUTING",
+        "sub": "Scaling to 1000 distinct domains",
+        "accent_color": "#34D399",
+        "index_label": "Request",
+        "drawer_a_label": "Tool A",
+        "drawer_b_label": "Tool B",
+        "drawer_c_label": "Tool C"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 20.52,
+      "end": 27.78,
+      "duration": 7.25,
+      "slot_duration": 7.67,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 20.534,
+          "end": 20.609,
+          "duration": 0.075,
+          "frame_ahead_trigger": 20.494
+        },
+        {
+          "word": "system",
+          "clean_word": "system",
+          "phonemes": "s\u02c8\u026ast\u0259m",
+          "start": 20.609,
+          "end": 20.999,
+          "duration": 0.39,
+          "frame_ahead_trigger": 20.569
+        },
+        {
+          "word": "processes",
+          "clean_word": "processes",
+          "phonemes": "p\u0279\u02c8\u0251\u02d0s\u025bs\u1d7bz",
+          "start": 20.999,
+          "end": 21.624,
+          "duration": 0.625,
+          "frame_ahead_trigger": 20.959
+        },
+        {
+          "word": "73",
+          "clean_word": "73",
+          "phonemes": "s\u02c8\u025bv\u0259nti \u03b8\u0279\u02c8i\u02d0",
+          "start": 21.624,
+          "end": 22.446,
+          "duration": 0.822,
+          "frame_ahead_trigger": 21.584
+        },
+        {
+          "word": "tools,",
+          "clean_word": "tools",
+          "phonemes": "t\u02c8u\u02d0lz",
+          "start": 22.446,
+          "end": 22.794,
+          "duration": 0.348,
+          "frame_ahead_trigger": 22.406
+        },
+        {
+          "word": "routing",
+          "clean_word": "routing",
+          "phonemes": "\u0279\u02c8a\u028a\u027e\u026a\u014b",
+          "start": 22.794,
+          "end": 23.114,
+          "duration": 0.32,
+          "frame_ahead_trigger": 22.754
+        },
+        {
+          "word": "user",
+          "clean_word": "user",
+          "phonemes": "j\u02c8u\u02d0z\u025a",
+          "start": 23.114,
+          "end": 23.564,
+          "duration": 0.45,
+          "frame_ahead_trigger": 23.074
+        },
+        {
+          "word": "requests",
+          "clean_word": "requests",
+          "phonemes": "\u0279\u1d7bkw\u02c8\u025bsts",
+          "start": 23.564,
+          "end": 24.049,
+          "duration": 0.485,
+          "frame_ahead_trigger": 23.524
+        },
+        {
+          "word": "into",
+          "clean_word": "into",
+          "phonemes": "\u02cc\u026ant\u028a",
+          "start": 24.049,
+          "end": 24.319,
+          "duration": 0.27,
+          "frame_ahead_trigger": 24.009
+        },
+        {
+          "word": "executable",
+          "clean_word": "executable",
+          "phonemes": "\u02cc\u025bks\u1d7bkj\u02c8u\u02d0\u027e\u0259b\u0259l",
+          "start": 24.319,
+          "end": 25.149,
+          "duration": 0.83,
+          "frame_ahead_trigger": 24.279
+        },
+        {
+          "word": "calls",
+          "clean_word": "calls",
+          "phonemes": "k\u02c8\u0254\u02d0lz",
+          "start": 25.149,
+          "end": 25.575,
+          "duration": 0.426,
+          "frame_ahead_trigger": 25.109
+        },
+        {
+          "word": "across",
+          "clean_word": "across",
+          "phonemes": "\u0259k\u0279\u02c8\u0251\u02d0s",
+          "start": 25.575,
+          "end": 25.981,
+          "duration": 0.406,
+          "frame_ahead_trigger": 25.535
+        },
+        {
+          "word": "1000",
+          "clean_word": "1000",
+          "phonemes": "w\u02c8\u028cn \u03b8\u02c8a\u028az\u0259nd",
+          "start": 25.981,
+          "end": 26.759,
+          "duration": 0.778,
+          "frame_ahead_trigger": 25.941
+        },
+        {
+          "word": "distinct",
+          "clean_word": "distinct",
+          "phonemes": "d\u026ast\u02c8\u026a\u014bkt",
+          "start": 26.759,
+          "end": 27.209,
+          "duration": 0.45,
+          "frame_ahead_trigger": 26.719
+        },
+        {
+          "word": "domains.",
+          "clean_word": "domains",
+          "phonemes": "d\u0259m\u02c8e\u026anz",
+          "start": 27.209,
+          "end": 27.719,
+          "duration": 0.51,
+          "frame_ahead_trigger": 27.169
+        }
+      ],
+      "audio_duration": 7.25
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "The model Lynx outperforms Alpaca by 26 points, closing the gap toward GPT-3.5 performance.",
+      "visual_focus": "Bar chart comparing Lynx and Alpaca.",
+      "highlight_words": {
+        "26 points": "#F59E0B"
+      },
+      "svo_action": {
+        "subject": "Lynx",
+        "action_verb": "surpasses",
+        "direct_object": "Alpaca",
+        "anchor_word": "outperforms",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "title": "BENCHMARK SHOWDOWN: API UTILIZATION",
+        "sub": "Bar chart comparing Lynx and Alpaca.",
+        "params": {
+          "title": "BENCHMARK SHOWDOWN: API UTILIZATION",
+          "sub": "Bar chart comparing Lynx and Alpaca.",
+          "metric_name": "Tool Utilization Performance",
+          "unit": "points",
+          "contestants": [
+            {
+              "name": "Lynx",
+              "value": 26.0,
+              "display_val": "+26 pts",
+              "is_hero": true,
+              "color": "#10B981"
+            },
+            {
+              "name": "Alpaca",
+              "value": 0.0,
+              "display_val": "Baseline",
+              "is_hero": false,
+              "color": "#EF4444"
+            }
+          ],
+          "delta_badge": "+26 pts"
+        }
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "horizontal_race_bars",
+      "kinetic_action": "bar_fill",
+      "motif_params": {
+        "title": "BENCHMARK SHOWDOWN: API UTILIZATION",
+        "sub": "Bar chart comparing Lynx and Alpaca.",
+        "metric_name": "Tool Utilization Performance",
+        "unit": "points",
+        "contestants": [
+          {
+            "name": "Lynx",
+            "value": 26.0,
+            "display_val": "+26 pts",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "Alpaca",
+            "value": 0.0,
+            "display_val": "Baseline",
+            "is_hero": false,
+            "color": "#EF4444"
+          }
+        ],
+        "delta_badge": "+26 pts"
+      },
+      "start": 28.19,
+      "end": 35.2,
+      "duration": 7.01,
+      "slot_duration": 7.44,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 28.194,
+          "end": 28.364,
+          "duration": 0.17,
+          "frame_ahead_trigger": 28.154
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 28.364,
+          "end": 28.799,
+          "duration": 0.435,
+          "frame_ahead_trigger": 28.324
+        },
+        {
+          "word": "Lynx",
+          "clean_word": "lynx",
+          "phonemes": "l\u02c8\u026a\u014bks",
+          "start": 28.799,
+          "end": 29.099,
+          "duration": 0.3,
+          "frame_ahead_trigger": 28.759
+        },
+        {
+          "word": "outperforms",
+          "clean_word": "outperforms",
+          "phonemes": "a\u028atp\u025af\u02c8\u0254\u02d0\u0279mz",
+          "start": 29.099,
+          "end": 29.724,
+          "duration": 0.625,
+          "frame_ahead_trigger": 29.059
+        },
+        {
+          "word": "Alpaca",
+          "clean_word": "alpaca",
+          "phonemes": "\u00e6lp\u02c8\u00e6k\u0259",
+          "start": 29.724,
+          "end": 30.304,
+          "duration": 0.58,
+          "frame_ahead_trigger": 29.684
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 30.304,
+          "end": 30.374,
+          "duration": 0.07,
+          "frame_ahead_trigger": 30.264
+        },
+        {
+          "word": "26",
+          "clean_word": "26",
+          "phonemes": "tw\u02c8\u025bnti s\u02c8\u026aks",
+          "start": 30.374,
+          "end": 31.214,
+          "duration": 0.84,
+          "frame_ahead_trigger": 30.334
+        },
+        {
+          "word": "points,",
+          "clean_word": "points",
+          "phonemes": "p\u02c8\u0254\u026ants",
+          "start": 31.214,
+          "end": 31.724,
+          "duration": 0.51,
+          "frame_ahead_trigger": 31.174
+        },
+        {
+          "word": "closing",
+          "clean_word": "closing",
+          "phonemes": "kl\u02c8o\u028az\u026a\u014b",
+          "start": 31.724,
+          "end": 32.099,
+          "duration": 0.375,
+          "frame_ahead_trigger": 31.684
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 32.099,
+          "end": 32.244,
+          "duration": 0.145,
+          "frame_ahead_trigger": 32.059
+        },
+        {
+          "word": "gap",
+          "clean_word": "gap",
+          "phonemes": "\u0261\u02c8\u00e6p",
+          "start": 32.244,
+          "end": 32.494,
+          "duration": 0.25,
+          "frame_ahead_trigger": 32.204
+        },
+        {
+          "word": "toward",
+          "clean_word": "toward",
+          "phonemes": "t\u0259w\u02c8\u0254\u02d0\u0279d",
+          "start": 32.494,
+          "end": 32.894,
+          "duration": 0.4,
+          "frame_ahead_trigger": 32.454
+        },
+        {
+          "word": "GPT-3.5",
+          "clean_word": "gpt35",
+          "phonemes": "d\u0292\u02cci\u02d0p\u02cci\u02d0t\u02c8i\u02d0 \u03b8\u02c8\u025c\u02d0\u027ei f\u02c8a\u026av",
+          "start": 32.894,
+          "end": 34.529,
+          "duration": 1.635,
+          "frame_ahead_trigger": 32.854
+        },
+        {
+          "word": "performance.",
+          "clean_word": "performance",
+          "phonemes": "p\u025af\u02c8\u0254\u02d0\u0279m\u0259ns",
+          "start": 34.529,
+          "end": 35.144,
+          "duration": 0.615,
+          "frame_ahead_trigger": 34.489
+        }
+      ],
+      "audio_duration": 7.01
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "This is how we fix the failures of tool-augmented LLMs.",
+      "visual_focus": "A checkmark over the API chain diagram.",
+      "highlight_words": {
+        "fix": "#34D399"
+      },
+      "svo_action": {
+        "subject": "API-Bank",
+        "action_verb": "fixes",
+        "direct_object": "failures",
+        "anchor_word": "fix",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "optimization_landscape",
+        "title": "BENCHMARKING SUCCESS",
+        "sub": "Closing the tool-use gap",
+        "accent_color": "#34D399",
+        "params": {
+          "landscape_title": "Model Proficiency",
+          "optima_label": "Effective Execution"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 35.63,
+      "end": 38.81,
+      "duration": 3.17,
+      "slot_duration": 3.27,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 35.642,
+          "end": 35.922,
+          "duration": 0.28,
+          "frame_ahead_trigger": 35.602
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 35.922,
+          "end": 35.994,
+          "duration": 0.072,
+          "frame_ahead_trigger": 35.882
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "h\u02c8a\u028a",
+          "start": 35.994,
+          "end": 36.247,
+          "duration": 0.253,
+          "frame_ahead_trigger": 35.954
+        },
+        {
+          "word": "we",
+          "clean_word": "we",
+          "phonemes": "wi\u02d0",
+          "start": 36.247,
+          "end": 36.362,
+          "duration": 0.115,
+          "frame_ahead_trigger": 36.207
+        },
+        {
+          "word": "fix",
+          "clean_word": "fix",
+          "phonemes": "f\u02c8\u026aks",
+          "start": 36.362,
+          "end": 36.657,
+          "duration": 0.295,
+          "frame_ahead_trigger": 36.322
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "\u00f0\u0259",
+          "start": 36.657,
+          "end": 36.867,
+          "duration": 0.21,
+          "frame_ahead_trigger": 36.617
+        },
+        {
+          "word": "failures",
+          "clean_word": "failures",
+          "phonemes": "f\u02c8e\u026al\u026a\u0279z",
+          "start": 36.867,
+          "end": 37.282,
+          "duration": 0.415,
+          "frame_ahead_trigger": 36.827
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "\u028cv",
+          "start": 37.282,
+          "end": 37.367,
+          "duration": 0.085,
+          "frame_ahead_trigger": 37.242
+        },
+        {
+          "word": "tool-augmented",
+          "clean_word": "toolaugmented",
+          "phonemes": "t\u02c8u\u02d0l\u0259\u0261m\u02cc\u025bnt\u1d7bd",
+          "start": 37.367,
+          "end": 38.212,
+          "duration": 0.845,
+          "frame_ahead_trigger": 37.327
+        },
+        {
+          "word": "LLMs.",
+          "clean_word": "llms",
+          "phonemes": "\u02cc\u025bl\u02cc\u025bl\u02c8\u025bm",
+          "start": 38.212,
+          "end": 38.752,
+          "duration": 0.54,
+          "frame_ahead_trigger": 38.172
+        }
+      ],
+      "audio_duration": 3.17
+    }
+  ],
+  "packaging": {
+    "subject": "API-Bank",
+    "search_keyword": "tool-augmented LLMs",
+    "title_candidates": [
+      "Why tool-augmented LLMs fail",
+      "API-Bank vs manual tool testing",
+      "How to benchmark LLM tool use"
+    ],
+    "on_screen_hook": "TOOL USE EVALUATION",
+    "description_first_line": "API-Bank provides a comprehensive framework to measure how well tool-augmented LLMs plan and execute external software APIs.",
+    "takeaway": "API-Bank is the first comprehensive benchmark designed to test if LLMs can reliably plan and use external tools.",
+    "topic_hashtags": [
+      "#LLM",
+      "#Benchmarking",
+      "#AIAgents"
+    ],
+    "search_phrases": [
+      "API-Bank benchmark explained",
+      "how to test LLM tool use",
+      "tool-augmented LLM evaluation",
+      "Lynx model performance"
+    ],
+    "pinned_comment_question": "What is the biggest challenge you face when integrating external APIs with your LLM agents?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "reasoning_tree",
+    "model_a": "Lynx",
+    "model_a_specs": [
+      "Alpaca base",
+      "Tool-augmented",
+      "Planning focused"
+    ],
+    "model_b": "Alpaca",
+    "model_b_specs": [
+      "Base model",
+      "General purpose",
+      "No tool training"
+    ],
+    "divide_title": "LYNX VS ALPACA",
+    "model_a_stat": "26",
+    "model_a_stat_label": "SCORE IMPROVEMENT",
+    "efficiency_badge": "26 PTS",
+    "benchmarks": [
+      {
+        "name": "API-Bank",
+        "score_a": "Lynx +26",
+        "score_b": "Alpaca baseline"
+      }
+    ],
+    "scale_metric": "73",
+    "scale_label": "API TOOLS",
+    "bottleneck_title": "API RELIABILITY",
+    "bottleneck_desc": "Strict adherence to documentation failure",
+    "solution_title": "PLANNING & EXECUTION",
+    "solution_components": "Runnable evaluation system",
+    "mechanism_title": "THREE STAGE PIPELINE",
+    "payoff_stat": "26",
+    "payoff_label": "POINT GAIN",
+    "payoff_sub": "Lynx outperforms Alpaca on API utilization",
+    "payoff_hero_stat": "26",
+    "payoff_hero_label": "Lynx",
+    "payoff_base_stat": "0",
+    "payoff_base_label": "Alpaca",
+    "payoff_delta_badge": "+26",
+    "challenger": "Lynx",
+    "incumbent": "Alpaca"
+  },
+  "benchmark_comparison": {
+    "title": "BENCHMARK SHOWDOWN: API UTILIZATION",
+    "metric_name": "Tool Utilization Performance",
+    "unit": "points",
+    "contestants": [
+      {
+        "name": "Lynx",
+        "value": "26",
+        "display_val": "+26 pts",
+        "is_hero": true,
+        "color": "#10B981"
+      },
+      {
+        "name": "Alpaca",
+        "value": "0",
+        "display_val": "Baseline",
+        "is_hero": false,
+        "color": "#EF4444"
+      }
+    ],
+    "delta_badge": "+26 pts",
+    "radar_axes": [
+      "Planning",
+      "Retrieval",
+      "Execution"
+    ]
+  },
+  "script_provider": "gemini",
+  "paper_title": "API-Bank: A Comprehensive Benchmark for Tool-Augmented LLMs",
+  "authors": [
+    "Minghao Li",
+    "Yingxiu Zhao",
+    "Bowen Yu",
+    "Feifan Song",
+    "Hangyu Li"
+  ],
+  "topic": "API-Bank: Benchmarking Tool-Augmented LLMs",
+  "quality_flags": {
+    "scrubbed_fields": [],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 5006
+  },
+  "arxiv_id": "2304.08244",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "system",
+      "caption": "System",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/source/system.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_1_system.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_1_system.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "response_after_api_evaluation",
+      "caption": "Response After Api Evaluation",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/source/response_after_api_evaluation.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_2_response_after_api_evaluation.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_2_response_after_api_evaluation.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "api_call_evaluation",
+      "caption": "Api Call Evaluation",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/source/api_call_evaluation.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_3_api_call_evaluation.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_3_api_call_evaluation.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 135
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "flowchart",
+      "caption": "Flowchart",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/source/flowchart.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_4_flowchart.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_4_flowchart.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "lv1",
+      "caption": "Lv1",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/source/Figure/lv1.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_5_lv1.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2304.08244/chalkboard_figures/fig_5_lv1.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 105
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "Can tool-augmented LLMs actually use software APIs without failing the entire task?",
+    "verdict": 56,
+    "band": "WORKABLE",
+    "formula": "The Question",
+    "properties": {
+      "SPECIFICITY": 41,
+      "ADDRESS": 70,
+      "STAKES": 55,
+      "CURIOSITY": 60,
+      "BREVITY": 100
+    },
+    "weakest_property": "SPECIFICITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "search_tree",
+      "entity_type": "search_tree",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    },
+    {
+      "entity_id": "branch_bound_laser",
+      "entity_type": "branch_bound",
+      "z_index": 12,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {}
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "convergence_funnel",
+      "2": "grid_memory",
+      "3": "paper_figure",
+      "4": "catalog_routing",
+      "5": "horizontal_race_bars"
+    },
+    "role_layouts": {
+      "hook": "convergence_funnel",
+      "stakes": "grid_memory",
+      "key_idea": "paper_figure",
+      "how_it_works": "catalog_routing",
+      "proof": "horizontal_race_bars"
+    },
+    "figure_beat": 3,
+    "figure_role": "key_idea",
+    "code_beat": 4
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 145711006,
+    "base_speed": 1.08,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.13,
+        "pause_after": 0.46,
+        "segments": [
+          {
+            "text": "Can tool-augmented LLMs actually use software APIs without failing the entire task?",
+            "speed": 1.096,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.085,
+        "pause_after": 0.523,
+        "segments": [
+          {
+            "text": "Models frequently hallucinate during API calls or ignore strict documentation parameters, wasting computing resources.",
+            "speed": 1.085,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.022,
+        "pause_after": 0.356,
+        "segments": [
+          {
+            "text": "API-Bank offers a runnable benchmark that forces models to plan, retrieve, and call external tools.",
+            "speed": 1.043,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.065,
+        "pause_after": 0.41,
+        "segments": [
+          {
+            "text": "The system processes 73 tools, routing user requests into executable calls across 1000 distinct domains.",
+            "speed": 1.064,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.031,
+        "pause_after": 0.428,
+        "segments": [
+          {
+            "text": "The model Lynx outperforms Alpaca by 26 points, closing the gap toward GPT-3.5 performance.",
+            "speed": 1.011,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.019,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "This is how we fix the failures of tool-augmented LLMs.",
+            "speed": 0.988,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script overall score 7.6/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "t-JNmz8W-sg",
+    "shorts_url": "https://youtube.com/shorts/t-JNmz8W-sg",
+    "studio_url": "https://studio.youtube.com/video/t-JNmz8W-sg/edit",
+    "title": "API-Bank vs manual tool testing",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/api_bank_benchmark_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
