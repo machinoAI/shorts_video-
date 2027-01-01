@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2027-01-01 | **Timestamp:** 2027-01-01 19:01:12 UTC
+**Date:** 2027-01-01 | **Timestamp:** 2027-01-01 20:22:29 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: API-Bank: Benchmarking Tool-Augmented LLMs
-- **Topic Queue Part:** `api_bank_2304_08244` (arXiv: [2304.08244](https://arxiv.org/abs/2304.08244))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/t-JNmz8W-sg](https://youtube.com/shorts/t-JNmz8W-sg) (`t-JNmz8W-sg`)
-- **High-CTR Poster:** [api_bank_benchmark_poster.png](public/thumbnails/api_bank_benchmark_poster.png)
+### Reel 1: SWE-agent: Agent-Computer Interfaces for Software Engineering
+- **Topic Queue Part:** `swe_agent_2405_15793` (arXiv: [2405.15793](https://arxiv.org/abs/2405.15793))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/gCbdWG8GPyE](https://youtube.com/shorts/gCbdWG8GPyE) (`gCbdWG8GPyE`)
+- **High-CTR Poster:** [agent_architecture_unification_poster.png](public/thumbnails/agent_architecture_unification_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
-- **Category:** `benchmark_news`
-- **Editorial Hook:** *New AI Research Papers 1/1: API-Bank: Benchmarking Tool-Augmented LLMs*
-- **Everyday Analogy:** *A benchmark for planning, selecting, and executing external tools.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_api_bank_benchmark_benchmark_news.mp4`
+- **Category:** `developer_perks`
+- **Editorial Hook:** *New AI Research Papers 1/1: SWE-agent: Agent-Computer Interfaces for Software Engineering*
+- **Everyday Analogy:** *Why the interface around an agent can matter as much as the underlying language model.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_anthropic_swe_agent_perks_developer_perks.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs
