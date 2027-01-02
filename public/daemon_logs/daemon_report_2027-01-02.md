@@ -1,18 +1,18 @@
 # 🤖 machinoAI — Daily Shorts Production Report
-**Date:** 2027-01-02 | **Timestamp:** 2027-01-02 17:32:52 UTC
+**Date:** 2027-01-02 | **Timestamp:** 2027-01-02 18:43:15 UTC
 **Total Reels Produced:** 1 / 1
 
-### Reel 1: WebArena: A Realistic Environment for Autonomous Agents
-- **Topic Queue Part:** `webarena_2307_13854` (arXiv: [2307.13854](https://arxiv.org/abs/2307.13854))
-- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/oxJDLSvC9xc](https://youtube.com/shorts/oxJDLSvC9xc) (`oxJDLSvC9xc`)
-- **High-CTR Poster:** [webarena_autonomous_agents_poster.png](public/thumbnails/webarena_autonomous_agents_poster.png)
+### Reel 1: BLIP-2: Bootstrapping Vision-Language Pre-training
+- **Topic Queue Part:** `blip2_2301_12597` (arXiv: [2301.12597](https://arxiv.org/abs/2301.12597))
+- **YouTube Shorts:** 🚀 [https://youtube.com/shorts/XziPFWrJGKk](https://youtube.com/shorts/XziPFWrJGKk) (`XziPFWrJGKk`)
+- **High-CTR Poster:** [blip2_bridge_mechanism_poster.png](public/thumbnails/blip2_bridge_mechanism_poster.png)
 - **✅ Publish gate:** passed
 - **Content Pillar:** `queue`
 - **Domain Taxonomy:** `rag_architectures` (1.35x velocity)
-- **Category:** `benchmark_news`
-- **Editorial Hook:** *New AI Research Papers 1/1: WebArena: A Realistic Environment for Autonomous Agents*
-- **Everyday Analogy:** *How realistic websites expose the gap between language competence and reliable web action.*
-- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_webarena_autonomous_agents_benchmark_news.mp4`
+- **Category:** `architecture_breakdown`
+- **Editorial Hook:** *New AI Research Papers 1/1: BLIP-2: Bootstrapping Vision-Language Pre-training*
+- **Everyday Analogy:** *How a lightweight bridge connects frozen vision encoders to frozen language models.*
+- **Local Master Video:** `/home/runner/work/shorts_video-/shorts_video-/final_blip2_bridge_mechanism_architecture_breakdown.mp4`
 - **Resolution:** `1440x2560 @ 60fps`
 
 ## 🎬 Production & Broadcast Specs

@@ -1,0 +1,1378 @@
+{
+  "id": "blip2_bridge_mechanism",
+  "title": "How BLIP-2 bridges vision and language models",
+  "category": "architecture_breakdown",
+  "domain_taxonomy": "general_cs",
+  "hook_tag": "FROZEN AI MODELS",
+  "brief": {
+    "viewer_question": "How do you connect frozen image encoders to frozen language models without retraining everything?",
+    "one_sentence_insight": "A lightweight Querying Transformer acts as an information bottleneck to align frozen visual features with frozen language models.",
+    "surprising_fact": "BLIP-2 outperforms Flamingo80B by 8.7 percent on zero-shot VQAv2 while using 54 times fewer trainable parameters.",
+    "misconception": "Large vision-language models do not require end-to-end training of the entire stack.",
+    "mechanism_steps": [
+      "Freeze the pre-trained image encoder and the large language model.",
+      "Inject learnable queries into the Querying Transformer.",
+      "Map visual features into text space through the bridge."
+    ],
+    "analogy": "A translator standing between two people who speak different languages but cannot learn new vocabulary.",
+    "search_keyword": "BLIP-2 explained"
+  },
+  "beats": [
+    {
+      "beat_id": 1,
+      "role": "hook",
+      "text": "BLIP-2 connects frozen models to let them talk without expensive end-to-end retraining.",
+      "visual_focus": "A split screen showing a static image encoder and a frozen language model.",
+      "highlight_words": {
+        "BLIP-2": "#34D399",
+        "frozen": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "BLIP-2 bridge",
+        "action_verb": "connects",
+        "direct_object": "vision and language",
+        "anchor_word": "connects",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "split_flow",
+        "title": "THE MODALITY GAP",
+        "sub": "Bridging two frozen systems",
+        "accent_color": "#38BDF8",
+        "params": {
+          "input_label": "Visual Features",
+          "router_label": "Querying Transformer",
+          "branch_a_label": "Frozen Vision Encoder",
+          "branch_a_sub": "Fixed weights",
+          "branch_b_label": "Frozen Language Model",
+          "branch_b_sub": "Fixed weights"
+        }
+      },
+      "act": 1,
+      "thriller_role": "pattern_interrupt_hook",
+      "hook_score": 39,
+      "hook_band": "WEAK",
+      "hook_formula": "The Impossible Claim",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "split_flow",
+        "title": "THE MODALITY GAP",
+        "sub": "Bridging two frozen systems",
+        "accent_color": "#38BDF8",
+        "input_label": "Visual Features",
+        "router_label": "Querying Transformer",
+        "branch_a_label": "Frozen Vision Encoder",
+        "branch_a_sub": "Fixed weights",
+        "branch_b_label": "Frozen Language Model",
+        "branch_b_sub": "Fixed weights"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 0.0,
+      "end": 4.92,
+      "duration": 4.92,
+      "slot_duration": 5.3,
+      "word_timings": [
+        {
+          "word": "BLIP-2",
+          "clean_word": "blip2",
+          "phonemes": "bl\u02c8\u026ap t\u02c8u\u02d0",
+          "start": 0.015,
+          "end": 0.525,
+          "duration": 0.51,
+          "frame_ahead_trigger": 0.0
+        },
+        {
+          "word": "connects",
+          "clean_word": "connects",
+          "phonemes": "k\u0259n\u02c8\u025bkts",
+          "start": 0.525,
+          "end": 0.945,
+          "duration": 0.42,
+          "frame_ahead_trigger": 0.485
+        },
+        {
+          "word": "frozen",
+          "clean_word": "frozen",
+          "phonemes": "f\u0279\u02c8o\u028az\u0259n",
+          "start": 0.945,
+          "end": 1.505,
+          "duration": 0.56,
+          "frame_ahead_trigger": 0.905
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 1.505,
+          "end": 1.95,
+          "duration": 0.445,
+          "frame_ahead_trigger": 1.465
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 1.95,
+          "end": 2.04,
+          "duration": 0.09,
+          "frame_ahead_trigger": 1.91
+        },
+        {
+          "word": "let",
+          "clean_word": "let",
+          "phonemes": "l\u02c8\u025bt",
+          "start": 2.04,
+          "end": 2.2,
+          "duration": 0.16,
+          "frame_ahead_trigger": 2.0
+        },
+        {
+          "word": "them",
+          "clean_word": "them",
+          "phonemes": "\u00f0\u02cc\u025bm",
+          "start": 2.2,
+          "end": 2.527,
+          "duration": 0.327,
+          "frame_ahead_trigger": 2.16
+        },
+        {
+          "word": "talk",
+          "clean_word": "talk",
+          "phonemes": "t\u02c8\u0254\u02d0k",
+          "start": 2.527,
+          "end": 2.84,
+          "duration": 0.313,
+          "frame_ahead_trigger": 2.487
+        },
+        {
+          "word": "without",
+          "clean_word": "without",
+          "phonemes": "w\u026a\u00f0\u02c8a\u028at",
+          "start": 2.84,
+          "end": 3.215,
+          "duration": 0.375,
+          "frame_ahead_trigger": 2.8
+        },
+        {
+          "word": "expensive",
+          "clean_word": "expensive",
+          "phonemes": "\u025bksp\u02c8\u025bns\u026av",
+          "start": 3.215,
+          "end": 3.855,
+          "duration": 0.64,
+          "frame_ahead_trigger": 3.175
+        },
+        {
+          "word": "end-to-end",
+          "clean_word": "endtoend",
+          "phonemes": "\u025bndt\u02c8o\u028and",
+          "start": 3.855,
+          "end": 4.255,
+          "duration": 0.4,
+          "frame_ahead_trigger": 3.815
+        },
+        {
+          "word": "retraining.",
+          "clean_word": "retraining",
+          "phonemes": "\u0279\u1d7bt\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 4.255,
+          "end": 4.815,
+          "duration": 0.56,
+          "frame_ahead_trigger": 4.215
+        }
+      ],
+      "audio_duration": 4.92
+    },
+    {
+      "beat_id": 2,
+      "role": "stakes",
+      "text": "Training massive vision-language models from scratch is slow and wastes immense computational power.",
+      "visual_focus": "A progress bar showing a long, expensive training loop.",
+      "highlight_words": {
+        "slow": "#EF4444",
+        "wastes": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Training",
+        "action_verb": "consumes",
+        "direct_object": "compute budget",
+        "anchor_word": "wastes",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_steps_track",
+        "title": "THE COST OF SCALE",
+        "sub": "A progress bar showing a long, expensive training loop.",
+        "accent_color": "#38BDF8",
+        "params": {
+          "labels": [
+            "Training",
+            "slow",
+            "wastes",
+            "compute budget",
+            "consumes"
+          ]
+        },
+        "gallery_family": "steps"
+      },
+      "act": 2,
+      "thriller_role": "villain_bottleneck",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_steps_track",
+        "title": "THE COST OF SCALE",
+        "sub": "A progress bar showing a long, expensive training loop.",
+        "accent_color": "#38BDF8",
+        "labels": [
+          "Training",
+          "slow",
+          "wastes",
+          "compute budget",
+          "consumes"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 5.3,
+      "end": 10.97,
+      "duration": 5.67,
+      "slot_duration": 6.11,
+      "word_timings": [
+        {
+          "word": "Training",
+          "clean_word": "training",
+          "phonemes": "t\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 5.302,
+          "end": 5.822,
+          "duration": 0.52,
+          "frame_ahead_trigger": 5.262
+        },
+        {
+          "word": "massive",
+          "clean_word": "massive",
+          "phonemes": "m\u02c8\u00e6s\u026av",
+          "start": 5.822,
+          "end": 6.147,
+          "duration": 0.325,
+          "frame_ahead_trigger": 5.782
+        },
+        {
+          "word": "vision-language",
+          "clean_word": "visionlanguage",
+          "phonemes": "v\u02c8\u026a\u0292\u0259nl\u02cc\u00e6\u014b\u0261w\u026ad\u0292",
+          "start": 6.147,
+          "end": 6.967,
+          "duration": 0.82,
+          "frame_ahead_trigger": 6.107
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 6.967,
+          "end": 7.457,
+          "duration": 0.49,
+          "frame_ahead_trigger": 6.927
+        },
+        {
+          "word": "from",
+          "clean_word": "from",
+          "phonemes": "f\u0279\u028cm",
+          "start": 7.457,
+          "end": 7.732,
+          "duration": 0.275,
+          "frame_ahead_trigger": 7.417
+        },
+        {
+          "word": "scratch",
+          "clean_word": "scratch",
+          "phonemes": "sk\u0279\u02c8\u00e6t\u0283",
+          "start": 7.732,
+          "end": 8.146,
+          "duration": 0.414,
+          "frame_ahead_trigger": 7.692
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "\u026az",
+          "start": 8.146,
+          "end": 8.367,
+          "duration": 0.221,
+          "frame_ahead_trigger": 8.106
+        },
+        {
+          "word": "slow",
+          "clean_word": "slow",
+          "phonemes": "sl\u02c8o\u028a",
+          "start": 8.367,
+          "end": 8.537,
+          "duration": 0.17,
+          "frame_ahead_trigger": 8.327
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "\u00e6nd",
+          "start": 8.537,
+          "end": 8.757,
+          "duration": 0.22,
+          "frame_ahead_trigger": 8.497
+        },
+        {
+          "word": "wastes",
+          "clean_word": "wastes",
+          "phonemes": "w\u02c8e\u026asts",
+          "start": 8.757,
+          "end": 9.154,
+          "duration": 0.397,
+          "frame_ahead_trigger": 8.717
+        },
+        {
+          "word": "immense",
+          "clean_word": "immense",
+          "phonemes": "\u026am\u02c8\u025bns",
+          "start": 9.154,
+          "end": 9.597,
+          "duration": 0.443,
+          "frame_ahead_trigger": 9.114
+        },
+        {
+          "word": "computational",
+          "clean_word": "computational",
+          "phonemes": "k\u02cc\u0251\u02d0mpju\u02d0t\u02c8e\u026a\u0283\u0259n\u0259l",
+          "start": 9.597,
+          "end": 10.502,
+          "duration": 0.905,
+          "frame_ahead_trigger": 9.557
+        },
+        {
+          "word": "power.",
+          "clean_word": "power",
+          "phonemes": "p\u02c8a\u028a\u025a",
+          "start": 10.502,
+          "end": 10.872,
+          "duration": 0.37,
+          "frame_ahead_trigger": 10.462
+        }
+      ],
+      "audio_duration": 5.67
+    },
+    {
+      "beat_id": 3,
+      "role": "key_idea",
+      "text": "BLIP-2 uses a Querying Transformer to act as a lightweight bridge between modules.",
+      "visual_focus": "The bridge component emerging between the two frozen boxes.",
+      "highlight_words": {
+        "Querying Transformer": "#38BDF8",
+        "bridge": "#34D399"
+      },
+      "svo_action": {
+        "subject": "Querying Transformer",
+        "action_verb": "aligns",
+        "direct_object": "visual features",
+        "anchor_word": "bridge",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "g_spotlight_grid_pick",
+        "title": "THE LIGHTWEIGHT BRIDGE",
+        "sub": "The bridge component emerging between the two frozen boxes.",
+        "accent_color": "#34D399",
+        "params": {
+          "labels": [
+            "Querying Transformer"
+          ]
+        },
+        "gallery_family": "spotlight"
+      },
+      "act": 3,
+      "thriller_role": "eureka_mechanism",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "g_spotlight_grid_pick",
+        "title": "THE LIGHTWEIGHT BRIDGE",
+        "sub": "The bridge component emerging between the two frozen boxes.",
+        "accent_color": "#34D399",
+        "labels": [
+          "Querying Transformer"
+        ]
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 11.41,
+      "end": 16.2,
+      "duration": 4.79,
+      "slot_duration": 5.13,
+      "word_timings": [
+        {
+          "word": "BLIP-2",
+          "clean_word": "blip2",
+          "phonemes": "bl\u02c8\u026ap t\u02c8u\u02d0",
+          "start": 11.42,
+          "end": 12.0,
+          "duration": 0.58,
+          "frame_ahead_trigger": 11.38
+        },
+        {
+          "word": "uses",
+          "clean_word": "uses",
+          "phonemes": "j\u02c8u\u02d0s\u1d7bz",
+          "start": 12.0,
+          "end": 12.355,
+          "duration": 0.355,
+          "frame_ahead_trigger": 11.96
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 12.355,
+          "end": 12.52,
+          "duration": 0.165,
+          "frame_ahead_trigger": 12.315
+        },
+        {
+          "word": "Querying",
+          "clean_word": "querying",
+          "phonemes": "kw\u02c8i\u0259\u0279\u026a\u026a\u014b",
+          "start": 12.52,
+          "end": 13.035,
+          "duration": 0.515,
+          "frame_ahead_trigger": 12.48
+        },
+        {
+          "word": "Transformer",
+          "clean_word": "transformer",
+          "phonemes": "t\u0279\u00e6nsf\u02c8\u0254\u02d0\u0279m\u025a",
+          "start": 13.035,
+          "end": 13.72,
+          "duration": 0.685,
+          "frame_ahead_trigger": 12.995
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 13.72,
+          "end": 13.84,
+          "duration": 0.12,
+          "frame_ahead_trigger": 13.68
+        },
+        {
+          "word": "act",
+          "clean_word": "act",
+          "phonemes": "\u02c8\u00e6kt",
+          "start": 13.84,
+          "end": 14.115,
+          "duration": 0.275,
+          "frame_ahead_trigger": 13.8
+        },
+        {
+          "word": "as",
+          "clean_word": "as",
+          "phonemes": "\u00e6z",
+          "start": 14.115,
+          "end": 14.17,
+          "duration": 0.055,
+          "frame_ahead_trigger": 14.075
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "\u02c8e\u026a",
+          "start": 14.17,
+          "end": 14.24,
+          "duration": 0.07,
+          "frame_ahead_trigger": 14.13
+        },
+        {
+          "word": "lightweight",
+          "clean_word": "lightweight",
+          "phonemes": "l\u02c8a\u026atwe\u026at",
+          "start": 14.24,
+          "end": 14.84,
+          "duration": 0.6,
+          "frame_ahead_trigger": 14.2
+        },
+        {
+          "word": "bridge",
+          "clean_word": "bridge",
+          "phonemes": "b\u0279\u02c8\u026ad\u0292",
+          "start": 14.84,
+          "end": 15.205,
+          "duration": 0.365,
+          "frame_ahead_trigger": 14.8
+        },
+        {
+          "word": "between",
+          "clean_word": "between",
+          "phonemes": "b\u1d7btw\u02c8i\u02d0n",
+          "start": 15.205,
+          "end": 15.6,
+          "duration": 0.395,
+          "frame_ahead_trigger": 15.165
+        },
+        {
+          "word": "modules.",
+          "clean_word": "modules",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0292u\u02d0lz",
+          "start": 15.6,
+          "end": 16.15,
+          "duration": 0.55,
+          "frame_ahead_trigger": 15.56
+        }
+      ],
+      "audio_duration": 4.79
+    },
+    {
+      "beat_id": 4,
+      "role": "how_it_works",
+      "text": "This transformer extracts relevant visual features using learnable queries before sending them to LLMs.",
+      "visual_focus": "Queries moving into the transformer and features coming out to the LLM.",
+      "highlight_words": {
+        "learnable queries": "#F59E0B",
+        "extracts": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Queries",
+        "action_verb": "interrogate",
+        "direct_object": "image encoder",
+        "anchor_word": "queries",
+        "semantic_role": "agent_action"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "HOW BLIP-2 BRIDGES: FIGURE",
+        "sub": "Queries moving into the transformer and features coming out",
+        "params": {
+          "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_1_fig1-minimal.svg",
+          "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_1_fig1-minimal.png",
+          "arxiv_id": "2301.12597",
+          "title": "HOW BLIP-2 BRIDGES: FIGURE",
+          "sub": "Queries moving into the transformer and features coming out",
+          "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+          "caption": "Fig1-Minimal",
+          "preferred_renderer": "vector"
+        }
+      },
+      "act": 3,
+      "thriller_role": "technical_secret_sauce",
+      "motif_type": "paper_figure",
+      "motif_params": {
+        "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_1_fig1-minimal.svg",
+        "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_1_fig1-minimal.png",
+        "arxiv_id": "2301.12597",
+        "title": "HOW BLIP-2 BRIDGES: FIGURE",
+        "sub": "Queries moving into the transformer and features coming out",
+        "badge_text": "PRIMARY ARCHITECTURE SPECIFICATION",
+        "caption": "Fig1-Minimal",
+        "preferred_renderer": "vector"
+      },
+      "kinetic_action": "figure_scan",
+      "start": 16.54,
+      "end": 22.95,
+      "duration": 6.41,
+      "slot_duration": 6.82,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 16.547,
+          "end": 16.702,
+          "duration": 0.155,
+          "frame_ahead_trigger": 16.507
+        },
+        {
+          "word": "transformer",
+          "clean_word": "transformer",
+          "phonemes": "t\u0279\u00e6nsf\u02c8\u0254\u02d0\u0279m\u025a",
+          "start": 16.702,
+          "end": 17.522,
+          "duration": 0.82,
+          "frame_ahead_trigger": 16.662
+        },
+        {
+          "word": "extracts",
+          "clean_word": "extracts",
+          "phonemes": "\u02c8\u025bkst\u0279\u00e6kts",
+          "start": 17.522,
+          "end": 18.147,
+          "duration": 0.625,
+          "frame_ahead_trigger": 17.482
+        },
+        {
+          "word": "relevant",
+          "clean_word": "relevant",
+          "phonemes": "\u0279\u02c8\u025bl\u1d7bv\u0259nt",
+          "start": 18.147,
+          "end": 18.587,
+          "duration": 0.44,
+          "frame_ahead_trigger": 18.107
+        },
+        {
+          "word": "visual",
+          "clean_word": "visual",
+          "phonemes": "v\u02c8\u026a\u0292u\u02d0\u0259l",
+          "start": 18.587,
+          "end": 19.087,
+          "duration": 0.5,
+          "frame_ahead_trigger": 18.547
+        },
+        {
+          "word": "features",
+          "clean_word": "features",
+          "phonemes": "f\u02c8i\u02d0t\u0283\u025az",
+          "start": 19.087,
+          "end": 19.682,
+          "duration": 0.595,
+          "frame_ahead_trigger": 19.047
+        },
+        {
+          "word": "using",
+          "clean_word": "using",
+          "phonemes": "j\u02c8u\u02d0z\u026a\u014b",
+          "start": 19.682,
+          "end": 20.012,
+          "duration": 0.33,
+          "frame_ahead_trigger": 19.642
+        },
+        {
+          "word": "learnable",
+          "clean_word": "learnable",
+          "phonemes": "l\u02c8\u025c\u02d0n\u0259b\u0259l",
+          "start": 20.012,
+          "end": 20.697,
+          "duration": 0.685,
+          "frame_ahead_trigger": 19.972
+        },
+        {
+          "word": "queries",
+          "clean_word": "queries",
+          "phonemes": "kw\u02c8i\u0259\u0279\u026az",
+          "start": 20.697,
+          "end": 21.077,
+          "duration": 0.38,
+          "frame_ahead_trigger": 20.657
+        },
+        {
+          "word": "before",
+          "clean_word": "before",
+          "phonemes": "b\u1d7bf\u02c8\u0254\u02d0\u0279",
+          "start": 21.077,
+          "end": 21.557,
+          "duration": 0.48,
+          "frame_ahead_trigger": 21.037
+        },
+        {
+          "word": "sending",
+          "clean_word": "sending",
+          "phonemes": "s\u02c8\u025bnd\u026a\u014b",
+          "start": 21.557,
+          "end": 21.872,
+          "duration": 0.315,
+          "frame_ahead_trigger": 21.517
+        },
+        {
+          "word": "them",
+          "clean_word": "them",
+          "phonemes": "\u00f0\u02cc\u025bm",
+          "start": 21.872,
+          "end": 22.287,
+          "duration": 0.415,
+          "frame_ahead_trigger": 21.832
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 22.287,
+          "end": 22.353,
+          "duration": 0.066,
+          "frame_ahead_trigger": 22.247
+        },
+        {
+          "word": "LLMs.",
+          "clean_word": "llms",
+          "phonemes": "\u02cc\u025bl\u02cc\u025bl\u02c8\u025bm",
+          "start": 22.353,
+          "end": 22.897,
+          "duration": 0.544,
+          "frame_ahead_trigger": 22.313
+        }
+      ],
+      "audio_duration": 6.41
+    },
+    {
+      "beat_id": 5,
+      "role": "proof",
+      "text": "This model beats Flamingo80B by 8.7 percent on zero-shot VQAv2 while staying very efficient.",
+      "visual_focus": "A race bar chart comparing the two models.",
+      "highlight_words": {
+        "8.7 percent": "#34D399",
+        "54": "#34D399"
+      },
+      "svo_action": {
+        "subject": "BLIP-2",
+        "action_verb": "outperforms",
+        "direct_object": "Flamingo",
+        "anchor_word": "beats",
+        "semantic_role": "metric_evaluation"
+      },
+      "visual_blueprint": {
+        "layout": "layer_stack",
+        "title": "LAYERED VIEW: BLIP-2",
+        "sub": "A race bar chart comparing the two models.",
+        "accent_color": "#38BDF8",
+        "bottom_layer": "L1: BLIP-2",
+        "mid_layer": "L2: OUTPERFORMS",
+        "top_layer": "L3: FLAMINGO"
+      },
+      "act": 4,
+      "thriller_role": "empirical_payoff",
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "layer_stack",
+        "title": "LAYERED VIEW: BLIP-2",
+        "sub": "A race bar chart comparing the two models.",
+        "accent_color": "#38BDF8",
+        "bottom_layer": "L1: BLIP-2",
+        "mid_layer": "L2: OUTPERFORMS",
+        "top_layer": "L3: FLAMINGO"
+      },
+      "kinetic_action": "blueprint_transform",
+      "start": 23.36,
+      "end": 30.45,
+      "duration": 7.08,
+      "slot_duration": 7.47,
+      "word_timings": [
+        {
+          "word": "This",
+          "clean_word": "this",
+          "phonemes": "\u00f0\u02c8\u026as",
+          "start": 23.371,
+          "end": 23.626,
+          "duration": 0.255,
+          "frame_ahead_trigger": 23.331
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259l",
+          "start": 23.626,
+          "end": 24.021,
+          "duration": 0.395,
+          "frame_ahead_trigger": 23.586
+        },
+        {
+          "word": "beats",
+          "clean_word": "beats",
+          "phonemes": "b\u02c8i\u02d0ts",
+          "start": 24.021,
+          "end": 24.471,
+          "duration": 0.45,
+          "frame_ahead_trigger": 23.981
+        },
+        {
+          "word": "Flamingo80B",
+          "clean_word": "flamingo80b",
+          "phonemes": "fl\u0250m\u02c8\u026a\u014b\u0261o\u028a \u02c8e\u026a\u027ei b\u02c8i\u02d0",
+          "start": 24.471,
+          "end": 25.701,
+          "duration": 1.23,
+          "frame_ahead_trigger": 24.431
+        },
+        {
+          "word": "by",
+          "clean_word": "by",
+          "phonemes": "b\u02c8a\u026a",
+          "start": 25.701,
+          "end": 25.926,
+          "duration": 0.225,
+          "frame_ahead_trigger": 25.661
+        },
+        {
+          "word": "8.7",
+          "clean_word": "87",
+          "phonemes": "\u02c8e\u026a\u027ei s\u02c8\u025bv\u0259n",
+          "start": 25.926,
+          "end": 26.661,
+          "duration": 0.735,
+          "frame_ahead_trigger": 25.886
+        },
+        {
+          "word": "percent",
+          "clean_word": "percent",
+          "phonemes": "p\u025as\u02c8\u025bnt",
+          "start": 26.661,
+          "end": 27.076,
+          "duration": 0.415,
+          "frame_ahead_trigger": 26.621
+        },
+        {
+          "word": "on",
+          "clean_word": "on",
+          "phonemes": "\u02c8\u0254n",
+          "start": 27.076,
+          "end": 27.391,
+          "duration": 0.315,
+          "frame_ahead_trigger": 27.036
+        },
+        {
+          "word": "zero-shot",
+          "clean_word": "zeroshot",
+          "phonemes": "z\u02c8i\u0259\u0279\u0259\u0283\u02cc\u0251\u02d0t",
+          "start": 27.391,
+          "end": 28.011,
+          "duration": 0.62,
+          "frame_ahead_trigger": 27.351
+        },
+        {
+          "word": "VQAv2",
+          "clean_word": "vqav2",
+          "phonemes": "v\u02c8i\u02d0k\u02c8\u00e6v t\u02c8u\u02d0",
+          "start": 28.011,
+          "end": 28.756,
+          "duration": 0.745,
+          "frame_ahead_trigger": 27.971
+        },
+        {
+          "word": "while",
+          "clean_word": "while",
+          "phonemes": "w\u02c8a\u026al",
+          "start": 28.756,
+          "end": 29.006,
+          "duration": 0.25,
+          "frame_ahead_trigger": 28.716
+        },
+        {
+          "word": "staying",
+          "clean_word": "staying",
+          "phonemes": "st\u02c8e\u026a\u026a\u014b",
+          "start": 29.006,
+          "end": 29.481,
+          "duration": 0.475,
+          "frame_ahead_trigger": 28.966
+        },
+        {
+          "word": "very",
+          "clean_word": "very",
+          "phonemes": "v\u02c8\u025b\u0279i",
+          "start": 29.481,
+          "end": 29.746,
+          "duration": 0.265,
+          "frame_ahead_trigger": 29.441
+        },
+        {
+          "word": "efficient.",
+          "clean_word": "efficient",
+          "phonemes": "\u026af\u02c8\u026a\u0283\u0259nt",
+          "start": 29.746,
+          "end": 30.286,
+          "duration": 0.54,
+          "frame_ahead_trigger": 29.706
+        }
+      ],
+      "audio_duration": 7.08
+    },
+    {
+      "beat_id": 6,
+      "role": "loop_close",
+      "text": "Now you know why BLIP-2 connects frozen models to stop expensive retraining forever.",
+      "visual_focus": "The model architecture glowing, then resetting to the start.",
+      "highlight_words": {
+        "BLIP-2": "#34D399",
+        "retraining": "#EF4444"
+      },
+      "svo_action": {
+        "subject": "Loop",
+        "action_verb": "restarts",
+        "direct_object": "explanation",
+        "anchor_word": "know",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "paper_figure",
+        "title": "MODULAR AI",
+        "sub": "Efficient architecture",
+        "accent_color": "#38BDF8",
+        "params": {
+          "paper_figure": "teaser"
+        }
+      },
+      "act": 4,
+      "thriller_role": "open_loop_outro",
+      "start": 30.83,
+      "end": 35.81,
+      "duration": 4.97,
+      "slot_duration": 5.07,
+      "word_timings": [
+        {
+          "word": "Now",
+          "clean_word": "now",
+          "phonemes": "n\u02c8a\u028a",
+          "start": 30.841,
+          "end": 31.036,
+          "duration": 0.195,
+          "frame_ahead_trigger": 30.801
+        },
+        {
+          "word": "you",
+          "clean_word": "you",
+          "phonemes": "ju\u02d0",
+          "start": 31.036,
+          "end": 31.221,
+          "duration": 0.185,
+          "frame_ahead_trigger": 30.996
+        },
+        {
+          "word": "know",
+          "clean_word": "know",
+          "phonemes": "n\u02c8o\u028a",
+          "start": 31.221,
+          "end": 31.501,
+          "duration": 0.28,
+          "frame_ahead_trigger": 31.181
+        },
+        {
+          "word": "why",
+          "clean_word": "why",
+          "phonemes": "w\u02c8a\u026a",
+          "start": 31.501,
+          "end": 31.626,
+          "duration": 0.125,
+          "frame_ahead_trigger": 31.461
+        },
+        {
+          "word": "BLIP-2",
+          "clean_word": "blip2",
+          "phonemes": "bl\u02c8\u026ap t\u02c8u\u02d0",
+          "start": 31.626,
+          "end": 32.216,
+          "duration": 0.59,
+          "frame_ahead_trigger": 31.586
+        },
+        {
+          "word": "connects",
+          "clean_word": "connects",
+          "phonemes": "k\u0259n\u02c8\u025bkts",
+          "start": 32.216,
+          "end": 32.666,
+          "duration": 0.45,
+          "frame_ahead_trigger": 32.176
+        },
+        {
+          "word": "frozen",
+          "clean_word": "frozen",
+          "phonemes": "f\u0279\u02c8o\u028az\u0259n",
+          "start": 32.666,
+          "end": 33.188,
+          "duration": 0.522,
+          "frame_ahead_trigger": 32.626
+        },
+        {
+          "word": "models",
+          "clean_word": "models",
+          "phonemes": "m\u02c8\u0251\u02d0d\u0259lz",
+          "start": 33.188,
+          "end": 33.676,
+          "duration": 0.488,
+          "frame_ahead_trigger": 33.148
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "tu\u02d0",
+          "start": 33.676,
+          "end": 33.781,
+          "duration": 0.105,
+          "frame_ahead_trigger": 33.636
+        },
+        {
+          "word": "stop",
+          "clean_word": "stop",
+          "phonemes": "st\u02c8\u0251\u02d0p",
+          "start": 33.781,
+          "end": 34.146,
+          "duration": 0.365,
+          "frame_ahead_trigger": 33.741
+        },
+        {
+          "word": "expensive",
+          "clean_word": "expensive",
+          "phonemes": "\u025bksp\u02c8\u025bns\u026av",
+          "start": 34.146,
+          "end": 34.706,
+          "duration": 0.56,
+          "frame_ahead_trigger": 34.106
+        },
+        {
+          "word": "retraining",
+          "clean_word": "retraining",
+          "phonemes": "\u0279\u1d7bt\u0279\u02c8e\u026an\u026a\u014b",
+          "start": 34.706,
+          "end": 35.306,
+          "duration": 0.6,
+          "frame_ahead_trigger": 34.666
+        },
+        {
+          "word": "forever.",
+          "clean_word": "forever",
+          "phonemes": "f\u025a\u0279\u02c8\u025bv\u025a",
+          "start": 35.306,
+          "end": 35.706,
+          "duration": 0.4,
+          "frame_ahead_trigger": 35.266
+        }
+      ],
+      "audio_duration": 4.97
+    }
+  ],
+  "packaging": {
+    "subject": "BLIP-2",
+    "search_keyword": "BLIP-2 explained",
+    "title_candidates": [
+      "Why BLIP-2 uses frozen models",
+      "BLIP-2 vs Flamingo: The efficiency gap",
+      "How BLIP-2 connects vision to language"
+    ],
+    "on_screen_hook": "BLIP-2 BRIDGE MECHANISM",
+    "description_first_line": "BLIP-2 explained: How to connect frozen vision and language models using a lightweight Querying Transformer.",
+    "takeaway": "BLIP-2 uses a Querying Transformer to bridge frozen unimodal models, achieving state-of-the-art results with minimal training.",
+    "topic_hashtags": [
+      "#BLIP2",
+      "#VisionLanguage"
+    ],
+    "search_phrases": [
+      "BLIP-2 architecture explained",
+      "How Q-Former works",
+      "vision language pre-training efficiency"
+    ],
+    "pinned_comment_question": "Which other frozen unimodal models could benefit from a Q-Former style bridge?"
+  },
+  "math_formulas": [],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 13.5,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 21.5,
+      "sound_type": "sub_impact",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 29.5,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 37.0,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "neural_routing",
+    "model_a": "BLIP-2",
+    "model_a_specs": [
+      "Frozen image encoder",
+      "Frozen LLM",
+      "Lightweight bridge"
+    ],
+    "model_b": "Flamingo80B",
+    "model_b_specs": [
+      "End-to-end training",
+      "Large scale",
+      "High compute"
+    ],
+    "divide_title": "FROZEN VS END-TO-END",
+    "model_a_stat": "8.7",
+    "model_a_stat_label": "VQAV2 PERCENTAGE GAIN",
+    "efficiency_badge": "54X FEWER PARAMETERS",
+    "benchmarks": [
+      {
+        "name": "VQAv2 Zero-shot",
+        "score_a": "SOTA",
+        "score_b": "Baseline"
+      }
+    ],
+    "scale_metric": "54",
+    "scale_label": "TIMES FEWER PARAMETERS",
+    "bottleneck_title": "COMPUTATIONAL BOTTLENECK",
+    "bottleneck_desc": "Full retraining is too expensive",
+    "solution_title": "QUERYING TRANSFORMER",
+    "solution_components": "Q-Former Bridge",
+    "mechanism_title": "CROSS MODAL ALIGNMENT",
+    "payoff_stat": "8.7",
+    "payoff_label": "ZERO SHOT GAIN",
+    "payoff_sub": "Performance vs Flamingo80B",
+    "payoff_hero_stat": 8.7,
+    "payoff_hero_label": "BLIP-2",
+    "payoff_base_stat": 0,
+    "payoff_base_label": "Flamingo80B",
+    "payoff_delta_badge": "+8.7% VQA",
+    "challenger": "BLIP-2",
+    "incumbent": "Flamingo80B"
+  },
+  "script_provider": "gemini",
+  "paper_title": "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image   Encoders and Large Language Models",
+  "authors": [
+    "Junnan Li",
+    "Dongxu Li",
+    "Silvio Savarese",
+    "Steven Hoi"
+  ],
+  "topic": "BLIP-2: Bootstrapping Vision-Language Pre-training",
+  "quality_flags": {
+    "scrubbed_fields": [
+      "beats[5].visual_blueprint.params.contestants",
+      "benchmark_comparison"
+    ],
+    "ungrounded_narration_numbers": [],
+    "leaked_example_values": [],
+    "grounding_source_chars": 4624
+  },
+  "arxiv_id": "2301.12597",
+  "paper_figures": [
+    {
+      "figure_id": "fig_1",
+      "stem": "fig1-minimal",
+      "caption": "Fig1-Minimal",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/source/image/fig1-minimal.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_1_fig1-minimal.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_1_fig1-minimal.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_2",
+      "stem": "stage1",
+      "caption": "Stage1",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/source/image/stage1.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_2_stage1.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_2_stage1.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_3",
+      "stem": "fig1",
+      "caption": "Fig1",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/source/image/fig1.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_3_fig1.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_3_fig1.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_4",
+      "stem": "stage2",
+      "caption": "Stage2",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/source/image/stage2.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_4_stage2.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_4_stage2.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    },
+    {
+      "figure_id": "fig_5",
+      "stem": "fig1-example",
+      "caption": "Fig1-Example",
+      "page_num": 0,
+      "source_file": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/source/image/fig1-example.pdf",
+      "svg_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_5_fig1-example.svg",
+      "image_path": "/home/runner/work/shorts_video-/shorts_video-/public/arxiv_cache/2301.12597/chalkboard_figures/fig_5_fig1-example.png",
+      "original_type": "pdf",
+      "type": "vector_pdf",
+      "score": 150
+    }
+  ],
+  "hook_gating": {
+    "selected_hook": "BLIP-2 connects frozen models to let them talk without expensive end-to-end retraining.",
+    "verdict": 39,
+    "band": "WEAK",
+    "formula": "The Impossible Claim",
+    "properties": {
+      "SPECIFICITY": 56,
+      "ADDRESS": 26,
+      "STAKES": 36,
+      "CURIOSITY": 24,
+      "BREVITY": 100
+    },
+    "weakest_property": "CURIOSITY",
+    "kept_bespoke": true,
+    "candidates_evaluated": 1
+  },
+  "entity_registry": [
+    {
+      "entity_id": "dual_metric_gauge",
+      "entity_type": "dual_metric",
+      "z_index": 10,
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_scale": 1.0,
+      "initial_opacity": 1.0,
+      "parameters": {
+        "model_a_name": "BLIP-2",
+        "model_a_score": "8.7",
+        "model_b_name": "Flamingo80B",
+        "model_b_score": "45%",
+        "delta_label": "54X FEWER PARAMETERS"
+      }
+    }
+  ],
+  "visual_plan": {
+    "layouts": {
+      "1": "split_flow",
+      "2": "g_steps_track",
+      "3": "g_spotlight_grid_pick",
+      "4": "paper_figure",
+      "5": "layer_stack"
+    },
+    "role_layouts": {
+      "hook": "split_flow",
+      "stakes": "g_steps_track",
+      "key_idea": "g_spotlight_grid_pick",
+      "how_it_works": "paper_figure",
+      "proof": "layer_stack"
+    },
+    "figure_beat": 4,
+    "figure_role": "how_it_works",
+    "code_beat": 3
+  },
+  "script_driven_visuals": true,
+  "prosody_plan": {
+    "seed": 3366005028,
+    "base_speed": 1.08,
+    "split_sentences": true,
+    "beats": [
+      {
+        "beat_id": 1,
+        "role": "hook",
+        "speed": 1.16,
+        "pause_after": 0.382,
+        "segments": [
+          {
+            "text": "BLIP-2 connects frozen models to let them talk without expensive end-to-end retraining.",
+            "speed": 1.137,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 2,
+        "role": "stakes",
+        "speed": 1.098,
+        "pause_after": 0.443,
+        "segments": [
+          {
+            "text": "Training massive vision-language models from scratch is slow and wastes immense computational power.",
+            "speed": 1.098,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 3,
+        "role": "key_idea",
+        "speed": 1.049,
+        "pause_after": 0.337,
+        "segments": [
+          {
+            "text": "BLIP-2 uses a Querying Transformer to act as a lightweight bridge between modules.",
+            "speed": 1.028,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 4,
+        "role": "how_it_works",
+        "speed": 1.09,
+        "pause_after": 0.414,
+        "segments": [
+          {
+            "text": "This transformer extracts relevant visual features using learnable queries before sending them to LLMs.",
+            "speed": 1.09,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 5,
+        "role": "proof",
+        "speed": 1.052,
+        "pause_after": 0.385,
+        "segments": [
+          {
+            "text": "This model beats Flamingo80B by 8.7 percent on zero-shot VQAv2 while staying very efficient.",
+            "speed": 1.031,
+            "gap_after": 0.0
+          }
+        ]
+      },
+      {
+        "beat_id": 6,
+        "role": "loop_close",
+        "speed": 1.063,
+        "pause_after": 0.1,
+        "segments": [
+          {
+            "text": "Now you know why BLIP-2 connects frozen models to stop expensive retraining forever.",
+            "speed": 1.01,
+            "gap_after": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "publish_gate": {
+    "decision": "publish",
+    "reasons": [],
+    "warnings": [
+      "No vision model audited the keyframes (scores are heuristic placeholders).",
+      "Script critic: \u274c REJECTED: Script overall score 7.7/10 is below threshold 8.0."
+    ],
+    "action": {
+      "youtube_upload": true,
+      "privacy": "public",
+      "cross_post": true,
+      "mode": "private"
+    }
+  },
+  "youtube_upload": {
+    "video_id": "XziPFWrJGKk",
+    "shorts_url": "https://youtube.com/shorts/XziPFWrJGKk",
+    "studio_url": "https://studio.youtube.com/video/XziPFWrJGKk/edit",
+    "title": "Why BLIP-2 uses frozen models",
+    "poster_path": "/home/runner/work/shorts_video-/shorts_video-/public/thumbnails/blip2_bridge_mechanism_poster.png",
+    "custom_thumbnail_set": true
+  }
+}
